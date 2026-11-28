@@ -279,7 +279,7 @@ ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 125, '125 cor
   }
   // all ten adventures: each step an engine question with a true worked sentence ending in its answer; the idea check last
   const ids = Object.keys(E.ADVENTURES);
-  ok(ids.length === 20, 'twenty adventures');
+  ok(ids.length === 21, 'twenty-one adventures (20 from the plan plus Prices Then and Now, Nov 28)');
   ids.forEach((id) => {
     const A = E.ADVENTURES[id];
     A.needs.concat(A.skills).forEach((s) => ok(E.SKILLS[s], id + ': unknown skill ' + s));
