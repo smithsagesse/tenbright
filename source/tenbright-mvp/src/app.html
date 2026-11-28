@@ -175,6 +175,10 @@ td.num, th.num { text-align: right; }
 .checkbtn { height: var(--t-primary); border-radius: 44px; border: none; background: var(--river); color: var(--on-river); font-size: 26px; font-weight: 800; }
 .feedback { border-radius: 20px; padding: 14px 18px; font-size: 20px; font-weight: 800; display: flex; gap: 12px; align-items: flex-start; }
 .feedback.ok { background: var(--meadow-tint); }
+.useit { background: var(--surface); border: 2px solid var(--lantern); border-radius: 16px; padding: 12px 16px; margin: 0 0 12px; }
+.useit-h { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-weight: 800; color: var(--ink); }
+.useit-h svg { width: 24px; height: 24px; flex: none; }
+.useit-p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--ink); }
 .feedback.clue { background: var(--clue-tint); }
 .feedback svg { flex: none; }
 .steps { margin: 0; padding-left: 22px; font-size: 18px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
@@ -3673,7 +3677,7 @@ html.motion-still .z-notes { opacity: 1; }
       const words = it.textChoices || /^WP/.test(it.skill) || /[a-z]{3,}/i.test(it.prompt.replace(/[0-9 +−×=?]/g, '')) && it.format !== 'choice' || it.skill === 'PV10' || it.format === 'build' || it.skill === 'MU03' || it.skill === 'PV04' || it.skill === 'PV12';
       const total = session.target;
       let prompt = mistake ? 'Fix Pip’s mistake!' : escM(it.prompt);
-      if ((it.signs || it.skill === 'PV10') && it.format === 'choice') prompt = `<span style="font-family:var(--font-display);font-size:24px;font-weight:800;display:block">Which sign makes it true?</span><span class="num">${fracHtml(esc(it.a))}</span> ⬚ <span class="num">${fracHtml(esc(it.b))}</span>`;
+      if ((it.signs || it.skill === 'PV10') && it.format === 'choice') prompt = `${it.setting ? `<span style="display:block;font-size:22px;font-weight:700;line-height:1.35;margin-bottom:8px">${esc(it.setting)}</span>` : ''}<span style="font-family:var(--font-display);font-size:24px;font-weight:800;display:block">Which sign makes it true?</span><span class="num">${fracHtml(esc(it.a))}</span> ⬚ <span class="num">${fracHtml(esc(it.b))}</span>`;
       const input = mistake && session.mstage === 'why'
         ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">What went wrong?</p><div class="choices text" role="group" aria-label="What went wrong">${it.options.map((o) => `<button data-act="mwhy" data-k="${o.k}">${esc(o.text)}</button>`).join('')}</div>`
         : mistake
@@ -3718,7 +3722,7 @@ html.motion-still .z-notes { opacity: 1; }
         </div>
         <div class="work">
           <div class="panel">
-            <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="prompt ${words ? 'words' : ''}">${prompt}</p><button class="kbtn icon" style="background:var(--lantern);border-color:var(--lantern);color:#1E2A3B" data-act="say" data-text="${esc(it.prompt)}" aria-label="Hear the question">${icoSpeaker}</button></div>
+            ${useCard(it)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="prompt ${words ? 'words' : ''}">${prompt}</p><button class="kbtn icon" style="background:var(--lantern);border-color:var(--lantern);color:#1E2A3B" data-act="say" data-text="${esc(it.prompt)}" aria-label="Hear the question">${icoSpeaker}</button></div>
             ${mistake ? `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'think'}">${pipPose(110, fb && fb.ok ? 'cheer' : session.mnote && !session.mnote.ok ? 'encourage' : session.mnote ? 'proud' : 'think', { react: reactNow() })}</div><div class="bubble"><p>${fb && fb.ok ? 'Thank you for fixing my mistake!' : session.mstage === 'why' ? 'I worked this out, but I made a mistake. Can you find it?' : 'Now show me the right answer.'}</p></div></div><div class="paper-sheet pip-paper"><span class="paper-tag">Pip's paper</span><ol>${(it.lines || [it.prompt]).map((l, i, arr) => `<li class="${i === arr.length - 1 ? 'ptitle pip-wrong' : 'ptitle'}">${escM(l)}</li>`).join('')}</ol></div>${mnote}${session.mstage === 'fix' ? `<div class="model">${modelHtml(it, session.hint)}</div>` : ''}${fbHtml}` : guiding ? guideHtml() : g ? `<div class="model">${modelHtml(it, session.hint)}</div>${paperHtml(Object.assign({}, it, { steps: g.steps.map((x) => x.full) }), g.steps.length - 1)}` : fill ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">One step is missing. What number goes in the box?</p>${stepFillHtml(it)}${hintBox}` : `<div class="model">${modelHtml(it, session.hint)}</div>${hintBox}`}${mistake ? '' : fbHtml}
           </div>
           <div class="panel">${mistake ? '' : `${session.zuriHi && guideId() === 'zuri' ? `<p class="speech zuri-hi">${esc(ZURI_HI)}</p>` : ''}<div class="buddy">${guideChar(124, buddyMood(), { react: reactNow(), hidden: true })}</div>`}${rightPanel}</div>
@@ -4111,20 +4115,24 @@ html.motion-still .z-notes { opacity: 1; }
   function nextItem() {
     const ch = child();
     const elapsedMin = (Date.now() - session.start) / 60000;
-    if (session.count >= session.cap || (session.mode !== 'placement' && elapsedMin >= S.settings.sessionMin)) return finishSession();
+    const ending = session.count >= session.cap || (session.mode !== 'placement' && elapsedMin >= S.settings.sessionMin);
+    // "Where will I use this?": the last question of a lesson session is the same skill set in real life (Real-World Math, step 1)
+    const useNow = session.mode === 'learn' && !session.useDone && session.skill && E.USE_REAL[session.skill] && (session.count === session.cap - 1 || (ending && session.count >= 2));
+    if (ending && !useNow) return finishSession();
     if (session.mode === 'placement' && session.ps.done) return finishSession();
     if (session.mode === 'placement' && E.placementRestDue(session.ps)) {
       E.placementRested(session.ps); ch.walk = session.ps; save();
       view = { name: 'rest' }; react('cheer'); render(); speak(ADV.rest); return;
     }
     if (session.mode === 'check' && !E.SKILL_ORDER.some((id) => E.dueCheck(ch.skills[id], now()))) return finishSession();
-    const sk = pickSkillForItem();
+    const sk = useNow ? session.skill : pickSkillForItem();
     session.itemSkill = sk;
     session.item = null;
+    if (useNow) { session.useDone = true; session.item = E.useIt(sk, rng); }
     // once the child has met the skill, some questions ask for other kinds of evidence (Tenbright 2.0 Phase 4):
     // Fix Pip's mistake, the same math in a new story, or a missing step in Pip's work. When a skill is close to
     // mastery and still needs one of these, it is asked more often.
-    if ((session.mode === 'practice' || session.mode === 'learn' || session.mode === 'review') && session.count >= 2 && ch.skills[sk] && ch.skills[sk].learned) {
+    if (!session.item && (session.mode === 'practice' || session.mode === 'learn' || session.mode === 'review') && session.count >= 2 && ch.skills[sk] && ch.skills[sk].learned) {
       const st = ch.skills[sk], want = E.evidenceMissing(st, sk).filter((k) => k !== 'reason'), r = rng.next();
       let kind = null;
       if (want.length && E.evidence(st).independent >= 6 && r < 0.5) kind = rng.pick(want);
@@ -4150,7 +4158,10 @@ html.motion-still .z-notes { opacity: 1; }
     if (!ZURI.met && guideId() === 'zuri') { ZURI.met = true; session.zuriHi = true; }
     render();
     if (session.zuriHi) speak(ZURI_HI);
+    else if (session.item.useit) speak(USE_HEAD + ' ' + E.USE_REAL[session.item.skill]);
   }
+  const USE_HEAD = 'Where will I use this?';
+  const useCard = (it) => it && it.useit && E.USE_REAL[it.skill] ? `<div class="useit"><p class="useit-h">${icoStar} ${USE_HEAD}</p><p class="useit-p">${esc(E.USE_REAL[it.skill])}</p></div>` : '';
 
   // Pip beside every practice question: curious while the child works, thinking with a hint, cheering or proud on a right
   // answer, and a kind head tilt (never disappointment) on a wrong one.
@@ -4740,6 +4751,8 @@ html.motion-still .z-notes { opacity: 1; }
           for (let i = 0; i <= session.guide.steps.length; i++) { session.guide.i = i; for (const res of [null, 'ok', 'show', 'try']) { session.guide.result = res; D(guideSay()); } }
         }
       });
+      // Real-World Math: "Where will I use this?" and its question set in real life
+      SK.forEach((id) => { F(USE_HEAD + ' ' + E.USE_REAL[id]); for (let k = 0; k < Math.max(4, per >> 1); k++) { const u = E.useIt(id, rng); if (u) D(u.prompt); } });
       // new learning features
       Object.values(E.PIP_DID).forEach((t) => { F('Yes! ' + t + ' What should the answer be?'); F('Not quite. ' + t + ' What should the answer be?'); });
       SK.forEach((id) => { F('Yes! ' + C[id].strategy); F('Here is why: ' + C[id].strategy); });
@@ -4795,6 +4808,7 @@ html.motion-still .z-notes { opacity: 1; }
     window.__tbSay = (t, cb) => speak(t, cb);
     window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '' });
     window.__tbPractice = (id) => startSession('practice', id);
+    window.__tbUseIt = (id) => { startSession('learn', id); child().skills[id].learned = true; session.count = session.cap - 1; nextItem(); return session.item; };
     window.__tbZuriHi = () => ZURI_HI;
     window.__tbViolin = () => ({ src: FX.tuneName ? 'sounds/' + FX.tuneName + '.mp3' : null, plays: FX.tunePlays || 0, webAudio: !!FX.tuneSrc, playing: !!FX.zviolin });
     window.__tbVoice = { parse: (alts, item) => parseVoice(alts, item), num: parseSpokenNumber, status: () => VOICE.status, refresh: refreshVoiceStatus, on: voiceOn };
