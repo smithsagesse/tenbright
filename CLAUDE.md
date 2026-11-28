@@ -202,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?") and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -365,8 +365,24 @@ a price line (picture `priceline`); clues MW6 price not the change, MW7 price no
 investing stories). All 20 adventures of the plan are built. Story names must come from `NAMES` in i18n.js so they
 translate (a name outside it stays English).
 **Real-World Math & Build Lab (owner's master prompt, Nov 28, 2026):** plan in the doc "Real-World Math & Build Lab: Audit and
-Integration Plan" (https://claude.ai/artifact/X1gbHsyQhzfw8LmtBzXhQF). Five owner decisions are open there (percent, loans,
-level titles as badges, no money kept across visits, fixed stock scenarios); steps 2 to 5 (Build Lab, simulators) wait on them.
+Integration Plan" (https://claude.ai/artifact/X1gbHsyQhzfw8LmtBzXhQF). **Owner approved all five recommendations (Nov 28,
+2026):** 1 growth stays in tenths, with an "out of 100" bridge only after hundredths are mastered (no percent, sales tax or
+exponents otherwise); 2 loans and borrowing for Grades 4–5 only, whole dollars, interest in tenths, behind a parent switch
+"Borrowing stories" that is off by default; 3 the five level titles (Young Explorer, Young Creator, Young Entrepreneur, Young
+Innovator, Future Builder) are earned Builder badges, never a rank on screen; 4 every simulation is self-contained (no money
+or choices kept across visits; keeping them would need notice v1.4); 5 investing uses fixed, written scenarios for fictional
+companies, no random prices, no leaderboard.
+**Build Lab (step 2, done Nov 28):** destination `lab` (Thinking and Discovery, `go: 'buildlab'`), view `buildlab`, projects in
+engine.js (`E.PROJECTS`, `E.project(id, r)`, `E.projectOpen`): Bridge Builder (Zuri; needs MS03; boards, a triangle's
+perimeter, slanted beams, a Warren truss of 4k − 1 beams, a right angle split by a brace; idea: triangles keep their
+shape), Dream House (Zuri; needs MS04; two room areas, total floor, garden fence, carpet cost, budget left; idea: perimeter
+for a fence) and Lemonade Company (Pip; needs FN02; revenue, cup costs, day 1 profit after the start cost, cups to break
+even, days of saved profit to buy a second stand, profit with 2 stands; idea: reinvesting). Runner = the adventure shell
+with `session.project`; `projPic(id, plan, n, fresh)` draws one part per finished step (never removed; the newest fades in
+unless Still). Results in `ch.projects[id]` (at, first, steps, idea), like adventures; first answers are story evidence;
+projects never light a lantern. Parent card "Math in real life" lists them. Tests: `test/buildlab.test.js` (9,000 projects)
+and `test/buildlab_test.py`. Next: step 3 Growth Lab and Prices Then and Now, step 4 Borrow and Pay Back and Two Shops,
+step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card
 (`.useit`) with the skill's line `E.USE_REAL[id]` (126 lines, 16 words or fewer, no outcome claims), which Pip or Zuri says

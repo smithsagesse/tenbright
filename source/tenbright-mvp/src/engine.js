@@ -2075,6 +2075,55 @@
       ] };
     }
   });
+  // ---------- Build Lab (Real-World Math plan, step 2, Nov 28, 2026) ----------
+  // A project is a chain of engine questions; each right answer (or "here is how") adds a part to the thing being built,
+  // drawn in code from the project's own numbers (`plan`). Same rules as adventures: the first answer to a math step is
+  // story evidence for its skill, a project never lights a lantern by itself, any money is pretend and is not kept.
+  const PROJECTS = {
+    bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges because a triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
+    house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy flooring and perimeter to buy fencing, and they keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
+    company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Break even, then grow by reinvesting', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'Ask: if a lemonade stand cost $12 to start, how many cups must it sell to earn that back?' }
+  };
+  const PROJ_BUILD = {
+    bridge(r) {
+      const k = r.int(3, 5), s = r.int(2, 5), W = k * s, slant = 2 * k, top = k - 1, beams = k + slant + top, a = r.pick([20, 25, 30, 35, 40, 50, 55, 60, 65, 70]), b = 90 - a;
+      return { intro: 'Zuri is building a bridge across a river. Each right answer adds a part.', plan: { k, s, a }, steps: [
+        advStep('MU13', 'The river is ' + W + ' meters wide. Each deck board is ' + s + ' meters long. How many boards cover the river?', k, k + ' × ' + s + ' = ' + W + ', so ' + k + ' boards cover it.', [['River', W + ' m'], ['Board', s + ' m']], {}),
+        advStep('MS03', 'Each triangle in the side frame has 3 sides of ' + s + ' meters. What is the perimeter of one triangle?', 3 * s, s + ' + ' + s + ' + ' + s + ' = ' + 3 * s, [['Side', s + ' m']], { MM2: 2 * s }),
+        advStep('MU06', 'The frame has ' + k + ' triangles. Each triangle has 2 slanted beams. How many slanted beams in all?', slant, k + ' × 2 = ' + slant, [['Triangles', k]], { M15: k + 2 }),
+        advStep('C106', 'The bottom row has ' + k + ' beams and the top row has ' + top + '. Add the ' + slant + ' slanted beams. How many beams in all?', beams, k + ' + ' + top + ' + ' + slant + ' = ' + beams, [['Bottom', k], ['Top', top], ['Slanted', slant]], {}),
+        advStep('GE02', 'A railing post meets the deck at a right angle. A brace splits the right angle. One part is ' + a + ' degrees. How many degrees is the other part?', b, '90 − ' + a + ' = ' + b, [['Right angle', '90°'], ['One part', a + '°']], { MG1: 100 - a }),
+        idea('Why do builders use triangles in bridges?', 'A triangle keeps its shape', ['A triangle keeps its shape', 'A triangle is the biggest shape'], 'Push on a triangle and it keeps its shape. A square can lean over.', [['Beams', beams]])
+      ] };
+    },
+    house(r) {
+      const a = r.int(4, 7), b = r.int(3, 6), c = r.int(3, 5), d = r.int(3, 5), A1 = a * b, A2 = c * d, tot = A1 + A2;
+      const e = r.int(3, 9), f = r.int(2, 8), per = 2 * (e + f), p = r.int(2, 4), cost = p * A2, budget = (Math.floor(cost / 100) + 2) * 100, left = budget - cost;
+      return { intro: 'Zuri is designing a dream house. Each right answer adds a part to the plan.', plan: { a, b, c, d, e, f, left }, steps: [
+        advStep('MS04', 'The living room is ' + a + ' meters long and ' + b + ' meters wide. What is its area in square meters?', A1, a + ' × ' + b + ' = ' + A1, [['Length', a + ' m'], ['Width', b + ' m']], { MM3: 2 * (a + b) }),
+        advStep('MS04', 'The bedroom is ' + c + ' meters long and ' + d + ' meters wide. What is its area in square meters?', A2, c + ' × ' + d + ' = ' + A2, [['Length', c + ' m'], ['Width', d + ' m']], { MM3: 2 * (c + d) }),
+        advStep('AS05', 'How many square meters of floor do the two rooms have together?', tot, A1 + ' + ' + A2 + ' = ' + tot, [['Living room', A1], ['Bedroom', A2]], {}),
+        advStep('MS03', 'The garden is ' + e + ' meters long and ' + f + ' meters wide. How many meters of fence go all the way around it?', per, e + ' + ' + f + ' + ' + e + ' + ' + f + ' = ' + per, [['Length', e + ' m'], ['Width', f + ' m']], { MM2: e + f, MM3: e * f }),
+        advStep('F405', 'Carpet costs ' + D(p) + ' for each square meter. How many dollars to carpet the bedroom?', cost, A2 + ' × ' + p + ' = ' + cost, [['Bedroom', A2], ['Price', D(p)]], { M15: A2 + p }),
+        advStep('AS12', 'The budget is ' + D(budget) + '. How many dollars are left after the carpet?', left, budget + ' − ' + cost + ' = ' + left, [['Budget', D(budget)], ['Carpet', D(cost)]], { M14: budget + cost }),
+        idea('Which do you need to buy a fence?', 'Perimeter', ['Perimeter', 'Area'], 'A fence goes around the edge, so you need the perimeter.', [['Fence', per + ' m']])
+      ] };
+    },
+    company(r) {
+      const n = r.int(10, 20), p = r.int(2, 4), c = r.int(1, p - 1), u = p - c, m = r.int(4, n - 2), S = u * m, R = n * p, C = n * c, P1 = R - C - S, G = n * u, days = r.int(2, 5), T = G * days;
+      return { intro: 'Pip is starting a lemonade company. Every dollar is pretend. Each right answer grows the company.', plan: { R, C, S, G }, steps: [
+        advStep('FN01', 'On day 1 the stand sells ' + n + ' cups at ' + D(p) + ' each. How many dollars come in?', R, n + ' × ' + p + ' = ' + R, [['Cups', n], ['Price', D(p)]], { M15: n + p }),
+        advStep('FN01', 'Each cup costs ' + D(c) + ' to make. How many dollars did the ' + n + ' cups cost to make?', C, n + ' × ' + c + ' = ' + C, [['Cups', n], ['Cost', D(c)]], { M15: n + c }),
+        advStep('FN02', 'The table and sign cost ' + D(S) + ' to start. What is the profit on day 1?', P1, R + ' − ' + C + ' − ' + S + ' = ' + P1, [['Revenue', D(R)], ['Cups', D(C)], ['Start', D(S)]], { MW1: R, MW2: R - C, MW3: R + C + S }),
+        advStep('F408', 'Each cup earns ' + D(u) + ' after its own cost. How many cups earn back the ' + D(S) + ' start cost?', m, S + ' ÷ ' + u + ' = ' + m, [['Start', D(S)], ['Each cup', D(u)]], {}),
+        advStep('FN04', 'From now on the stand makes ' + D(G) + ' profit each day. A second stand costs ' + D(T) + '. How many days of saving profit buy it?', days, T + ' ÷ ' + G + ' = ' + days, [['Each day', D(G)], ['Second stand', D(T)]], {}),
+        advStep('MU06', 'Now 2 stands each make ' + D(G) + ' profit a day. How many dollars of profit a day in all?', 2 * G, '2 × ' + G + ' = ' + 2 * G, [['Stands', 2], ['Each', D(G)]], { M15: G + 2 }),
+        idea('How did the company grow?', 'It used its profit to buy a second stand', ['It used its profit to buy a second stand', 'It raised the price'], 'The profit was saved and put back into the business. That is called reinvesting.', [['Profit a day', D(2 * G)]])
+      ] };
+    }
+  };
+  function project(id, r) { const b = PROJ_BUILD[id]; return b ? Object.assign({ id }, b(r)) : null; }
+  function projectOpen(skills, id) { return PROJECTS[id].needs.every((s) => skills[s] && litStatus(skills[s])); }
   function adventure(id, r) {
     const b = ADV_BUILD[id];
     if (!b) return null;
@@ -2541,7 +2590,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

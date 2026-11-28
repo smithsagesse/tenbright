@@ -132,6 +132,19 @@ td.num, th.num { text-align: right; }
 .story-cell span { font-size: 14px; font-weight: 700; }
 .story-cell b { font-size: 22px; }
 .adv-recap { text-align: left; max-width: 560px; margin: 12px auto; }
+.bl-pic { width: 100%; max-width: 520px; margin: 6px auto 10px; background: #F4F8FF; border: 2px solid var(--hairline); border-radius: 16px; padding: 8px; box-sizing: border-box; }
+.bl-pic svg { display: block; width: 100%; height: auto; }
+.bl-co { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.bl-stands { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.bl-check { font-size: 34px; font-weight: 900; color: #1F8A5B; }
+.bl-thumb .bl-pic { margin: 0 auto; padding: 4px; max-width: 220px; }
+.bl-thumb svg { max-height: 104px; }
+.game-card .gc-pic.bl-thumb { height: auto; min-height: 112px; display: flex; align-items: center; justify-content: center; }
+.bl-pic .xp-lab, .bl-pic .xp-val { color: var(--ink); }
+.bl-thumb .bl-co .xp-bars { display: none; }
+.bl-new { animation: blIn 600ms cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes blIn { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .bl-new { animation: none; } }
 .xp-pic { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 10px auto; max-width: 520px; width: 100%; }
 .xp-bars { flex-direction: column; align-items: stretch; gap: 10px; }
 .xp-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
@@ -1386,10 +1399,11 @@ html.motion-still .z-notes { opacity: 1; }
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
     adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
+    lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a dream house and a lemonade company with your math!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
     games: { cat: 'think', subject: 'Logic and Mental Math', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'Judge how big a number is at a glance.', act: 'lineStart' }
   };
-  const DEST_NAME = { adventures: 'Money Adventures', games: 'Math Games', line: 'Lantern Line' };
+  const DEST_NAME = { adventures: 'Money Adventures', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;
   const destSay = (id) => destName(id) + '. ' + DEST[id].subject + '. ' + DEST[id].desc;
   // the money adventures by what they teach (investing stories show only when a grown-up turns them on)
@@ -1414,6 +1428,7 @@ html.motion-still .z-notes { opacity: 1; }
     market: oimg('piggy-bank', 64, 4, 24) + '<img class="da-img da-coin" src="art/coin-quarter.webp" alt="" width="40" height="40" style="left:56%;top:12%;width:40%" decoding="async" draggable="false">',
     adventures: oimg('lemonade', 52, 4, 30) + oimg('chart-up', 50, 46, 10),
     bridge: oimg('book', 60, 6, 26) + '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="78" y="44" text-anchor="middle" font-size="34" font-weight="800" fill="#FFD45E">?</text></svg>',
+    lab: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 72 H90" stroke="#9FD3FF" stroke-width="5" stroke-linecap="round"></path><path d="M14 62 H86 M14 62 L26 38 L38 62 L50 38 L62 62 L74 38 L86 62 M26 38 H74" fill="none" stroke="#FFD45E" stroke-width="4" stroke-linejoin="round"></path><path d="M60 14 L74 14 L74 30 L60 30 Z" fill="#7EE2A8" stroke="#0B3D25" stroke-width="2"></path><path d="M57 16 L67 7 L77 16" fill="none" stroke="#FF8A65" stroke-width="3" stroke-linejoin="round"></path></svg>',
     games: oimg('game', 72, 14, 14),
     line: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 62 H90 M10 54 V70 M90 54 V70 M50 57 V67" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path><text x="10" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text><text x="90" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">100</text><path d="M66 20 L76 20 L74 44 L68 44 Z" fill="#FFD45E" stroke="#6B5A3A" stroke-width="2.5"></path><path d="M71 46 V58" stroke="#FFD45E" stroke-width="3"></path></svg>'
   };
@@ -1440,6 +1455,7 @@ html.motion-still .z-notes { opacity: 1; }
       return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : fg === 3 ? 'Opens after the Grade 2 skills it needs' : 'Opens later on the map') };
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : 'Light more lanterns to open it.' }; }
+    if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : 'Light more lanterns to open it.' }; }
     // the games list is always worth a look: it shows what each game needs
     if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : 'Light more lanterns to open it.' }; }
     return { open: true, sub: 'A one-minute warm-up' };
@@ -1461,6 +1477,7 @@ html.motion-still .z-notes { opacity: 1; }
       const vis = new Set(advVisible());
       return ADV_GROUPS.map(([g, list]) => { const ids = list.filter((a) => vis.has(a)); return ids.length ? `<h4>${g}</h4><ul class="dest-topics">${ids.map((a) => `<li>${statusIco(advOpen(ch, a) ? 'open' : 'locked')}<span class="dt-name">${esc(E.ADVENTURES[a].name)}</span><span class="dt-grade">${esc(E.ADVENTURES[a].idea)}</span></li>`).join('')}</ul>` : ''; }).join('') + (investOn() ? '' : '<p class="hint-text">Investing stories: a grown-up can turn these on.</p>');
     }
+    if (id === 'lab') return `<ul class="dest-topics">${Object.keys(E.PROJECTS).map((x) => `<li>${statusIco(E.projectOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.PROJECTS[x].name)}</span><span class="dt-grade">${esc(E.PROJECTS[x].idea)}</span></li>`).join('')}</ul>`;
     if (id === 'games') return `<ul class="dest-topics">${Object.keys(E.GAMES).map((g) => `<li>${statusIco(E.gameLevel(ch.skills, g) ? 'open' : 'locked')}<span class="dt-name">${esc(E.GAMES[g].name)}</span><span class="dt-grade">${esc(GAME_PURPOSE[g])}</span></li>`).join('')}</ul>`;
     return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Five numbers in about a minute.</span></li></ul>';
   }
@@ -1534,6 +1551,7 @@ html.motion-still .z-notes { opacity: 1; }
     return `<section class="card"><span class="eyebrow">Math in real life</span>
       ${done.length ? `<ul class="why-list">${done.map((id) => { const A = E.ADVENTURES[id], x = ch.adventures[id][ch.adventures[id].length - 1]; return `<li><b>${esc(A.name)}</b><p><span>${esc(A.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(A.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(A.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No money adventures yet. They open on the map when the math they use is lit.</p>'}
       ${next.length ? `<p class="hint-text">${next.map((id) => `<b>${esc(E.ADVENTURES[id].name)}</b>: <span>Opens when this is lit:</span> ${names(E.ADVENTURES[id].needs)}`).join('<br>')}</p>` : ''}
+      ${(() => { const pd = Object.keys(E.PROJECTS).filter((id) => ((ch.projects || {})[id] || []).length); return `<h3>Build Lab projects</h3>${pd.length ? `<ul class="why-list">${pd.map((id) => { const P = E.PROJECTS[id], x = ch.projects[id][ch.projects[id].length - 1]; return `<li><b>${esc(P.name)}</b><p><span>${esc(P.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(P.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(P.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No Build Lab projects yet. They open on the map when the math they use is lit.</p>'}`; })()}
       <label class="check"><input type="checkbox" id="adv-on" ${advOn() ? 'checked' : ''}> Money adventures (pretend money, built on math your child has learned)</label>
       <label class="check"><input type="checkbox" id="invest-on" ${investOn() ? 'checked' : ''}> Investing stories: owning a share of a company and savings that grow</label>
       <label class="check"><input type="checkbox" id="invite-on" ${invitesOn() ? 'checked' : ''}> Invitations after a skill is learned</label>
@@ -1605,6 +1623,9 @@ html.motion-still .z-notes { opacity: 1; }
   GAME_ART.race = () => pipChar(96, 'wave', { hidden: true });
   GAME_ART.zrace = () => zuriChar(80, 'wave');
   const GAME_PURPOSE = { race: 'Answer to light the lanterns and help Pip run to the finish.', zrace: 'Answer to help Zuri draw shape stones and cross to the finish.', bridge: 'Find the missing part to finish the bridge.', pizza: 'Serve fractions of a pizza.', detective: 'Find the hidden number in patterns and number sentences.' };
+  const PROJ_DONE = { bridge: 'Your bridge is built!', house: 'Your dream house is planned!', company: 'Your lemonade company grew!' };
+  // the pictures on the Build Lab cards: every part, with fixed sample numbers
+  const PROJ_SAMPLE = { bridge: { k: 4, s: 3, a: 40 }, house: { a: 5, b: 4, c: 4, d: 3, e: 6, f: 4, left: 152 }, company: { R: 40, C: 20, S: 8, G: 20 } };
   const GAME_DONE = { race: 'Pip crossed the finish line!', zrace: 'Zuri crossed the finish line!', adventure: 'Adventure complete!', trial: 'You tried a new way to solve!', bridge: 'The bridge is built!', pizza: 'Every order is served!', detective: 'Case closed!' };
   const GAME_CLUE = { race: 'A clue! Read the question again, one step at a time. Try again.', zrace: 'A clue! Read the question again, one step at a time. Try again.', adventure: 'A clue! Look at the story so far. Try again.', trial: 'A clue! Think of the steps in the lesson. Try again.', bridge: 'A clue! The gap is the whole take away the part. Try again.', pizza: 'A clue! Count the slices again. Look at the bottom number of the order. Try again.', detective: 'A clue! Look at how each number changes, or what the hidden number must make. Try again.' };
   // ---------- Money & Wealth Adventures (owner approved Nov 26, 2026): pretend money inside one story ----------
@@ -1653,6 +1674,49 @@ html.motion-still .z-notes { opacity: 1; }
     const a = E.adventure(id, rng);
     session = { mode: 'game', game: 'adventure', adv: id, intro: a.intro, rounds: a.steps, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now(), ideaRight: null };
     view = { name: 'game' }; react('hello'); sfx('start'); render(); speak(a.intro + ' ' + a.steps[0].prompt);
+  }
+  // ---------- Build Lab: projects built from the child's own answers (Real-World Math plan, step 2) ----------
+  function startProject(id) {
+    const ch = child(); if (!E.projectOpen(ch.skills, id)) return;
+    const a = E.project(id, rng);
+    session = { mode: 'game', game: 'adventure', project: id, plan: a.plan, intro: a.intro, rounds: a.steps, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now(), ideaRight: null };
+    view = { name: 'game' }; react('hello'); sfx('start'); render(); speak(a.intro + ' ' + a.steps[0].prompt);
+  }
+  // the thing being built, with one part for each step done (n); the newest part fades in unless animation is Still
+  function projPic(id, P, n, fresh) {
+    const nw = (k) => (fresh && k === n - 1 && animLevel() !== 'still' ? ' class="bl-new"' : '');
+    if (id === 'bridge') {
+      const x0 = 40, x1 = 280, w = (x1 - x0) / P.k, xs = Array.from({ length: P.k + 1 }, (_, i) => x0 + i * w), dy = 110, ty = 62;
+      let g = '<path d="M0 110 H40 V160 H0 Z M280 110 H320 V160 H280 Z" fill="#7A5A3A"></path><path d="M40 122 Q100 114 160 122 T280 122 V160 H40 Z" fill="#5FA8E8"></path>';
+      if (n >= 1) g += `<g${nw(0)}>` + xs.slice(0, -1).map((x, i) => `<rect x="${x + 1}" y="104" width="${w - 2}" height="8" rx="2" fill="#C98A4A" stroke="#6B4520" stroke-width="1.5"></rect><text x="${x + w / 2}" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">${P.s} m</text>`).join('') + '</g>';
+      if (n >= 2) g += `<g${nw(1)}><path d="M${xs[0]} ${dy} L${xs[0] + w / 2} ${ty} L${xs[1]} ${dy} Z" fill="#FFD45E" fill-opacity="0.35" stroke="#E07A10" stroke-width="3" stroke-linejoin="round"></path></g>`;
+      if (n >= 3) g += `<g${nw(2)}>` + xs.slice(0, -1).map((x) => `<path d="M${x} ${dy} L${x + w / 2} ${ty} L${x + w} ${dy}" fill="none" stroke="#2D6FD1" stroke-width="4" stroke-linejoin="round"></path>`).join('') + '</g>';
+      if (n >= 4) g += `<g${nw(3)}><path d="M${x0} ${dy + 1} H${x1}" stroke="#1E2A3B" stroke-width="4"></path><path d="M${x0 + w / 2} ${ty} H${x1 - w / 2}" stroke="#1E2A3B" stroke-width="4" stroke-linecap="round"></path></g>`;
+      if (n >= 5) g += `<g${nw(4)}><path d="M${x0} ${dy} V${ty - 16}" stroke="#7A3E8C" stroke-width="4"></path><path d="M${x0} ${dy - 26} L${x0 + 18} ${dy}" stroke="#7A3E8C" stroke-width="3"></path><path d="M${x0 + 10} ${dy} V${dy - 10} H${x0}" fill="none" stroke="#7A3E8C" stroke-width="2"></path></g>`;
+      if (n >= 6) g += `<g${nw(5)}><path d="M${x1} ${dy} V30" stroke="#1E2A3B" stroke-width="3"></path><path d="M${x1} 30 L${x1 - 26} 38 L${x1} 46 Z" fill="#E0623C"></path></g>`;
+      return `<div class="bl-pic" aria-hidden="true"><svg viewBox="0 0 320 160">${g}</svg></div>`;
+    }
+    if (id === 'house') {
+      const u = 14, X = 20, Y = 14, ha = P.b * u, hb = P.d * u, xb = X + P.a * u, gy = Y + Math.max(ha, hb) + 22;
+      const grid = (x, y, cw, chh) => { let l = ''; for (let i = 1; i < cw; i++) l += `<path d="M${x + i * u} ${y} V${y + chh * u}"></path>`; for (let j = 1; j < chh; j++) l += `<path d="M${x} ${y + j * u} H${x + cw * u}"></path>`; return `<g stroke="#1E2A3B" stroke-opacity="0.25" stroke-width="1">${l}</g>`; };
+      let g = `<rect x="${X}" y="${Y}" width="${P.a * u}" height="${ha}" fill="none" stroke="#9AA6B8" stroke-width="2" stroke-dasharray="4 4"></rect><rect x="${xb}" y="${Y}" width="${P.c * u}" height="${hb}" fill="none" stroke="#9AA6B8" stroke-width="2" stroke-dasharray="4 4"></rect>`;
+      if (n >= 1) g += `<g${nw(0)}><rect x="${X}" y="${Y}" width="${P.a * u}" height="${ha}" fill="#FFE7A8" stroke="#1E2A3B" stroke-width="3"></rect>${grid(X, Y, P.a, P.b)}</g>`;
+      if (n >= 2) g += `<g${nw(1)}><rect x="${xb}" y="${Y}" width="${P.c * u}" height="${hb}" fill="#CFE6FF" stroke="#1E2A3B" stroke-width="3"></rect>${grid(xb, Y, P.c, P.d)}</g>`;
+      if (n >= 3) g += `<g${nw(2)}><text x="${X + 4}" y="${Y + Math.max(ha, hb) + 15}" font-size="12" font-weight="800" fill="#1E2A3B">${P.a * P.b + P.c * P.d} m²</text></g>`;
+      if (n >= 4) g += `<g${nw(3)}><rect x="${X}" y="${gy}" width="${P.e * u}" height="${P.f * u}" fill="#BFE8C8" stroke="#2E7D4F" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"></rect></g>`;
+      if (n >= 5) g += `<g${nw(4)}><rect x="${xb + 4}" y="${Y + 4}" width="${P.c * u - 8}" height="${hb - 8}" fill="#B5473A" fill-opacity="0.45"></rect></g>`;
+      if (n >= 6) g += `<g${nw(5)}><path d="M246 ${gy + 6} H300 V${gy + 30} H246 L238 ${gy + 18} Z" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path><circle cx="250" cy="${gy + 18}" r="3" fill="#8A5A12"></circle><text x="276" y="${gy + 23}" text-anchor="middle" font-size="13" font-weight="800" fill="#1E2A3B">$${P.left}</text></g>`;
+      if (n >= 7) g += `<g${nw(6)}><path d="M${X + P.a * u / 2 - 10} ${Y + ha / 2} l7 7 l13 -14" fill="none" stroke="#1F8A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g>`;
+      return `<div class="bl-pic" aria-hidden="true"><svg viewBox="0 0 320 ${gy + P.f * u + 12}">${g}</svg></div>`;
+    }
+    // the lemonade company: one stand, its money bars, then a second stand bought with saved profit
+    const stand = ADV_ART.lemonade, bars = [];
+    if (n >= 1) bars.push(['Revenue', P.R, '#2D6FD1', 0]);
+    if (n >= 2) bars.push(['Costs', P.C, '#D9534F', 1]);
+    if (n >= 3) bars.push(['Day 1 profit', P.R - P.C - P.S, '#1F8A5B', 2]);
+    if (n >= 6) bars.push(['Profit a day', 2 * P.G, '#1F8A5B', 5]);
+    const max = Math.max(P.R, 2 * P.G);
+    return `<div class="bl-pic bl-co" aria-hidden="true"><div class="bl-stands"><span>${stand}</span>${n >= 4 ? `<span class="bl-check${fresh && n === 4 && animLevel() !== 'still' ? ' bl-new' : ''}">✓</span>` : ''}${n >= 5 ? `<span${nw(4)}>${stand}</span>` : ''}</div>${bars.length ? `<div class="xp-pic xp-bars">${bars.map((b) => `<div class="xp-row${fresh && b[3] === n - 1 && animLevel() !== 'still' ? ' bl-new' : ''}"><span class="xp-lab">${esc(b[0])}</span><span class="xp-track"><span class="xp-bar" style="width:${Math.max(4, Math.round(100 * b[1] / max))}%;background:${b[2]}"></span></span><span class="xp-val num">$${b[1]}</span></div>`).join('')}</div>` : ''}</div>`;
   }
   function startExplainer(id, thenPlay) {
     const frames = E.adventureExplainer(id, rng);
@@ -1722,6 +1786,18 @@ html.motion-still .z-notes { opacity: 1; }
     session.justMoved = false;
     session.i++; session.tries = 0; session.picked = null; session.slices = []; session.entry = ''; session.fb = null;
     if (session.i < session.rounds.length) { render(); speak(session.rounds[session.i].prompt); return; }
+    if (session.project) {
+      const ch = child(), ms = Date.now() - session.start, maths = session.rounds.filter((x) => x.skill).length;
+      ch.projects = ch.projects || {};
+      // kept like an adventure result: when, steps right on the first try, and the idea check; nothing the child chose
+      ch.projects[session.project] = (ch.projects[session.project] || []).concat([{ at: now(), first: session.first - (session.ideaRight ? 1 : 0), steps: maths, idea: !!session.ideaRight }]).slice(-30);
+      ch.sessions.push({ start: now() - ms, end: now(), mode: 'project', items: session.rounds.length, correct: session.first });
+      if (ch.sessions.length > 200) ch.sessions.shift();
+      save();
+      session.result = { ms, badges: awardBadges(ch) };
+      view = { name: 'gameEnd' }; react('dance'); render(); celebrate({ small: true, badges: session.result.badges }); speak(PROJ_DONE[session.project]);
+      return;
+    }
     if (session.game === 'adventure') {
       const ch = child(), ms = Date.now() - session.start, maths = session.rounds.filter((x) => x.skill).length;
       ch.adventures = ch.adventures || {};
@@ -2192,6 +2268,7 @@ html.motion-still .z-notes { opacity: 1; }
     if (view.name === 'learn' && session && zuriSkill(session.skill)) return 'zuri';
     if (view.name === 'item' && session && session.item && session.item.format !== 'mistake' && zuriSkill(session.item.skill)) return 'zuri';
     if ((view.name === 'game' || view.name === 'gameEnd') && session && session.game === 'zrace') return 'zuri';
+    if ((view.name === 'game' || view.name === 'gameEnd') && session && session.project && E.PROJECTS[session.project].guide === 'zuri') return 'zuri';
     return 'pip';
   }
   const guideName = () => (guideId() === 'zuri' ? 'Zuri' : 'Pip');
@@ -3849,7 +3926,7 @@ html.motion-still .z-notes { opacity: 1; }
         action = done ? '' : `<button class="checkbtn" data-act="gameCheck" ${(it.format === 'choice' ? session.picked : session.entry) ? '' : 'disabled'}>Check</button>`;
       } else if (g === 'adventure') {
         const strip = `<div class="story-strip" role="group" aria-label="Story so far">${(rd.story || []).map(([k, v]) => `<div class="story-cell"><span>${esc(k)}</span><b class="num">${esc(String(v))}</b></div>`).join('')}</div>`;
-        play = (session.i === 0 ? `<p class="hint-text">${esc(session.intro)}</p>` : '') + strip + (rd.coins ? coinsHtml(rd.coins) : '') + (rd.model && rd.model.type === 'priceline' ? priceLineHtml(rd.model) : '') + (done ? '' : rd.choices
+        play = (session.i === 0 ? `<p class="hint-text">${esc(session.intro)}</p>` : '') + (session.project ? projPic(session.project, session.plan, session.i + (done ? 1 : 0), done) : '') + strip + (rd.coins ? coinsHtml(rd.coins) : '') + (rd.model && rd.model.type === 'priceline' ? priceLineHtml(rd.model) : '') + (done ? '' : rd.choices
           ? `<div class="choices text" role="group" aria-label="Choices">${rd.choices.map((ch) => `<button data-act="achoose" data-v="${esc(ch)}" aria-pressed="${session.picked === ch}">${esc(ch)}</button>`).join('')}</div>`
           : `<div class="entry num" aria-label="Your answer">${session.entry ? esc(session.entry) : '?'}</div><div class="pad">${['1','2','3','4','5','6','7','8','9'].map((d) => `<button data-act="gdigit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="gdel" aria-label="Delete">⌫</button><button data-act="gdigit" data-d="0" aria-label="0">0</button>${rd.decimal ? '<button data-act="gdigit" data-d="." aria-label="Decimal point">.</button>' : '<button data-act="gclear" aria-label="Clear">C</button>'}</div>`);
         action = done ? '' : `<button class="checkbtn" data-act="gameCheck" ${(rd.choices ? session.picked : session.entry) ? '' : 'disabled'}>Check</button>`;
@@ -3864,15 +3941,36 @@ html.motion-still .z-notes { opacity: 1; }
       const fbHtml = fb ? `<div class="feedback ${fb.ok ? 'ok' : 'clue'} pop">${fb.ok ? icoCheck : icoClue}<div>${escM(fb.text)}</div></div>` : '';
       const next = done ? `<button class="checkbtn" data-act="gameNext" data-autofocus>${session.i + 1 >= session.rounds.length ? 'Finish' : 'Next'}</button>` : '';
       return `<main class="stage"><div class="game-stage">
-        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? E.ADVENTURES[session.adv].name : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span>${session.timed ? `<span class="game-time" id="game-time">${secs(Date.now() - session.start)} s</span>` : ''}</div><button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div>
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : session.project ? 'buildlab' : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : session.project ? 'Build Lab' : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? (session.project ? E.PROJECTS[session.project].name : E.ADVENTURES[session.adv].name) : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span>${session.timed ? `<span class="game-time" id="game-time">${secs(Date.now() - session.start)} s</span>` : ''}</div><button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div>
         <div class="panel game-panel" style="width:100%;align-items:center">
-        ${g === 'race' || g === 'zrace' ? `<div class="bubble race-q"><p>${escM(rd.prompt)}</p></div>` : `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'point'}">${pipPose(100, fb && fb.ok ? 'cheer' : fb ? 'encourage' : 'point', { react: reactNow() })}</div><div class="bubble"><p>${escM(rd.prompt)}</p></div></div>`}
+        ${g === 'race' || g === 'zrace' ? `<div class="bubble race-q"><p>${escM(rd.prompt)}</p></div>` : `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'point'}">${guideId() === 'zuri' ? zuriChar(100, fb && fb.ok ? 'spark' : fb ? 'calm' : 'point') : pipPose(100, fb && fb.ok ? 'cheer' : fb ? 'encourage' : 'point', { react: reactNow() })}</div><div class="bubble"><p>${escM(rd.prompt)}</p></div></div>`}
         ${play}${fbHtml}${action}${next}
         </div>
       </div></main>`;
     },
+    buildlab() {
+      const ch = child();
+      return `<main class="stage"><div class="game-stage">
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Build Lab</h1><span style="width:64px"></span></div>
+        <p class="hint-text" style="text-align:center">Use your math to build something. Each right answer adds a part.</p>
+        <div class="games-grid">${Object.keys(E.PROJECTS).map((id) => {
+          const P = E.PROJECTS[id], open = E.projectOpen(ch.skills, id), plays = (ch.projects || {})[id] || [];
+          const pic = projPic(id, PROJ_SAMPLE[id], 9, false);
+          return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${pic}</div><h2>${P.name}</h2><p>${esc(P.idea)}</p>${open ? `<button class="kbtn big" data-act="projStart" data-id="${id}">${plays.length ? 'Build again' : 'Start building'}</button>` : `<p class="hint-text"><span>Opens when this is lit:</span> ${P.needs.map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`}</div>`;
+        }).join('')}</div>
+      </div></main>`;
+    },
     gameEnd() {
       const r = session.result;
+      if (session.project) {
+        const P = E.PROJECTS[session.project], maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
+        return `<main class="stage"><div class="end">
+          <h1>${PROJ_DONE[session.project]}</h1>${projPic(session.project, session.plan, 99, false)}
+          <p class="speech">You got ${first} of ${maths} calculations right on the first try.</p>${badgeNews(session.result.badges)}
+          <section class="panel adv-recap"><h2>What math did you use?</h2><ul>${P.skills.map((id) => `<li>${esc(E.SKILLS[id].name)}</li>`).join('')}</ul><p><b>The big idea:</b> <span>${esc(P.idea)}</span></p><p>${esc(P.real)}</p>${session.project === 'company' ? '<p class="hint-text">The money in this story is pretend.</p>' : ''}</section>
+          <div class="row" style="justify-content:center"><button class="kbtn big" data-act="projStart" data-id="${session.project}" data-autofocus>Build again</button><button class="kbtn" data-act="go" data-to="buildlab">All projects</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
+        </div></main>`;
+      }
       if (session.game === 'adventure') {
         const A = E.ADVENTURES[session.adv], maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
         return `<main class="stage"><div class="end">
@@ -4472,6 +4570,7 @@ html.motion-still .z-notes { opacity: 1; }
       case 'gameCheck': { const g = session.game, rd = session.rounds[session.i]; gameCheck(g === 'bridge' || (g === 'adventure' && rd.choices) || (rd.item && rd.item.format === 'choice') ? session.picked : g === 'pizza' ? session.slices.length : session.entry); break; }
       case 'achoose': if (session.fb && (session.fb.ok || session.fb.final)) break; session.picked = b.dataset.v; session.fb = null; render(); break;
       case 'advStart': startAdventure(b.dataset.id); break;
+      case 'projStart': startProject(b.dataset.id); break;
       case 'advWatch': startExplainer(b.dataset.id, false); break;
       case 'xpNext': if (session.i < session.frames.length - 1) { session.i++; render(); speak(session.frames[session.i].say); } break;
       case 'xpBack': if (session.i > 0) { session.i--; render(); speak(session.frames[session.i].say); } break;
@@ -4751,6 +4850,9 @@ html.motion-still .z-notes { opacity: 1; }
           for (let i = 0; i <= session.guide.steps.length; i++) { session.guide.i = i; for (const res of [null, 'ok', 'show', 'try']) { session.guide.result = res; D(guideSay()); } }
         }
       });
+      // Build Lab: intros, steps, "here is how", the end lines (Pip's and Zuri's projects in their own voices)
+      Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
+      if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
       // Real-World Math: "Where will I use this?" and its question set in real life
       SK.forEach((id) => { F(USE_HEAD + ' ' + E.USE_REAL[id]); for (let k = 0; k < Math.max(4, per >> 1); k++) { const u = E.useIt(id, rng); if (u) D(u.prompt); } });
       // new learning features
@@ -4793,6 +4895,7 @@ html.motion-still .z-notes { opacity: 1; }
       view = { name: 'item' }; render(); return true;
     };
     // open a game at a level for a test (unlocking the skill that opens it)
+    window.__tbProject = (id) => { startProject(id); return session && session.project === id ? session.rounds.length : 0; };
     window.__tbAdventure = (id) => { startAdventureNow(id); return session && session.game === 'adventure' ? session.rounds.length : 0; };
     window.__tbExplainer = (id) => { startExplainer(id, false); return session && session.mode === 'explain' ? session.frames.length : 0; };
     window.__tbGame = (g, level, timed) => {
