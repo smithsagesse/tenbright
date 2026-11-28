@@ -202,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -362,7 +362,7 @@ adventure (`session.wasLit`), with Later. Parent card "Math in real life" with s
 adventure keypad gets a decimal key and answers are compared with `E.check`, so 0.30 = 0.3), FN06 unit price, FN08 read
 a price line (picture `priceline`); clues MW6 price not the change, MW7 price not the week; ten more adventures
 (pricetest, rainy, shopping, cents, better, split, dividend, bulk, early, updown; dividend, early and updown are
-investing stories). All 20 adventures of the plan are built. Story names must come from `NAMES` in i18n.js so they
+investing stories). All 20 adventures of the plan are built (21 with Prices Then and Now, Nov 28). Story names must come from `NAMES` in i18n.js so they
 translate (a name outside it stays English).
 **Real-World Math & Build Lab (owner's master prompt, Nov 28, 2026):** plan in the doc "Real-World Math & Build Lab: Audit and
 Integration Plan" (https://claude.ai/artifact/X1gbHsyQhzfw8LmtBzXhQF). **Owner approved all five recommendations (Nov 28,
@@ -381,8 +381,19 @@ even, days of saved profit to buy a second stand, profit with 2 stands; idea: re
 with `session.project`; `projPic(id, plan, n, fresh)` draws one part per finished step (never removed; the newest fades in
 unless Still). Results in `ch.projects[id]` (at, first, steps, idea), like adventures; first answers are story evidence;
 projects never light a lantern. Parent card "Math in real life" lists them. Tests: `test/buildlab.test.js` (9,000 projects)
-and `test/buildlab_test.py`. Next: step 3 Growth Lab and Prices Then and Now, step 4 Borrow and Pay Back and Two Shops,
-step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
+and `test/buildlab_test.py`. **Growth Lab and Prices Then and Now (step 3, done Nov 28):** the Growth Lab (`growlab` view, a card at the top of Money
+Adventures, shown only with "Investing stories" on and open once FN07 is lit) is a self-contained experiment: the child taps
+what to compare (`compound` grow on growth vs add the same, `early` Maya starts a year before Kai, `each` all at once vs a
+fifth each year for 5 years), the start ($100, $500, $1,000), the growth (one or two tenths a year) and the years (1 to 5).
+`E.growthSim` computes exact fractions (start × (10 + t)^y / 10^y) shown to the cent with an "exact" flag; the page says
+"Amounts are rounded to the nearest cent." when one is. Bars (aria-hidden) plus a table and Pip's summary; the note "Real
+banks choose their own rates, and rates can change." `E.growthQuiz(mode, start, t)` asks whole-dollar questions on the
+child's own settings plus one idea check (runner: adventure shell with `session.lab`, results not kept beyond sessions and
+story evidence). Nothing the child picks is stored (decision 4). The Lemonade Company end screen links to it. New money
+adventure `prices` (Prices Then and Now, needs FN03): loaves at $2 to $5, prices up one tenth a year (exact cents), change
+after 9 loaves, then "$100 today or in 5 years?" (Today). Tests: `test/growthlab.test.js` (every amount against BigInt
+fractions) and `test/growthlab_test.py`.
+Next: step 4 Borrow and Pay Back and Two Shops, step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card
 (`.useit`) with the skill's line `E.USE_REAL[id]` (126 lines, 16 words or fewer, no outcome claims), which Pip or Zuri says
