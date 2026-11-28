@@ -31,14 +31,14 @@
   // ---------- misconception library (Phase 2, section 2, plus MVP additions) ----------
   const MISCONCEPTIONS = {
     M01: { name: 'Smaller-from-larger', parent: 'Takes the smaller digit from the larger one in each column instead of regrouping.', clue: 'A clue! Look at the ones. Are there enough on top to take the bottom ones away? If not, break a ten.' },
-    M02: { name: 'Regroups but keeps the ten', parent: 'Breaks a ten into ones but forgets that one fewer ten is left.', clue: 'A clue! You broke one ten into ones. So there is one less ten now. How many tens are left?' },
-    M04: { name: 'Zero minus a number', parent: 'Writes the bottom digit when the top digit is zero, instead of regrouping across the zero.', clue: 'A clue! We cannot take a number away from 0. Break one from the next place. If that place is 0 too, break a hundred first.' },
+    M02: { name: 'Regroups but keeps the ten', parent: 'Breaks a ten into ones but forgets that one fewer ten is left.', clue: 'A clue! You broke one ten into ones. So there is 1 fewer ten now. How many tens are left?' },
+    M04: { name: 'Zero minus a number', parent: 'Writes the bottom digit when the top digit is zero, instead of regrouping across the zero.', clue: 'A clue! We cannot take a number away from 0. Break one from the next place. If that place is 0 too, break 100 into tens first.' },
     M05: { name: 'No column limit', parent: 'Writes a two-digit column sum in one place instead of making a ten.', clue: 'A clue! One place can hold only 9. Make a ten from 10 of them and move it over.' },
     M06: { name: 'Lost the new ten', parent: 'Makes a ten from the ones but forgets to add it to the tens.', clue: 'A clue! You made a new ten from the ones. Add it to the tens too.' },
     M07: { name: 'Face value', parent: 'Reads a digit as its face value instead of its place value (the 7 in 372 as 7, not 70).', clue: 'A clue! Look at the place the digit is in. The place tells what it is worth.' },
     M08: { name: 'Dropped placeholder zero', parent: 'Leaves out a zero that holds an empty place (writes 35 for 305).', clue: 'A clue! Is any place empty? Write a 0 to hold its spot.' },
     M09: { name: 'Labels stuck together', parent: 'Writes place-value parts side by side (3 hundreds 4 tens 2 ones as 300402) instead of combining them.', clue: 'A clue! Write one digit for each place. Then read it as one number.' },
-    M11: { name: 'Rounds by cutting off', parent: 'Rounds by dropping the last digit instead of choosing the closer ten or hundred.', clue: 'A clue! Rounding finds the closer ten or hundred. Which one is closer on the number line?' },
+    M11: { name: 'Rounds by cutting off', parent: 'Rounds by dropping the last digit instead of choosing the closer ten or hundred.', clue: 'A clue! Rounding finds the closer number that ends in 0 or 00. Which one is closer on the number line?' },
     M12: { name: 'Counts the starting number', parent: 'Counts the starting number when counting on, so the answer comes out one short.', clue: 'A clue! Start counting on the next number.' },
     M13: { name: 'Wrong order in subtraction', parent: 'Subtracts in the wrong direction in a word problem.', clue: 'A clue! Which amount is bigger? Start there.' },
     M14: { name: 'Keyword trap', parent: 'Picks the operation from a word like "more" instead of from the story.', clue: 'A clue! Draw the story first. Is a part missing, or the whole?' },
@@ -93,7 +93,7 @@
     MW1: { name: 'Revenue as profit', parent: 'Gives all the money that came in when the question asks for the profit left after costs.', clue: 'A clue! That is all the money in. What is left after costs?' },
     MW2: { name: 'Forgot a cost', parent: 'Takes away one cost but not another one in the story.', clue: 'A clue! Look again. Is there another cost?' },
     MW3: { name: 'Added the costs', parent: 'Adds the costs to the money that came in instead of taking them away.', clue: 'A clue! Costs are money going out. Take them away.' },
-    MW4: { name: 'Growth added once', parent: 'Adds the first year\u2019s growth again instead of growing the new, bigger amount.', clue: 'A clue! This year the tenth is of the new amount.' },
+    MW4: { name: 'Growth added once', parent: 'Adds the first year\u2019s growth again instead of growing the new, bigger amount.', clue: 'A clue! This year, find one tenth of the new, bigger amount.' },
     MW6: { name: 'Price, not the change', parent: 'Gives a price from the line when the question asks how much it changed.', clue: 'A clue! The question asks how much it changed. Take one price from the other.' },
     MW7: { name: 'Price, not the week', parent: 'Gives the highest price when the question asks which week.', clue: 'A clue! The question asks which week. Look below the highest point.' },
     MW5: { name: 'Whole instead of part', parent: 'Gives the whole company\u2019s profit to one owner instead of the owner\u2019s share of it.', clue: 'A clue! You own only some of the shares. Find your part.' },
@@ -121,7 +121,7 @@
   };
   const SKILLS_CORE = {
     PV01: S('10 ones make 1 ten', 'meadows', [], '2.NBT.A.1a'),
-    PV02: S('10 tens make 1 hundred', 'meadows', ['PV01'], '2.NBT.A.1b'),
+    PV02: S('10 tens make 100', 'meadows', ['PV01'], '2.NBT.A.1b'),
     PV03: S('Read and build 3-digit numbers', 'meadows', ['PV02'], '2.NBT.A.1'),
     PV04: S('Value of a digit by its place', 'meadows', ['PV03'], '2.NBT.A.1'),
     PV05: S('Expanded form', 'meadows', ['PV04'], '2.NBT.A.3'),
@@ -424,7 +424,7 @@
     PV02(r) {
       const h = r.int(1, 7), t = r.int(10, 19);
       const n = 100 * h + 10 * t;
-      return num('PV02', h + ' hundreds and ' + t + ' tens. What number is that?', n, { M09: String(h) + String(t) }, [t + ' tens make 1 hundred and ' + (t - 10) + ' tens.', 'That is ' + (h + 1) + ' hundreds and ' + (t - 10) + ' tens.', 'Together: ' + n], { type: 'blocks', h, t, o: 0 });
+      return num('PV02', h + ' hundreds and ' + t + ' tens. What number is that?', n, { M09: String(h) + String(t) }, [t + ' tens make 100 and ' + (t - 10) + ' tens.', 'That is ' + (h + 1) + ' hundreds and ' + (t - 10) + ' tens.', 'Together: ' + n], { type: 'blocks', h, t, o: 0 });
     },
     PV05(r) {
       const h = r.int(1, 9), t = r.pick([0, r.int(1, 9), r.int(1, 9)]), o = r.int(1, 9);
@@ -569,7 +569,7 @@
       if (k === 1) {
         let a, b;
         do { a = r.int(31, 99); b = r.int(11, a - 10); } while ((a % 10) >= (b % 10));
-        return textChoice('AS17', 'In ' + a + ' − ' + b + ', why do we break a ten?', 'Because ' + (a % 10) + ' ones is not enough to take ' + (b % 10) + ' away', ['Because subtracting always needs it', 'Because ' + a + ' is bigger than ' + b, 'Because the answer must be even'], ['We need more ones, so we trade 1 ten for 10 ones.'], { type: 'sub', a, b, places: 2 }, r);
+        return textChoice('AS17', 'In ' + a + ' − ' + b + ', why do we break a ten?', 'Because ' + (a % 10) + ' ' + (a % 10 === 1 ? 'one is' : 'ones are') + ' not enough to take ' + (b % 10) + ' away', ['Because subtracting always needs it', 'Because ' + a + ' is bigger than ' + b, 'Because the answer must be even'], ['We need more ones, so we trade 1 ten for 10 ones.'], { type: 'sub', a, b, places: 2 }, r);
       }
       let a, b;
       do { a = r.int(31, 79); b = r.int(11, 49); } while ((a % 10) + (b % 10) < 10 || a + b > 99);
@@ -993,7 +993,7 @@
     F413(r) {
       const d = r.pick([2, 3, 4, 5, 6, 8, 10]), n = r.int(1, d - 1), k = r.int(2, 5);
       if (gcd(n, d) !== 1) return GEN.F413(r);
-      return num('F413', n + '/' + d + ' = ?/' + d * k, n * k, { MF1: n + d * k - d }, [d + ' × ' + k + ' = ' + d * k + ', so the pieces are cut into ' + k + ' and the top is multiplied by ' + k + ' too.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: [{ n, d }, { n: n * k, d: d * k, ask: true }] }, { a: n, b: k, op: '×' });
+      return num('F413', n + '/' + d + ' = ?/' + d * k, n * k, { MF1: n + d * k - d }, [d + ' × ' + k + ' = ' + d * k + ', so each piece is cut into ' + k + ' smaller pieces, and the top is multiplied by ' + k + ' too.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: [{ n, d }, { n: n * k, d: d * k, ask: true }] }, { a: n, b: k, op: '×' });
     },
     F414(r) {
       const pairs = [[2, 3], [2, 4], [3, 4], [2, 5], [4, 5], [3, 6], [4, 8], [2, 6], [5, 10], [3, 5], [4, 6], [6, 8]];
@@ -1197,7 +1197,7 @@
       let price; do { price = r.int(3, 19) * 5; } while (price % 10 === 0 && r.next() < 0.5);
       const toTen = (10 - price % 10) % 10, next = price + toTen, rest = 100 - next, change = 100 - price;
       const digitWise = String((10 - Math.floor(price / 10)) * 10 + (10 - price % 10));
-      const steps = toTen ? ['Count up to the next ten. ' + price + ' + ' + toTen + ' = ' + next, 'Then count up by tens to 100. ' + next + ' + ' + rest + ' = 100', 'Add the two jumps. ' + toTen + ' + ' + rest + ' = ' + change] : ['The price is already a ten. Count up to 100. ' + price + ' + ' + rest + ' = 100', 'The change is the jump. 100 − ' + price + ' = ' + change];
+      const steps = toTen ? ['Count up to the next ten. ' + price + ' + ' + toTen + ' = ' + next, 'Then count up by tens to 100. ' + next + ' + ' + rest + ' = 100', 'Add the two jumps. ' + toTen + ' + ' + rest + ' = ' + change] : ['The price already ends in 0. Count up to 100. ' + price + ' + ' + rest + ' = 100', 'The change is the jump. 100 − ' + price + ' = ' + change];
       return num('MY04', name + ' pays 1 dollar for a ' + thing + ' that costs ' + price + ' cents. A dollar is 100 cents. How many cents of change does ' + name + ' get?', change, { MY2: digitWise !== String(change) ? digitWise : null }, steps, { type: 'paper', scene: [{ bills: [1] }, { obj: OBJ[thing], tag: price + '¢' }] });
     },
     TM01(r) { return clockItem('TM01', r.int(1, 12), r.pick([0, 30]), r); },
@@ -1601,7 +1601,7 @@
   // story evidence for that skill); the last step is an idea check with two or three choices. `story` is the strip of
   // running totals the child sees, as [label, value] pairs. Investing stories open only when a parent turns them on.
   const ADVENTURES = {
-    piggy: { name: 'Piggy Bank Start', needs: ['C102', 'C103'], skills: ['C102', 'C103'], idea: 'Saving adds up; spending takes away', real: 'Families save a little at a time to buy something later.', home: 'Count the coins in a jar together, add a few, and count again.' },
+    piggy: { name: 'Piggy Bank Start', needs: ['C102', 'C103'], skills: ['C102', 'C103'], idea: 'Saving adds up. Spending takes away.', real: 'Families save a little at a time to buy something later.', home: 'Count the coins in a jar together, add a few, and count again.' },
     shelf: { name: 'The Toy Shelf', needs: ['MY01', 'AS01'], skills: ['AS01'], idea: 'Spending takes money away', real: 'Before buying, people check how much money will be left.', home: 'Give your child a few coins at a shop and let them work out what is left after one small buy.' },
     kite: { name: 'Save for the Kite', needs: ['AS10'], skills: ['AS10', 'AS05'], idea: 'A saving goal', real: 'People set a goal and count up to see how much more they need.', home: 'Choose something your child wants and work out together how much more is needed.' },
     jar: { name: 'Count the Jar', needs: ['MY02'], skills: ['MY02', 'AS10'], idea: 'What money is worth', real: 'Cashiers count coins starting with the ones worth the most.', home: 'Empty a coin jar together and count it, biggest coins first.' },
@@ -1609,17 +1609,17 @@
     twenty: { name: 'The $20 Challenge', needs: ['FN04'], skills: ['AS01', 'AS10', 'FN04'], idea: 'Spend, save or set aside for a goal', real: 'People decide what to spend now and what to save for later.', home: 'Talk about one thing your family needs and one thing someone wants, and which comes first.' },
     stall: { name: 'Market Stall Prices', needs: ['FN01'], skills: ['FN01', 'AS05', 'AS07'], idea: 'Price times quantity', real: 'Shops multiply the price by how many to find a total.', home: 'At the market, pick one item and work out the cost of several.' },
     lemonade: { name: 'Build a Lemonade Stand', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'Revenue, cost and profit', real: 'Shops and businesses take their costs away from the money that comes in to know if they made money.', home: 'Ask: if the lemonade cost more to make, what would happen to the profit?', explainer: true },
-    company: { name: 'Become a Company Owner', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share is part ownership', real: 'People who own shares own part of a company and get part of its profit.', home: 'Ask: if a company makes less profit next year, what happens to each owner’s part?', investing: true, explainer: true },
-    pricetest: { name: 'Lemonade Price Test', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'Pricing and demand', real: 'Shops try different prices: a higher price can mean fewer sales.', home: 'Ask: if a toy cost twice as much, would as many people buy it?' },
+    company: { name: 'Become a Company Owner', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share means you own a part', real: 'People who own shares own part of a company and get part of its profit.', home: 'Ask: if a company makes less profit next year, what happens to each owner’s part?', investing: true, explainer: true },
+    pricetest: { name: 'Lemonade Price Test', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A higher price can mean fewer sales', real: 'Shops try different prices: a higher price can mean fewer sales.', home: 'Ask: if a toy cost twice as much, would as many people buy it?' },
     rainy: { name: 'A Rainy Day', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A loss', real: 'When costs are bigger than sales, a business has a loss that day.', home: 'Talk about a time plans changed because of the weather, and what it cost.' },
     shopping: { name: 'Shopping List', needs: ['PV13', 'AS08'], skills: ['PV13', 'AS08', 'AS12'], idea: 'Budgeting with an estimate', real: 'Shoppers round prices to check quickly whether a list fits their money.', home: 'Before checkout, round each item on a short list and estimate the total together.' },
     cents: { name: 'Dollars and Cents', needs: ['FN03'], skills: ['FN03'], idea: 'Money as decimals', real: 'Prices use a decimal point: dollars on the left, cents on the right.', home: 'Read prices on a receipt together and say the dollars and the cents.' },
     better: { name: 'The Better Buy', needs: ['FN06'], skills: ['FN06'], idea: 'Unit price', real: 'Shelf labels often show the price for one, so shoppers can compare packs.', home: 'At the store, find two pack sizes of the same thing and work out the price for one.' },
     split: { name: 'Split the Bill', needs: ['F408'], skills: ['F408', 'AS05'], idea: 'Sharing a cost fairly', real: 'Friends who share a meal often divide the bill so each pays the same.', home: 'Share a pretend bill for a family meal and work out each person\u2019s part.' },
     dividend: { name: 'Dividend Day', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'Dividends', real: 'Some companies pay part of their profit to the people who own shares.', home: 'Ask: if a company makes more profit, what happens to each owner\u2019s part? And if it makes less?', investing: true },
-    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'Unit cost for a business', real: 'Businesses compare the cost of one item in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
+    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one item costs a business', real: 'Businesses compare the cost of one item in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
     early: { name: 'Start a Year Early', needs: ['FN07'], skills: ['FN07'], idea: 'Time helps growth', real: 'Money saved earlier has more years to grow.', home: 'Look at how a savings jar would grow if you started this year or next year.', investing: true },
-    updown: { name: 'Up and Down Prices', needs: ['FN08'], skills: ['FN08'], idea: 'Prices change; gains are not guaranteed', real: 'The price of a share goes up and down; going up last week does not mean it will next week.', home: 'Track the price of one thing, like bananas, for four weeks and draw it as a line.', investing: true },
+    updown: { name: 'Up and Down Prices', needs: ['FN08'], skills: ['FN08'], idea: 'Prices go up and down, with no promises', real: 'The price of a share goes up and down; going up last week does not mean it will next week.', home: 'Track the price of one thing, like bananas, for four weeks and draw it as a line.', investing: true },
     growth: { name: 'The Money-Growing Mystery', needs: ['FN07'], skills: ['FN07'], idea: 'Interest and compound growth', real: 'Banks add interest to savings, and the interest can grow on itself.', home: 'Look at a bank savings rate together and talk about how it can change.', investing: true, explainer: true }
   };
   const litStatus = (st) => ['mastered', 'certified', 'placed'].includes(st.status);

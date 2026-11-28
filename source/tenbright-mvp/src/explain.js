@@ -19,6 +19,8 @@
   const NEXT_UP = { ones: 'tens', tens: 'hundreds', hundreds: 'thousands' };
   // "1 ten", "3 tens", "0 ones"
   const count = (n, place) => n + ' ' + (n === 1 ? UNIT[place] : place);
+  // the thing we break, as a child reads it: "one ten", but "100" and "1,000" rather than "one hundred" (language review)
+  const BIG = (u) => (u === 'hundred' ? '100' : u === 'thousand' ? '1,000' : u === 'ten thousand' ? '10,000' : 'one ' + u);
   const digitsOf = (n, places) => { const s = String(n).padStart(places, '0'); return s.split('').map(Number); };
   // 46 -> "4 tens and 6 ones"; 40 -> "4 tens"; 7 -> "7 ones"; 305 -> "3 hundreds and 5 ones"
   function placePhrase(n) {
@@ -38,7 +40,7 @@
       const p = names[i], s = da[i] + db[i] + carry;
       const sentence = da[i] + ' + ' + db[i] + (carry ? ' + 1' : '') + ' = ' + s;
       if (i === places - 1) say.push('Start with the ' + p + '. Add ' + p + ' to ' + p + '. ' + sentence);
-      else if (carry) say.push(prev.s + ' ' + prev.p + ' is 1 ' + UNIT[p] + ' and ' + count(prev.s - 10, prev.p) + '. Write ' + (prev.s - 10) + ' in the ' + prev.p + ' place. The new ' + UNIT[p] + ' moves to the ' + p + '. Now add the ' + p + ', with the new ' + UNIT[p] + '. ' + sentence);
+      else if (carry) say.push(prev.s + ' ' + prev.p + ' is 1 ' + UNIT[p] + ' and ' + count(prev.s - 10, prev.p) + '. Write ' + (prev.s - 10) + ' in the ' + prev.p + ' place. The new ' + UNIT[p] + ' moves to the ' + p + '. Now add the ' + p + ', and count the new one too. ' + sentence);
       else say.push('Now the ' + p + '. ' + sentence);
       prev = { s, p };
       carry = s > 9 ? 1 : 0;
@@ -57,7 +59,7 @@
       const inChain = chain.has(p);
       if (inChain) {
         // the engine shows each 0 place it passed through as its own step: the place got 10, then gave 1 down
-        say.push('Now the ' + p + '. We broke 1 ' + UNIT[names[i - 1]] + ' into 10 ' + p + '. Then 1 of those ' + p + ' went to the ' + names[i + 1] + '. So there are ' + count(da[i], p) + ' now.');
+        say.push('Now the ' + p + '. We broke ' + BIG(UNIT[names[i - 1]]) + ' into 10 ' + p + '. Then 1 of those ' + p + ' went to the ' + names[i + 1] + '. So there are ' + count(da[i], p) + ' now.');
       }
       if (da[i] < db[i]) {
         const up = names[i - 1];
@@ -71,15 +73,15 @@
           da[j] -= 1; for (let z = j + 1; z < i; z++) { da[z] = 9; chain.add(names[z]); }
           da[i] += 10; lent.add(names[j]); broke = true;
           const down = [names[j]].concat(zeros);
-          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + had + '? No, there are not enough ' + p + '. We need to break ' + 'a ' + UNIT[up] + ', but there are 0 ' + up + '.' + (zeros.length > 1 ? ' There are 0 ' + zeros.slice(0, -1).reverse().join(' and 0 ') + ' too.' : '') + ' So first break 1 ' + UNIT[names[j]] + ' into 10 ' + names[j + 1] + '. ' + down.slice(1).map((z, q) => 'Then break 1 ' + UNIT[z] + ' into 10 ' + (names[names.indexOf(z) + 1]) + '.').join(' ') + ' Now there are ' + count(da[i], p) + '. This is called regrouping.');
+          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + had + '? No, there are not enough ' + p + '. We need to break one of the ' + up + ', but there are 0 ' + up + '.' + (zeros.length > 1 ? ' There are 0 ' + zeros.slice(0, -1).reverse().join(' and 0 ') + ' too.' : '') + ' So first break ' + BIG(UNIT[names[j]]) + ' into 10 ' + names[j + 1] + '. ' + down.slice(1).map((z, q) => 'Then break ' + BIG(UNIT[z]) + ' into 10 ' + (names[names.indexOf(z) + 1]) + '.').join(' ') + ' Now there are ' + count(da[i], p) + '. This is called regrouping.');
         } else {
           da[i - 1] -= 1; da[i] += 10; lent.add(up); broke = true;
-          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + (da[i] - 10) + '? No, there are not enough ' + p + '. Break one ' + UNIT[up] + ' into 10 ' + p + '. Now there are ' + count(da[i - 1], up) + ' and ' + count(da[i], p) + '. This is called regrouping.');
+          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + (da[i] - 10) + '? No, there are not enough ' + p + '. Break ' + BIG(UNIT[up]) + ' into 10 ' + p + '. Now there are ' + count(da[i - 1], up) + ' and ' + count(da[i], p) + '. This is called regrouping.');
         }
       }
       const sentence = da[i] + ' − ' + db[i] + ' = ' + (da[i] - db[i]);
       if (broke || inChain) say.push('Take away the ' + p + '. ' + sentence);
-      else if (lent.has(p)) say.push('Now the ' + p + '. We used one ' + UNIT[p] + ', so there ' + (da[i] === 1 ? 'is ' : 'are ') + count(da[i], p) + ' now. ' + sentence);
+      else if (lent.has(p)) say.push('Now the ' + p + '. We broke one of the ' + p + ', so there ' + (da[i] === 1 ? 'is ' : 'are ') + count(da[i], p) + ' now. ' + sentence);
       else if (first) say.push('Start with the ' + p + '. Take ' + p + ' from ' + p + '. ' + sentence);
       else say.push('Now the ' + p + '. ' + sentence);
     }
@@ -104,9 +106,9 @@
       const n = it.a, c = n + 1;
       let s0;
       if (n % 10 !== 9) s0 = 'One more than ' + n + ' is the next number when we count.';
-      else if (n === 99) s0 = 'The ones are at 9. One more one makes 10 ones, and that makes a new ten. Now there are 10 tens. 10 tens make one hundred.';
-      else if (n === 109) s0 = 'The ones are at 9. One more one makes 10 ones. 10 ones make a new ten.';
-      else s0 = 'The ones are at 9. One more one makes 10 ones. 10 ones make a new ten. The ones start again at 0.';
+      else if (n === 99) s0 = 'The ones are at 9. 1 more makes 10 ones, and that makes a new ten. Now there are 10 tens. 10 tens make 100.';
+      else if (n === 109) s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten.';
+      else s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten. The ones start again at 0.';
       return { meaning: ['We want the number that comes after ' + n + '.', '"After" means one more.'], say: [s0, 'So we add 1. ' + n + ' + 1 = ' + c], check: 'Check: ' + c + ' − 1 = ' + n + ', so ' + c + ' comes right after ' + n + '.' };
     },
     C102(it) {
@@ -151,7 +153,7 @@
     C109(it) {
       const m = it.model, t = m.t, o = m.o, n = 10 * t + o;
       if (/^How many tens/.test(it.prompt)) {
-        return { meaning: [n + ' has two digits. A digit is one of the numbers 0 to 9.'], say: ['The left digit tells how many tens. The right digit tells how many ones.', n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. So there are ' + count(t, 'tens') + '.'], check: null };
+        return { meaning: [n + ' has two digits. Digits are the numbers 0 to 9 that we write with.'], say: ['The left digit tells how many tens. The right digit tells how many ones.', n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. So there are ' + count(t, 'tens') + '.'], check: null };
       }
       return { meaning: ['A rod of beads is 1 ten. A loose bead is 1 one.'], say: [t + ' rods of ten make ' + 10 * t + '. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Now add the loose ones. ' + 10 * t + ' + ' + o + ' = ' + n], check: 'Check: ' + n + ' has ' + t + ' in the tens place and ' + o + ' in the ones place.' };
     },
@@ -167,7 +169,7 @@
     },
     C111(it) {
       const n = it.a, up = it.op === '+', c = Number(it.answer), t = Math.floor(n / 10), o = n % 10;
-      return { meaning: ['10 ' + (up ? 'more' : 'less') + ' than ' + n + ' means ' + (up ? 'add' : 'take away') + ' one ten.'], say: [n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. ' + (up ? 'Adding' : 'Taking away') + ' one ten changes only the tens. The ones stay ' + o + '.', n + ' ' + it.op + ' 10 = ' + c], check: 'Check: ' + c + ' ' + inverse(it.op) + ' 10 = ' + n + '.' };
+      return { meaning: ['10 ' + (up ? 'more' : 'less') + ' than ' + n + ' means ' + (up ? 'add' : 'take away') + ' 10.'], say: [n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. ' + (up ? 'Adding' : 'Taking away') + ' 10 changes only the tens digit. The ones stay ' + o + '.', n + ' ' + it.op + ' 10 = ' + c], check: 'Check: ' + c + ' ' + inverse(it.op) + ' 10 = ' + n + '.' };
     },
     C112: column,
     C113: column,
@@ -188,13 +190,13 @@
     PV02(it) {
       const h = it.model.h, t = it.model.t, n = Number(it.answer);
       if (it.steps.length !== 3 || t < 10) return null;
-      return { meaning: ['We have ' + count(h, 'hundreds') + ' and ' + count(t, 'tens') + '.', '10 tens can make 1 hundred.'], say: ['Look at the tens. There are ' + t + '. Ring 10 of them. 10 tens make 1 hundred. ' + count(t - 10, 'tens') + (t - 10 === 1 ? ' is' : ' are') + ' left.', 'Put the new hundred with the other hundreds. Now there are ' + count(h + 1, 'hundreds') + ' and ' + count(t - 10, 'tens') + '.', count(h + 1, 'hundreds') + ' and ' + count(t - 10, 'tens') + ' make ' + n + '.'], check: 'Check: ' + 100 * h + ' + ' + 10 * t + ' = ' + n + '.' };
+      return { meaning: ['We have ' + count(h, 'hundreds') + ' and ' + count(t, 'tens') + '.', '10 tens can make 100.'], say: ['Look at the tens. There are ' + t + '. Ring 10 of them. 10 tens make 100. ' + count(t - 10, 'tens') + (t - 10 === 1 ? ' is' : ' are') + ' left.', 'Put the new hundred with the other hundreds. Now there are ' + count(h + 1, 'hundreds') + ' and ' + count(t - 10, 'tens') + '.', count(h + 1, 'hundreds') + ' and ' + count(t - 10, 'tens') + ' make ' + n + '.'], check: 'Check: ' + 100 * h + ' + ' + 10 * t + ' = ' + n + '.' };
     },
     PV03(it) {
       const n = Number(it.answer), h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10;
       if (it.format === 'build') return { meaning: ['On the soroban, a top bead is worth 5. Each bottom bead is worth 1.'], say: [n + ' is ' + count(h, 'hundreds') + ', ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. Show ' + h + ' on the hundreds rod, ' + t + ' on the tens rod and ' + o + ' on the ones rod.'], check: null };
       if (it.steps.length !== 4) return null;
-      return { meaning: ['A flat square is 1 hundred. A long rod is 1 ten. A small cube is 1 one.'], say: ['Count the flat squares. ' + count(h, 'hundreds') + ' is ' + 100 * h + '.', 'Count the long rods. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Count the small cubes. ' + count(o, 'ones') + ' is ' + o + '.', 'Put them together: ' + 100 * h + ', ' + 10 * t + ' and ' + o + ' make ' + n + '.'], check: 'Check: ' + n + ' is ' + placePhrase(n) + '.' };
+      return { meaning: ['A flat square is 100. A long rod is 10. A small cube is 1.'], say: ['Count the flat squares. ' + count(h, 'hundreds') + ' is ' + 100 * h + '.', 'Count the long rods. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Count the small cubes. ' + count(o, 'ones') + ' is ' + o + '.', 'Put them together: ' + 100 * h + ', ' + 10 * t + ' and ' + o + ' make ' + n + '.'], check: 'Check: ' + n + ' is ' + placePhrase(n) + '.' };
     },
     PV04(it) {
       const n = it.highlight && it.highlight.n, place = placeOf(it.steps[0]), d = (/The (\d) is in/.exec(it.steps[0]) || [])[1];
@@ -226,7 +228,7 @@
     PV09(it) {
       const m = it.model, n = 100 * m.h + 10 * m.t + m.o, all = 10 * m.h + m.t;
       if (!/Each hundred/.test(it.steps[1] || '')) return null;
-      return { meaning: ['A hundred is the same as 10 tens.'], say: [n + ' has ' + count(m.h, 'hundreds') + ' and ' + count(m.t, 'tens') + '.', 'Each hundred is 10 tens. ' + count(m.h, 'hundreds') + ' is ' + 10 * m.h + ' tens. With ' + count(m.t, 'tens') + ' more, that makes ' + all + ' tens.'], check: 'Check: ' + all + ' tens is ' + 10 * all + ', and ' + 10 * all + ' + ' + m.o + ' = ' + n + '.' };
+      return { meaning: ['100 is the same as 10 tens.'], say: [n + ' has ' + count(m.h, 'hundreds') + ' and ' + count(m.t, 'tens') + '.', 'Each hundred is 10 tens. ' + count(m.h, 'hundreds') + ' is ' + 10 * m.h + ' tens. With ' + count(m.t, 'tens') + ' more, that makes ' + all + ' tens.'], check: 'Check: ' + all + ' tens is ' + 10 * all + ', and ' + 10 * all + ' + ' + m.o + ' = ' + n + '.' };
     },
     PV10(it) {
       const a = Number(it.model.a), b = Number(it.model.b), last = it.steps[it.steps.length - 1];
@@ -246,7 +248,7 @@
     PV12(it) {
       const n = it.a, step = it.b, up = it.op === '+', c = Number(it.answer), place = placeOf(it.steps[0]);
       if (!place || it.steps.length !== 2) return null;
-      return { meaning: [step + ' ' + (up ? 'more' : 'less') + ' than ' + n + ' means ' + (up ? 'add' : 'take away') + ' one ' + UNIT[place] + '.'], say: [n + ' is ' + placePhrase(n) + '. ' + (up ? 'Adding' : 'Taking away') + ' one ' + UNIT[place] + ' changes only the ' + place + ' digit.', 'The ' + place + ' digit goes ' + (up ? 'up' : 'down') + ' by 1. The other digits stay the same. That makes ' + c + '.'], check: 'Check: ' + c + ' ' + (up ? '−' : '+') + ' ' + step + ' = ' + n + '.' };
+      return { meaning: [step + ' ' + (up ? 'more' : 'less') + ' than ' + n + ' means ' + (up ? 'add' : 'take away') + ' ' + step + '.'], say: [n + ' is ' + placePhrase(n) + '. ' + (up ? 'Adding' : 'Taking away') + ' ' + step + ' changes only the ' + place + ' digit.', 'The ' + place + ' digit goes ' + (up ? 'up' : 'down') + ' by 1. The other digits stay the same. That makes ' + c + '.'], check: 'Check: ' + c + ' ' + (up ? '−' : '+') + ' ' + step + ' = ' + n + '.' };
     },
     AS01(it) {
       const { a, b } = it, c = Number(it.answer), add = it.op === '+';
@@ -346,7 +348,7 @@
       if (it.steps.length !== places + 1 || d[places - 1] === 0) return null;
       const say = d.map((x, i) => (i === places - 1 ? 'The last digit is ' + x + '. Take it from 10. 10 − ' + x + ' = ' + (10 - x) : (i === 0 ? 'The first digit is ' : 'The next digit is ') + x + '. Take it from 9. 9 − ' + x + ' = ' + (9 - x)));
       say.push('Put the answers in order. So ' + base + ' − ' + n + ' = ' + c);
-      return { meaning: [base + ' is ' + (base - 1) + ' and 1 more.', 'Taking away from 9s never needs a regroup. That makes this trick quick.'], say, check: 'Check: ' + c + ' + ' + n + ' = ' + base + '.' };
+      return { meaning: [base + ' is ' + (base - 1) + ' and 1 more.', 'Taking a digit away from 9 never needs regrouping. That makes this trick quick.'], say, check: 'Check: ' + c + ' + ' + n + ' = ' + base + '.' };
     }
   });
   ['AS04', 'AS05', 'AS06', 'AS07', 'AS11', 'AS12'].forEach((id) => { B[id] = column; });
@@ -432,7 +434,7 @@
       if (it.steps.length !== 2 || (f !== 4 && f !== 8)) return null;
       const d = [x, 2 * x, 4 * x, 8 * x], times = f === 4 ? 2 : 3;
       const chain = d.slice(0, times).map((v) => v + ' + ' + v + ' = ' + 2 * v + '.').join(' ');
-      return { meaning: ['Doubling means adding a number to itself.', 'Times ' + f + ' is doubling ' + (f === 4 ? 'two' : 'three') + ' times.'], say: [a + ' × ' + b + ' means ' + a + ' groups of ' + b + '. To times by ' + f + ', double ' + x + ', then double again' + (f === 8 ? ', and again.' : '.'), chain.replace(/\.$/, '') + '. So ' + a + ' × ' + b + ' = ' + c], check: factCheck(a, b) };
+      return { meaning: ['Doubling means adding a number to itself.', 'Times ' + f + ' is doubling ' + (f === 4 ? 'two' : 'three') + ' times.'], say: [a + ' × ' + b + ' means ' + a + ' groups of ' + b + '. To multiply by ' + f + ', double ' + x + ', then double again' + (f === 8 ? ', and again.' : '.'), chain.replace(/\.$/, '') + '. So ' + a + ' × ' + b + ' = ' + c], check: factCheck(a, b) };
     },
     MU09(it) {
       const { a, b } = it, c = Number(it.answer), f = (b === 3 || b === 6) ? b : a, x = f === b ? a : b;
@@ -612,7 +614,7 @@
       const n = it.primeCheck, small = Number(it.answer);
       if (!n || it.steps.length !== 2) return null;
       const m = eqOf(it.steps[1].replace(/, so the smallest is \d+$/, ''));
-      return { meaning: ['A factor bigger than 1 splits ' + n + ' into equal groups, with nothing left over.'], say: ['Try the small numbers in order: 2, then 3, then 5, then 7.', m ? small + ' is the first one that works. ' + m[0] + '. So the smallest is ' + small : 'None of them work, so ' + n + ' is prime. Its only factors are 1 and ' + n + '. So the smallest is ' + n], check: null };
+      return { meaning: ['A factor bigger than 1 splits ' + n + ' into equal groups, with nothing left over.'], say: ['Try the small numbers in order: 2, then 3, then 5, then 7.', m ? small + ' is the first one that works. ' + m[0] + '. So the smallest is ' + small + '.' : 'None of them work, so ' + n + ' is prime. Its only factors are 1 and ' + n + '. So the smallest is ' + n + '.'], check: null };
     },
     F411(it) {
       if (it.steps.length !== 2) return null;
@@ -800,7 +802,7 @@
     const s0 = 'Look at the short hand. It shows the hour. ' + (m === 0 ? 'It points at ' + h + ', so the hour is ' + h + '.' : 'It is between ' + h + ' and ' + after + '. So the hour is ' + h + '.');
     let s1;
     if (m === 0) s1 = 'Now look at the long hand. It points straight up at 12. That means 0 minutes, so we say o’clock.';
-    else if (m === 30) s1 = 'Now look at the long hand. It points straight down at 6. That is half way around: half past.';
+    else if (m === 30) s1 = 'Now look at the long hand. It points straight down at 6. That is halfway around: half past.';
     else if (e === 0) s1 = 'Now look at the long hand. It points to ' + n + '. Each number on the clock is 5 minutes. ' + n + ' × 5 = ' + m;
     else if (n === 0) s1 = 'Now look at the long hand. It is ' + plural(e, 'mark', 'marks') + ' past 12. The 12 means 0 minutes. Each small mark is 1 minute. 0 + ' + e + ' = ' + m;
     else s1 = 'Now look at the long hand. It is ' + plural(e, 'mark', 'marks') + ' past ' + n + '. Count by 5s up to ' + n + '. Then each small mark is 1 minute. ' + 5 * n + ' + ' + e + ' = ' + m;
@@ -843,7 +845,7 @@
       }
       const j = /(\d+) \+ (\d+) = 100$/.exec(it.steps[0]), d = /100 − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!j || !d || it.steps.length !== 2) return null;
-      return { meaning, say: ['The price, ' + j[1] + ' cents, is already a ten. Jump by tens to 100 cents. ' + j[0], 'That one jump is the change. ' + d[0]], check: 'Check: ' + j[1] + ' + ' + d[2] + ' = 100.' };
+      return { meaning, say: ['The price, ' + j[1] + ' cents, already ends in 0. Jump by tens to 100 cents. ' + j[0], 'That one jump is the change. ' + d[0]], check: 'Check: ' + j[1] + ' + ' + d[2] + ' = 100.' };
     },
     TM01: clockWords, TM02: clockWords, TM03: clockWords,
     TM04(it) {

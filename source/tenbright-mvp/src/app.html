@@ -1378,7 +1378,7 @@ html.motion-still .z-notes { opacity: 1; }
     shapes: { cat: 'math', subject: 'Geometry', desc: 'Discover shapes, angles and grids with Zuri!', real: 'Spot shapes in buildings and read maps.', guide: 'zuri' },
     workshop: { cat: 'math', subject: 'Measurement', desc: 'Measure lengths and find perimeter and area with Zuri!', real: 'Measure a room, a garden or a drawing.', guide: 'zuri' },
     clock: { cat: 'math', subject: 'Time', desc: 'Read clocks and find how much time has passed!', real: 'Know when lunch or the bus is coming.' },
-    village: { cat: 'math', subject: 'Early Algebra and Patterns', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and keep both sides of a sum equal.' },
+    village: { cat: 'math', subject: 'Early Algebra and Patterns', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and make both sides of = match.' },
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
     adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
@@ -1901,6 +1901,7 @@ html.motion-still .z-notes { opacity: 1; }
     if ((!force && S.settings && S.settings.narrate === false) || voiceVol() === 0) { setTalking(false); setTimeout(done, Math.max(1500, String(text).split(/\s+/).length * 330)); return; }
     setTalking(true);
     if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), done, true); return; }
+    text = I.grammarEn(text);
     // the guide on screen speaks: Zuri in her lessons and questions, Pip everywhere else
     const who = guideId(), vm = voiceMap(who);
     const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
@@ -3048,7 +3049,7 @@ html.motion-still .z-notes { opacity: 1; }
       if (m.o >= 10 || m.t >= 10) { // PV01 / PV02: trade 10 for 1
         const small = m.o >= 10 ? 'ones' : 'tens';
         if (k < 0) return blocksStep(m.h, m.t, m.o, new Set(), new Set());
-        if (k === 0) return blocksStep(m.h, m.t, m.o, new Set([small]), new Set(), { place: small }) + cap(`Ring 10 ${small}. They make 1 ${small === 'ones' ? 'ten' : 'hundred'}.`);
+        if (k === 0) return blocksStep(m.h, m.t, m.o, new Set([small]), new Set(), { place: small }) + cap(`Ring 10 ${small}. They make ${small === 'ones' ? '1 ten' : '100'}.`);
         const h2 = small === 'tens' ? m.h + 1 : m.h, t2 = small === 'tens' ? m.t - 10 : m.t + 1, o2 = small === 'ones' ? m.o - 10 : m.o;
         return blocksStep(h2, t2, o2, last ? all : new Set([small === 'ones' ? 'tens' : 'hundreds']), last ? all : new Set()) + (last ? cap(`Together: ${h2 * 100 + t2 * 10 + o2}`) : '');
       }
@@ -3232,6 +3233,12 @@ html.motion-still .z-notes { opacity: 1; }
     if (lang() === 'fr') rootEl.querySelectorAll('button[data-d="."]').forEach((bt) => { bt.textContent = ','; });
     if (I.RTL[lang()]) isolateMath(rootEl);
   }
+  // English screens: generated sentences get the right singular after 1 ("1 group", "There is 1."), see I.grammarEn
+  function polishEnglish(rootEl) {
+    const w = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { if (n.parentElement && n.parentElement.closest('textarea, script, style')) continue; const v = n.nodeValue; if (v.indexOf('1') < 0 && v.indexOf('enough') < 0) continue; const x = I.grammarEn(v); if (x !== v) n.nodeValue = x; }
+    rootEl.querySelectorAll('[aria-label]').forEach((el) => { const v = el.getAttribute('aria-label'); const x = I.grammarEn(v); if (x !== v) el.setAttribute('aria-label', x); });
+  }
   // Right-to-left languages: math is still written left to right ("38 + 27 = ?", "3/4"), so every run of math
   // (numbers, operators and drawn fractions) is wrapped in a left-to-right island inside the Arabic sentence.
   const MATH_CH = /[\d\s.,()⬚?+\-−×÷=<>\/%R✓]/;
@@ -3277,7 +3284,7 @@ html.motion-still .z-notes { opacity: 1; }
       el.textContent = ''; el.appendChild(frag);
     });
   }
-  const VIEW_TITLES = { welcome: 'Tenbright', gate: 'Grown-ups check', consent: 'Parent agreement', addChild: 'Add a child', who: "Who's playing?", intro: 'Meet Pip', rest: 'Adventure rest stop', map: 'Kingdom map', learn: 'Lesson with Pip', item: 'Practice question', end: 'Session finished', pin: 'Grown-ups PIN', dashboard: 'Parent page', privacy: 'Privacy notice', terms: 'Terms of use', data: 'Everything stored', line: 'Lantern Line', lineEnd: 'Lantern Line finished', journal: 'My journal' };
+  const VIEW_TITLES = { welcome: 'Tenbright', gate: 'Grown-ups check', consent: 'Parent agreement', addChild: 'Add a child', who: "Who's playing?", intro: 'Meet Pip', rest: 'Adventure rest stop', map: 'Discovery map', learn: 'Lesson with Pip', item: 'Practice question', end: 'Session finished', pin: 'Grown-ups PIN', dashboard: 'Parent page', privacy: 'Privacy notice', terms: 'Terms of use', data: 'Everything stored', line: 'Lantern Line', lineEnd: 'Lantern Line finished', journal: 'My journal' };
 
   // ---------- 3D artwork: depth-based parallax ----------
   // Each scene has a depth map (near = light) estimated once at build time. A small WebGL shader shifts near things
@@ -3367,7 +3374,7 @@ html.motion-still .z-notes { opacity: 1; }
     if (!app.querySelector('h1')) app.insertAdjacentHTML('afterbegin', `<h1 class="sr-only">${esc(VIEW_TITLES[view.name] || 'Tenbright')}</h1>`);
     app.querySelectorAll('div[aria-label]:not([role]), span[aria-label]:not([role])').forEach((el) => el.setAttribute('role', el.querySelector('button, input, a') ? 'group' : 'img'));
     document.title = T(VIEW_TITLES[view.name] || 'Tenbright') + ' · Tenbright';
-    if (lang() !== 'en') translateScreen(app);
+    if (lang() !== 'en') translateScreen(app); else polishEnglish(app);
     try { mount3D(app); } catch (e) { /* flat pictures */ }
     try { afterRender(); } catch (e) { /* motion is optional */ }
     if (newScreen) { try { window.scrollTo(0, 0); } catch (e) { /* not available */ } }
@@ -3425,7 +3432,7 @@ html.motion-still .z-notes { opacity: 1; }
         <div class="hero-copy">
           <div class="hero-pip">${pipSvg(84, 'wave', { react: reactNow() })}</div>
           <h1>Math your child can see, practice and keep.</h1>
-          <p>Grades 1 to 5. Numbers, adding and subtracting, multiplying and dividing, fractions and decimals, taught step by step with Pip and checked again after 7, 30 and 90 days.</p>
+          <p>Grades 1 to 5. Numbers, adding and subtracting, multiplying and dividing, fractions, decimals, money, time, measuring and shapes, taught step by step with Pip and checked again after 7, 30 and 90 days.</p>
         </div>
       </header>
       <main class="paper paper-after-hero">
@@ -3479,7 +3486,7 @@ html.motion-still .z-notes { opacity: 1; }
           <p>A parent or legal guardian must set it up and agree to the privacy notice. Children use it under that parent's account on this device.</p>
           <p>Tenbright supports learning; it is not a replacement for a teacher, and it makes no promise of particular test results.</p>
           <p>The Tenbright name, Pip and the other characters, the artwork and the software belong to GMIA. Lesson techniques are taught for their mathematics; the history note on the "all from 9" strategy explains where it comes from.</p>
-          <p>Picture credits: some pictures of everyday things are Microsoft Fluent Emoji, used under the MIT License. The licence text comes with the app (art/obj/LICENSE.txt). The coin pictures are made from US Mint images, which are in the public domain.</p>
+          <p>Picture credits: some pictures of everyday things are Microsoft Fluent Emoji, used under the MIT License. The license text comes with the app (art/obj/LICENSE.txt). The coin pictures are made from US Mint images, which are in the public domain.</p>
           <p>There are no purchases in the preview. If paid plans are added, prices, renewal and how to cancel will be shown clearly before anyone pays.</p>
           <p>Questions: [contact email to be added before public launch].</p>
         </article>
@@ -3523,7 +3530,7 @@ html.motion-still .z-notes { opacity: 1; }
         <form class="card" id="child-form" novalidate>
           <div class="field"><label for="nick">Nickname</label><input type="text" id="nick" maxlength="16" autocomplete="off" data-autofocus><span class="hint-text">A first name or a fun name. No last names.</span></div>
           <div class="field"><label for="byear">Birth year</label><select id="byear">${years.map((y) => `<option value="${y}" ${y === 2019 ? 'selected' : ''}>${y}</option>`).join('')}</select><span class="hint-text">Age sets reading level, session length and safety rules. It never limits what math they can reach.</span></div>
-          <div class="field"><label for="sgrade">School grade this year</label><select id="sgrade">${gradeOptions('2')}</select><span class="hint-text">Sets where the placement walk starts and which grade's skills Pip suggests first. It never locks any skill, and you can change it any time. Tenbright covers number, operations, fractions and decimals for Grades 1 to 5 (Common Core).</span><span class="hint-text" id="sgrade-note"></span></div>
+          <div class="field"><label for="sgrade">School grade this year</label><select id="sgrade">${gradeOptions('2')}</select><span class="hint-text">Sets where the placement walk starts and which grade's skills Pip suggests first. It never locks any skill, and you can change it any time. Tenbright covers numbers, adding, subtracting, multiplying, dividing, fractions, decimals, money, time, measuring and shapes for Grades 1 to 5 (Common Core).</span><span class="hint-text" id="sgrade-note"></span></div>
           <div class="field"><label for="now-math">What math is your child working on now?</label><select id="now-math"><option value="early">Counting and adding small numbers</option><option value="pv" selected>Tens and ones, 2-digit adding</option><option value="regroup">Regrouping in adding and taking away</option><option value="times">Starting times tables</option></select></div>
           ${consentCurrent() ? `<div class="field"><label for="feel-enjoy">Does your child enjoy math? (optional)</label><select id="feel-enjoy"><option value="">Skip</option><option value="yes">Yes</option><option value="sometimes">Sometimes</option><option value="notyet">Not yet</option></select></div>
           <div class="field"><label for="feel-conf">How does your child feel about math? (optional)</label><select id="feel-conf"><option value="">Skip</option><option value="confident">Confident</option><option value="unsure">Unsure</option><option value="worried">Worried</option></select><span class="hint-text">If math feels hard right now, the first puzzles start easier. These answers stay on this device.</span></div>` : ''}
@@ -4156,7 +4163,7 @@ html.motion-still .z-notes { opacity: 1; }
     return session.hint ? 'think' : 'curious';
   }
   const PRAISE = {
-    PV03: 'You counted hundreds, tens and ones!', PV04: 'You found the right house for that digit!', PV10: 'You compared the biggest place first!', PV12: 'You changed just one place!',
+    PV03: 'You counted hundreds, tens and ones!', PV04: 'You found the right place for that digit!', PV10: 'You compared the biggest place first!', PV12: 'You changed just one place!',
     AS04: 'Ones with ones, tens with tens!', AS05: 'You made a ten!', AS06: 'Ones from ones, tens from tens!', AS07: 'You broke a ten!', AS11: 'You regrouped like a pro!', AS12: 'You broke a ten when you needed to!',
     MU03: 'Equal groups, counted right!', MU06: 'Nice skip-counting!', T3: 'All from 9, the last from 10!'
   };
@@ -4387,7 +4394,7 @@ html.motion-still .z-notes { opacity: 1; }
       case 'testSound': sfx('correct'); setTimeout(() => sfx('badge'), 450); break;
       case 'look': { ch.look = Object.assign({}, ch.look, { [b.dataset.k]: b.dataset.v }); save(); react('hop'); sfx('poke'); render(); const nb = app.querySelector(`[data-act="look"][data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); if (nb) nb.focus(); break; }
       case 'pipPoke': {
-        const moves = [['capo', 'cheer', 'Watch my capoeira moves!'], ['piano', 'piano', 'Let me play you a song!'], ['hello', 'wave', 'Hi, friend! I am so glad you are here.']];
+        const moves = [['capo', 'cheer', 'Watch my capoeira moves!'], ['piano', 'piano', 'Let me play you a song!'], ['hello', 'wave', 'Hi there! I am so glad you are here.']];
         FX.pokes = (FX.pokes || 0) + 1;
         const m = moves[(FX.pokes - 1) % moves.length]; // capoeira first, then the piano, then a hello
         FX.poke = m[1]; clearTimeout(FX.pokeT);
@@ -4704,13 +4711,13 @@ html.motion-still .z-notes { opacity: 1; }
     window.__tbSpeechCorpus = (per, who) => {
       const SK = who === 'zuri' ? E.SKILL_ORDER.filter(zuriSkill) : E.SKILL_ORDER, ZU = who === 'zuri';
       const fixed = new Set(), dyn = new Set();
-      const F = (t) => { if (t) fixed.add(String(t)); }, D = (t) => { if (t) dyn.add(String(t)); };
-      F("Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. I collect light beads. Ten beads make a lantern. Will you help me light the Kingdom?");
+      const F = (t) => { if (t) fixed.add(I.grammarEn(String(t))); }, D = (t) => { if (t) dyn.add(I.grammarEn(String(t))); };
+      F("Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. I collect light beads. Ten beads make a lantern. Will you help me light the lanterns?");
       F(ADV.intro); F(ADV.back); F(ADV.rest); D('I found 12 lanterns you can already light. ' + ADV.found); D('I found 1 lanterns you can already light. ' + ADV.found);
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
-      F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi, friend! I am so glad you are here.');
+      F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });
       Object.values(E.MISCONCEPTIONS).forEach((m) => F(m.clue + ' Try again.'));
@@ -4782,7 +4789,7 @@ html.motion-still .z-notes { opacity: 1; }
       startGame(g, !!timed); return session;
     };
     window.__tbSpeechMisses = () => AUDIO.misses.slice();
-    window.__tbSpeakPlan = (t, who) => (voiceMap(who) ? TBSpeech.plan(t, hasClipFor(who)) : null);
+    window.__tbSpeakPlan = (t, who) => (voiceMap(who) ? TBSpeech.plan(I.grammarEn(t), hasClipFor(who)) : null);
     window.__tbGuide = () => guideId();
     window.__tbAudioMap = (who) => voiceMap(who);
     window.__tbSay = (t, cb) => speak(t, cb);

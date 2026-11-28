@@ -438,7 +438,35 @@
   const setLang = (l) => { LANG = LANGS[l] ? l : 'en'; };
   const getLang = () => LANG;
   const add = (lang, entries) => Object.assign(DICT[lang], entries);
-  const api = { splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS };
+  // ---------- English grammar for generated text (language review, Nov 28, 2026) ----------
+  // Sentences built from patterns say "1 groups", "1 boxes are full" or "There are 1." when the engine picks 1.
+  // grammarEn makes the noun (and its verb) singular after the number 1. No lookbehind (old Safari).
+  const SING = { ones: 'one', tens: 'ten', hundreds: 'hundred', thousands: 'thousand', tenths: 'tenth', hundredths: 'hundredth',
+    thousandths: 'thousandth', shares: 'share', groups: 'group', rods: 'rod', boxes: 'box', jumps: 'jump', lanterns: 'lantern',
+    dollars: 'dollar', cents: 'cent', marks: 'mark', pieces: 'piece', parts: 'part', rows: 'row', cubes: 'cube', squares: 'square',
+    layers: 'layer', weeks: 'week', years: 'year', hours: 'hour', minutes: 'minute', inches: 'inch', centimeters: 'centimeter',
+    degrees: 'degree', slices: 'slice', coins: 'coin', pennies: 'penny', nickels: 'nickel', dimes: 'dime', quarters: 'quarter',
+    beads: 'bead', dots: 'dot', pairs: 'pair', children: 'child', steps: 'step', units: 'unit', wholes: 'whole', halves: 'half',
+    thirds: 'third', fourths: 'fourth', fifths: 'fifth', sixths: 'sixth', sevenths: 'seventh', eighths: 'eighth', ninths: 'ninth',
+    twelfths: 'twelfth', items: 'item', cups: 'cup', sides: 'side', corners: 'corner', factors: 'factor', places: 'place', hops: 'hop',
+    counters: 'counter', stickers: 'sticker', marbles: 'marble', shells: 'shell', stamps: 'stamp', leaves: 'leaf', cards: 'card',
+    acorns: 'acorn', bags: 'bag', baskets: 'basket', points: 'point', adventures: 'adventure', games: 'game', answers: 'answer',
+    questions: 'question', sessions: 'session', planks: 'plank', stones: 'stone', bills: 'bill', erasers: 'eraser', pencils: 'pencil' };
+  const SING_RE = new RegExp('(^|[^0-9.,/−-])\\b1 (decimal |small |more |equal |extra |whole |new )?(' + Object.keys(SING).join('|') + ')\\b', 'g');
+  const ONE_NOUN = Object.values(SING).join('|');
+  function grammarEn(text) {
+    let s = String(text);
+    if (s.indexOf('1 ') < 0 && s.indexOf('are 1') < 0 && s.indexOf(' is not enough') < 0) return s;
+    s = s.replace(SING_RE, (m, pre, adj, noun, off, all) => (/Grade\s*$/.test(all.slice(Math.max(0, off - 6), off + pre.length)) ? m : pre + '1 ' + (adj || '') + SING[noun]));
+    s = s.replace(new RegExp('\\b1 ((?:decimal |small |more |equal |extra |whole |new )?(?:' + ONE_NOUN + ')) are\\b', 'g'), '1 $1 is');
+    s = s.replace(/\b([Tt])here are 1(?=[.!?]|$)/g, '$1here is 1');
+    s = s.replace(new RegExp('\\b([Tt])here are 1 ((?:' + ONE_NOUN + '))(?=[.!?]|$| left| now| on| in| shaded| here| there)', 'g'), '$1here is 1 $2');
+    // "1 rod of ten make 10" -> "makes", but not "2 hundreds and 1 ten make 210" (a plural subject)
+    s = s.replace(new RegExp('\\b1 ((?:' + ONE_NOUN + ')(?: of [a-z]+)?) make\\b', 'g'), (m, w, off, all) => (/\band $/.test(all.slice(Math.max(0, off - 4), off)) ? m : '1 ' + w + ' makes'));
+    s = s.replace(/\b(\d+) (ones|tens|hundreds) is not enough\b/g, (m, n, w) => (n === '1' ? m : n + ' ' + w + ' are not enough'));
+    return s;
+  }
+  const api = { grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBi18n = api;
 })(typeof window !== 'undefined' ? window : globalThis);

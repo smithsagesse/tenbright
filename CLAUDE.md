@@ -142,6 +142,21 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   surface gets `prefers-reduced-transparency` and `prefers-contrast` fallbacks; `.stage` fills the window (100dvh);
   captions on the night sky use the light caption colour in both themes. Living Pip's animations are the owner's and stay.
 
+## Language rules (owner's language review, Nov 28, 2026)
+
+- Clear, simple English for children; educational clarity over sophisticated words. `test/language_test.py` enforces the
+  rules below over every sentence Pip and Zuri can say and every lesson, question and main screen.
+- **"100", not "hundred", for the amount**: "10 tens make 100", "Break 100 into 10 tens", "Can you make 100…",
+  "Round to the closer 100" / "numbers ending in 00". Place-value counts stay ("7 hundreds and 8 tens", "the hundreds digit").
+  No "hundreds of…" (it means "many"). `BIG()` in explain.js says "100" / "1,000" for what is broken.
+- **Agreement after 1**: generated sentences go through `I.grammarEn` (i18n.js) on English screens (`polishEnglish`), in
+  `speak()` and in the speech corpus: "1 group", "1 box is full", "There is 1.", "1 rod of ten makes 10", "3 ones are not
+  enough". Add a noun to `SING` when a new counted noun appears.
+- "fewer" for counted things ("1 fewer ten"), "multiply" (never "times by"), no semicolons in child text, no "friend"
+  for Pip or Zuri (hard rule 6), no old "Kingdom" name. Adventure ideas are short child sentences.
+- Changing English text means new translation keys (all 5 languages, machine-drafted, then the review workbook) and new
+  clips (`record.py`, both speakers). The review workbook was rebuilt Nov 28, 2026 (5,243 phrases, 301 new).
+
 ## Hard rules (do not break)
 
 1. **COPPA / privacy:** no child data leaves the device. No analytics, trackers, ads, external fonts, CDNs or any
@@ -187,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
