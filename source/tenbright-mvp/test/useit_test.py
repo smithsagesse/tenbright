@@ -22,11 +22,20 @@ def setup(pg):
 
 def answer(pg):
     it = pg.evaluate("() => window.__tbSession().item")
+    for k in range(3):  # Fix Pip's mistake: say what went wrong first, then the pad appears
+        if pg.locator('[data-act="mwhy"]').count() == 0: break
+        pg.locator('[data-act="mwhy"]').first.click(); pg.wait_for_timeout(150)
+    if pg.locator('.pad').count() == 0 and pg.locator('.choices').count() == 0:
+        raise AssertionError(('no answer controls', it.get('format'), it.get('kind'), pg.evaluate("() => window.__tbSession().mstage"), pg.locator('main').inner_text()[:300]))
     if it['format'] == 'choice':
         pg.locator('[data-act="choose"][data-v="%s"]' % it['answer']).click()
     else:
         for ch in it['answer']:
-            pg.locator('.pad [data-act="digit"][data-d="%s"]' % ch).click()
+            loc = pg.locator('.pad [data-act="digit"][data-d="%s"]' % ch)
+            if not loc.count() or not loc.first.is_visible():
+                pg.screenshot(path='/tmp/claude-0/-home-user-tenbright/785d4f65-b471-52b9-88b8-6efb1aa89d02/scratchpad/useit_fail.png')
+                raise AssertionError(('digit missing', ch, it.get('format'), it.get('kind'), loc.count()))
+            loc.first.click()
     pg.locator('[data-act="check"]').click(); pg.wait_for_timeout(120)
     nxt = pg.locator('[data-act="next"]')
     if nxt.count(): nxt.click(); pg.wait_for_timeout(150)
@@ -39,7 +48,7 @@ try:
         pg.on('request', lambda r: outside.append(r.url) if not r.url.startswith(('http://127.0.0.1:%d' % PORT, 'data:', 'blob:')) else None)
         setup(pg)
         # 1. a real lesson session: the lesson, then guided practice; the last question is set in real life, once
-        pg.evaluate("() => window.__tbLesson('AS05')"); pg.wait_for_timeout(200)
+        pg.evaluate("() => { window.__tbLesson('AS05'); window.__tbFrame(window.__tbSession().frames.length - 1); }"); pg.wait_for_timeout(200)
         pg.get_by_role('button', name='Try it with Pip').click(); pg.wait_for_timeout(200)
         seen = []
         for k in range(12):
@@ -56,7 +65,7 @@ try:
             answer(pg)
         assert seen.count(True) == 1 and seen[-1] is True, seen
         # 2. it comes even when time runs out before the last question, but never in practice, review or checks
-        pg.evaluate("() => { window.__tbLesson('MU03'); }"); pg.get_by_role('button', name='Try it with Pip').click(); pg.wait_for_timeout(150)
+        pg.evaluate("() => { window.__tbLesson('MU03'); window.__tbFrame(window.__tbSession().frames.length - 1); }"); pg.get_by_role('button', name='Try it with Pip').click(); pg.wait_for_timeout(150)
         answer(pg); answer(pg)
         pg.evaluate("() => { window.__tbSession().start = Date.now() - 60 * 60000; }")
         answer(pg)
@@ -73,7 +82,8 @@ try:
             assert it and it['useit'], sid
             assert pg.locator('.useit').count() == 1, sid
             if it.get('setting'):
-                assert it['setting'][:20] in pg.locator('.panel').first.inner_text().replace('\n', ' '), (sid, it['setting'])
+                shown = pg.evaluate("(t) => window.TBi18n.grammarEn(t)", it['setting'])
+                assert shown[:20] in pg.locator('.panel').first.inner_text().replace('\n', ' '), (sid, shown)
             who = pg.evaluate("() => window.__tbGuide()")
             plan = pg.evaluate("([s, w]) => window.__tbSpeakPlan('Where will I use this? ' + window.TBEngine.USE_REAL[s], w)", [sid, who])
             assert plan, ('no recorded clip for the real-life line', sid, who)
