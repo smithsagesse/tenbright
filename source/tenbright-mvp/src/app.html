@@ -242,6 +242,13 @@ td.num, th.num { text-align: right; }
 .dg-half { display: inline-block; width: 15px; margin-inline-start: 2px; overflow: hidden; vertical-align: middle; }
 [dir="rtl"] .dg-half { direction: rtl; }
 .dg-key { text-align: center; font-weight: 800; margin: 8px 0 0; }
+.dg-conv, .dg-tally, .dg-picto { width: 100%; }
+.dg-conv { display: flex; justify-content: center; padding: 4px 0 8px; }
+.dg-conv tr:last-child td { border-bottom: 2px solid #1E2A3B !important; }
+.dg-conv table { margin: 0 auto; border-collapse: collapse; font-size: 22px; }
+.dg-conv th { font-size: 18px; font-weight: 800; color: #1E2A3B; }
+.dg-conv th, .dg-conv td { border: 2px solid #1E2A3B; padding: 6px 18px; text-align: center; }
+.dg-conv tr.ask td { background: #FFF3C4; color: #1E2A3B; }
 .mpic { width: min(460px, 100%); height: auto; display: block; margin: 0 auto; }
 .mpic.sq { width: min(300px, 80vw); }
 .coins-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
@@ -3131,7 +3138,7 @@ html.motion-still .z-notes { opacity: 1; }
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['tally', 'bargraph', 'picto', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
@@ -3167,6 +3174,24 @@ html.motion-still .z-notes { opacity: 1; }
     const parts = m.cats.map((c) => (h(c) ? k(c) + ' and a half pictures of ' + c.t + '.' : k(c) + ' pictures of ' + c.t + '.'));
     const label = dataLabel('A picture graph. Each picture stands for ' + m.scale + '.', parts);
     return `<div class="dg-picto" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true">${m.cats.map(row).join('')}</table><p class="dg-key" aria-hidden="true">${esc(T('Key: each picture stands for ' + m.scale + '.'))}</p></div>`;
+  }
+  // a table of big and small units: rows 1 to 3 filled, then the asked row with "?"
+  function convTableHtml(m) {
+    const rows = [1, 2, 3].map((n) => [n, n * m.f]).concat([[m.k, '?']]);
+    const label = [T('A table of ' + m.big + ' and ' + m.small + '.')].concat(rows.map(([a, b]) => (b === '?' ? T(a + ': not known.') : T(a + ': ' + b + '.')))).join(dataSep());
+    return `<div class="dg-conv" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true"><tr><th>${esc(capWord(m.big))}</th><th>${esc(capWord(m.small))}</th></tr>${rows.map(([a, b], i) => `<tr${i === 3 ? ' class="ask"' : ''}><td class="num">${a}</td><td class="num">${b}</td></tr>`).join('')}</table></div>`;
+  }
+  // a line plot: X marks stacked above each length on a number line
+  function linePlotHtml(m) {
+    const n = m.hi - m.lo, x0 = 30, sp = 52, W = x0 * 2 + n * sp, base = 190, X = (v) => x0 + (v - m.lo) * sp;
+    let g = `<line x1="${x0 - 16}" y1="${base}" x2="${W - x0 + 16}" y2="${base}" stroke="${INK}" stroke-width="3"></line>`;
+    for (let v = m.lo; v <= m.hi; v++) {
+      g += `<line x1="${X(v)}" y1="${base - 8}" x2="${X(v)}" y2="${base + 8}" stroke="${INK}" stroke-width="2.5"></line>` + svgT(X(v), base + 30, v, 17);
+      for (let j = 0; j < m.counts[v - m.lo]; j++) g += svgT(X(v), base - 18 - j * 34, '×', 34, 'fill="#1F5FBF"');
+    }
+    g += svgT(W / 2, base + 56, esc(T(m.unit)), 15);
+    const label = [T('A line plot of the ' + m.t + ', in ' + m.unit + '.')].concat(m.counts.map((c, i) => T('Above ' + (m.lo + i) + ': ' + c + '.'))).join(dataSep());
+    return `<svg class="mpic" viewBox="0 0 ${W} ${base + 66}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
   }
   // a price line: one point per week, joined; the description reads each week's price
   function priceLineHtml(m) {
@@ -3264,6 +3289,8 @@ html.motion-still .z-notes { opacity: 1; }
     const m = item.model, steps = item.steps || [], last = k >= steps.length - 1;
     switch (m.type) {
       case 'tally': return tallyHtml(m);
+      case 'convtable': return convTableHtml(m);
+      case 'lineplot': return linePlotHtml(m);
       case 'bargraph': return barGraphHtml(m);
       case 'picto': return pictoHtml(m);
       case 'priceline': return priceLineHtml(m);
@@ -5240,7 +5267,7 @@ html.motion-still .z-notes { opacity: 1; }
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
       // data and graphs: every pair of things, so each question sentence has Zuri's clip
-      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); }); }
+      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');

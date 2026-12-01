@@ -927,6 +927,21 @@
       if (!a || !b || !d || st.length !== 4) return null;
       return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], '"How many more" asks for the difference, so we take away. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
     },
+    MS06(it) {
+      const st = it.steps, m = /^(\d+) × (\d+) = (\d+)$/.exec(st[1] || '');
+      if (!m || st.length !== 2) return null;
+      const meaning = ['A big unit holds many small units.', 'To change big units to small units, multiply.'];
+      return { meaning, say: [st[0] + ' Every one holds the same amount.', 'There are ' + m[1] + ' of them, so multiply. ' + st[1]], check: 'Check: ' + m[3] + ' ÷ ' + m[2] + ' = ' + m[1] + '.' };
+    },
+    DA04(it) {
+      const st = it.steps, meaning = ['A line plot shows each measurement as an X above a number line.', 'The number is the length. The X marks show how many.'];
+      let m = /^Find (\d+) on the line\.$/.exec(st[0] || '');
+      if (m && st.length === 2) return { meaning, say: ['Find ' + m[1] + ' on the number line.', 'Count the X marks above it, one at a time. ' + st[1].replace(/^Count the X marks above \d+\. /, '')], check: 'Check: point to each X above ' + m[1] + ' as you count.' };
+      m = /^(\d+) − (\d+) = (\d+)$/.exec(st[1] || '');
+      if (m && st.length === 2) return { meaning, say: ['Find the X marks farthest right and farthest left. ' + st[0], '"How many longer" asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + m[2] + ' + ' + m[3] + ' = ' + m[1] + '.' };
+      if (/ = \d+$/.test(st[1] || '') && st.length === 2) return { meaning, say: [st[0], 'Add the marks. ' + st[1]], check: 'Check: add them in another order.' };
+      return null;
+    },
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!d || it.steps.length !== 2) return null;

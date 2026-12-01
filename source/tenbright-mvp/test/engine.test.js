@@ -233,12 +233,12 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
 // graph integrity: every prerequisite exists and appears earlier in the order or in another strand without cycles
 E.SKILL_ORDER.forEach((id) => E.SKILLS[id].prereqs.forEach((p) => ok(E.SKILLS[p], id + ' has unknown prereq ' + p)));
 E.SKILL_ORDER.forEach((id) => ok(!E.ancestors(id).has(id), 'cycle at ' + id));
-ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 128, '128 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs)');
+ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 130, '130 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs + unit conversion and line plots)');
 // data and graphs (Dec 1, 2026) are new leaves: no older skill needs them, and a child saved before them keeps every status
 {
-  const DA = ['DA01', 'DA02', 'DA03'];
+  const DA = ['DA01', 'DA02', 'DA03', 'MS06', 'DA04'];
   E.SKILL_ORDER.filter((id) => !DA.includes(id)).forEach((id) => ok(!E.SKILLS[id].prereqs.some((p) => DA.includes(p)), id + ' must not need a data skill'));
-  ok(E.SKILL_ORDER.slice(-3).join() === DA.join(), 'data skills come last in the order');
+  ok(E.SKILL_ORDER.slice(-5).join() === DA.join(), 'the Dec 1 skills come last in the order');
   for (const lit of [[], ['C102', 'C103', 'C114'], E.SKILL_ORDER.filter((id) => !DA.includes(id))]) {
     const make = () => { const L = E.newLearner(); lit.forEach((id) => { L.skills[id].status = 'mastered'; L.skills[id].masteredAt = 1; }); return L; };
     const ctl = make(), old = make();
@@ -250,7 +250,8 @@ ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 128, '128 cor
     DA.forEach((id) => ok(['locked', 'learning'].includes(old.skills[id].status) && !old.skills[id].masteredAt, id + ' starts unlit after migration: ' + old.skills[id].status));
     ok((old.skills.DA01.status === 'learning') === (lit.length > 0), 'DA01 opens only when its prerequisites are lit');
   }
-  ['DA01', 'DA02', 'DA03'].forEach((id, g) => ok(E.gradeOf(id) === g + 1, id + ' grade'));
+  for (const id of DA) { const RG = E.makeRng(41); for (let i = 0; i < 4000; i++) { const it = E.generate(id, RG); ok(!/undefined|NaN/.test(it.prompt + it.steps.join(' ')) && /^\d+$/.test(it.answer), id + ': a whole-number answer and no gaps: ' + it.prompt); } }
+  [['DA01', 1], ['DA02', 2], ['DA03', 3], ['MS06', 4], ['DA04', 2]].forEach(([id, g]) => ok(E.gradeOf(id) === g, id + ' grade'));
 }
 // every clue code is defined once: a repeated key in an object literal silently replaces the earlier one
 {
@@ -428,7 +429,7 @@ ok(E.numberName(406) === 'four hundred six' && E.numberName(570) === 'five hundr
 // grade levels: every skill has grade 2 or 3; a grade focus picks on-grade work first, never locks anything
 const per = [1, 2, 3, 4, 5].map((g) => E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g).length);
 ok(E.SKILL_ORDER.every((id) => [1, 2, 3, 4, 5].includes(E.gradeOf(id))), 'every skill has a grade 1-5');
-ok(per.join() === '16,39,31,24,19', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
+ok(per.join() === '16,40,31,25,19', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
 ok(E.defaultFocus('1') === 1 && E.defaultFocus('2') === 2 && E.defaultFocus('3') === 3 && E.defaultFocus('5') === 5 && E.defaultFocus('other') === 'all', 'default focus');
 const LG = E.newLearner('G', 2017, 'pv', '3');
 ok(LG.grade === '3' && LG.focus === 3, 'grade stored with default focus');
@@ -450,7 +451,7 @@ ok(nAll.skill, 'all still works');
 mid.skills.PV01.activeMis = 'M09';
 ok(E.nextActivity(mid.skills, now, 3).kind === 'remediate', 'remediation beats grade focus');
 const gp = E.gradeProgress(mid.skills);
-ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 39 && gp[2].total === 31, 'grade progress (with money, time, measurement, geometry and money math)');
+ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 40 && gp[2].total === 31, 'grade progress (with money, time, measurement, geometry and money math)');
 const oldL = { skills: {} }; E.migrateLearner(oldL); ok(oldL.grade === null && oldL.focus === 'all', 'migration adds grade fields');
 
 // grade-aware placement

@@ -95,7 +95,7 @@ with sync_playwright() as p:
         pg.locator('.gchip[data-g="2"]').click()
         pg.locator('[data-act="dest"][data-id="workshop"]').click()
         got = [li.locator('.dt-name').inner_text() for li in pg.locator('.dest-card .dest-topics li').all()]
-        assert got == ['Measure with a ruler', 'Compare lengths', 'Picture and bar graphs'], got
+        assert got == ['Measure with a ruler', 'Compare lengths', 'Picture and bar graphs', 'Line plots'], got
         pg.keyboard.press('Escape')
         # 8. reduced motion: the card does not slide
         pg.locator('[data-act="dest"][data-id="clock"]').click()

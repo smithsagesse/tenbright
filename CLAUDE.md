@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 129 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data and graphs since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 131 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion and line plots since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 29 questions (25 until Nov 26; raised so the strand spot checks cost no core check).
@@ -445,7 +445,12 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   does not ask them (placement results unchanged); `test/engine.test.js` checks both and that an older saved child keeps every
   status. Grade totals on the parent page rise by one each for Grades 1–3 (16, 39, 31). Test: `test/data_graphs_test.py`.
 - Chinese translations drop a thing's measure word when it does not follow a number (`fill` in i18n.js: "比較貝殼和橡實").
-- **Next, in order (curriculum review):** MS06 convert units (4.MD.A.1), DA04 line plots in whole units (2.MD.D.9), DA05 halves
+- **Second slice (done Dec 1, owner: "proceed"):** MS06 Convert to smaller units (4.MD.A.1; ft/in, yd/ft, m/cm, kg/g, h/min,
+  min/s from `UNIT_PAIRS`, asked directly or from a table, picture `convtable`; clues MM4 added the units, MM5 used 100 for every
+  unit, MT4 for time) and DA04 Line plots (2.MD.D.9; X marks over whole lengths of leaves or shells, picture `lineplot`; how many
+  at one length, longest minus shortest, how many longer than, how many in all; clue DG6 gave the length, not the count).
+  Both are new leaves in the Measurement Workshop with Zuri. Grade totals now 16, 40, 31, 25, 19 (131 skills).
+- **Next, in order (curriculum review):** DA05 line plots with halves
   and quarters (3.MD.B.4), DA06 fraction sums (4.MD.B.4), DA07 share equally (5.MD.B.2); then GE04 equal shares, MS05 volume
   (MS05 is reserved for volume), MS07 liquid volume and mass, GE05–GE07. Wait on protractors, drawing shapes and estimation.
   A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.

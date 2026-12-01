@@ -99,6 +99,9 @@
     MW5: { name: 'Whole instead of part', parent: 'Gives the whole company\u2019s profit to one owner instead of the owner\u2019s share of it.', clue: 'A clue! You own only some of the shares. Find your part.' },
     DG1: { name: 'Read the wrong row', parent: 'Reads the number for another group on a chart or graph instead of the group the question names.', clue: 'A clue! Find the group the question names, then read its number.' },
     DG2: { name: 'Counted pictures, not the scale', parent: 'Counts the pictures or the spaces on a graph instead of using what each one stands for.', clue: 'A clue! Look at the key. Each picture or space stands for more than 1.' },
+    MM4: { name: 'Added the units', parent: 'Adds the number of big units to the number of small units in one, instead of multiplying.', clue: 'A clue! Each big unit holds the same number of small units. Multiply.' },
+    MM5: { name: 'Used 100 for every unit', parent: 'Converts as if every big unit held 100 small units.', clue: 'A clue! Not every unit has 100 parts. Check how many small units make one big unit.' },
+    DG6: { name: 'Length, not the count', parent: 'Gives the number on the line plot instead of counting the X marks above it.', clue: 'A clue! The number on the line is the length. Count the X marks above it.' },
     DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
   };
@@ -258,7 +261,10 @@
   const SKILLS_DA = {
     DA01: S('Count with a tally chart', 'workshop', ['C102', 'C103', 'C114'], '1.MD.C.4'),
     DA02: S('Picture and bar graphs', 'workshop', ['DA01', 'AS03', 'WP02'], '2.MD.D.10'),
-    DA03: S('Graphs with a scale', 'workshop', ['DA02', 'MU06'], '3.MD.B.3')
+    DA03: S('Graphs with a scale', 'workshop', ['DA02', 'MU06'], '3.MD.B.3'),
+    // Dec 1, 2026, second slice: also new leaves, appended last
+    MS06: S('Convert to smaller units', 'workshop', ['MU16', 'F405', 'MS01'], '4.MD.A.1'),
+    DA04: S('Line plots', 'workshop', ['DA02', 'MS01'], '2.MD.D.9')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -435,6 +441,8 @@
     }
     return DATA_THINGS.slice(0, n).map((t, i) => ({ t, n: lo + i }));
   }
+  // converting units: big unit, small unit, how many small in one big, the big unit's singular
+  const UNIT_PAIRS = [['feet', 'inches', 12, 'foot'], ['yards', 'feet', 3, 'yard'], ['meters', 'centimeters', 100, 'meter'], ['kilograms', 'grams', 1000, 'kilogram'], ['hours', 'minutes', 60, 'hour'], ['minutes', 'seconds', 60, 'minute']];
   // two different groups, the bigger first
   function pickPair(r, cats) { const a = r.pick(cats); let b; do { b = r.pick(cats); } while (b === a); return a.n > b.n ? [a, b] : [b, a]; }
 
@@ -1350,6 +1358,32 @@
       const pred = { DG2: (hi.k + hi.h) - (lo.k + lo.h), M14: hi.n + lo.n };
       return num('DA03', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many more ' + hi.t + ' are there?', d, pred, [key, 'For the ' + hi.t + ': ' + how(hi).pop(), 'For the ' + lo.t + ': ' + how(lo).pop(), hi.n + ' − ' + lo.n + ' = ' + d], model);
     },
+    MS06(r) {
+      const [big, small, f, one] = r.pick(UNIT_PAIRS), time = small === 'minutes' || small === 'seconds';
+      const table = r.next() < 0.5, k = table ? r.int(4, 9) : r.int(2, 9), A = k * f;
+      const pred = { MM4: k + f, MM5: !time && f !== 100 ? k * 100 : null, MT4: time ? k * 100 : null };
+      if (table) return num('MS06', 'The table shows ' + big + ' and ' + small + '. How many ' + small + ' are ' + k + ' ' + big + '?', A, pred, ['Each row adds ' + f + ' more ' + small + '.', k + ' × ' + f + ' = ' + A], { type: 'convtable', big, small, f, k });
+      return num('MS06', 'How many ' + small + ' are in ' + k + ' ' + big + '?', A, pred, ['1 ' + one + ' is ' + f + ' ' + small + '.', k + ' × ' + f + ' = ' + A], { type: 'paper' });
+    },
+    DA04(r) {
+      const t = r.pick(['leaves', 'shells']), cm = r.next() < 0.5, unit = cm ? 'centimeters' : 'inches', lo = r.int(2, 6), hi = lo + 6;
+      let counts;
+      do { counts = Array.from({ length: 7 }, () => r.int(0, 4)); } while (counts.filter((c) => c).length < 4 || counts.reduce((a, b) => a + b, 0) > 16 || !counts[0] || !counts[6]);
+      const at = (v) => counts[v - lo], vals = counts.map((c, i) => lo + i), model = { type: 'lineplot', lo, hi, counts, unit, t };
+      const k = r.next(), sum = (vs) => vs.map(at).filter((c) => c);
+      const many = vals.filter((x) => at(x) >= 2 && at(x) !== x);
+      if (k < 0.3 && many.length) {
+        const v = r.pick(many);
+        return num('DA04', 'How many ' + t + ' are ' + v + ' ' + unit + ' long?', at(v), { DG6: v }, ['Find ' + v + ' on the line.', 'Count the X marks above ' + v + '. There are ' + at(v) + '.'], model);
+      }
+      if (k < 0.55) return num('DA04', 'How many ' + unit + ' longer is the longest one than the shortest one?', hi - lo, { M14: hi + lo, DG6: at(hi) }, ['The longest is ' + hi + ' ' + unit + '. The shortest is ' + lo + ' ' + unit + '.', hi + ' − ' + lo + ' = ' + (hi - lo)], model);
+      if (k < 0.8) {
+        const cut = r.pick(vals.slice(1, 5).filter((c) => sum(vals.filter((x) => x > c)).length >= 2)), above = vals.filter((x) => x > cut && at(x)), parts = above.map(at), S = parts.reduce((a, b) => a + b, 0);
+        if (cut !== undefined) return num('DA04', 'How many ' + t + ' are longer than ' + cut + ' ' + unit + '?', S, { DG3: S - parts[parts.length - 1], DG6: cut }, ['Look at the marks above ' + above.join(', ').replace(/, (\d+)$/, ' and $1') + '.', parts.join(' + ') + ' = ' + S], model);
+      }
+      const parts = sum(vals), T = parts.reduce((a, b) => a + b, 0);
+      return num('DA04', 'How many ' + t + ' were measured in all?', T, { DG3: T - parts[parts.length - 1] }, ['Count the X marks above every number.', parts.join(' + ') + ' = ' + T], model);
+    },
     // ===== Phase 7: measurement and geometry =====
     MS01(r) {
       const cm = r.next() < 0.5, max = cm ? 15 : 12, len = r.int(2, max - 2), start = r.next() < 0.5 ? 0 : r.int(1, max - len), end = start + len;
@@ -1506,11 +1540,14 @@
     MO1: 'Pip worked left to right and ignored the order rules.',
     DG1: 'Pip read the number for the wrong group.',
     DG2: 'Pip counted the pictures instead of using the key.',
-    DG3: 'Pip left out one group.'
+    DG3: 'Pip left out one group.',
+    DG6: 'Pip gave the length instead of counting the marks.',
+    MM4: 'Pip added instead of multiplying.',
+    MM5: 'Pip used 100 small units for one big unit.'
   };
   const MIS_FAMILIES = [
     ['MW1', 'MW2', 'MW3', 'M14', 'MN6'], ['MW4', 'MW5', 'M15', 'MN6'], ['MW6', 'MW7', 'MW1', 'MN6'],
-    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'M14'],
+    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'M14'], ['MM4', 'MM5', 'MT4', 'M15'],
     ['MY1', 'MY2', 'M12', 'M13'], ['MT4', 'M01', 'M02', 'M13'],
     ['M01', 'M02', 'M04', 'M05', 'M06', 'M12', 'M13', 'M1T', 'MP1', 'ME1', 'MC1', 'M14', 'MN6'],
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
@@ -1720,7 +1757,9 @@
     FN08: 'A price line shows how a price went up and down.',
     DA01: 'A tally chart helps a class count votes for a game or a snack.',
     DA02: 'A bar graph shows at a glance which choice has the most.',
-    DA03: 'Graphs with a scale show big numbers, like visitors to a park each day.'
+    DA03: 'Graphs with a scale show big numbers, like visitors to a park each day.',
+    MS06: 'Cooks and builders change feet to inches or kilograms to grams.',
+    DA04: 'Scientists mark each measurement on a line plot to see the pattern.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1781,7 +1820,9 @@
     GE03: () => 'A map uses a grid to show where places are.',
     DA01: () => 'After a nature walk, the class sorted what they found.',
     DA02: () => 'The class made a graph of what they collected.',
-    DA03: () => 'A museum shows its big collection on a graph.'
+    DA03: () => 'A museum shows its big collection on a graph.',
+    MS06: () => 'Zuri is building a bookshelf and checks her measurements.',
+    DA04: () => 'The class measured what they found and marked each length.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;
