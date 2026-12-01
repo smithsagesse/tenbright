@@ -75,9 +75,9 @@ with sync_playwright() as p:
             assert ('Pip crossed the finish line!' if g == 'race' else 'Zuri crossed the finish line!') in txt and '5 of 6' in txt, txt
             # 3. races never change mastery
             assert pg.evaluate("() => JSON.stringify(window.__tbChild().skills)") == before, 'a race changed skills'
-            # 4. the timed run is offered only after a finish, and counts up
+            # 4. no timed run (owner, Dec 2, 2026: no speed competition)
             pg.evaluate("() => window.__tbView('games')")
-            assert pg.locator('[data-act="gameStart"][data-g="%s"][data-timed="1"]' % g).count() == 1
+            assert pg.locator('[data-act="gameStart"][data-g="%s"][data-timed="1"]' % g).count() == 0
         # 5. reduced motion: the racer does not dash
         pg.evaluate("() => window.__tbGame('race', 1)"); answer(pg)
         assert pg.evaluate("() => getComputedStyle(document.querySelector('.rt-run')).animationName") == 'none'

@@ -36,7 +36,7 @@ with sync_playwright() as p:
         # 1. the universe: a title, three categories and nothing the app does not teach
         txt = pg.locator('main').inner_text()
         assert 'Tenbright Discovery Universe' in txt
-        assert [h.inner_text() for h in pg.locator('.dest-cat > h2').all()] == ['Mathematics', 'Financial Intelligence', 'Thinking and Discovery']
+        assert [h.inner_text() for h in pg.locator('.dest-cat > h2 .cursive').all()] == ['Mathematics', 'Financial Intelligence', 'Thinking and Discovery']
         for word in ['Percent', 'Bond', 'Banking', 'Science', 'Technology', 'Stock market']:
             assert word not in txt, word + ' is not taught yet'
         # 2. every region has a labelled tile with a subject, a description and a picture; plus adventures, games and the warm-up
@@ -100,6 +100,27 @@ with sync_playwright() as p:
         # 8. reduced motion: the card does not slide
         pg.locator('[data-act="dest"][data-id="clock"]').click()
         assert pg.evaluate("() => getComputedStyle(document.querySelector('.dest-card')).animationName") == 'none'
+        pg.keyboard.press('Escape')
+        # 9. map refresh (owner, Dec 2, 2026): cursive names and headings with a print twin; vivid tiles, never white;
+        # instructions and descriptions stay in print; one calm meter per place; no points, streaks or timers anywhere
+        pg.evaluate("() => window.__tbView('map')"); pg.wait_for_timeout(150)
+        assert pg.evaluate("() => document.fonts.check('25px \"Tenbright Script\"')"), 'cursive font loaded'
+        info = pg.evaluate("""() => [...document.querySelectorAll('.dest-tile')].map((t) => { const h = t.querySelector('h3'), tw = t.querySelector('.twin'), cs = getComputedStyle(t);
+          return { id: t.dataset.id, font: getComputedStyle(h).fontFamily, twin: tw && tw.textContent, name: h.textContent, tw_hidden: tw && tw.getAttribute('aria-hidden'), bg: cs.backgroundColor, locked: t.classList.contains('locked'),
+            desc: getComputedStyle(t.querySelector('.dest-desc')).fontFamily }; })""")
+        for t in info:
+            assert 'Tenbright Script' in t['font'] and 'Tenbright Script' not in t['desc'], t
+            assert t['twin'] == t['name'] and t['tw_hidden'] == 'true', t
+            if not t['locked']: assert t['bg'] not in ('rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'), t
+        assert pg.locator('.dest-cat h2 .cursive').count() == 3 and pg.locator('.universe-head h1.cursive').count() == 1
+        assert pg.locator('.lantern-row').count() == 0 and pg.locator('.dest-meter').count() >= 1
+        body = pg.locator('main').inner_text().lower()
+        for bad in ['streak', 'points', ' xp', 'leaderboard', 'best time', 'race the clock']: assert bad not in body, bad
+        axe(pg, 'refreshed map ' + scheme)
+        pg.evaluate("() => window.__tbSetLang('zh')"); pg.wait_for_timeout(150)
+        assert 'Tenbright Script' not in pg.evaluate("() => getComputedStyle(document.querySelector('.dest-tile h3')).fontFamily").split(',')[0]
+        assert pg.evaluate("() => getComputedStyle(document.querySelector('.dest-tile .twin')).display") == 'none'
+        pg.evaluate("() => window.__tbSetLang('en')")
         ctx.close()
     b.close()
 assert not errors, errors

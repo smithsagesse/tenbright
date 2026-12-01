@@ -7424,4 +7424,6 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "Ready to relight, next stop": "可以再點亮，下一站",
   "Ready to learn, next stop": "可以學習，下一站",
   "Not open yet, next stop": "還沒開啟，下一站",
+  "There are no timers, points or streaks: children can stop and come back whenever they like.": "這裡沒有計時器、點數或連續紀錄：孩子可以隨時停下，想回來時再回來。",
+  "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "字型：Nunito、Atkinson Hyperlegible、Cairo 和 Playwrite US Modern（地圖上的草寫名稱），皆採用 SIL Open Font License 1.1，並內建於 App 中。",
 });

@@ -7424,4 +7424,6 @@ TBi18n.add("es", {"Count to {N}":"Contar hasta {N}",
   "Ready to relight, next stop": "Listo para volver a encender, próxima parada",
   "Ready to learn, next stop": "Listo para aprender, próxima parada",
   "Not open yet, next stop": "Todavía no está abierto, próxima parada",
+  "There are no timers, points or streaks: children can stop and come back whenever they like.": "No hay cronómetros, puntos ni rachas: los niños pueden parar y volver cuando quieran.",
+  "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "Fuentes: Nunito, Atkinson Hyperlegible, Cairo y Playwrite US Modern (los nombres en cursiva del mapa), todas con la SIL Open Font License 1.1 e incluidas en la app.",
 });

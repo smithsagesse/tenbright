@@ -7424,4 +7424,6 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "Ready to relight, next stop": "Pare pou limen ankò, pwochen arè",
   "Ready to learn, next stop": "Pare pou aprann, pwochen arè",
   "Not open yet, next stop": "Poko louvri, pwochen arè",
+  "There are no timers, points or streaks: children can stop and come back whenever they like.": "Pa gen kwonomèt, pwen oswa seri: timoun yo ka kanpe epi tounen nenpòt lè yo vle.",
+  "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "Polis: Nunito, Atkinson Hyperlegible, Cairo ak Playwrite US Modern (non an ekriti atache sou kat la), tout anba lisans SIL Open Font License 1.1 epi yo nan aplikasyon an.",
 });

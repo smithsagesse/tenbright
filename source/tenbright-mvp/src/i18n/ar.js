@@ -7424,4 +7424,6 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "Ready to relight, next stop": "جاهز لإعادة الإضاءة، المحطة التالية",
   "Ready to learn, next stop": "جاهز للتعلّم، المحطة التالية",
   "Not open yet, next stop": "لم يُفتح بعد، المحطة التالية",
+  "There are no timers, points or streaks: children can stop and come back whenever they like.": "لا توجد مؤقتات ولا نقاط ولا سلاسل أيام: يمكن للأطفال التوقف والعودة متى شاؤوا.",
+  "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "الخطوط: Nunito وAtkinson Hyperlegible وCairo وPlaywrite US Modern (الأسماء المكتوبة بخط متصل على الخريطة)، وكلها بموجب رخصة SIL Open Font License 1.1 ومضمّنة في التطبيق.",
 });

@@ -300,8 +300,8 @@ MS03 and the rectangle picture say "length" and "width" sides (not "long" and "s
 **Games (Phase 5):** Build the Bridge (missing part on a bridge number line), Pizza Shop (tap slices: fractions,
 equivalent fractions, adding with the same bottom number) and Number Detective (hidden numbers in patterns and number
 sentences). Rounds come from `gameRound` in engine.js; a game opens only when its skills are lit (`gameLevel`). A miss
-brings a clue, a second miss shows how. No clock unless the child picks the optional timed run, offered only after the
-game was finished once; it counts up and compares only with the child's own best. Games never change mastery.
+brings a clue, a second miss shows how. No clock and no best time (the optional timed run was removed on Dec 2, 2026 under the no-streaks, no-points rule).
+Games never change mastery.
 **Races (owner, Nov 27, 2026: "give two races, one to Zuri and one to Pip"):** Pip's Lantern Race and Zuri's Shape Race in
 the games list (`E.GAMES.race`/`zrace`, `E.raceRounds`, `RACE_STOPS` = 6). Each round is an engine question from the child's
 lit skills: every region but Zuri's for Pip, GE and MS for Zuri. A right answer (or "here is how" after two misses, in the
@@ -521,8 +521,20 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   (already covered by the notice and the 13-month clean-up). Tests: `test/shapelab.test.js`, `test/shapelab_test.py`.
   **Tenbright Journey path** (view `journeypath`, button on the map): every skill as a stone by grade and place, the next
   stop from `E.nextActivity`, Shape Lab as a stone; built from saved data only (opening it changes nothing stored), no
-  counts or scores. Streaks and points were not added (product rule); whether the path becomes the home screen is the
-  owner's decision.
+  counts or scores. The map stays the home screen (owner, Dec 2, 2026): the path complements it.
+- **Map refresh (owner, Dec 2, 2026).** The map stays the home screen; the Journey path complements it. **Cursive** only
+  for the map's place names (tile `h3`, discovery card title), the three category headings and the "Tenbright Discovery
+  Universe" title (class `.cursive`, font "Tenbright Script" = Playwrite US Modern 400, OFL 1.1, embedded by build.js from
+  `src/fonts/playwrite-us-modern-latin-400-normal.woff2`; chosen over Playwrite US Trad and decorative scripts because its
+  capitals stay recognizable to children who cannot read cursive yet). Every cursive label has a small **print twin**
+  (`.twin`, aria-hidden). Instructions, descriptions, lessons and navigation stay in print. In Chinese and Arabic the
+  cursive and twins are off. **Colors:** every place has a deep base for white text (`--tc`) and a bright accent
+  (`--ta`, top edge and picture ring); Shape Lab, Maker Island and Build Lab were white with white text before. One
+  calm meter per place (`.dest-meter`) replaced the row of small lanterns; the card still lists every skill. Phones show
+  the grade chips as a 3 × 2 grid. **No streaks, no points (owner, Dec 2, 2026: a fundamental rule):** no streaks,
+  points, XP, leaderboards, attendance rewards, loss for breaks or speed scoring. The games' optional timed run ("Race the
+  clock", best time) was removed for this reason; old saved best times are left untouched and never shown.
+  `test/map_test.py` checks the cursive, twins, colors and that none of these words appear on the map.
   multiplied to a bigger unit), mixed units (4 kilograms and 500 grams in grams), and two steps (a 3 m rope cut into 25 cm
   pieces: 3 × 100 = 300, 300 ÷ 25 = 12). Uses `UNIT_PAIRS`. 144 skills.
 - **Still waiting (curriculum review):** drawing shapes and estimation. The data spot check in the

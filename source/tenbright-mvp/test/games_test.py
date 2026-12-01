@@ -85,17 +85,10 @@ with sync_playwright() as p:
                 after = pg.evaluate("() => JSON.stringify(Object.fromEntries(Object.entries(window.__tbChild().skills).map(([k, v]) => [k, v.attempts.length])))")
                 assert after == mastery, 'games must not change mastery records'
         axe(pg, 'game end ' + scheme)
-        # 3. the timed run is offered only after a game is finished, and counts up
+        # 3. no timed run (owner, Dec 2, 2026: no speed competition, no points, no streaks): no clock, no best time
         pg.evaluate("() => window.__tbView('games')")
-        assert pg.locator('[data-act="gameStart"][data-timed="1"]').count() == 3, 'timed run after finishing each game'
-        pg.locator('[data-act="gameStart"][data-g="bridge"][data-timed="1"]').click()
-        assert pg.locator('#game-time').count() == 1
-        for i in range(5):
-            answer_round(pg, True); pg.locator('[data-act="gameNext"]').click()
-        end = pg.locator('main').inner_text()
-        assert 'Your time:' in end and 'That is your best time so far!' in end, end
-        best = pg.evaluate("() => window.__tbChild().games.bridge.best")
-        assert best and all(v > 0 for v in best.values()), best
+        assert pg.locator('[data-act="gameStart"][data-timed="1"]').count() == 0, 'no timed run'
+        assert 'clock' not in pg.locator('main').inner_text().lower() and 'best time' not in pg.locator('main').inner_text().lower()
         # 4. the parent page lists games played
         pg.evaluate("() => window.__tbView('dashboard')")
         main = pg.locator('main').inner_text()

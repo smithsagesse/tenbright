@@ -16,7 +16,8 @@ const zuriDir = path.join(__dirname, 'narration/audio-zuri');
 const zuriMap = fs.existsSync(path.join(zuriDir, 'map.json')) ? fs.readFileSync(path.join(zuriDir, 'map.json'), 'utf8').trim() : 'null';
 if (/<\/script/i.test(shapes + engine + content + speech + explain + audioMap + zuriMap + i18n)) throw new Error('script close tag in source');
 const face = (family, file, weight) => `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src/fonts', file)).toString('base64')}) format("woff2");}`;
-const fonts = '/* Nunito, Atkinson Hyperlegible and Cairo (Arabic), SIL Open Font License 1.1, embedded so no outside server is contacted */\n' + [
+const fonts = '/* Nunito, Atkinson Hyperlegible, Cairo (Arabic) and Playwrite US Modern (the map\'s cursive names), SIL Open Font License 1.1, embedded so no outside server is contacted */\n' + [
+  face('Tenbright Script', 'playwrite-us-modern-latin-400-normal.woff2', 400),
   face('Nunito', 'nunito-latin-600-normal.woff2', 600), face('Nunito', 'nunito-latin-700-normal.woff2', 700), face('Nunito', 'nunito-latin-800-normal.woff2', 800),
   face('Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-400-normal.woff2', 400), face('Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-700-normal.woff2', 700),
   face('Cairo', 'cairo-arabic-400-normal.woff2', 400), face('Cairo', 'cairo-arabic-600-normal.woff2', 600), face('Cairo', 'cairo-arabic-700-normal.woff2', 700), face('Cairo', 'cairo-arabic-800-normal.woff2', 800)
