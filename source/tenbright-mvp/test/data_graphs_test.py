@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist' / 'test.html').as_uri() + '#selftest'
 AXE = (ROOT / 'test' / 'axe.min.js').read_text()
 errors, outside = [], []
-SEL = {'ribbons': 'svg.mpic[role="img"]', 'clips': 'svg.mpic[role="img"]', 'quad': 'svg.mpic[role="img"]', 'sym': 'svg.mpic[role="img"]', 'shares': 'svg.mpic[role="img"]', 'jug': 'svg.mpic[role="img"]', 'angle1': 'svg.mpic[role="img"]', 'lines': 'svg.mpic[role="img"]', 'tally': '.dg-tally[role="img"]', 'picto': '.dg-picto[role="img"]', 'bargraph': 'svg.mpic[role="img"]', 'convtable': '.dg-conv[role="img"]', 'lineplot': 'svg.mpic[role="img"]'}
+SEL = {'protractor': 'svg.mpic[role="img"]', 'ribbons': 'svg.mpic[role="img"]', 'clips': 'svg.mpic[role="img"]', 'quad': 'svg.mpic[role="img"]', 'sym': 'svg.mpic[role="img"]', 'shares': 'svg.mpic[role="img"]', 'jug': 'svg.mpic[role="img"]', 'angle1': 'svg.mpic[role="img"]', 'lines': 'svg.mpic[role="img"]', 'tally': '.dg-tally[role="img"]', 'picto': '.dg-picto[role="img"]', 'bargraph': 'svg.mpic[role="img"]', 'convtable': '.dg-conv[role="img"]', 'lineplot': 'svg.mpic[role="img"]'}
 
 def axe(pg, name):
     pg.wait_for_function("() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity)", timeout=8000)
@@ -33,6 +33,10 @@ def show(pg, sid, kind, extra=None):
 
 def expect_label(it, lab):
     m = it['model']
+    if m['type'] == 'protractor':
+        first = 'One side lies on 0 of the outer row.' if m['s'] == 0 else 'One side points at %d on the outer row.' % m['s']
+        want = 'A protractor with an outer row and an inner row of numbers. %s The other side points at %d on the outer row.' % (first, m['e'])
+        assert lab == want, (lab, want); return
     if m['type'] == 'ribbons':
         want = 'Three ribbons lined up at one end. ' + ' '.join('The %s ribbon is %d squares long.' % (x['c'], x['n']) for x in m['rib'])
         assert lab == want, (lab, want); return
@@ -81,7 +85,7 @@ with sync_playwright() as p:
         info = pg.evaluate("() => ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
         assert info == [['workshop', 1], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 5]], info
         # 2. every chart kind renders, with a description that says exactly what it shows
-        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips')]:
+        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips'), ('GE09', 'protractor')]:
             for _ in range(4 if scheme == 'light' else 1):
                 it = show(pg, sid, kind)
                 expect_label(it, pg.locator(SEL[kind]).first.get_attribute('aria-label'))
@@ -116,8 +120,12 @@ with sync_playwright() as p:
         it = show(pg, 'GE07', 'lines', lambda it: it['format'] == 'choice')
         pg.locator('button', has_text=it['answer']).first.click(); pg.locator('.checkbtn').click()
         assert pg.locator('.feedback.ok').count() == 1, it['answer']
+        # reading the protractor's other row gets its clue
+        it = show(pg, 'GE09', 'protractor', lambda it: 'MG3' in it['predicted'])
+        for ch in it['predicted']['MG3']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); assert 'read that row of numbers' in pg.locator('.feedback').inner_text()
         # 5. lessons, Fix Pip's mistake and Where will I use this? play through
-        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08']:
+        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09']:
             n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
             for f in range(n):
                 pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
@@ -130,14 +138,14 @@ with sync_playwright() as p:
             pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
         # 6. every sentence Zuri can say about these skills has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('zuri') : []")
-        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured|quarter|jars|liter|end to end|equal shares|halves|thirds|fourths|jug|mass|angle|parallel|perpendicular|quadrilateral|symmetry|rhombus|trapezoid|parallelogram|exact name|ribbon|paper clip', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured|quarter|jars|liter|end to end|equal shares|halves|thirds|fourths|jug|mass|angle|parallel|perpendicular|quadrilateral|symmetry|rhombus|trapezoid|parallelogram|exact name|ribbon|paper clip|protractor|degrees', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish and Arabic: nothing left in English
         for lang in ['es', 'ar']:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
-            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips')]:
+            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips'), ('GE09', 'protractor')]:
                 for _ in range(6): show(pg, sid, kind)
-            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08']:
+            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09']:
                 n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
@@ -146,7 +154,7 @@ with sync_playwright() as p:
     # 8. a phone: charts fit, no sideways scroll
     ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
     setup(ph, '1')
-    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips')]:
+    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips'), ('GE09', 'protractor')]:
         show(ph, sid, kind); ph.wait_for_timeout(100)
         assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
     b.close()

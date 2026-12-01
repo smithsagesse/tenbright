@@ -995,6 +995,14 @@
       if (st.length !== 2) return null;
       return { meaning: ['Shapes belong to families, like animals do.', 'Every square is also a rectangle, a rhombus and a parallelogram.'], say: [st[0], st[1]], check: 'Check: does the shape have everything the name needs?' };
     },
+    GE09(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const meaning = ['A protractor measures angles in degrees.', 'Read the row of numbers that starts at 0 on the first side.'];
+      const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
+      if (d) return { meaning, say: [st[0], 'The angle is the space between them, so take the start from the end. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      return { meaning, say: [st[0], st[1]], check: 'Check: is the angle smaller or bigger than a square corner?' };
+    },
     MS09(it) {
       const st = it.steps;
       if (st.length !== 2) return null;
