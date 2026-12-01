@@ -61,4 +61,4 @@ if (audioMap !== 'null') {
   const keep = new Set(JSON.parse(audioMap).sprites.concat(zuriMap !== 'null' ? JSON.parse(zuriMap).sprites : []).map((rel) => path.basename(rel)));
   fs.readdirSync(path.join(__dirname, 'dist/audio')).filter((f) => !keep.has(f)).forEach((f) => fs.unlinkSync(path.join(__dirname, 'dist/audio', f)));
 }
-console.log('Built dist/index.html (release)', release.length, 'bytes; dist/test.html (with self-test)');
+console.log('Built dist/index.html (release)', Buffer.byteLength(release), 'bytes (budget ' + PAGE_BUDGET + '); dist/test.html (with self-test)');

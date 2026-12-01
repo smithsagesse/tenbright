@@ -3287,7 +3287,7 @@
     SKILL_ORDER.forEach((id) => { skills[id] = newSkillState(); });
     refreshUnlocks(skills);
     const grade = SCHOOL_GRADES.includes(String(schoolGrade)) ? String(schoolGrade) : null;
-    return { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nickname, birthYear, startHint, grade, focus: grade ? defaultFocus(grade) : 'all', skills, placementDone: false, sessions: [], created: Date.now() };
+    return { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nickname, birthYear, grade, focus: grade ? defaultFocus(grade) : 'all', skills, placementDone: false, sessions: [], created: Date.now() };
   }
 
   // ---------- placement (Phase 2, section 5) ----------

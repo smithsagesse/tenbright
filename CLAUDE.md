@@ -1,6 +1,7 @@
 # Tenbright (GMIA): project memory for Claude Code
 
-Read this file first in every session. It replaces the original claude.ai chat
+Read this file first in every session. **Before building any feature, read `TENBRIGHT_QUALITY_STANDARDS.md` (non-negotiable
+requirements, tests to run, definition of done, release gates) and run `bash tools/qa/run_all.sh` before merging.** It replaces the original claude.ai chat
 ("Approval to proceed to phase 2", Nov 3–10, 2026), where this project was planned and built.
 Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
 

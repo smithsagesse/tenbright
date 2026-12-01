@@ -5,3 +5,4 @@ node_modules/
 source/tenbright-mvp/dist/
 __pycache__/
 source/tenbright-mvp/narration/say.wav
+.qa-logs/

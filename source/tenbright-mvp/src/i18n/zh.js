@@ -7435,4 +7435,6 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "T": "十",
   "O": "個",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "孩子的日記會在「我完成的作品」中顯示這些。成長實驗室和貸款實驗室裡的實驗不會被儲存。",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "經家長同意後，應用程式會保存孩子的暱稱、出生年份和年級（只用來決定從哪裡開始、先顯示哪個年級），以及作答紀錄：哪項技能、是否答對、用了哪些提示、選了哪種策略、花了多久，還有數線暖身時估計得多準。",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "經家長同意後，應用程式會保存孩子的暱稱、出生年份和年級（只用來決定從哪裡開始、先顯示哪個年級），以及作答紀錄：哪項技能、是否答對、用了哪些提示、選了哪種策略、花了多久，還有數線暖身時估計得多準、獲得的徽章，以及為Pip選的造型。",
 });
