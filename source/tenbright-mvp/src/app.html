@@ -5239,6 +5239,8 @@ html.motion-still .z-notes { opacity: 1; }
       F(ADV.intro); F(ADV.back); F(ADV.rest); D('I found 12 lanterns you can already light. ' + ADV.found); D('I found 1 lanterns you can already light. ' + ADV.found);
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
+      // data and graphs: every pair of things, so each question sentence has Zuri's clip
+      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); }); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
