@@ -7426,4 +7426,7 @@ TBi18n.add("es", {"Count to {N}":"Contar hasta {N}",
   "Not open yet, next stop": "Todavía no está abierto, próxima parada",
   "There are no timers, points or streaks: children can stop and come back whenever they like.": "No hay cronómetros, puntos ni rachas: los niños pueden parar y volver cuando quieran.",
   "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "Fuentes: Nunito, Atkinson Hyperlegible, Cairo y Playwrite US Modern (los nombres en cursiva del mapa), todas con la SIL Open Font License 1.1 e incluidas en la app.",
+  "Things I made": "Cosas que hice",
+  "Your child's journal shows these under Things I made.": "El diario de su hijo los muestra en Cosas que hice.",
+  "A geometry challenge: answer shape and measuring questions to draw the path.": "Un desafío de geometría: responde preguntas de figuras y medidas para dibujar el camino.",
 });

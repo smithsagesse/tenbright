@@ -7426,4 +7426,7 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "Not open yet, next stop": "لم يُفتح بعد، المحطة التالية",
   "There are no timers, points or streaks: children can stop and come back whenever they like.": "لا توجد مؤقتات ولا نقاط ولا سلاسل أيام: يمكن للأطفال التوقف والعودة متى شاؤوا.",
   "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "الخطوط: Nunito وAtkinson Hyperlegible وCairo وPlaywrite US Modern (الأسماء المكتوبة بخط متصل على الخريطة)، وكلها بموجب رخصة SIL Open Font License 1.1 ومضمّنة في التطبيق.",
+  "Things I made": "أشياء صنعتها",
+  "Your child's journal shows these under Things I made.": "تعرضها يوميات طفلك تحت أشياء صنعتها.",
+  "A geometry challenge: answer shape and measuring questions to draw the path.": "تحدٍّ هندسي: أجب عن أسئلة الأشكال والقياس لترسم الطريق.",
 });

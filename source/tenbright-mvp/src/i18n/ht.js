@@ -7426,4 +7426,7 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "Not open yet, next stop": "Poko louvri, pwochen arè",
   "There are no timers, points or streaks: children can stop and come back whenever they like.": "Pa gen kwonomèt, pwen oswa seri: timoun yo ka kanpe epi tounen nenpòt lè yo vle.",
   "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "Polis: Nunito, Atkinson Hyperlegible, Cairo ak Playwrite US Modern (non an ekriti atache sou kat la), tout anba lisans SIL Open Font License 1.1 epi yo nan aplikasyon an.",
+  "Things I made": "Bagay mwen fè",
+  "Your child's journal shows these under Things I made.": "Jounal pitit ou a montre yo anba Bagay mwen fè.",
+  "A geometry challenge: answer shape and measuring questions to draw the path.": "Yon defi jeyometri: reponn kesyon sou fòm ak mezi pou trase chemen an.",
 });

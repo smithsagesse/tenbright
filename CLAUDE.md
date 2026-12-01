@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 144 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 149 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -86,7 +86,9 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   asked them, and a passed spot check credits only skills of its own strand (`applyPlacement`). With the 29-question
   limit no core check is lost (checked in 42 simulated walks, all grades and answer profiles; about 4 questions longer
   on average than the 25-question walk; children who struggle get the same or a shorter walk).
-  Rest stops every 3 checks; the walk is saved on the device and resumes. The child never sees a grade, level or score.
+  Rest stops every 3 checks; the walk is saved on the device and resumes. The child never sees a grade, level or score during
+  the walk. (Outside the walk, lanterns lit and the grade chips on the map are mastery milestones, which the no-streaks,
+  no-points rule allows.)
   Parents see "What the Discovery Adventure found" and an Understanding state per skill (understands, partly, with help,
   can do it but explaining why is next, not yet, still checking, not started). **Spaced-repetition mastery** rechecks each skill
 - **Lessons:** illustrated step-by-step walkthroughs with Pip and "Work it with Pip" guided practice. Models include
@@ -306,7 +308,7 @@ Games never change mastery.
 the games list (`E.GAMES.race`/`zrace`, `E.raceRounds`, `RACE_STOPS` = 6). Each round is an engine question from the child's
 lit skills: every region but Zuri's for Pip, GE and MS for Zuri. A right answer (or "here is how" after two misses, in the
 lesson's plain words) moves the racer one stop on the track (`raceTrack`): Pip lights lanterns, Zuri draws glowing shape
-stones; never sent back. Same game rules: no clock unless the optional timed run, no effect on mastery. Zuri's race uses her
+stones; never sent back. Same game rules: no clock, no best time, no effect on mastery. Zuri's race uses her
 voice (`guideId()` covers `zrace`).
 Touch targets: `--t-child` 64 px and `--t-primary` 88 px (hard rule 8), on every screen size. Raised from 60/76 px in
 Phase 5; the owner confirmed on Nov 26, 2026 to keep 64/88 (do not revert).
@@ -413,7 +415,6 @@ child picks is kept. New investing adventure `twoshops` (Two Shops, needs FN05, 
 scenario, a rainy year then a sunny year, umbrella and sunscreen shares; owning both pays the same in all as one shop but the
 same each year; the idea check says it "does not promise more money" (decision 5). Shared lab plumbing: `session.lab`
 (`growlab` or `loanlab`), `LAB_NAME`, `LAB_DONE`. Tests: `test/loanlab.test.js` and `test/loanlab_test.py`.
-Next: step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
 **Tenbright Maker Island (owner, Dec 1, 2026: "create something from scratch... way more superior" than the Minecraft idea;
 he chose: inside Tenbright, builds saved on the device, the name "Maker Island"):** destination `island` (Thinking and
 Discovery, `act: 'islandOpen'`), view `island`. A 10 × 10 island of 64 px tiles (the grid scrolls inside its frame on phones)
@@ -499,6 +500,8 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   full turn. Clues MG3 read the other row, MG4 gave the end number. The description says where each side points on the outer
   row, as the ruler's does. 143 skills.
 - **MS10 Convert units both ways (done Dec 1; 5.MD.A.1):** to a bigger unit by dividing (60 inches is 5 feet; clue MM6
+  multiplied to a bigger unit), mixed units (4 kilograms and 500 grams in grams), and two steps (a 3 m rope cut into 25 cm
+  pieces: 3 × 100 = 300, 300 ÷ 25 = 12). Uses `UNIT_PAIRS`. 144 skills.
 - **Shape Families completion (Dec 1, 2026; owner's master directive).** `src/shapes.js` (window.TBShapes, also `require`d by
   engine.js) is the one shape catalog and drawer: 2D (circle, oval, half circle, triangles, square, rectangle, rhombus,
   parallelogram, trapezoid, kite, pentagon to decagon, irregular 3- to 10-gons) and 3D (cube, rectangular prism, triangular
@@ -535,11 +538,10 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   points, XP, leaderboards, attendance rewards, loss for breaks or speed scoring. The games' optional timed run ("Race the
   clock", best time) was removed for this reason; old saved best times are left untouched and never shown.
   `test/map_test.py` checks the cursive, twins, colors and that none of these words appear on the map.
-  multiplied to a bigger unit), mixed units (4 kilograms and 500 grams in grams), and two steps (a 3 m rope cut into 25 cm
-  pieces: 3 × 100 = 300, 300 ÷ 25 = 12). Uses `UNIT_PAIRS`. 144 skills.
 - **Still waiting (curriculum review):** drawing shapes and estimation. The data spot check in the
   Discovery Adventure is done (Dec 1, owner's consent; see the Discovery Adventure notes above).
-- Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
+- Owner decisions still open: a paid subject specialist (spend). Decided Dec 2, 2026: the map stays the home screen and the
+  Tenbright Journey path complements it (it does not become the organizing measure or the home screen).
 
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card

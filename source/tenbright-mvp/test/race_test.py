@@ -1,7 +1,6 @@
 """Races (owner, Nov 27, 2026): Pip's Lantern Race and Zuri's Shape Race. Each opens once a skill of its racer is lit, asks
 only engine questions from the child's lit skills (number skills for Pip, shapes and measuring for Zuri), moves the racer one
-stop on a right answer or after "here is how" (never back), has no clock unless the child picks the timed run after one
-finish, never changes mastery, is translated, speaks in the racer's voice and works without motion.
+stop on a right answer or after "here is how" (never back), has no clock and no best time, never changes mastery, is translated, speaks in the racer's voice and works without motion.
 Run after build: python3 test/race_test.py"""
 import pathlib, re
 from playwright.sync_api import sync_playwright

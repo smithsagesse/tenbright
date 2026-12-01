@@ -7426,4 +7426,7 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "Not open yet, next stop": "還沒開啟，下一站",
   "There are no timers, points or streaks: children can stop and come back whenever they like.": "這裡沒有計時器、點數或連續紀錄：孩子可以隨時停下，想回來時再回來。",
   "Fonts: Nunito, Atkinson Hyperlegible, Cairo and Playwrite US Modern (the cursive names on the map), all under the SIL Open Font License 1.1 and built into the app.": "字型：Nunito、Atkinson Hyperlegible、Cairo 和 Playwrite US Modern（地圖上的草寫名稱），皆採用 SIL Open Font License 1.1，並內建於 App 中。",
+  "Things I made": "我完成的作品",
+  "Your child's journal shows these under Things I made.": "孩子的日記會在「我完成的作品」下顯示這些。",
+  "A geometry challenge: answer shape and measuring questions to draw the path.": "幾何挑戰：回答圖形和測量的問題，畫出路線。",
 });

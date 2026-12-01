@@ -1,6 +1,6 @@
 """Math games (Tenbright 2.0, Phase 5): Build the Bridge, Pizza Shop and Number Detective. Games open only when their
-skills are lit; a wrong answer gets a clue, a second one shows how; no clock unless the child chooses the optional timed
-run, which is offered only after the game has been finished once; the parent page lists games played; games never
+skills are lit; a wrong answer gets a clue, a second one shows how; no clock and no best time (the timed run was
+removed under the no-streaks, no-points rule, Dec 2, 2026); the parent page lists games played; games never
 change mastery. Keyboard play for pizza slices; axe in light and dark; Arabic layout.
 Run after build: python3 test/games_test.py"""
 import pathlib

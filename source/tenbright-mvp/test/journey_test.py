@@ -68,7 +68,7 @@ try:
         assert pg.locator('.it-tile').count() == 100
         # 5. the grown-ups page says where to find it and that lab experiments are not saved
         pg.evaluate("() => window.__tbView('dashboard')"); pg.wait_for_timeout(150)
-        d = pg.locator('main').inner_text(); assert 'My Journey' in d and 'not saved' in d
+        d = pg.locator('main').inner_text(); assert 'Things I made' in d and 'not saved' in d
         # 6. retention: a Build Lab result older than 13 months is deleted at load
         pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('%s')); s.children[0].projects.house[0].at = Date.now() - 400 * 86400000; localStorage.setItem('%s', JSON.stringify(s)); }""" % (KEY, KEY))
         pg.reload(); pg.wait_for_timeout(300)
