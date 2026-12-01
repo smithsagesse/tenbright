@@ -985,6 +985,16 @@
       const lines = /lines/.test(it.prompt);
       return { meaning: lines ? ['Parallel lines never meet. Perpendicular lines meet at square corners.'] : ['A right angle is a square corner: 90 degrees.', 'Acute is smaller. Obtuse is bigger.'], say: [st[0], st[1]], check: lines ? 'Check: hold a book corner where the lines meet.' : 'Check: hold the corner of a paper against the angle.' };
     },
+    GE05(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A quadrilateral is any shape with 4 straight sides.', 'Some have special names because of their sides and corners.'], say: [st[0], st[1]], check: 'Check: look at the sides, then the corners.' };
+    },
+    GE08(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A line of symmetry splits a shape into two halves that match.'], say: [st[0], st[1]], check: 'Check: fold a paper copy along the line.' };
+    },
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!d || it.steps.length !== 2) return null;

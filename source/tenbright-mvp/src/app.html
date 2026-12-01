@@ -3138,13 +3138,35 @@ html.motion-still .z-notes { opacity: 1; }
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
   // the star is, so a child using a screen reader can answer: owner's decision, Nov 26, 2026)
   const INK = '#1E2A3B', unitAb = (cm) => (cm ? 'cm' : 'in'); // the screen translator handles "{N} cm" and "{N} in"
   const svgT = (x, y, t, size, extra) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size || 18}" font-weight="800" fill="${INK}" ${extra || ''}>${t}</text>`;
+  // a quadrilateral with its marks: small squares at right angles, ticks on sides of the same length
+  function quadHtml(m) {
+    const P = { square: [[60, 30], [200, 30], [200, 170], [60, 170]], rectangle: [[30, 50], [230, 50], [230, 150], [30, 150]], rhombus: [[130, 20], [215, 100], [130, 180], [45, 100]], trapezoid: [[80, 40], [180, 40], [235, 160], [25, 160]] }[m.kind];
+    let g = `<polygon points="${P.map((p) => p.join(',')).join(' ')}" fill="#F7C6D4" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></polygon>`;
+    const tick = (a, b, n) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, tx = dx / L, ty = dy / L; let t = ''; for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 7; t += `<line x1="${(mx + o * tx - 9 * nx).toFixed(1)}" y1="${(my + o * ty - 9 * ny).toFixed(1)}" x2="${(mx + o * tx + 9 * nx).toFixed(1)}" y2="${(my + o * ty + 9 * ny).toFixed(1)}" stroke="#1F5FBF" stroke-width="3"></line>`; } return t; };
+    const sides = [0, 1, 2, 3].map((i) => [P[i], P[(i + 1) % 4]]);
+    if (m.kind === 'square' || m.kind === 'rhombus') sides.forEach(([a, b]) => { g += tick(a, b, 1); });
+    if (m.kind === 'rectangle') sides.forEach(([a, b], i) => { g += tick(a, b, i % 2 ? 2 : 1); });
+    if (m.kind === 'square' || m.kind === 'rectangle') P.forEach((p, i) => { const sx = i === 0 || i === 3 ? 1 : -1, sy = i < 2 ? 1 : -1; g += `<path d="M${p[0] + 16 * sx} ${p[1]} V${p[1] + 16 * sy} H${p[0]}" fill="none" stroke="#1F5FBF" stroke-width="3"></path>`; });
+    const label = { square: 'A quadrilateral with 4 sides of the same length and 4 square corners.', rectangle: 'A quadrilateral with opposite sides of the same length and 4 square corners.', rhombus: 'A quadrilateral with 4 sides of the same length and no square corners.', trapezoid: 'A quadrilateral with one pair of parallel sides.' }[m.kind];
+    return `<svg class="mpic sq" viewBox="0 0 260 200" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // a shape with (for Yes/No questions) a dashed line: through the middle, or off to one side
+  function symHtml(m) {
+    const cx = 130, cy = 105, reg = (n, R, rot) => Array.from({ length: n }, (_, i) => { const a = (rot + i * 360 / n) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+    const pts = { square: [[60, 35], [200, 35], [200, 175], [60, 175]], rectangle: [[25, 55], [235, 55], [235, 155], [25, 155]], parallelogram: [[70, 50], [235, 50], [190, 160], [25, 160]], triangle: reg(3, 90, -90).map(([x, y]) => [x, y + 15]), hexagon: reg(6, 85, -90), pentagon: reg(5, 88, -90).map(([x, y]) => [x, y + 6]) }[m.kind];
+    let g = `<polygon points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="#CFE6FF" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></polygon>`;
+    if (m.line) { const x = m.line === 'yes' ? cx : cx - 48; g += `<line x1="${x}" y1="8" x2="${x}" y2="202" stroke="#B3261E" stroke-width="4" stroke-dasharray="10 8"></line>`; }
+    const name = { square: 'A square.', rectangle: 'A rectangle that is not a square.', parallelogram: 'A slanted quadrilateral with no square corners.', triangle: 'A triangle with 3 sides of the same length.', hexagon: 'A hexagon with 6 sides of the same length.', pentagon: 'A pentagon with 5 sides of the same length.' }[m.kind];
+    const label = T(name) + (m.line ? ' ' + T(m.line === 'yes' ? 'A dashed line goes down the middle.' : 'A dashed line goes down the shape, to one side of the middle.') : '');
+    return `<svg class="mpic sq" viewBox="0 0 260 210" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+  }
   // ---------- Shapes and measuring, Dec 1, 2026 (fourth slice) ----------
   // a circle or rectangle cut into 2, 3 or 4 parts; unequal cuts are clearly unequal
   function sharesHtml(m) {
@@ -3334,6 +3356,8 @@ html.motion-still .z-notes { opacity: 1; }
   function newModel(item, hint, k) {
     const m = item.model, steps = item.steps || [], last = k >= steps.length - 1;
     switch (m.type) {
+      case 'quad': return quadHtml(m);
+      case 'sym': return symHtml(m);
       case 'shares': return sharesHtml(m);
       case 'jug': return jugHtml(m);
       case 'angle1': return angle1Html(m);
@@ -5317,7 +5341,7 @@ html.motion-still .z-notes { opacity: 1; }
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
       // data and graphs: every pair of things, so each question sentence has Zuri's clip
-      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
+      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); F('What is the best name for this quadrilateral?'); F('Is the dashed line a line of symmetry?'); ['Is every square a rectangle?', 'Is every rectangle a square?', 'Is every square a rhombus?', 'Is a trapezoid a quadrilateral?', 'Is every quadrilateral a rectangle?'].forEach(F); ['square', 'rectangle', 'rhombus', 'trapezoid'].forEach((q) => { F('How many right angles does this ' + q + ' have?'); F('How many pairs of parallel sides does this ' + q + ' have?'); }); ['square', 'rectangle', 'triangle', 'hexagon', 'parallelogram', 'pentagon'].forEach((q) => F('How many lines of symmetry does this ' + q + ' have?')); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');

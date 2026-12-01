@@ -273,7 +273,10 @@
     // Dec 1, 2026, fourth slice: shapes and measuring (new leaves; Zuri guides GE and MS)
     GE04: S('Equal shares', 'shapes', ['GE01'], '2.G.A.3'),
     MS07: S('Liquid volume and mass', 'workshop', ['MS01', 'WP04'], '3.MD.A.2'),
-    GE07: S('Kinds of angles and lines', 'shapes', ['GE02'], '4.G.A.1')
+    GE07: S('Kinds of angles and lines', 'shapes', ['GE02'], '4.G.A.1'),
+    // Dec 1, 2026, fifth slice
+    GE05: S('Kinds of quadrilaterals', 'shapes', ['GE01'], '3.G.A.1'),
+    GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -451,6 +454,22 @@
     return DATA_THINGS.slice(0, n).map((t, i) => ({ t, n: lo + i }));
   }
   const SHARE_NAMES = { 2: 'halves', 3: 'thirds', 4: 'fourths' };
+  // quadrilaterals as drawn (picture 'quad'): right angles and pairs of parallel sides of the drawing
+  const QUADS = {
+    square: { sides: 'All 4 sides are the same length.', why: 'It has 4 right angles too, so it is a square.', right: 4, par: 2 },
+    rectangle: { sides: 'Opposite sides are the same length.', why: 'It has 4 right angles, so it is a rectangle.', right: 4, par: 2 },
+    rhombus: { sides: 'All 4 sides are the same length.', why: 'It has no right angles, so it is a rhombus.', right: 0, par: 2 },
+    trapezoid: { sides: 'Only one pair of sides is parallel.', why: 'One pair of parallel sides makes a trapezoid.', right: 0, par: 1 }
+  };
+  const QUAD_FACTS = [
+    ['Is every square a rectangle?', 'Yes', 'A square has 4 right angles, so it is a rectangle too.'],
+    ['Is every rectangle a square?', 'No', 'Some rectangles have sides that are not all the same length.'],
+    ['Is every square a rhombus?', 'Yes', 'A square has 4 sides of the same length, so it is a rhombus too.'],
+    ['Is a trapezoid a quadrilateral?', 'Yes', 'It has 4 sides, so it is a quadrilateral.'],
+    ['Is every quadrilateral a rectangle?', 'No', 'Some quadrilaterals have no right angles.']
+  ];
+  // lines of symmetry of each drawn shape (picture 'sym')
+  const SYM = { square: 4, rectangle: 2, triangle: 3, hexagon: 6, parallelogram: 0, pentagon: 5 };
   // a length in quarters, written as a child reads it on a line plot: 3 -> "3/4", 9 -> "2 1/4", 8 -> "2"
   const quarterName = (q) => { const w = Math.floor(q / 4), f = q % 4; return f ? (w ? w + ' ' : '') + f + '/4' : String(w); };
   // converting units: big unit, small unit, how many small in one big, the big unit's singular
@@ -1438,6 +1457,28 @@
       }
       return GEN.DA07(r);
     },
+    GE05(r) {
+      const k = r.next();
+      if (k < 0.45) {
+        const q = r.pick(Object.keys(QUADS)), Q = QUADS[q];
+        return textChoice('GE05', 'What is the best name for this quadrilateral?', q, Object.keys(QUADS).filter((x) => x !== q), ['It has 4 sides. ' + Q.sides, Q.why], { type: 'quad', kind: q }, r);
+      }
+      if (k < 0.75) {
+        const [prompt, ans, why] = r.pick(QUAD_FACTS);
+        return textChoice('GE05', prompt, ans, [ans === 'Yes' ? 'No' : 'Yes'], ['Think about what each shape must have.', why], { type: 'paper' }, r);
+      }
+      const q = r.pick(['square', 'rectangle', 'trapezoid', 'rhombus']), Q = QUADS[q];
+      if (r.next() < 0.5) return num('GE05', 'How many right angles does this ' + q + ' have?', Q.right, { M15: Q.right + 1 }, ['Look for square corners.', 'This ' + q + ' has ' + Q.right + ' square corners.'], { type: 'quad', kind: q });
+      return num('GE05', 'How many pairs of parallel sides does this ' + q + ' have?', Q.par, { M15: Q.par + 2 }, ['Parallel sides never meet, like train tracks.', 'This ' + q + ' has ' + Q.par + ' pairs of parallel sides.'], { type: 'quad', kind: q });
+    },
+    GE08(r) {
+      const sh = r.pick(Object.keys(SYM)), n = SYM[sh];
+      if (r.next() < 0.35) {
+        const yes = r.next() < 0.5;
+        return textChoice('GE08', 'Is the dashed line a line of symmetry?', yes ? 'Yes' : 'No', [yes ? 'No' : 'Yes'], ['Fold the shape on the dashed line in your mind.', yes ? 'The two halves match, so it is a line of symmetry.' : 'The two halves do not match, so it is not a line of symmetry.'], { type: 'sym', kind: sh === 'parallelogram' ? 'rectangle' : sh, line: yes ? 'yes' : 'no' }, r);
+      }
+      return num('GE08', 'How many lines of symmetry does this ' + sh + ' have?', n, { M15: n + 1, M14: n ? n * 2 : null }, ['A line of symmetry folds the shape into two matching halves.', n ? 'This ' + sh + ' has ' + n + ' such lines.' : 'No fold makes two matching halves, so it has 0.'], { type: 'sym', kind: sh });
+    },
     GE04(r) {
       const n = r.pick([2, 3, 4]), shape = r.pick(['circle', 'rectangle']), name = SHARE_NAMES[n], k = r.next();
       if (k < 0.3) {
@@ -1853,7 +1894,9 @@
     DA07: 'Sharing water or juice equally means finding the total, then dividing it.',
     GE04: 'Cutting a pizza or a sandwich fairly means making equal shares.',
     MS07: 'Shops weigh fruit in kilograms, and recipes measure water in liters.',
-    GE07: 'Builders check for square corners, and roads can run parallel.'
+    GE07: 'Builders check for square corners, and roads can run parallel.',
+    GE05: 'Windows, doors and tiles are quadrilaterals with their own names.',
+    GE08: 'Butterflies, faces and logos often have a line of symmetry.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1922,7 +1965,9 @@
     DA07: () => 'The class is getting ready for a science experiment.',
     GE04: () => 'Zuri shares food fairly with the class.',
     MS07: () => 'Zuri measures for a science experiment.',
-    GE07: () => 'Zuri checks the corners of a picture frame she is building.'
+    GE07: () => 'Zuri checks the corners of a picture frame she is building.',
+    GE05: () => 'Zuri sorts the tiles for a mosaic.',
+    GE08: () => 'Zuri folds paper shapes to make a mirror pattern.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

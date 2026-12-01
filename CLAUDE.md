@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 137 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 139 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 29 questions (25 until Nov 26; raised so the strand spot checks cost no core check).
@@ -462,7 +462,12 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   or kilograms; picture `jug`), GE07 Kinds of angles and lines (4.G.A.1; acute, right or obtuse; parallel, perpendicular or
   neither; how many more degrees make a right angle; pictures `angle1`, `lines`). GE skills sit in Geometry Galaxy (`shapes`).
   MS05 (volume with unit cubes) is left out: F515 "Volume of a box" already covers 5.MD.C. Totals 16, 41, 33, 27, 20 (137).
-- **Next (curriculum review):** GE05 quadrilaterals (3.G.A.1), GE06 shape families (5.G.B.3–4), 4.G.A.3 lines of symmetry. Wait on protractors, drawing shapes and estimation.
+- **Fifth slice (done Dec 1, overnight):** GE05 Kinds of quadrilaterals (3.G.A.1; best name among square, rectangle, rhombus,
+  trapezoid from a picture with right-angle marks and equal-side ticks; "Is every square a rectangle?"; right angles and pairs
+  of parallel sides; picture `quad`) and GE08 Lines of symmetry (4.G.A.3; how many for a square 4, rectangle 2, equal-sided
+  triangle 3, pentagon 5, hexagon 6, slanted parallelogram 0; is the dashed line a line of symmetry; picture `sym`). Geometry
+  Galaxy now has a Grade 3 skill (e2e's "regions with no Grade 3 skill" count is now 2, its minimum). Totals 16, 41, 34, 28, 20.
+- **Next (curriculum review):** GE06 shape families (5.G.B.3–4) needs a careful wording review for children first. Wait on protractors, drawing shapes and estimation.
   A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
 
