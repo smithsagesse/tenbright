@@ -141,10 +141,10 @@
   const SHAPES_3D = {
     cube: { name: 'cube', plural: 'cubes', faces: 6, edges: 12, vertices: 8, flat: 6, curved: 0, rolls: false, grade: 1, faceShape: 'square', poly: () => prism([[-1, -1], [1, -1], [1, 1], [-1, 1]], 2) },
     cuboid: { name: 'rectangular prism', plural: 'rectangular prisms', faces: 6, edges: 12, vertices: 8, flat: 6, curved: 0, rolls: false, grade: 2, faceShape: 'rectangle', poly: () => prism([[-1.5, -0.8], [1.5, -0.8], [1.5, 0.8], [-1.5, 0.8]], 1.4) },
-    triprism: { name: 'triangular prism', plural: 'triangular prisms', faces: 5, edges: 9, vertices: 6, flat: 5, curved: 0, rolls: false, grade: 2, view: [50, 20], poly: () => { const t = prism(ngon(3, 1.2, 90), 2.2); return { V: t.V.map(([x, y, z]) => [y, z + 0.3, x]), F: t.F.map((f) => f.slice().reverse()) }; } },
+    triprism: { name: 'triangular prism', plural: 'triangular prisms', faces: 5, edges: 9, vertices: 6, flat: 5, curved: 0, rolls: false, grade: 2, view: [-40, 20], poly: () => { const t = prism(ngon(3, 1.2, 90), 2.2); return { V: t.V.map(([x, y, z]) => [y, z + 0.3, x]), F: t.F }; } },
     squarepyramid: { name: 'square pyramid', plural: 'square pyramids', faces: 5, edges: 8, vertices: 5, flat: 5, curved: 0, rolls: false, grade: 2, poly: () => pyramid([[-1, -1], [1, -1], [1, 1], [-1, 1]], 1.9) },
     tripyramid: { name: 'triangular pyramid', plural: 'triangular pyramids', faces: 4, edges: 6, vertices: 4, flat: 4, curved: 0, rolls: false, grade: 3, view: [-60, 20], poly: () => pyramid(ngon(3, 1.25, 90), 1.9) },
-    hexprism: { name: 'hexagonal prism', plural: 'hexagonal prisms', faces: 8, edges: 18, vertices: 12, flat: 8, curved: 0, rolls: false, grade: 3, poly: () => prism(ngon(6, 1.2, 0), 1.8) },
+    hexprism: { name: 'hexagonal prism', plural: 'hexagonal prisms', faces: 8, edges: 18, vertices: 12, flat: 8, curved: 0, rolls: false, grade: 3, view: [15, 30], poly: () => prism(ngon(6, 1.2, 0), 1.8) },
     pentpyramid: { name: 'pentagonal pyramid', plural: 'pentagonal pyramids', faces: 6, edges: 10, vertices: 6, flat: 6, curved: 0, rolls: false, grade: 3, poly: () => pyramid(ngon(5, 1.25, 90), 1.9) },
     octahedron: { name: 'octahedron', plural: 'octahedrons', faces: 8, edges: 12, vertices: 6, flat: 8, curved: 0, rolls: false, grade: 5, poly: () => { const V = [[1.4, 0, 0], [-1.4, 0, 0], [0, 1.4, 0], [0, -1.4, 0], [0, 0, 1.4], [0, 0, -1.4]]; const F = [[0, 2, 4], [4, 2, 1], [1, 2, 5], [5, 2, 0], [4, 3, 0], [1, 3, 4], [5, 3, 1], [0, 3, 5]]; return { V, F }; } },
     sphere: { name: 'sphere', plural: 'spheres', faces: 0, edges: 0, vertices: 0, flat: 0, curved: 1, rolls: true, grade: 1 },
@@ -157,7 +157,7 @@
   // turn by yaw (about the up axis) then tilt by pitch, and project; returns screen points and the facing of each face
   function project(V, yaw, pitch, scale) {
     const cy = Math.cos(yaw * DEG), sy = Math.sin(yaw * DEG), cp = Math.cos(pitch * DEG), sp = Math.sin(pitch * DEG);
-    return V.map(([x, y, z]) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; return [100 + x1 * scale, 104 - y2 * scale, z2]; });
+    return V.map(([x, y, z]) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp; return [100 + x1 * scale, 104 - y2 * scale, z2]; });
   }
   // o: { yaw (default 30), pitch (default 20), color, show: { faces (shade), edges, vertices, hidden (dashed back edges) },
   //      highlight: 'faces' | 'edges' | 'vertices', label, size }
@@ -170,12 +170,32 @@
       // a face faces us when its projected corners turn counter-clockwise on screen
       const facing = F.map((f) => { let a = 0; f.forEach((i, k) => { const p = P[i], q = P[f[(k + 1) % f.length]]; a += (q[0] - p[0]) * (q[1] + p[1]); }); return a > 0; });
       const edges = new Map(); F.forEach((f, fi) => f.forEach((a, k) => { const b = f[(k + 1) % f.length], key = Math.min(a, b) + '-' + Math.max(a, b); const e = edges.get(key) || { a, b, front: false }; if (facing[fi]) e.front = true; edges.set(key, e); }));
-      if (show.hidden) edges.forEach((e) => { if (!e.front) g += `<line x1="${f1(P[e.a][0])}" y1="${f1(P[e.a][1])}" x2="${f1(P[e.b][0])}" y2="${f1(P[e.b][1])}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>`; });
       F.forEach((f, fi) => { if (!facing[fi]) return; const shade = shadeOf(V, f, yaw, pitch); g += `<polygon points="${f.map((i) => f1(P[i][0]) + ',' + f1(P[i][1])).join(' ')}" fill="${hl === 'faces' ? mix(FILLS.yellow, shade) : mix(base, shade)}" stroke="${hl === 'edges' ? RED : INK}" stroke-width="${hl === 'edges' ? SW + 1 : SW - 1}" stroke-linejoin="round"/>`; });
+      // edges at the back, dashed and drawn over the faces (the textbook way), so a child can count them
+      if (show.hidden) edges.forEach((e) => { if (!e.front) g += `<line x1="${f1(P[e.a][0])}" y1="${f1(P[e.a][1])}" x2="${f1(P[e.b][0])}" y2="${f1(P[e.b][1])}" stroke="${hl === 'edges' ? RED : INK}" stroke-width="${hl === 'edges' ? 3 : 2.5}" stroke-dasharray="7 6" opacity="0.75"/>`; });
       if (show.vertices || hl === 'vertices') { const vis = new Set(); F.forEach((f, fi) => { if (facing[fi]) f.forEach((i) => vis.add(i)); }); P.forEach((p, i) => { g += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${vis.has(i) ? 7 : 5}" fill="${vis.has(i) ? GOLD : '#FFFFFF'}" stroke="${INK}" stroke-width="2"${vis.has(i) ? '' : ' opacity="0.7"'}/>`; }); }
     } else g += curved3d(id, base, hl, show);
     const label = o.label || null;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 208"${o.size ? ` width="${o.size}" height="${Math.round(o.size * 1.04)}"` : ''}${o.cls ? ` class="${o.cls}"` : ''}${label ? ` role="img" aria-label="${label.replace(/"/g, '&quot;')}"` : ' aria-hidden="true"'}>${g}</svg>`;
+  }
+  // three pips on the cube's front-left face, along its diagonal (computed from the same projection as the picture)
+  function dicePips() {
+    const { V, F } = SHAPES_3D.cube.poly(), size = Math.max(...V.map((v) => Math.hypot(...v))), P = project(V, 30, 20, 78 / size);
+    const facing = (f) => { let a = 0; f.forEach((i, k) => { const p = P[i], q = P[f[(k + 1) % f.length]]; a += (q[0] - p[0]) * (q[1] + p[1]); }); return a > 0; };
+    const cx = (f) => f.reduce((a, i) => a + P[i][0], 0) / 4, cyy = (f) => f.reduce((a, i) => a + P[i][1], 0) / 4;
+    const f = F.filter(facing).sort((a, b) => cx(a) - cx(b) + (cyy(b) - cyy(a)) * 0.01)[0], A = P[f[0]], C = P[f[2]], mx = cx(f), my = cyy(f);
+    return [-0.28, 0, 0.28].map((t) => `<circle cx="${f1(mx + (C[0] - A[0]) * t)}" cy="${f1(my + (C[1] - A[1]) * t)}" r="6" fill="${INK}"/>`).join('');
+  }
+  // what a child can see in the default picture: the faces turned toward us, and their edges and corners (a child who
+  // counts only these makes clue SH1)
+  function visible3d(id, o) {
+    o = o || {}; const S = SHAPES_3D[id]; if (!S || !S.poly) return null;
+    const yaw = o.yaw == null ? (S.view ? S.view[0] : 30) : o.yaw, pitch = o.pitch == null ? (S.view ? S.view[1] : 20) : o.pitch;
+    const { V, F } = S.poly(), P = project(V, yaw, pitch, 1);
+    const facing = F.map((f) => { let a = 0; f.forEach((i, k) => { const p = P[i], q = P[f[(k + 1) % f.length]]; a += (q[0] - p[0]) * (q[1] + p[1]); }); return a > 0; });
+    const E = new Set(), Vs = new Set();
+    F.forEach((f, fi) => { if (!facing[fi]) return; f.forEach((a, k) => { const b = f[(k + 1) % f.length]; E.add(Math.min(a, b) + '-' + Math.max(a, b)); Vs.add(a); }); });
+    return { faces: facing.filter(Boolean).length, edges: E.size, vertices: Vs.size };
   }
   // light from the upper left: faces turned toward it are lighter
   function shadeOf(V, f, yaw, pitch) {
@@ -202,11 +222,11 @@
   const OBJECTS = {
     ball: { name: 'ball', shape: 'sphere', d: 3, svg: () => `<circle cx="100" cy="104" r="78" fill="#FF8FB3" stroke="${INK}" stroke-width="4"/><path d="M28 80 Q100 120 172 80 M28 128 Q100 88 172 128" fill="none" stroke="#FFFFFF" stroke-width="7"/>` },
     orange: { name: 'orange', shape: 'sphere', d: 3, svg: () => `<circle cx="100" cy="110" r="74" fill="#FFA640" stroke="${INK}" stroke-width="4"/><path d="M100 36 q10 -18 30 -16 q-8 18 -30 16 Z" fill="#3FA35A" stroke="${INK}" stroke-width="3"/>` },
-    dice: { name: 'number cube', shape: 'cube', d: 3, svg: () => svgInner(svg3d('cube', { color: '#FFFFFF', show: { hidden: false } })) + [[86, 96], [112, 112], [99, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${INK}"/>`).join('') },
+    dice: { name: 'number cube', shape: 'cube', d: 3, svg: () => svgInner(svg3d('cube', { color: '#FFFFFF', show: { hidden: false } })) + dicePips() },
     box: { name: 'cereal box', shape: 'cuboid', d: 3, svg: () => svgInner(svg3d('cuboid', { color: 'orange', yaw: 35, pitch: 18, show: { hidden: false } })) },
     can: { name: 'soup can', shape: 'cylinder', d: 3, svg: () => svgInner(svg3d('cylinder', { color: '#E35D5D', show: { hidden: false } })) + `<rect x="40" y="88" width="120" height="34" fill="#FFFFFF" opacity="0.85"/>` },
     partyhat: { name: 'party hat', shape: 'cone', d: 3, svg: () => svgInner(svg3d('cone', { color: 'purple', show: { hidden: false } })) + `<circle cx="100" cy="18" r="10" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>` },
-    tent: { name: 'tent', shape: 'triprism', d: 3, svg: () => svgInner(svg3d('triprism', { color: 'green', yaw: 50, pitch: 18, show: { hidden: false } })) },
+    tent: { name: 'tent', shape: 'triprism', d: 3, svg: () => svgInner(svg3d('triprism', { color: 'green', show: { hidden: false } })) },
     bowl: { name: 'bowl', shape: 'hemisphere', d: 3, svg: () => `<path d="M20 90 A80 80 0 0 0 180 90 Z" fill="#7EC3FF" stroke="${INK}" stroke-width="4"/><ellipse cx="100" cy="90" rx="80" ry="22" fill="#CFE6FF" stroke="${INK}" stroke-width="4"/>` },
     pyramid: { name: 'pyramid', shape: 'squarepyramid', d: 3, svg: () => svgInner(svg3d('squarepyramid', { color: 'yellow', show: { hidden: false } })) },
     clock: { name: 'clock', shape: 'circle', d: 2, svg: () => `<circle cx="100" cy="104" r="80" fill="#FFFDF6" stroke="${INK}" stroke-width="6"/>` + Array.from({ length: 12 }, (_, i) => { const a = i * 30 * DEG; return `<line x1="${f1(100 + 66 * Math.sin(a))}" y1="${f1(104 - 66 * Math.cos(a))}" x2="${f1(100 + 74 * Math.sin(a))}" y2="${f1(104 - 74 * Math.cos(a))}" stroke="${INK}" stroke-width="4"/>`; }).join('') + `<path d="M100 104 V56 M100 104 H136" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` },
@@ -231,6 +251,8 @@
     if (kind === 'trapezoids') return [['trapezoid', [V[0], V[1], V[2], V[3]]], ['trapezoid', [V[3], V[4], V[5], V[0]]]];
     return [];
   }
+  // trapezoid corners: long side from (16,140) to (184,140), short side 84 long on top
+  const TRAP = () => [[16, 140], [58, 140 - 72.75], [142, 140 - 72.75], [184, 140]];
   const COMPOSE = {
     hexTriangles: { whole: 'hexagon', piece: 'triangle', n: 6, pieces: () => hexPieces('triangles') },
     hexRhombuses: { whole: 'hexagon', piece: 'rhombus', n: 3, pieces: () => hexPieces('rhombuses') },
@@ -238,7 +260,8 @@
     squareTriangles: { whole: 'square', piece: 'triangle', n: 2, pieces: () => [['triangle', [[35, 35], [165, 35], [35, 165]]], ['triangle', [[165, 35], [165, 165], [35, 165]]]] },
     rectSquares: { whole: 'rectangle', piece: 'square', n: 2, pieces: () => [['square', [[15, 57], [100, 57], [100, 142], [15, 142]]], ['square', [[100, 57], [185, 57], [185, 142], [100, 142]]]] },
     squareSquares: { whole: 'square', piece: 'square', n: 4, pieces: () => [[35, 35], [100, 35], [35, 100], [100, 100]].map(([x, y]) => ['square', [[x, y], [x + 65, y], [x + 65, y + 65], [x, y + 65]]]) },
-    trapTriangles: { whole: 'trapezoid', piece: 'triangle', n: 3, pieces: () => { const V = H(84, 30); const C = [100, 104]; return [['triangle', [C, V[0], V[1]]], ['triangle', [C, V[1], V[2]]], ['triangle', [C, V[2], V[3]]]]; }, outline: () => { const V = H(84, 30); return [V[0], V[1], V[2], V[3]]; } }
+    // the top half of a hexagon, sitting on its long side (moved down so it is centred)
+    trapTriangles: { whole: 'trapezoid', piece: 'triangle', n: 3, pieces: () => { const V = TRAP(), C = [100, 140]; return [['triangle', [V[0], C, V[1]]], ['triangle', [C, V[2], V[1]]], ['triangle', [C, V[3], V[2]]]]; }, outline: () => TRAP() }
   };
   const PIECE_COLORS = { triangle: '#7FD08A', rhombus: '#6FA8FF', trapezoid: '#FF8A7A', square: '#FFC34D' };
   // the outline of the whole (dashed) and the pieces placed so far (filled), so a child can build it step by step
@@ -270,7 +293,7 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 208"${o.size ? ` width="${o.size}"` : ''}${o.label ? ` role="img" aria-label="${o.label.replace(/"/g, '&quot;')}"` : ' aria-hidden="true"'}>${g}</svg>`;
   }
 
-  const api = { INK, FILLS, COLOR_NAMES, POLY_NAMES, SHAPES_2D, SHAPES_3D, OBJECTS, COMPOSE, points2d, measure, measure3d, symmetryLines, svg2d, svg3d, svgObject, svgCompose, svgPiece, svgTessellation, svgTransform };
+  const api = { INK, FILLS, COLOR_NAMES, POLY_NAMES, SHAPES_2D, SHAPES_3D, OBJECTS, COMPOSE, points2d, measure, measure3d, visible3d, symmetryLines, svg2d, svg3d, svgObject, svgCompose, svgPiece, svgTessellation, svgTransform };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBShapes = api;
 })(typeof window !== 'undefined' ? window : globalThis);

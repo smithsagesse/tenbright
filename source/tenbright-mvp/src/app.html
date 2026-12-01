@@ -249,6 +249,51 @@ td.num, th.num { text-align: right; }
 .dg-conv th { font-size: 18px; font-weight: 800; }
 .dg-conv th, .dg-conv td { border: 2px solid currentColor; padding: 6px 18px; text-align: center; }
 .dg-conv tr.ask td { background: #FFF3C4; color: #1E2A3B; }
+.jp-wrap { width: min(980px, 100%); display: flex; flex-direction: column; gap: 14px; }
+.jp-next-card .bubble { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.jp-stage { background: var(--surface); color: var(--ink); border: 2px solid var(--hairline); border-radius: 20px; padding: 10px 16px; }
+.jp-stage summary { min-height: 64px; display: flex; align-items: center; cursor: pointer; font-size: 22px; font-weight: 800; }
+.jp-trail { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 12px; }
+.jp-place h3 { margin: 0 0 6px; font-size: 18px; }
+.jp-stones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.jp-stone { min-height: 64px; min-width: 64px; max-width: 260px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 32px; border: 2px solid var(--hairline); background: var(--surface-2, var(--surface)); color: var(--ink); font-size: 16px; font-weight: 700; text-align: start; cursor: pointer; }
+.jp-stone.jp-lit { border-color: #E0A100; }
+.jp-stone.jp-next { border-color: var(--accent, #1F5FBF); box-shadow: 0 0 0 4px rgba(31, 95, 191, .28); }
+.jp-stone:disabled { cursor: default; opacity: .62; }
+.jp-lab-ico svg { width: 28px; height: 28px; display: block; }
+.sl-board { display: grid; grid-template-columns: repeat(3, minmax(96px, 140px)); gap: 12px; justify-content: center; width: 100%; }
+.sl-card { min-width: 88px; min-height: 88px; background: var(--surface); color: var(--ink); border: 3px solid var(--hairline); border-radius: 18px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+.sl-card svg { width: 100%; max-width: 110px; height: auto; }
+.sl-card[aria-pressed="true"] { border-color: var(--accent, #1F5FBF); box-shadow: 0 0 0 3px rgba(31, 95, 191, .35); }
+.sl-card.right, .kbtn.right { border-color: #2E8B57; }
+.sl-card:disabled { cursor: default; }
+.sl-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; min-height: 96px; }
+.sl-row .sl-card { width: 104px; }
+.sl-bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+.sl-bin { min-height: 120px; background: var(--surface-2, var(--surface)); color: var(--ink); border: 3px dashed var(--hairline); border-radius: 18px; padding: 10px; font-size: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.sl-bin:not(:disabled):hover { border-style: solid; }
+.sl-in { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.sl-mini svg { width: 44px; height: auto; }
+.sl-names { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sl-tag { font-weight: 800; font-size: 16px; }
+.sl-seq { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+.sl-step { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.sl-step svg { width: 60px; height: auto; }
+.sl-step.gap { border: 3px dashed var(--ink); border-radius: 12px; font-size: 30px; font-weight: 800; }
+.sl-obj .mpic { width: min(240px, 70vw); }
+.sl-build { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sl-pal { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.kbtn.sl-piece { width: 88px; min-width: 88px; height: 88px; padding: 0; justify-content: center; }
+.sl-ex { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; width: 100%; }
+.sl-ex-side { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 340px; }
+.sl-facts { font-size: 20px; text-align: center; margin: 0; }
+.sl-turn { display: grid; grid-template-columns: repeat(4, 64px); gap: 10px; }
+.sl-solids { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sl-solids .sl-card { width: 76px; min-width: 76px; min-height: 76px; }
+.sl-th { display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 28px; }
+.sl-th svg { width: 48px; height: auto; }
+.sl-hi { width: min(980px, 100%); }
+@media (max-width: 420px) { .sl-board { grid-template-columns: repeat(2, minmax(96px, 1fr)); } .sl-turn { grid-template-columns: repeat(4, 64px); } }
 .pl-wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start; width: 100%; }
 .pl-grid { width: min(360px, 100%); }
 .pl-side { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 360px; }
@@ -1491,6 +1536,7 @@ html.motion-still .z-notes { opacity: 1; }
     falls: { cat: 'math', subject: 'Fractions', desc: 'Explore how a whole splits into equal parts!', real: 'Share a pizza or follow a recipe.' },
     docks: { cat: 'math', subject: 'Decimals', desc: 'Sail past the ones place into tenths and hundredths!', real: 'Read prices like $2.50 and race times.' },
     shapes: { cat: 'math', subject: 'Geometry', desc: 'Discover shapes, angles and grids with Zuri!', real: 'Spot shapes in buildings and read maps.', guide: 'zuri' },
+    shapelab: { cat: 'math', subject: 'Shapes, Hands On', desc: 'Find, sort, match, build and turn shapes with Zuri!', real: 'Spot shapes in signs, boxes, tiles and buildings.', guide: 'zuri', act: 'shapeLab' },
     workshop: { cat: 'math', subject: 'Measurement', desc: 'Measure lengths and find perimeter and area with Zuri!', real: 'Measure a room, a garden or a drawing.', guide: 'zuri' },
     clock: { cat: 'math', subject: 'Time', desc: 'Read clocks and find how much time has passed!', real: 'Know when lunch or the bus is coming.' },
     village: { cat: 'math', subject: 'Early Algebra and Patterns', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and make both sides of = match.' },
@@ -1502,7 +1548,7 @@ html.motion-still .z-notes { opacity: 1; }
     games: { cat: 'think', subject: 'Logic and Mental Math', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'Judge how big a number is at a glance.', act: 'lineStart' }
   };
-  const DEST_NAME = { adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
+  const DEST_NAME = { shapelab: 'Shape Lab', adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;
   const destSay = (id) => destName(id) + '. ' + DEST[id].subject + '. ' + DEST[id].desc;
   // the money adventures by what they teach (investing stories show only when a grown-up turns them on)
@@ -1528,6 +1574,7 @@ html.motion-still .z-notes { opacity: 1; }
     adventures: oimg('lemonade', 52, 4, 30) + oimg('chart-up', 50, 46, 10),
     bridge: oimg('book', 60, 6, 26) + '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="78" y="44" text-anchor="middle" font-size="34" font-weight="800" fill="#FFD45E">?</text></svg>',
     island: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="70" rx="44" ry="16" fill="#4FA3E3"></ellipse><path d="M14 66 Q50 44 86 66 Q50 80 14 66 Z" fill="#F6E7BF"></path><rect x="30" y="40" width="14" height="22" fill="#B9773A" stroke="#7A4A1E" stroke-width="2"></rect><rect x="46" y="48" width="12" height="14" fill="#A7B0BC" stroke="#6B7584" stroke-width="2"></rect><circle cx="68" cy="50" r="9" fill="#2E8B4E"></circle><rect x="66" y="56" width="4" height="8" fill="#7A4A1E"></rect><path d="M37 40 V24 L50 30 L37 34" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path></svg>',
+    shapelab: '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="28,14 48,48 8,48" fill="#FFE7A3" stroke="#1E2A3B" stroke-width="4" stroke-linejoin="round"></polygon><circle cx="72" cy="32" r="18" fill="#F7C6D4" stroke="#1E2A3B" stroke-width="4"></circle><polygon points="50,58 66,52 82,58 82,84 66,90 50,84" fill="#BDEBE6" stroke="#1E2A3B" stroke-width="4" stroke-linejoin="round"></polygon><path d="M50 58 L66 64 L82 58 M66 64 V90" fill="none" stroke="#1E2A3B" stroke-width="3"></path><rect x="12" y="60" width="28" height="28" fill="#CFE6FF" stroke="#1E2A3B" stroke-width="4"></rect></svg>',
     lab: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 72 H90" stroke="#9FD3FF" stroke-width="5" stroke-linecap="round"></path><path d="M14 62 H86 M14 62 L26 38 L38 62 L50 38 L62 62 L74 38 L86 62 M26 38 H74" fill="none" stroke="#FFD45E" stroke-width="4" stroke-linejoin="round"></path><path d="M60 14 L74 14 L74 30 L60 30 Z" fill="#7EE2A8" stroke="#0B3D25" stroke-width="2"></path><path d="M57 16 L67 7 L77 16" fill="none" stroke="#FF8A65" stroke-width="3" stroke-linejoin="round"></path></svg>',
     games: oimg('game', 72, 14, 14),
     line: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 62 H90 M10 54 V70 M90 54 V70 M50 57 V67" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path><text x="10" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text><text x="90" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">100</text><path d="M66 20 L76 20 L74 44 L68 44 Z" fill="#FFD45E" stroke="#6B5A3A" stroke-width="2.5"></path><path d="M71 46 V58" stroke="#FFD45E" stroke-width="3"></path></svg>'
@@ -1556,6 +1603,7 @@ html.motion-still .z-notes { opacity: 1; }
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : 'Light more lanterns to open it.' }; }
     if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
+    if (id === 'shapelab') { const n = E.SHAPE_ACT_ORDER.filter((x) => E.slOpen(ch.skills, x)).length; return { open: n > 0, sub: n ? `${n} of ${E.SHAPE_ACT_ORDER.length} activities open` : 'Light more lanterns to open it.' }; }
     if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : 'Light more lanterns to open it.' }; }
     // the games list is always worth a look: it shows what each game needs
     if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : 'Light more lanterns to open it.' }; }
@@ -1579,6 +1627,7 @@ html.motion-still .z-notes { opacity: 1; }
       return ADV_GROUPS.map(([g, list]) => { const ids = list.filter((a) => vis.has(a)); return ids.length ? `<h4>${g}</h4><ul class="dest-topics">${ids.map((a) => `<li>${statusIco(advOpen(ch, a) ? 'open' : 'locked')}<span class="dt-name">${esc(E.ADVENTURES[a].name)}</span><span class="dt-grade">${esc(E.ADVENTURES[a].idea)}</span></li>`).join('')}</ul>` : ''; }).join('') + (investOn() ? '' : '<p class="hint-text">Investing stories: a grown-up can turn these on.</p>');
     }
     if (id === 'island') { const I = islandData(ch); return `<ul class="dest-topics">${E.QUEST_ORDER.map((x) => `<li>${statusIco((I.done || {})[x] ? 'lit' : E.questOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.ISLAND_QUESTS[x].name)}</span><span class="dt-grade">${esc(E.SKILLS[E.ISLAND_QUESTS[x].open].name)}</span></li>`).join('')}</ul>`; }
+    if (id === 'shapelab') return `<ul class="dest-topics">${E.SHAPE_ACT_ORDER.map((x) => `<li>${statusIco(E.slOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.SHAPE_ACTS[x].name)}</span></li>`).join('')}</ul>`;
     if (id === 'lab') return `<ul class="dest-topics">${Object.keys(E.PROJECTS).map((x) => `<li>${statusIco(E.projectOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.PROJECTS[x].name)}</span><span class="dt-grade">${esc(E.PROJECTS[x].idea)}</span></li>`).join('')}</ul>`;
     if (id === 'games') return `<ul class="dest-topics">${Object.keys(E.GAMES).map((g) => `<li>${statusIco(E.gameLevel(ch.skills, g) ? 'open' : 'locked')}<span class="dt-name">${esc(E.GAMES[g].name)}</span><span class="dt-grade">${esc(GAME_PURPOSE[g])}</span></li>`).join('')}</ul>`;
     return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Five numbers in about a minute.</span></li></ul>';
@@ -1860,7 +1909,145 @@ html.motion-still .z-notes { opacity: 1; }
     }
     v.tries++; v.entry = ''; v.fb = { ok: false, text: 'A clue! Count the squares on each arrow. Try again.' }; sfx('clue'); render(); speak(v.fb.text);
   }
+
+  // ---------- Shape Lab (Dec 1, 2026): find, sort, match, continue, spot, build and turn shapes with Zuri ----------
+  // Every round comes from the engine (E.slRounds), every answer from the shape catalog. Taps only: a shape, then a bin
+  // or a name, so no dragging is needed. Like the games, activities never change mastery; a finished one is kept as a
+  // play in ch.games['sl-…'] (at, first, rounds), which the 13-month clean-up already covers.
+  const SL_HI = 'Welcome to the Shape Lab! Pick an activity. Look at the sides, the corners and the faces.';
+  const SL_PIC = (id, o) => SHP.svg2d(id, Object.assign({ size: 96 }, o || {})).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"');
+  const SL_REAL = { detective: 'Detectives and scientists look closely for clues like these.', sort: 'Shops, libraries and recycling centers sort things into groups.', match: 'Builders and artists use the names of shapes to share their plans.', missing: 'Tiles, fabrics and beadwork use repeating patterns.', real: 'Clocks, doors, cans and boxes are made in these shapes.', builder: 'Floor tiles and quilts fit small shapes together to make bigger ones.', explorer: 'Box makers and toy designers count faces, edges and corners.' };
+  const slAct = () => view.sa;
+  function openShapeLab() { view = { name: 'shapelab' }; react('hello'); render(); speak(SL_HI); }
+  function slStart(act) {
+    const ch = child(); if (!E.slOpen(ch.skills, act)) return;
+    const level = ch.grade && ch.grade >= 2 ? 2 : 1;
+    if (act === 'explorer') { view = { name: 'shapeact', sa: { act, solid: 'cube', yaw: 30, pitch: 20, hl: 'faces', seen: ['cube'], fb: null } }; render(); speak(E.SHAPE_ACTS.explorer.goal + ' ' + E.slSolidFacts('cube').say); return; }
+    view = { name: 'shapeact', sa: { act, rounds: E.slRounds(act, rng, level), i: 0, first: 0, tries: 0, sel: [], pick: null, done: [], kind: null, placed: 0, fb: null, over: false } };
+    render(); speak(E.SHAPE_ACTS[act].goal + ' ' + slPrompt());
+  }
+  const slPrompt = () => { const v = slAct(), rd = v.rounds && v.rounds[v.i]; return rd ? rd.prompt : ''; };
+  function slClue(text) { const v = slAct(); v.tries++; v.fb = { ok: false, text: 'A clue! ' + text }; sfx('clue'); react('tilt'); render(); speak(v.fb.text); }
+  function slRight(text) { const v = slAct(); if (v.tries === 0) v.first++; v.fb = { ok: true, text: text || 'Right!' }; v.over = true; sfx('correct'); react('capo'); render(); speak(v.fb.text); }
+  function slShow(text) { const v = slAct(); v.fb = { ok: false, final: true, text: 'Here is how. ' + text }; v.over = true; render(); speak(v.fb.text); }
+  function slNext() {
+    const v = slAct();
+    if (v.i + 1 >= v.rounds.length) return slFinish();
+    v.i++; v.tries = 0; v.sel = []; v.pick = null; v.done = []; v.kind = null; v.placed = 0; v.fb = null; v.over = false;
+    render(); speak(slPrompt());
+  }
+  function slFinish() {
+    const v = slAct(), ch = child(), d = gameData(ch, 'sl-' + v.act), ex = v.act === 'explorer';
+    d.plays = d.plays.concat([{ at: now(), first: ex ? 0 : v.first, rounds: ex ? v.seen.length : v.rounds.length }]).slice(-30);
+    ch.sessions.push({ start: now() - 60000, end: now(), mode: 'shapelab', items: ex ? 0 : v.rounds.length, correct: ex ? 0 : v.first }); if (ch.sessions.length > 200) ch.sessions.shift();
+    save();
+    v.end = true; v.fb = null; react('dance'); render(); celebrate({ small: true, badges: [] });
+    speak((ex ? 'You explored ' + v.seen.length + ' solid shapes.' : 'You finished ' + E.SHAPE_ACTS[v.act].name + '!') + ' ' + USE_HEAD + ' ' + SL_REAL[v.act]);
+  }
+  // Shape Detective: tap every shape that matches the clue, then Check
+  function slTapCard(i) {
+    const v = slAct(); if (v.over) return;
+    v.sel = v.sel.includes(i) ? v.sel.filter((x) => x !== i) : v.sel.concat([i]); v.fb = null; sfx('tap'); render();
+  }
+  function slDetCheck() {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.over) return;
+    const wrong = v.sel.find((i) => !rd.answer.includes(i)), missed = rd.answer.filter((i) => !v.sel.includes(i));
+    if (wrong == null && !missed.length) return slRight('You found them all!');
+    if (v.tries >= 1) { v.sel = rd.answer.slice(); return slShow(E.SL_CLUES[rd.clue].found); }
+    slClue(wrong != null ? E.slWhy(rd.board[wrong].id) + ' Look at it again.' : 'There is another one. Look at every shape.');
+  }
+  // Shape Sorting: tap a shape, then the box it belongs in
+  function slSortBin(b) {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.pick == null || v.over) return;
+    const it = rd.items[v.pick];
+    if (it.bin !== +b) { if (v.tries >= 2) { v.done.push(v.pick); v.pick = null; v.fb = { ok: false, text: 'Here is how. ' + slSortWhy(rd, it) + ' It goes in: ' + rd.bins[it.bin] + '.' }; render(); speak(v.fb.text); slSortEnd(); return; } slClue(slSortWhy(rd, it)); return; }
+    v.done.push(v.pick); v.pick = null; v.fb = null; sfx('tap'); render(); slSortEnd();
+  }
+  const slSortWhy = (rd, it) => (rd.solid ? E.slSolidFacts(it.id).say.replace(/ It can roll\.$/, '') + (SHP.SHAPES_3D[it.id].rolls ? ' It has a curved surface, so it can roll.' : ' All of its faces are flat, so it does not roll.') : E.slWhy(it.id));
+  function slSortEnd() { const v = slAct(), rd = v.rounds[v.i]; if (v.done.length === rd.items.length) { if (v.tries === 0) v.first++; v.over = true; v.fb = { ok: true, text: 'Every shape is sorted!' }; sfx('correct'); react('capo'); render(); speak(v.fb.text); } }
+  // Shape Match: tap a shape, then its name
+  function slMatchName(name) {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.pick == null || v.over) return;
+    const sh = rd.shapes[v.pick];
+    if (sh.name !== name) { if (v.tries >= 2) { v.done.push(v.pick); v.pick = null; v.fb = { ok: false, text: 'Here is how. ' + E.slWhy(sh.id) + ' It is ' + (/^[aeiou]/.test(sh.name) ? 'an ' : 'a ') + sh.name + '.' }; render(); speak(v.fb.text); slMatchEnd(); return; } slClue(E.slWhy(sh.id)); return; }
+    v.done.push(v.pick); v.pick = null; v.fb = null; sfx('tap'); render(); slMatchEnd();
+  }
+  function slMatchEnd() { const v = slAct(), rd = v.rounds[v.i]; if (v.done.length === rd.shapes.length) { if (v.tries === 0) v.first++; v.over = true; v.fb = { ok: true, text: 'Every shape has its name!' }; sfx('correct'); react('capo'); render(); speak(v.fb.text); } }
+  // Missing Shape and Real-World Geometry: one tap is the answer
+  function slChoose(k) {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.over) return;
+    v.pick = +k;
+    const right = v.act === 'missing' ? +k === rd.answer : rd.choices[+k] === rd.answer;
+    if (right) return slRight(v.act === 'missing' ? 'Right! The pattern repeats.' : 'Right! ' + rd.how);
+    if (v.tries >= 1) { v.pick = v.act === 'missing' ? rd.answer : rd.choices.indexOf(rd.answer); return slShow(rd.how); }
+    slClue(v.act === 'missing' ? 'Find the part that repeats. Say the pattern out loud.' : (rd.solid ? 'Look at the faces. Are they flat or curved?' : 'Look at the outline. Count the sides and corners.'));
+  }
+  // Shape Builder: tap a piece; a piece that fits goes in the next empty spot
+  function slPiece(c) {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.over) return;
+    if (!rd.fits.includes(c)) { slClue('That piece cannot fill the corners of this outline. Try another piece.'); return; }
+    if (v.kind && v.kind !== c) { slClue('Use one kind of piece. Finish with the same piece, or tap Start over.'); return; }
+    v.kind = c; v.placed++; v.fb = null; sfx('tap');
+    const C = SHP.COMPOSE[c];
+    if (v.placed >= C.n) { if (v.tries === 0) v.first++; v.over = true; v.fb = { ok: true, text: 'You filled the ' + rd.whole + ' with ' + C.n + ' ' + slPl(c) + '!' }; sfx('correct'); react('capo'); render(); speak(v.fb.text); return; }
+    render();
+  }
+  const slPl = (c) => { const C = SHP.COMPOSE[c]; return (C.piece === C.whole ? 'small ' : '') + SHP.SHAPES_2D[C.piece].plural; };
+  function slReset() { const v = slAct(); if (v.over) return; v.kind = null; v.placed = 0; v.fb = null; render(); }
+  // Shape Explorer: turn the solid, pick what to show
+  function slTurn(d) { const v = slAct(); if (d === 'L') v.yaw -= 30; if (d === 'R') v.yaw += 30; if (d === 'U') v.pitch = Math.min(60, v.pitch + 20); if (d === 'D') v.pitch = Math.max(-40, v.pitch - 20); v.yaw = (v.yaw + 360) % 360; sfx('tap'); render(); }
+  function slSolid(id) { const v = slAct(); v.solid = id; v.yaw = 30; v.pitch = 20; if (!v.seen.includes(id)) v.seen.push(id); render(); speak(E.slSolidFacts(id).name + '. ' + E.slSolidFacts(id).say); }
+  function slShowPart(k) { const v = slAct(); v.hl = k; render(); }
+  // a pattern-block piece drawn on its own for the palette (its true shape, scaled to fit)
+  function slPieceSvg(c) {
+    const P = SHP.COMPOSE[c].pieces()[0][1], xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = 84 / 130;
+    const pts = P.map(([x, y]) => (50 + (x - (Math.min(...xs) + w / 2)) * k).toFixed(1) + ',' + (50 + (y - (Math.min(...ys) + h / 2)) * k).toFixed(1)).join(' ');
+    const col = { triangle: '#7FD08A', rhombus: '#6FA8FF', trapezoid: '#FF8A7A', square: '#FFC34D' }[SHP.COMPOSE[c].pieces()[0][0]];
+    return `<svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><polygon points="${pts}" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"></polygon></svg>`;
+  }
+  const SL_PIECE_SAY = (c) => { const C = SHP.COMPOSE[c], P = C.pieces()[0][1], n = P.length; const kind = C.piece === 'square' ? (C.whole === 'square' ? 'A small square.' : 'A square.') : C.piece === 'triangle' ? (C.whole === 'square' ? 'A triangle with a square corner.' : 'A triangle with 3 sides of the same length.') : C.piece === 'rhombus' ? 'A rhombus.' : 'A trapezoid.'; return kind; };
+
+  // ---------- The Tenbright Journey path (Dec 1, 2026): one path through every skill, built from what is already saved ----------
+  // Grade by grade, place by place, each skill is a stone: lit, ready or not open yet. The next stop is the engine's own
+  // recommendation (E.nextActivity, the same as Pip's idea). Shape Lab is a stone in Geometry Galaxy. Nothing new is stored
+  // and the child never sees a count, a score or a percentage: only stones and names (hard rule; no streaks or points).
+  const J_HI = 'This is your Tenbright Journey. Follow the stones, one step at a time. The glowing stone is your next stop.';
+  function jStone(id) {
+    const ch = child(), st = ch.skills[id]; if (!st || st.status === 'locked') return;
+    if (E.dueCheck(st, now())) return startSession('check', id);
+    if (['learning', 'practiced'].includes(st.status)) return startSession(st.learned ? 'practice' : 'learn', id);
+    session = null; startSession('review', id);
+  }
+  function journeyPathHtml(ch) {
+    const fg = focusOf(ch), na = E.nextActivity(ch.skills, now(), fg), grades = fg === 'all' ? [1, 2, 3, 4, 5] : [fg].concat([1, 2, 3, 4, 5].filter((g) => g !== fg));
+    const stone = (id) => {
+      const st = ch.skills[id], k = LIT.includes(st.status) ? (E.dueCheck(st, now()) ? 'dim' : 'lit') : st.status === 'locked' ? 'locked' : 'open', next = id === na.skill;
+      const word = k === 'lit' ? 'Lit' : k === 'dim' ? 'Ready to relight' : k === 'locked' ? 'Not open yet' : 'Ready to learn';
+      return `<li><button class="jp-stone jp-${k} ${next ? 'jp-next' : ''}" data-act="jStone" data-id="${id}" ${k === 'locked' ? 'disabled' : ''}><span class="lantern-ico ${k === 'lit' ? '' : k === 'locked' ? 'locked' : 'dim'}" aria-hidden="true"></span><span class="jp-name">${esc(E.SKILLS[id].name)}</span><span class="sr-only">, ${word}${next ? ', next stop' : ''}</span></button></li>`;
+    };
+    const lab = (g) => (g <= 2 ? `<li><button class="jp-stone jp-lab ${E.slOpen(ch.skills, 'detective') ? 'jp-open' : 'jp-locked'}" data-act="shapeLab" ${E.slOpen(ch.skills, 'detective') ? '' : 'disabled'}><span class="jp-lab-ico" aria-hidden="true">${SL_PIC('hexagon', { color: 'teal', size: 28 })}</span><span class="jp-name">Shape Lab</span></button></li>` : '');
+    const stage = (g, open) => {
+      const parts = REGIONS.map((R) => {
+        const ids = E.SKILL_ORDER.filter((id) => regionOf(id) === R.id && E.gradeOf(id) === g);
+        if (!ids.length) return '';
+        return `<section class="jp-place"><h3>${esc(R.name)}</h3><ol class="jp-stones">${ids.map(stone).join('')}${R.id === 'shapes' ? lab(g) : ''}</ol></section>`;
+      }).join('');
+      return `<details class="jp-stage" ${open ? 'open' : ''}><summary><span class="jp-g">Grade ${g}</span></summary><div class="jp-trail">${parts}</div></details>`;
+    };
+    const idea = { learn: 'Learn something new', practice: 'Keep practicing', check: 'Relight a lantern', remediate: 'Look closer at a clue', review: 'Mix it up' }[na.kind];
+    return `<section class="panel jp-next-card"><div class="pip-say"><div class="pip-fig">${pipPose(84, 'point', { react: reactNow() })}</div><div class="bubble"><p class="eyebrow">Your next stop</p><p class="speech"><b>${esc(E.SKILLS[na.skill].name)}</b></p><button class="kbtn big" data-act="pipIdea" data-autofocus>${idea}</button></div></div></section>
+      ${grades.map((g, i) => stage(g, i === 0 || fg === 'all' && g === E.gradeOf(na.skill))).join('')}`;
+  }
   const PATH_ART = '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M10 70 H40 V40 H70 V14" fill="none" stroke="#2D6FD1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="70" r="8" fill="#2D6FD1"/><rect x="62" y="4" width="16" height="20" rx="5" fill="#FFD45E" stroke="#8A5A12" stroke-width="2.5"/></svg>';
+  const SL_THUMB = {
+    detective: () => `<span class="sl-th">${SL_PIC('triangle', { color: 'yellow', size: 48 })}${SL_PIC('circle', { color: 'pink', size: 48 })}${SL_PIC('square', { color: 'blue', size: 48 })}</span>`,
+    sort: () => `<span class="sl-th">${SL_PIC('hexagon', { color: 'orange', size: 48 })}${SL_PIC('oval', { color: 'green', size: 48 })}</span>`,
+    match: () => `<span class="sl-th">${SL_PIC('rhombus', { color: 'purple', size: 48 })}${SL_PIC('trapezoid', { color: 'teal', size: 48 })}</span>`,
+    missing: () => `<span class="sl-th">${SL_PIC('circle', { color: 'blue', size: 40 })}${SL_PIC('square', { color: 'yellow', size: 40 })}<b>?</b></span>`,
+    real: () => `<span class="sl-th">${SHP.svgObject('can', { size: 56 })}${SHP.svgObject('clock', { size: 56 })}</span>`,
+    builder: () => `<span class="sl-th">${SHP.svgCompose('hexRhombuses', 2, { size: 64 })}</span>`,
+    explorer: () => `<span class="sl-th">${SHP.svg3d('cube', { size: 60, show: { vertices: true } })}${SHP.svg3d('cone', { size: 60 })}</span>`
+  };
   const PATH_REAL = 'Robots, games and delivery drones follow step-by-step instructions like these.';
   function pathGrid(v) {
     const c = 44, x0 = 34, top = 10, N = E.PATH_SIZE, H = (N - 1) * c, X = (x) => x0 + x * c, Y = (y) => top + H - y * c;
@@ -2625,6 +2812,7 @@ html.motion-still .z-notes { opacity: 1; }
   // the guide on screen now: Zuri for her skills (a "Fix Pip's mistake" question stays Pip's), Pip everywhere else
   function guideId() {
     if (view.name === 'learn' && session && zuriSkill(session.skill)) return 'zuri';
+    if (view.name === 'shapelab' || view.name === 'shapeact') return 'zuri';
     if (view.name === 'item' && session && session.item && session.item.format !== 'mistake' && zuriSkill(session.item.skill)) return 'zuri';
     if ((view.name === 'game' || view.name === 'gameEnd') && session && session.game === 'zrace') return 'zuri';
     if ((view.name === 'game' || view.name === 'gameEnd') && session && session.project && E.PROJECTS[session.project].guide === 'zuri') return 'zuri';
@@ -3222,7 +3410,7 @@ html.motion-still .z-notes { opacity: 1; }
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
@@ -3240,6 +3428,38 @@ html.motion-still .z-notes { opacity: 1; }
     if (m.kind === 'square' || m.kind === 'rectangle') P.forEach((p, i) => { const sx = i === 0 || i === 3 ? 1 : -1, sy = i < 2 ? 1 : -1; g += `<path d="M${p[0] + 16 * sx} ${p[1]} V${p[1] + 16 * sy} H${p[0]}" fill="none" stroke="#1F5FBF" stroke-width="3"></path>`; });
     const label = { square: 'A quadrilateral with 4 sides of the same length and 4 square corners.', rectangle: 'A quadrilateral with opposite sides of the same length and 4 square corners.', rhombus: 'A quadrilateral with 4 sides of the same length and no square corners.', trapezoid: 'A quadrilateral with one pair of parallel sides.', para: 'A quadrilateral with 2 pairs of parallel sides and no square corners.' }[m.kind];
     return `<svg class="mpic sq" viewBox="0 0 260 200" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // ---------- Shape Families (Dec 1, 2026): pictures from the shape engine (src/shapes.js, window.TBShapes) ----------
+  // Each description says what the picture shows in words (sides, corners, faces), so a child using a screen reader can
+  // answer; the sentences are short translated pieces, like the coins' and the graphs'.
+  const SHP = window.TBShapes;
+  const FLAT_SAY = { circle: 'A round shape with no corners.', oval: 'A stretched round shape with no corners.', semicircle: 'A shape with 1 curved side, 1 straight side and 2 corners.', square: 'A shape with 4 straight sides of the same length and 4 square corners.', rectangle: 'A shape with 4 straight sides and 4 square corners. 2 sides are longer.', trapezoid: 'A shape with 4 straight sides. Only 2 of them go the same way.' };
+  function flatSay(id) {
+    const D = SHP.SHAPES_2D[id];
+    return T(FLAT_SAY[id] || 'A shape with {N} straight sides and {N} corners.'.replace('{N}', D.sides).replace('{N}', D.vertices)) + (D.irregular ? ' ' + T('The sides have different lengths.') : '');
+  }
+  function flatHtml(m) {
+    const svg = SHP.svg2d(m.id, { color: m.color, rot: m.rot, variant: m.variant, marks: m.marks });
+    return svg.replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(flatSay(m.id))}" `).replace(' aria-hidden="true"', '');
+  }
+  const SOLID_SAY = { sphere: 'A round solid like a ball, with no flat faces.', hemisphere: 'Half of a ball: 1 flat circle face and a curved side.', cylinder: 'A solid with 2 flat circle faces and a curved side.', cone: 'A solid with 1 flat circle face and a curved side that comes to a point.', cube: 'Every face is a square.', cuboid: 'The faces are rectangles.', triprism: '2 of the faces are triangles. The others are rectangles.', squarepyramid: 'The bottom is a square. The other faces are triangles that meet at a point.', tripyramid: 'Every face is a triangle.', hexprism: '2 of the faces are hexagons. The others are rectangles.', pentpyramid: 'The bottom is a pentagon. The other faces are triangles that meet at a point.', octahedron: 'Every face is a triangle.' };
+  function solidSay(id) {
+    const D = SHP.SHAPES_3D[id];
+    if (D.curved) return T(SOLID_SAY[id]);
+    return T('A solid with {N} flat faces, {N} edges and {N} corners.'.replace('{N}', D.faces).replace('{N}', D.edges).replace('{N}', D.vertices)) + ' ' + T(SOLID_SAY[id]);
+  }
+  function solidHtml(m) {
+    const svg = SHP.svg3d(m.id, { color: m.color, show: m.show || { hidden: true }, highlight: m.hl });
+    return svg.replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(solidSay(m.id))}" `).replace(' aria-hidden="true"', '');
+  }
+  function thingHtml(m) {
+    const O = SHP.OBJECTS[m.id];
+    return SHP.svgObject(m.id, {}).replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(T('A picture of ' + (/^[aeiou]/.test(O.name) ? 'an ' : 'a ') + O.name + '.'))}" `).replace(' aria-hidden="true"', '');
+  }
+  function composeHtml(m) {
+    const C = SHP.COMPOSE[m.id], same = C.piece === C.whole, piece = (same ? 'small ' : '') + C.piece, whole = (same ? 'big ' : '') + C.whole;
+    const say = m.placed >= C.n ? T('{N} ' + SHP.SHAPES_2D[C.piece].plural + ' fit together with no gaps.').replace('{N}', C.n) : T('The outline of a ' + whole + ', with 1 ' + piece + ' inside it.');
+    return SHP.svgCompose(m.id, m.placed, {}).replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(say)}" `).replace(' aria-hidden="true"', '');
   }
   // a shape with (for Yes/No questions) a dashed line: through the middle, or off to one side
   function symHtml(m) {
@@ -3482,6 +3702,10 @@ html.motion-still .z-notes { opacity: 1; }
       case 'ribbons': return ribbonsHtml(m);
       case 'clips': return clipsHtml(m);
       case 'quad': return quadHtml(m);
+      case 'flat': return flatHtml(m);
+      case 'solid': return solidHtml(m);
+      case 'thing': return thingHtml(m);
+      case 'compose': return composeHtml(m);
       case 'sym': return symHtml(m);
       case 'shares': return sharesHtml(m);
       case 'jug': return jugHtml(m);
@@ -4247,7 +4471,7 @@ html.motion-still .z-notes { opacity: 1; }
         </div>
         <header class="universe-head"><span class="uh-star" aria-hidden="true"></span><div><h1>Tenbright Discovery Universe</h1><p>Tap a place to see what you will learn.</p></div></header>
         <div class="pip-row"><button class="pip-poke" data-act="pipPoke" aria-label="Say hi to Pip">${pipSvg(96, FX.poke || 'idle', { react: reactNow(), hidden: true })}</button><button class="zuri-poke" data-act="zuriPoke" aria-label="Zuri plays the violin" aria-pressed="${!!FX.zviolin}">${zuriChar(88, FX.zviolin ? 'violin' : 'calm')}${FX.zviolin ? '<span class="zuri-cap">Zuri plays the violin.</span>' : ''}</button><button class="kbtn big" data-act="pipIdea" ${view.dest ? '' : 'data-autofocus'}>Pip's idea: ${idea}<span class="sr-only">, ${esc(E.SKILLS[na.skill].name)}</span></button></div>
-        <div class="row" style="justify-content:center">${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button></div>
+        <div class="row" style="justify-content:center"><button class="kbtn" data-act="go" data-to="journeypath"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"></circle><circle cx="12" cy="11" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><path d="M7 16.5 L10 13 M14 9.5 L17 6.5"></path></svg> Tenbright Journey</button>${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button></div>
         <div class="grade-pick" role="group" aria-label="Grade level">${[['all', 'All levels'], [1, 'Grade 1'], [2, 'Grade 2'], [3, 'Grade 3'], [4, 'Grade 4'], [5, 'Grade 5']].map(([v, l]) => `<button class="gchip" data-act="focus" data-g="${v}" aria-pressed="${fg === v}">${l}${v !== 'all' ? ` <span class="gcount num">${E.gradeProgress(ch.skills).find((x) => x.grade === v).lit}/${E.gradeProgress(ch.skills).find((x) => x.grade === v).total}</span>` : ''}</button>`).join('')}</div>
         ${DEST_CATS.map((c) => { const ids = Object.keys(DEST).filter((id) => DEST[id].cat === c.id && destShown(id)); return ids.length ? `<section class="dest-cat dc-${c.id}" aria-labelledby="dc-${c.id}"><h2 id="dc-${c.id}">${c.name}</h2><p class="dc-sub">${c.sub}</p><div class="map dest-grid">${ids.map((id) => destTile(id, ch, fg)).join('')}</div></section>` : ''; }).join('')}
         </div>
@@ -4569,6 +4793,85 @@ html.motion-still .z-notes { opacity: 1; }
         }).join('')}${(() => { const open = pathOpenOk(ch); return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${PATH_ART}</div><h2>Pip’s Path</h2><p>Give Pip step-by-step instructions</p>${open ? '<button class="kbtn big" data-act="pathOpen">Start coding</button>' : `<p class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS.GE03.name)}</span></p>`}</div>`; })()}</div>
       </div></main>`;
     },
+
+
+    journeypath() {
+      const ch = child();
+      return `<main class="stage"><div class="game-stage">
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Tenbright Journey</h1><button class="kbtn" data-act="say" data-text="${esc(J_HI)}">${icoSpeaker} Listen</button></div>
+        <p class="hint-text" style="text-align:center;max-width:640px">${esc(J_HI)}</p>
+        <div class="jp-wrap">${journeyPathHtml(ch)}</div>
+      </div></main>`;
+    },
+    shapelab() {
+      const ch = child();
+      const card = (act) => {
+        const A = E.SHAPE_ACTS[act], open = E.slOpen(ch.skills, act), d = (ch.games || {})['sl-' + act], played = d && d.plays.length;
+        return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic sl-thumb">${SL_THUMB[act]()}</div><h2>${A.name}</h2><p>${esc(A.goal)}</p>${open ? `<button class="kbtn big" data-act="slStart" data-id="${act}">${played ? 'Play again' : 'Start'}</button>` : `<p class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS[A.needs].name)}</span></p>`}</div>`;
+      };
+      const race = E.gameLevel(ch.skills, 'zrace');
+      return `<main class="stage"><div class="game-stage">
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Shape Lab</h1><button class="kbtn" data-act="say" data-text="${esc(SL_HI)}">${icoSpeaker} Listen</button></div>
+        <div class="panel sl-hi"><div class="pip-say"><div class="pip-fig">${zuriChar(84, 'wave')}</div><div class="bubble"><p class="speech">${esc(SL_HI)}</p></div></div></div>
+        <div class="games-grid">${E.SHAPE_ACT_ORDER.map(card).join('')}
+          <div class="game-card ${race ? '' : 'locked'}"><div class="gc-pic sl-thumb">${zuriChar(70, 'spark')}</div><h2>Geometry Challenge</h2><p>Zuri’s Shape Race: answer shape and measuring questions to draw the path.</p>${race ? '<button class="kbtn big" data-act="gameStart" data-g="zrace">Race</button>' : '<p class="hint-text">Opens when you light a shapes or measuring lantern.</p>'}</div>
+        </div>
+      </div></main>`;
+    },
+    shapeact() {
+      const v = view.sa, A = E.SHAPE_ACTS[v.act], ex = v.act === 'explorer';
+      const top = `<div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="shapelab">${icoBack} Shape Lab</button><h1 style="margin:0;font-size:26px">${A.name}</h1><button class="kbtn" data-act="say" data-text="${esc(ex ? A.goal : slPrompt())}">${icoSpeaker} Listen</button></div>`;
+      if (v.end) {
+        return `<main class="stage"><div class="end"><h1>${ex ? 'Great exploring!' : 'Activity finished!'}</h1>${zuriChar(140, 'spark')}
+          <p class="speech">${ex ? `You explored ${v.seen.length} solid shapes.` : `You finished ${esc(A.name)}!`}</p>
+          <section class="panel adv-recap"><h2>${USE_HEAD}</h2><p>${esc(SL_REAL[v.act])}</p></section>
+          <div class="row" style="justify-content:center"><button class="kbtn big" data-act="slStart" data-id="${v.act}" data-autofocus>Play again</button><button class="kbtn" data-act="go" data-to="shapelab">Back to the Shape Lab</button></div></div></main>`;
+      }
+      const fb = v.fb ? `<div class="feedback ${v.fb.ok ? 'ok' : 'clue'} pop">${v.fb.ok ? icoCheck : icoClue}<div>${escM(v.fb.text)}</div></div>` : '';
+      const next = v.over ? `<button class="kbtn big" data-act="slNext" data-autofocus>${v.i + 1 >= v.rounds.length ? 'Finish' : 'Next'}</button>` : '';
+      const dots = ex ? '' : `<div class="progress" aria-hidden="true" style="align-self:center">${v.rounds.map((_, k) => `<i class="${k <= v.i ? 'done' : ''}"></i>`).join('')}</div>`;
+      let play = '', say = ex ? A.goal : slPrompt();
+      const rd = ex ? null : v.rounds[v.i];
+      if (v.act === 'detective') {
+        play = `<div class="sl-board" role="group" aria-label="Shapes">${rd.board.map((c, i) => `<button class="sl-card ${v.over && rd.answer.includes(i) ? 'right' : ''}" data-notr data-act="slCard" data-i="${i}" aria-pressed="${v.sel.includes(i)}" ${v.over ? 'disabled' : ''} aria-label="${esc(flatSay(c.id))}">${SL_PIC(c.id, { color: c.color, rot: c.rot })}</button>`).join('')}</div>`
+          + (v.over ? '' : `<button class="checkbtn" data-act="slDetCheck" ${v.sel.length ? '' : 'disabled'}>Check</button>`);
+      } else if (v.act === 'sort') {
+        const pic = (it) => (rd.solid ? SHP.svg3d(it.id, { size: 84, color: it.color, show: { hidden: false } }) : SL_PIC(it.id, { color: it.color, rot: it.rot, size: 84 })).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"');
+        const label = (it) => (rd.solid ? solidSay(it.id) : flatSay(it.id));
+        play = `<div class="sl-row" role="group" aria-label="Shapes to sort">${rd.items.map((it, i) => (v.done.includes(i) ? '' : `<button class="sl-card" data-notr data-act="slPick" data-i="${i}" aria-pressed="${v.pick === i}" ${v.over ? 'disabled' : ''} aria-label="${esc(label(it))}">${pic(it)}</button>`)).join('') || '<p class="hint-text">All sorted.</p>'}</div>
+          <div class="sl-bins" role="group" aria-label="Boxes">${rd.bins.map((b, k) => `<button class="sl-bin" data-act="slBin" data-b="${k}" ${v.pick == null || v.over ? 'disabled' : ''}><b>${esc(b)}</b><span class="sl-in">${rd.items.map((it, i) => (v.done.includes(i) && it.bin === k ? `<span class="sl-mini">${pic(it)}</span>` : '')).join('')}</span></button>`).join('')}</div>
+          <p class="hint-text">Tap a shape, then tap its box.</p>`;
+      } else if (v.act === 'match') {
+        play = `<div class="sl-row" role="group" aria-label="Shapes">${rd.shapes.map((sh, i) => `<button class="sl-card ${v.done.includes(i) ? 'right' : ''}" data-notr data-act="slPick" data-i="${i}" aria-pressed="${v.pick === i}" ${v.done.includes(i) || v.over ? 'disabled' : ''} aria-label="${esc(flatSay(sh.id))}">${SL_PIC(sh.id, { color: sh.color, rot: sh.rot, size: 84 })}${v.done.includes(i) ? `<span class="sl-tag">${esc(T(sh.name))}</span>` : ''}</button>`).join('')}</div>
+          <div class="sl-names" role="group" aria-label="Names">${rd.names.map((n) => { const used = rd.shapes.some((sh, i) => v.done.includes(i) && sh.name === n); return `<button class="kbtn" data-act="slName" data-n="${esc(n)}" ${used || v.pick == null || v.over ? 'disabled' : ''}>${esc(n)}</button>`; }).join('')}</div>
+          <p class="hint-text">Tap a shape, then tap its name.</p>`;
+      } else if (v.act === 'missing') {
+        play = `<div class="sl-seq" role="list" aria-label="Pattern">${rd.seq.map((x, i) => (x ? `<span class="sl-step" data-notr role="listitem" aria-label="${esc(flatSay(x.id))}">${SL_PIC(x.id, { color: x.color, size: 60 })}</span>` : `<span class="sl-step gap" role="listitem" aria-label="Missing shape">${v.over ? SL_PIC(rd.choices[rd.answer].id, { color: rd.choices[rd.answer].color, size: 60 }) : '?'}</span>`)).join('')}</div>
+          <div class="sl-row" role="group" aria-label="Choices">${rd.choices.map((c, k) => `<button class="sl-card ${v.over && k === rd.answer ? 'right' : ''}" data-notr data-act="slChoose" data-k="${k}" aria-pressed="${v.pick === k}" ${v.over ? 'disabled' : ''} aria-label="${esc(flatSay(c.id))}">${SL_PIC(c.id, { color: c.color, size: 84 })}</button>`).join('')}</div>`;
+      } else if (v.act === 'real') {
+        play = `<div class="sl-obj">${thingHtml({ id: rd.obj })}</div><div class="sl-names" role="group" aria-label="Choices">${rd.choices.map((c, k) => `<button class="kbtn big ${v.over && c === rd.answer ? 'right' : ''}" data-act="slChoose" data-k="${k}" aria-pressed="${v.pick === k}" ${v.over ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>`;
+      } else if (v.act === 'builder') {
+        const comp = v.kind || rd.fits[0];
+        const outline = SHP.svgCompose(comp, v.kind ? v.placed : 0, {}).replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(T('The outline of ' + (/^[aeiou]/.test(rd.whole) ? 'an ' : 'a ') + rd.whole + '.') + (v.placed ? ' ' + T(v.placed + ' ' + (v.placed === 1 ? SHP.COMPOSE[comp].piece : slPl(comp)) + ' placed.') : ''))}" `).replace(' aria-hidden="true"', '');
+        play = `<div class="sl-build">${outline}<div class="sl-pal" role="group" aria-label="Pieces">${rd.palette.map((c) => `<button class="kbtn sl-piece" data-act="slPiece" data-c="${c}" ${v.over ? 'disabled' : ''} aria-label="${esc(SL_PIECE_SAY(c))}">${slPieceSvg(c)}</button>`).join('')}</div>
+          ${v.over ? '' : `<button class="kbtn" data-act="slReset" ${v.placed ? '' : 'disabled'}>Start over</button>`}</div>`;
+      } else if (ex) {
+        const f = E.slSolidFacts(v.solid), sv = SHP.svg3d(v.solid, { yaw: v.yaw, pitch: v.pitch, show: { hidden: true, vertices: v.hl === 'vertices' }, highlight: v.hl, color: 'teal' });
+        const big = sv.replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(solidSay(v.solid))}" `).replace(' aria-hidden="true"', '');
+        const parts = SHP.SHAPES_3D[v.solid].curved ? [['faces', 'Faces']] : [['faces', 'Faces'], ['edges', 'Edges'], ['vertices', 'Corners']];
+        play = `<div class="sl-ex">${big}<div class="sl-ex-side"><p class="sl-facts"><b>${esc(f.name.charAt(0).toUpperCase() + f.name.slice(1))}</b><br><span>${esc(f.say)}</span></p>
+          <div class="sl-turn" role="group" aria-label="Turn the shape">${[['L', '←', 'Turn left'], ['U', '↑', 'Tip up'], ['D', '↓', 'Tip down'], ['R', '→', 'Turn right']].map(([d, a, l]) => `<button class="kbtn pl-arrow" data-act="slTurn" data-d="${d}" aria-label="${esc(l)}"><span aria-hidden="true">${a}</span></button>`).join('')}</div>
+          <div class="sl-names" role="group" aria-label="Show">${parts.map(([k, l]) => `<button class="kbtn" data-act="slPart" data-k="${k}" aria-pressed="${v.hl === k}">${l}</button>`).join('')}</div></div></div>
+          <div class="sl-solids" role="group" aria-label="Solid shapes">${E.SL_SOLIDS.map((id) => `<button class="sl-card" data-act="slSolid" data-id="${id}" aria-pressed="${v.solid === id}" aria-label="${esc(SHP.SHAPES_3D[id].name)}">${SHP.svg3d(id, { size: 64, show: { hidden: false } }).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"')}</button>`).join('')}</div>
+          <button class="kbtn big" data-act="slFinish">I am done exploring</button>`;
+      }
+      return `<main class="stage"><div class="game-stage">${top}
+        <div class="panel game-panel" style="width:100%">${dots}
+          <div class="pip-say"><div class="pip-fig">${zuriChar(84, v.fb && v.fb.ok ? 'spark' : 'calm')}</div><div class="bubble"><p class="speech">${escM(say)}</p>${fb}</div></div>
+          ${play}${next ? `<div class="row" style="justify-content:center">${next}</div>` : ''}
+        </div>
+      </div></main>`;
+    },
     pathlab() {
       const v = view.pl, pz = v.pz, build = v.phase === 'build';
       const fb = v.fb ? `<div class="feedback ${v.fb.ok ? 'ok' : 'clue'} pop">${v.fb.ok ? icoCheck : icoClue}<div>${escM(v.fb.text)}</div></div>` : '';
@@ -4752,8 +5055,9 @@ html.motion-still .z-notes { opacity: 1; }
         <section class="card"><span class="eyebrow">Ways to solve</span><p>The strategy library explains every method Tenbright teaches, where it comes from and what the research says.</p>${Object.keys(ch.trials || {}).length ? `<p>Extra ways tried, latest result:</p><ul>${Object.keys(ch.trials).map((id) => { const x = ch.trials[id][ch.trials[id].length - 1]; return `<li>${esc(ST.byId[id].name)}: ${x.right} of ${x.n} on the first try</li>`; }).join('')}</ul>` : ''}<button class="btn" data-act="go" data-to="library">Open the strategy library</button></section>
         <section class="card"><span class="eyebrow">Math games</span>${(() => {
           const rows = Object.keys(E.GAMES).map((g) => { const pl = ((ch.games || {})[g] || { plays: [] }).plays; if (!pl.length) return ''; const f = pl.reduce((a, x) => a + x.first, 0), n = pl.reduce((a, x) => a + x.rounds, 0); return `<p>${E.GAMES[g].name}: played ${pl.length} ${pl.length === 1 ? 'time' : 'times'}, ${f} of ${n} right on the first try.</p>`; }).join('');
-          return rows || '<p>No games yet. Each game opens once its skills are lit, and uses only math the child has already learned.</p>';
-        })()}<p class="hint-text">Games never count toward mastery. A timed run is offered only after a game has been finished once, and it compares only with the child's own best time.</p></section>
+          const sl = E.SHAPE_ACT_ORDER.map((a) => { const pl = ((ch.games || {})['sl-' + a] || { plays: [] }).plays; if (!pl.length) return ''; if (a === 'explorer') return `<p>Shape Lab, ${E.SHAPE_ACTS[a].name}: explored ${pl.length} ${pl.length === 1 ? 'time' : 'times'}.</p>`; const f = pl.reduce((x, y) => x + y.first, 0), n = pl.reduce((x, y) => x + y.rounds, 0); return `<p>Shape Lab, ${E.SHAPE_ACTS[a].name}: played ${pl.length} ${pl.length === 1 ? 'time' : 'times'}, ${f} of ${n} rounds right on the first try.</p>`; }).join('');
+          return (rows + sl) || '<p>No games yet. Each game opens once its skills are lit, and uses only math the child has already learned.</p>';
+        })()}<p class="hint-text">Games and Shape Lab activities never count toward mastery. A timed run is offered only after a game has been finished once, and it compares only with the child's own best time.</p></section>
         <div class="grid2">
           <section class="card"><span class="eyebrow understands">Understands</span><p>${strong.length ? esc(listNames(strong.slice(-4))) + '.' : 'Nothing certified yet. The placement walk sets the starting point.'}</p></section>
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
@@ -5218,6 +5522,22 @@ html.motion-still .z-notes { opacity: 1; }
       case 'advStart': startAdventure(b.dataset.id); break;
       case 'projStart': startProject(b.dataset.id); break;
       case 'pathOpen': openPath(); break;
+      case 'shapeLab': openShapeLab(); break;
+      case 'jStone': jStone(b.dataset.id); break;
+      case 'slStart': slStart(b.dataset.id); break;
+      case 'slCard': slTapCard(+b.dataset.i); break;
+      case 'slDetCheck': slDetCheck(); break;
+      case 'slPick': if (!view.sa.over) { view.sa.pick = view.sa.pick === +b.dataset.i ? null : +b.dataset.i; view.sa.fb = null; sfx('tap'); render(); } break;
+      case 'slBin': slSortBin(b.dataset.b); break;
+      case 'slName': slMatchName(b.dataset.n); break;
+      case 'slChoose': slChoose(b.dataset.k); break;
+      case 'slPiece': slPiece(b.dataset.c); break;
+      case 'slReset': slReset(); break;
+      case 'slNext': slNext(); break;
+      case 'slTurn': slTurn(b.dataset.d); break;
+      case 'slSolid': slSolid(b.dataset.id); break;
+      case 'slPart': slShowPart(b.dataset.k); break;
+      case 'slFinish': slFinish(); break;
       case 'plArrow': pathArrow(b.dataset.d); break;
       case 'plBlock': if (view.pl.phase === 'build') { view.pl.prog.splice(Number(b.dataset.i), 1); view.pl.fb = null; render(); } break;
       case 'plClear': view.pl.prog = []; view.pl.rep = 1; view.pl.fb = null; view.pl.res = null; view.pl.at = -1; render(); break;
@@ -5481,6 +5801,7 @@ html.motion-still .z-notes { opacity: 1; }
     window.__tbSave = () => save();
     window.__tbPath = (k) => { view = { name: 'x', pl: { k: k || 0 } }; openPath(); return view.pl ? view.pl.pz : null; };
     window.__tbPathState = () => view.pl;
+    window.__tbShapeLab = () => view.sa;
     window.__tbSession = () => session;
     window.__tbChild = () => child();
     window.__tbForceDive = (on) => { FX.forceDive = !!on; };
@@ -5539,6 +5860,22 @@ html.motion-still .z-notes { opacity: 1; }
       if (!ZU) { Object.values(E.PROJECTS).concat(Object.values(E.ADVENTURES)).forEach((X) => F(X.name + '. ' + X.idea)); }
       Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
       if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
+      if (!ZU) F(J_HI); // the Tenbright Journey path
+      // Shape Lab: every line Zuri can say there (prompts, clues, "here is how", the end lines), in her voice
+      if (ZU) {
+        F(SL_HI); F('Right!'); F('You found them all!'); F('Every shape is sorted!'); F('Every shape has its name!'); F('Right! The pattern repeats.'); F('Activity finished!'); F('Great exploring!');
+        ['There is another one. Look at every shape.', 'Find the part that repeats. Say the pattern out loud.', 'Look at the faces. Are they flat or curved?', 'Look at the outline. Count the sides and corners.', 'That piece cannot fill the corners of this outline. Try another piece.', 'Use one kind of piece. Finish with the same piece, or tap Start over.'].forEach((t) => F('A clue! ' + t));
+        E.SHAPE_ACT_ORDER.forEach((a) => { F('You finished ' + E.SHAPE_ACTS[a].name + '!' + ' ' + USE_HEAD + ' ' + SL_REAL[a]); F(E.SHAPE_ACTS[a].goal); });
+        E.SL_CLUES.forEach((c) => { F(c.say); F(E.SHAPE_ACTS.detective.goal + ' ' + c.say); F('Here is how. ' + c.found); });
+        Object.values(E.SL_SORTS).forEach((x) => { F(x.say); F(E.SHAPE_ACTS.sort.goal + ' ' + x.say); });
+        F('Tap a shape, then tap its name.'); F(E.SHAPE_ACTS.match.goal + ' Tap a shape, then tap its name.'); F(E.SHAPE_ACTS.missing.goal + ' Which shape is missing from the pattern?'); F('Which shape is missing from the pattern?');
+        Object.keys(SHP.SHAPES_2D).forEach((id) => { const w = E.slWhy(id); F('A clue! ' + w); F('A clue! ' + w + ' Look at it again.'); const n = SHP.SHAPES_2D[id].name; F('Here is how. ' + w + ' It is ' + (/^[aeiou]/.test(n) ? 'an ' : 'a ') + n + '.'); });
+        Object.values(E.SL_SORTS).forEach((S) => S.pool().forEach((id) => { const rd = { solid: !!S.solid }, it = { id, bin: S.bin(id) }; F('A clue! ' + slSortWhy(rd, it)); F('Here is how. ' + slSortWhy(rd, it) + ' It goes in: ' + S.bins[it.bin] + '.'); }));
+        for (let k = 0; k < 120; k++) { const m = E.slMissing(rng, 1 + (k % 2)); F('Here is how. ' + m.how); const q = E.slReal(rng); F(q.prompt); F(E.SHAPE_ACTS.real.goal + ' ' + q.prompt); F('Right! ' + q.how); F('Here is how. ' + q.how); }
+        Object.keys(E.SL_BUILD).forEach((w) => { const pr = 'Fill the ' + w + '. Use one kind of piece.'; F(pr); F(E.SHAPE_ACTS.builder.goal + ' ' + pr); E.SL_BUILD[w].forEach((c) => F('You filled the ' + w + ' with ' + SHP.COMPOSE[c].n + ' ' + slPl(c) + '!')); });
+        E.SL_SOLIDS.forEach((id) => { const f = E.slSolidFacts(id); F(f.name + '. ' + f.say); if (id === 'cube') F(E.SHAPE_ACTS.explorer.goal + ' ' + f.say); });
+        for (let k = 1; k <= E.SL_SOLIDS.length; k++) F('You explored ' + k + ' solid shapes.' + ' ' + USE_HEAD + ' ' + SL_REAL.explorer);
+      }
       // Maker Island: the welcome, every challenge's goal, clue, question and real-life line, in its guide's voice
       { const IZ = (id) => (E.ISLAND_QUESTS[id].guide === 'zuri') === ZU; if (!ZU) F(ISLAND_HI); F('Your build matches the plan!'); F('A clue! Look at your build and count again. Try again.'); F('Right!'); F('Right! You used the clue.');
         E.QUEST_ORDER.forEach((id) => { if (!IZ(id)) return; F(USE_HEAD + ' ' + E.ISLAND_QUESTS[id].real); for (let k = 0; k < 40; k++) { const q = E.islandQuest(id, rng); D(questSay(q)); const g = E.islandNew(); const c = E.islandCheck(q, g); if (c.clue) D(c.clue); } });

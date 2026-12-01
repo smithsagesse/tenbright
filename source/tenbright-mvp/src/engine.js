@@ -5,6 +5,8 @@
  */
 (function (root) {
   'use strict';
+  // the shape catalog (src/shapes.js): names, sides, faces, edges and corners come from one place
+  const SH = typeof module !== 'undefined' && module.exports ? require('./shapes.js') : root.TBShapes;
 
   // ---------- seeded random ----------
   function makeRng(seed) {
@@ -105,6 +107,9 @@
     DG7: { name: 'The total, not each share', parent: 'Gives the total amount when the question asks how much each one gets after sharing equally.', clue: 'A clue! That is all of it together. Share it equally: divide by how many there are.' },
     MG3: { name: 'Read the other scale', parent: 'Reads the protractor row that starts at the wrong side.', clue: 'A clue! Start at the 0 where the first side lies, and read that row of numbers.' },
     MG4: { name: 'Read the end, not the angle', parent: 'Gives the number where the second side points when the first side is not on 0.', clue: 'A clue! The first side is not on 0. Take the start from the end.' },
+    SH1: { name: 'Counted only what shows', parent: 'Counts only the faces, edges or corners in front, and forgets the ones at the back.', clue: 'A clue! Some faces hide at the back. Think of turning the shape around.' },
+    SH2: { name: 'Edges and corners mixed up', parent: 'Counts the corners when the question asks for edges, or the edges when it asks for corners.', clue: 'A clue! An edge is a line where two faces meet. A corner is a point.' },
+    SH3: { name: 'Counted only the pieces shown', parent: 'Counts the pieces already in the picture instead of how many fill the whole shape.', clue: 'A clue! Imagine filling the whole outline. How many pieces fit?' },
     MM6: { name: 'Multiplied to a bigger unit', parent: 'Multiplies when changing to a bigger unit, so the number grows instead of shrinking.', clue: 'A clue! A bigger unit needs fewer of them. Divide.' },
     DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
@@ -287,7 +292,15 @@
     MS09: S('Order by length', 'workshop', ['C101'], '1.MD.A.1'),
     MS08: S('Measure with paper clips', 'workshop', ['C101', 'C103'], '1.MD.A.2'),
     GE09: S('Measure angles with a protractor', 'shapes', ['GE07', 'GE02'], '4.MD.C.6'),
-    MS10: S('Convert units both ways', 'workshop', ['MS06', 'F408'], '5.MD.A.1')
+    MS10: S('Convert units both ways', 'workshop', ['MS06', 'F408'], '5.MD.A.1'),
+    // Shape Families completion (Dec 1, 2026): flat and solid shapes, faces, edges and corners, polygons to 10 sides and
+    // making shapes from shapes. Pictures come from the shape engine (src/shapes.js), so a picture cannot disagree with
+    // the math. Heptagon to decagon go past 2.G.A.1 (which stops at hexagons): an extension, flagged for the specialist.
+    GE10: S('Flat shapes all around', 'shapes', ['C101'], '1.G.A.1'),
+    GE11: S('Solid shapes', 'shapes', ['GE10'], '1.G.A.2'),
+    GE14: S('Make shapes from shapes', 'shapes', ['GE10'], '1.G.A.2'),
+    GE12: S('Faces, edges and corners', 'shapes', ['GE11', 'GE01'], '2.G.A.1'),
+    GE13: S('Shapes with up to 10 sides', 'shapes', ['GE01'], '3.G.A.1')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -480,6 +493,34 @@
     ['Is every quadrilateral a rectangle?', 'No', 'Some quadrilaterals have no right angles.']
   ];
   // shape families: which names fit every shape of each kind (inclusive definitions)
+  // ---------- Shape Families completion: shared lists ----------
+  const SHAPE_COLORS = ['pink', 'blue', 'green', 'yellow', 'orange', 'purple', 'teal'];
+  const FLAT1 = ['circle', 'oval', 'triangle', 'square', 'rectangle', 'trapezoid', 'semicircle', 'hexagon'];
+  const SOLID1 = ['cube', 'cuboid', 'sphere', 'cylinder', 'cone', 'squarepyramid'];
+  const SOLID2 = ['cube', 'cuboid', 'triprism', 'squarepyramid', 'tripyramid', 'hexprism', 'pentpyramid'];
+  const SOLID_FACE = { cube: 'square', cuboid: 'rectangle', triprism: 'rectangle', squarepyramid: 'square', tripyramid: 'triangle', hexprism: 'hexagon', pentpyramid: 'pentagon' };
+  const shuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const aName = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w; // "an oval", "an octagon"
+  const countTo = (n) => Array.from({ length: n }, (_, i) => i + 1).join(', ');
+  // why a flat shape has its name: what a child can see (sides, corners, round parts)
+  function flatSteps(id) {
+    const D = SH.SHAPES_2D[id];
+    const look = { circle: 'It is round all the way around, with no corners.', oval: 'It is round, but stretched. It has no corners.', semicircle: 'It has 1 curved side and 1 straight side.', square: 'It has 4 straight sides of the same length and 4 square corners.', rectangle: 'It has 4 straight sides and 4 square corners.', trapezoid: 'It has 4 straight sides. Only 2 sides go the same way.' }[id] || 'It has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.';
+    return [look, 'So it is ' + aName(D.name) + '.'];
+  }
+  function solidSteps(id) {
+    const look = { cube: 'Every face is a square.', cuboid: 'Its faces are rectangles.', sphere: 'It is round all over, like a ball. It has no flat faces.', cylinder: 'It has 2 flat circle faces and a curved side.', cone: 'It has 1 flat circle face and a curved side that comes to a point.', squarepyramid: 'It has a square at the bottom and triangles that meet at a point.' }[id];
+    return [look, 'So it is a ' + SH.SHAPES_3D[id].name + '.'];
+  }
+  // what makes a shape its shape (1.G.A.1: defining, not color, size or which way it turns)
+  const FLAT_FACTS = [
+    ['Zuri turns this square. Is it still a square?', 'Yes', 'Turning a shape does not change its sides or corners. It is still a square.', 'square', 45],
+    ['Zuri makes this triangle bigger. Is it still a triangle?', 'Yes', 'It still has 3 straight sides and 3 corners. Size does not change the name.', 'triangle', 0],
+    ['Zuri colors this rectangle a new color. Is it still a rectangle?', 'Yes', 'Color does not change the sides or corners. It is still a rectangle.', 'rectangle', 0],
+    ['Does a circle have corners?', 'No', 'A circle is round all the way around. It has no corners.', 'circle', 0],
+    ['Does a triangle have 4 sides?', 'No', 'A triangle has 3 sides and 3 corners.', 'triangle', 0],
+    ['Is this shape a square?', 'No', 'Its sides are not all the same length. It is a rectangle.', 'rectangle', 0]
+  ];
   const FAMILY = {
     square: { clue: 'A shape has 4 sides of the same length and 4 right angles.', has: 'It has 4 equal sides and 4 right angles.', why: 'So it is a square, the most exact name.', names: ['quadrilateral', 'parallelogram', 'rectangle', 'rhombus'] },
     rectangle: { clue: 'A shape has 4 right angles, but its sides are not all the same length.', has: 'It has 4 right angles.', why: 'Its sides are not all equal, so it is a rectangle, not a square.', names: ['quadrilateral', 'parallelogram', 'rectangle'] },
@@ -1554,6 +1595,70 @@
       const [hi, lo, a, b] = n > m ? [thing, other, n, m] : [other, thing, m, n];
       return num('MS08', 'The ' + thing + ' is ' + n + ' paper clips long. The ' + other + ' is ' + m + ' paper clips long. How many clips longer is the ' + hi + '?', a - b, { M14: a + b }, ['Compare the two lengths in clips: ' + a + ' and ' + b + '.', a + ' − ' + b + ' = ' + (a - b)], { type: 'paper' });
     },
+    // ---------- Shape Families completion (Dec 1, 2026) ----------
+    GE10(r) {
+      const k = r.next(), color = r.pick(SHAPE_COLORS);
+      if (k < 0.4) {
+        const id = r.pick(FLAT1), D = SH.SHAPES_2D[id], name = D.name, rot = D.curved ? 0 : r.pick([0, 0, 15, 30, 45, 90]);
+        return textChoice('GE10', 'What is this shape called?', name, shuf(r, FLAT1.filter((x) => SH.SHAPES_2D[x].name !== name).map((x) => SH.SHAPES_2D[x].name)).slice(0, 3), flatSteps(id), { type: 'flat', id, color, rot }, r);
+      }
+      if (k < 0.6) {
+        const id = r.pick(['triangle', 'righttriangle', 'square', 'rectangle', 'trapezoid', 'hexagon']), D = SH.SHAPES_2D[id], rot = r.pick([0, 20, 45, 90]);
+        return num('GE10', 'How many corners does this shape have?', D.vertices, {}, ['Put a finger on each corner and count: ' + countTo(D.vertices) + '.', 'A ' + D.name + ' has ' + D.vertices + ' corners.'], { type: 'flat', id, color, rot, marks: { vertices: true } });
+      }
+      if (k < 0.8) {
+        const [prompt, ans, why, id, rot] = r.pick(FLAT_FACTS);
+        return textChoice('GE10', prompt, ans, [ans === 'Yes' ? 'No' : 'Yes'], ['Look at what makes the shape: its sides and corners.', why], { type: 'flat', id, color: r.pick(SHAPE_COLORS), rot }, r);
+      }
+      const obj = r.pick(['clock', 'egg', 'window', 'door', 'pizzaslice']), O = SH.OBJECTS[obj], name = SH.SHAPES_2D[O.shape].name;
+      return textChoice('GE10', 'What shape is the ' + O.name + '?', name, shuf(r, ['circle', 'oval', 'square', 'rectangle', 'triangle'].filter((x) => x !== name)).slice(0, 3), ['Look at the outline of the ' + O.name + '.', flatSteps(O.shape)[1]], { type: 'thing', id: obj }, r);
+    },
+    GE11(r) {
+      const k = r.next();
+      if (k < 0.45) {
+        const id = r.pick(SOLID1), name = SH.SHAPES_3D[id].name;
+        return textChoice('GE11', 'What is this solid shape called?', name, shuf(r, SOLID1.filter((x) => x !== id).map((x) => SH.SHAPES_3D[x].name)).slice(0, 3), solidSteps(id), { type: 'solid', id, color: r.pick(SHAPE_COLORS) }, r);
+      }
+      if (k < 0.7) {
+        const obj = r.pick(['ball', 'orange', 'dice', 'box', 'can', 'partyhat']), O = SH.OBJECTS[obj], name = SH.SHAPES_3D[O.shape].name;
+        return textChoice('GE11', 'What solid shape is the ' + O.name + '?', name, shuf(r, SOLID1.filter((x) => x !== O.shape).map((x) => SH.SHAPES_3D[x].name)).slice(0, 3), ['Look at the faces and the curved parts of the ' + O.name + '.', 'It is shaped like a ' + name + '.'], { type: 'thing', id: obj }, r);
+      }
+      if (k < 0.85) {
+        const id = r.pick(SOLID1), D = SH.SHAPES_3D[id];
+        return textChoice('GE11', 'Can this solid shape roll?', D.rolls ? 'Yes' : 'No', [D.rolls ? 'No' : 'Yes'], [D.curved ? 'It has a curved surface.' : 'All of its faces are flat.', D.rolls ? 'So it can roll.' : 'So it slides, but it does not roll.'], { type: 'solid', id, color: r.pick(SHAPE_COLORS) }, r);
+      }
+      const id = r.pick(['cube', 'cuboid', 'cylinder', 'cone']), D = SH.SHAPES_3D[id];
+      return num('GE11', 'How many flat faces does a ' + D.name + ' have?', D.flat, { SH1: id === 'cube' || id === 'cuboid' ? 3 : null }, [D.curved ? 'Count the flat faces. The curved side is not flat.' : 'Count every face, the ones at the back too.', 'A ' + D.name + ' has ' + D.flat + ' flat ' + (D.flat === 1 ? 'face' : 'faces') + '.'], { type: 'solid', id, color: r.pick(SHAPE_COLORS) });
+    },
+    GE12(r) {
+      const id = r.pick(SOLID2), D = SH.SHAPES_3D[id], what = r.pick(['faces', 'edges', 'corners']), k = r.next();
+      const ans = what === 'faces' ? D.faces : what === 'edges' ? D.edges : D.vertices, vis = SH.visible3d(id);
+      const seen = what === 'faces' ? vis.faces : what === 'edges' ? vis.edges : vis.vertices;
+      const pred = { SH1: seen !== ans ? seen : null, SH2: what === 'edges' ? D.vertices : what === 'corners' ? D.edges : null };
+      const steps = what === 'faces' ? ['Count the faces in front, then the ones at the back and the bottom.', 'A ' + D.name + ' has ' + D.faces + ' faces.'] : what === 'edges' ? ['An edge is where two faces meet. Count the dashed edges at the back too.', 'A ' + D.name + ' has ' + D.edges + ' edges.'] : ['A corner is where edges meet. Count the corners at the back too.', 'A ' + D.name + ' has ' + D.vertices + ' corners.'];
+      if (k < 0.8) return num('GE12', 'How many ' + what + ' does this ' + D.name + ' have?', ans, pred, steps, { type: 'solid', id, color: r.pick(SHAPE_COLORS), show: { hidden: true, vertices: what === 'corners' }, hl: what === 'faces' ? 'faces' : what === 'edges' ? 'edges' : 'vertices' });
+      const face = SOLID_FACE[id];
+      return textChoice('GE12', 'What shape is the face at the bottom of a ' + D.name + '?', face, shuf(r, ['square', 'rectangle', 'triangle', 'circle', 'hexagon'].filter((x) => x !== face)).slice(0, 3), ['Look at the bottom of the ' + D.name + '. It is a flat face.', 'The face at the bottom is a ' + face + '.'], { type: 'solid', id, color: r.pick(SHAPE_COLORS), show: { hidden: true } }, r);
+    },
+    GE13(r) {
+      const n = r.int(5, 10), name = SH.POLY_NAMES[n], k = r.next(), irr = r.next() < 0.5, id = irr ? 'irregular' + n : name;
+      const near = [n - 2, n - 1, n + 1, n + 2].filter((m) => m >= 3 && m <= 10 && m !== 4).map((m) => SH.POLY_NAMES[m]);
+      const steps = ['Count the straight sides: ' + countTo(n) + '.', 'A shape with ' + n + ' straight sides is ' + aName(name) + '.'];
+      if (k < 0.4) return textChoice('GE13', 'What is this shape called?', name, shuf(r, near).slice(0, 3), steps, { type: 'flat', id, color: r.pick(SHAPE_COLORS), rot: r.pick([0, 0, 20, 40]), variant: r.int(0, 2), marks: { vertices: true } }, r);
+      if (k < 0.65) return num('GE13', 'How many sides does ' + aName(name) + ' have?', n, {}, ['The name tells the number of sides.', 'A' + aName(name).slice(1) + ' has ' + n + ' sides and ' + n + ' corners.'], { type: 'flat', id: name, color: r.pick(SHAPE_COLORS), marks: { vertices: true } });
+      if (k < 0.85) {
+        const m = r.next() < 0.5 ? n : r.pick([n - 1, n + 1].filter((x) => x >= 5 && x <= 10)), shown = 'irregular' + m;
+        return textChoice('GE13', 'Is this shape ' + aName(name) + '?', m === n ? 'Yes' : 'No', [m === n ? 'No' : 'Yes'], ['Count the straight sides: ' + countTo(m) + '.', m === n ? 'It has ' + n + ' sides, so it is ' + aName(name) + ', even with sides of different lengths.' : 'It has ' + m + ' sides, so it is not ' + aName(name) + '.'], { type: 'flat', id: shown, color: r.pick(SHAPE_COLORS), variant: r.int(0, 2), marks: { vertices: true } }, r);
+      }
+      return num('GE13', 'A stop sign is an octagon. How many corners does it have?', 8, {}, ['An octagon has 8 sides.', 'It has 8 corners, one where each pair of sides meets.'], { type: 'thing', id: 'stopsign' });
+    },
+    GE14(r) {
+      const id = r.pick(Object.keys(SH.COMPOSE)), C = SH.COMPOSE[id], k = r.next(), same = C.piece === C.whole, pl = (same ? 'small ' : '') + SH.SHAPES_2D[C.piece].plural, whole = (same ? 'big ' : '') + C.whole;
+      if (k < 0.45) return num('GE14', 'How many ' + pl + ' like this fill the ' + whole + '?', C.n, { SH3: 1 }, ['Imagine sliding more ' + pl + ' in, until the outline is full.', countTo(C.n) + '. So ' + C.n + ' ' + pl + ' fill it.'], { type: 'compose', id, placed: 1 });
+      if (k < 0.75 || same) return textChoice('GE14', 'What shape do these ' + C.n + ' ' + pl + ' make together?', C.whole, shuf(r, ['square', 'rectangle', 'hexagon', 'trapezoid', 'triangle'].filter((x) => x !== C.whole)).slice(0, 3), ['Look at the outline around all the pieces.', 'Together they make a ' + C.whole + '.'], { type: 'compose', id, placed: C.n }, r);
+      const m = r.int(2, 4);
+      return num('GE14', C.n + ' ' + pl + ' make 1 ' + C.whole + '. How many ' + pl + ' make ' + m + ' ' + SH.SHAPES_2D[C.whole].plural + '?', C.n * m, { M15: C.n + m }, ['Each ' + C.whole + ' needs ' + C.n + ' ' + pl + '.', Array(m).fill(C.n).join(' + ') + ' = ' + C.n * m], { type: 'compose', id, placed: C.n });
+    },
     GE06(r) {
       const k = r.next();
       if (k < 0.4) {
@@ -1757,6 +1862,9 @@
     MG3: 'Pip read the other row of numbers.',
     MG4: 'Pip gave the end number, not the angle.',
     MM6: 'Pip multiplied when the unit got bigger.',
+    SH1: 'Pip counted only the parts in front.',
+    SH2: 'Pip mixed up edges and corners.',
+    SH3: 'Pip counted only the pieces in the picture.',
     DG6: 'Pip gave the length instead of counting the marks.',
     DG7: 'Pip gave the total instead of each share.',
     MM4: 'Pip added instead of multiplying.',
@@ -1764,7 +1872,7 @@
   };
   const MIS_FAMILIES = [
     ['MW1', 'MW2', 'MW3', 'M14', 'MN6'], ['MW4', 'MW5', 'M15', 'MN6'], ['MW6', 'MW7', 'MW1', 'MN6'],
-    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MG3', 'MG4', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'DG7', 'M14'], ['MM4', 'MM5', 'MM6', 'MT4', 'M15'],
+    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MG3', 'MG4', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'DG7', 'M14'], ['MM4', 'MM5', 'MM6', 'MT4', 'M15'], ['SH1', 'SH2', 'SH3', 'M15'],
     ['MY1', 'MY2', 'M12', 'M13'], ['MT4', 'M01', 'M02', 'M13'],
     ['M01', 'M02', 'M04', 'M05', 'M06', 'M12', 'M13', 'M1T', 'MP1', 'ME1', 'MC1', 'M14', 'MN6'],
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
@@ -1986,6 +2094,11 @@
     GE05: 'Windows, doors and tiles are quadrilaterals with their own names.',
     GE08: 'Butterflies, faces and logos often have a line of symmetry.',
     GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.',
+    GE10: 'Clocks are circles, doors are rectangles and many windows are squares.',
+    GE11: 'Balls are spheres, boxes are rectangular prisms and cans are cylinders.',
+    GE14: 'Floor tiles and quilts fit small shapes together to make bigger ones.',
+    GE12: 'Box makers need to know how many faces and edges a box has.',
+    GE13: 'Stop signs are octagons, and honeycomb cells are hexagons.',
     MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
     MS08: 'You can measure with anything the same size, like clips or blocks.',
     GE09: 'Builders and designers measure angles for ramps, roofs and kites.',
@@ -2062,6 +2175,11 @@
     GE05: () => 'Zuri sorts the tiles for a mosaic.',
     GE08: () => 'Zuri folds paper shapes to make a mirror pattern.',
     GE06: () => 'Zuri labels the shapes in her art book.',
+    GE10: () => 'Zuri looks for shapes on a walk.',
+    GE11: () => 'Zuri sorts the toys in the playroom.',
+    GE14: () => 'Zuri makes a picture from pattern blocks.',
+    GE12: () => 'Zuri builds shapes with sticks and clay.',
+    GE13: () => 'Zuri draws shapes for a mosaic.',
     MS09: () => 'Zuri picks ribbons for a present.',
     MS08: () => 'Zuri has no ruler, so she uses paper clips.',
     GE09: () => 'Zuri measures the angle of a kite she is building.',
@@ -2152,6 +2270,122 @@
     race: { name: 'Pip’s Lantern Race', levels: [] },
     zrace: { name: 'Zuri’s Shape Race', levels: [] }
   };
+
+  // ---------- Shape Lab (Dec 1, 2026): seven shape activities built on the shape engine ----------
+  // Every answer is computed from the shape catalog (src/shapes.js), never written by hand. Activities are practice:
+  // like the games, they never change mastery; a finished activity is kept as a play (at, first, rounds) in ch.games.
+  const SHAPE_ACTS = {
+    detective: { name: 'Shape Detective', needs: 'GE10', goal: 'Find every shape that matches the clue.' },
+    sort: { name: 'Shape Sorting', needs: 'GE10', goal: 'Sort shapes by their sides and corners.' },
+    match: { name: 'Shape Match', needs: 'GE10', goal: 'Match each shape to its name.' },
+    missing: { name: 'Missing Shape', needs: 'GE10', goal: 'Find the shape that is missing from the pattern.' },
+    real: { name: 'Real-World Geometry', needs: 'GE11', goal: 'Find the shapes hiding in everyday things.' },
+    builder: { name: 'Shape Builder', needs: 'GE14', goal: 'Fill an outline with pattern-block pieces.' },
+    explorer: { name: 'Shape Explorer', needs: 'GE11', goal: 'Turn solid shapes and count their faces, edges and corners.' }
+  };
+  const SHAPE_ACT_ORDER = Object.keys(SHAPE_ACTS);
+  const SL_ROUNDS = 5;
+  const slOpen = (skills, act) => { const st = skills[SHAPE_ACTS[act].needs]; return !!st && st.status !== 'locked'; };
+  // the shapes a child meets on a board: every one drawn from the catalog
+  const SL_FLAT = ['circle', 'oval', 'triangle', 'righttriangle', 'scalene', 'square', 'rectangle', 'trapezoid', 'rhombus', 'hexagon', 'pentagon', 'semicircle'];
+  // clues a detective can follow, each a test on the catalog (never on a hand list)
+  const SL_CLUES = [
+    { say: 'Find every triangle.', found: 'These are all the triangles.', test: (D) => D.sides === 3 && !D.curved },
+    { say: 'Find every circle.', found: 'These are all the circles.', test: (D, id) => id === 'circle' },
+    { say: 'Find every shape with 4 corners.', found: 'These are all the shapes with 4 corners.', test: (D) => D.vertices === 4 && !D.curved },
+    { say: 'Find every shape with no corners.', found: 'These are all the shapes with no corners.', test: (D) => D.vertices === 0 },
+    { say: 'Find every shape with a square corner.', found: 'These are all the shapes with a square corner.', test: (D) => (D.right || 0) > 0 },
+    { say: 'Find every shape with more than 4 sides.', found: 'These are all the shapes with more than 4 sides.', test: (D) => !D.curved && D.sides > 4 },
+    { say: 'Find every shape with curved sides.', found: 'These are all the shapes with curved sides.', test: (D) => !!D.curved }
+  ];
+  function slDetective(r) {
+    for (let t = 0; t < 100; t++) {
+      const ci = r.int(0, SL_CLUES.length - 1), C = SL_CLUES[ci], yes = SL_FLAT.filter((id) => C.test(SH.SHAPES_2D[id], id)), no = SL_FLAT.filter((id) => !C.test(SH.SHAPES_2D[id], id));
+      if (!yes.length || no.length < 3) continue;
+      const k = r.int(2, 3), cards = [];
+      for (let i = 0; i < k; i++) cards.push({ id: r.pick(yes), yes: true });
+      while (cards.length < 6) cards.push({ id: r.pick(no), yes: false });
+      const board = shuf(r, cards).map((c) => Object.assign(c, { color: r.pick(SHAPE_COLORS), rot: SH.SHAPES_2D[c.id].curved ? 0 : r.pick([0, 15, 30, 45, 90]) }));
+      return { act: 'detective', skill: 'GE10', clue: ci, prompt: C.say, board, answer: board.map((c, i) => (c.yes ? i : -1)).filter((i) => i >= 0) };
+    }
+    return null;
+  }
+  // a wrong pick or a missed one: what the child can look at (sides and corners from the catalog)
+  function slWhy(id) {
+    const D = SH.SHAPES_2D[id];
+    if (D.curved) return id === 'semicircle' ? 'That shape has 1 curved side and 1 straight side.' : 'That shape is round, with no corners.';
+    return 'That shape has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.' + ((D.right || 0) > 0 ? ' It has a square corner.' : '');
+  }
+  const SL_SORTS = {
+    curve: { say: 'Sort the shapes: curved sides or only straight sides?', bins: ['Curved sides', 'Only straight sides'], bin: (id) => (SH.SHAPES_2D[id].curved ? 0 : 1), pool: () => SL_FLAT },
+    sides: { say: 'Sort the shapes by how many sides they have.', bins: ['3 sides', '4 sides', 'More than 4 sides'], bin: (id) => { const n = SH.SHAPES_2D[id].sides; return n === 3 ? 0 : n === 4 ? 1 : 2; }, pool: () => SL_FLAT.filter((id) => !SH.SHAPES_2D[id].curved).concat(['heptagon', 'octagon']) },
+    roll: { say: 'Sort the solid shapes: can it roll or not?', bins: ['Can roll', 'Cannot roll'], bin: (id) => (SH.SHAPES_3D[id].rolls ? 0 : 1), pool: () => ['cube', 'cuboid', 'sphere', 'cylinder', 'cone', 'squarepyramid', 'triprism', 'hemisphere'], solid: true }
+  };
+  function slSort(r, kind) {
+    const k = kind || r.pick(Object.keys(SL_SORTS)), S = SL_SORTS[k];
+    for (let t = 0; t < 100; t++) {
+      const items = shuf(r, S.pool()).slice(0, 6);
+      const used = new Set(items.map(S.bin));
+      if (used.size < S.bins.length) continue;
+      return { act: 'sort', kind: k, skill: S.solid ? 'GE11' : 'GE10', prompt: S.say, bins: S.bins, solid: !!S.solid, items: items.map((id) => ({ id, bin: S.bin(id), color: r.pick(SHAPE_COLORS), rot: S.solid || SH.SHAPES_2D[id].curved ? 0 : r.pick([0, 20, 45]) })) };
+    }
+    return null;
+  }
+  function slMatch(r) {
+    const names = shuf(r, [...new Set(SL_FLAT.concat(['hexagon', 'pentagon', 'octagon']).map((id) => SH.SHAPES_2D[id].name))]).slice(0, 4);
+    const ids = names.map((n) => r.pick(SL_FLAT.concat(['octagon']).filter((id) => SH.SHAPES_2D[id].name === n)));
+    return { act: 'match', skill: 'GE10', prompt: 'Tap a shape, then tap its name.', shapes: ids.map((id) => ({ id, name: SH.SHAPES_2D[id].name, color: r.pick(SHAPE_COLORS), rot: SH.SHAPES_2D[id].curved ? 0 : r.pick([0, 20, 45]) })), names: shuf(r, names) };
+  }
+  // repeating patterns of shapes (and colors): AB, ABC, AAB, ABB. The answer is the unit's piece at the gap.
+  const SL_UNITS = { AB: [0, 1], ABC: [0, 1, 2], AAB: [0, 0, 1], ABB: [0, 1, 1] };
+  function slMissing(r, level) {
+    const kind = r.pick(level === 1 ? ['AB', 'AAB'] : Object.keys(SL_UNITS)), unit = SL_UNITS[kind], parts = 1 + Math.max(...unit);
+    const pool = shuf(r, ['circle', 'triangle', 'square', 'rectangle', 'hexagon', 'oval', 'trapezoid', 'rhombus']).slice(0, parts), cols = shuf(r, SHAPE_COLORS).slice(0, parts);
+    const len = unit.length * (unit.length === 2 ? 4 : unit.length === 3 ? 3 : 3), gap = r.int(unit.length, len - 1);
+    const seq = Array.from({ length: len }, (_, i) => ({ id: pool[unit[i % unit.length]], color: cols[unit[i % unit.length]] }));
+    const ans = seq[gap], wrong = pool.filter((id) => id !== ans.id).map((id, i) => ({ id, color: cols[pool.indexOf(id)] }));
+    const extra = ['pentagon', 'semicircle', 'square', 'circle'].find((id) => !pool.includes(id));
+    const choices = shuf(r, [ans].concat(wrong).concat(wrong.length < 2 ? [{ id: extra, color: r.pick(SHAPE_COLORS) }] : []).slice(0, 3));
+    return { act: 'missing', skill: 'GE10', kind, prompt: 'Which shape is missing from the pattern?', seq: seq.map((x, i) => (i === gap ? null : x)), gap, choices, answer: choices.findIndex((c) => c.id === ans.id && c.color === ans.color), unitLen: unit.length,
+      how: 'The pattern repeats every ' + unit.length + ' shapes. So the missing shape is ' + aName(SH.SHAPES_2D[ans.id].name) + '.' };
+  }
+  function slReal(r) {
+    const obj = r.pick(Object.keys(SH.OBJECTS)), O = SH.OBJECTS[obj], solid = O.d === 3, cat = solid ? SH.SHAPES_3D : SH.SHAPES_2D, name = cat[O.shape].name;
+    const others = [...new Set((solid ? ['cube', 'cuboid', 'sphere', 'cylinder', 'cone', 'squarepyramid', 'triprism', 'hemisphere'] : ['circle', 'oval', 'triangle', 'square', 'rectangle', 'hexagon', 'octagon', 'kite']).map((id) => cat[id].name))].filter((n) => n !== name);
+    return { act: 'real', skill: solid ? 'GE11' : 'GE10', obj, prompt: 'What shape is the ' + O.name + '?', answer: name, choices: shuf(r, [name].concat(shuf(r, others).slice(0, 2))), solid,
+      how: 'The ' + O.name + ' is shaped like ' + aName(name) + '.' };
+  }
+  // Shape Builder: fill an outline with one kind of piece. The palette holds every piece that fits (one per way to fill
+  // it) and pieces that do not fit; a piece that fits is placed in the next empty spot.
+  const SL_BUILD = { hexagon: ['hexTriangles', 'hexRhombuses', 'hexTrapezoids'], square: ['squareTriangles', 'squareSquares'], rectangle: ['rectSquares'], trapezoid: ['trapTriangles'] };
+  // pieces that cannot fill the outline on their own (checked by area and angles in test/shapelab.test.js)
+  const SL_MISFIT = { hexagon: ['squareTriangles', 'squareSquares'], square: ['hexTriangles', 'hexRhombuses', 'hexTrapezoids'], rectangle: ['hexTriangles', 'hexRhombuses', 'squareTriangles'], trapezoid: ['squareSquares', 'squareTriangles'] };
+  function slBuilder(r, target) {
+    const whole = target || r.pick(Object.keys(SL_BUILD)), fits = SL_BUILD[whole];
+    const palette = shuf(r, fits.concat(shuf(r, SL_MISFIT[whole]).slice(0, Math.max(1, 4 - fits.length))));
+    return { act: 'builder', skill: 'GE14', whole, fits, palette, prompt: 'Fill the ' + whole + '. Use one kind of piece.' };
+  }
+  // two compositions use the same piece when their first pieces have the same side lengths
+  function samePiece(a, b) {
+    const pa = SH.COMPOSE[a].pieces()[0][1], pb = SH.COMPOSE[b].pieces()[0][1];
+    const sides = (P) => P.map((p, i) => Math.hypot(p[0] - P[(i + 1) % P.length][0], p[1] - P[(i + 1) % P.length][1])).sort((x, y) => x - y);
+    const sa = sides(pa), sb = sides(pb);
+    return sa.length === sb.length && sa.every((v, i) => Math.abs(v - sb[i]) < 1);
+  }
+  function slRounds(act, r, level) {
+    const make = { detective: () => slDetective(r), sort: () => slSort(r), match: () => slMatch(r), missing: () => slMissing(r, level), real: () => slReal(r), builder: () => slBuilder(r) }[act];
+    if (!make) return [];
+    const out = []; let guard = 0;
+    while (out.length < (act === 'builder' ? 3 : SL_ROUNDS) && guard++ < 200) { const x = make(); if (x && !out.some((y) => JSON.stringify(y) === JSON.stringify(x))) out.push(x); }
+    return out;
+  }
+  // Shape Explorer: every solid with its facts, read from the catalog
+  const SL_SOLIDS = ['cube', 'cuboid', 'triprism', 'squarepyramid', 'tripyramid', 'hexprism', 'pentpyramid', 'octahedron', 'sphere', 'cylinder', 'cone', 'hemisphere'];
+  function slSolidFacts(id) {
+    const D = SH.SHAPES_3D[id];
+    if (D.curved) return { name: D.name, flat: D.flat, curved: D.curved, rolls: D.rolls, say: D.flat === 0 ? 'It has no flat faces and 1 curved surface. It can roll.' : 'It has ' + D.flat + ' flat ' + (D.flat === 1 ? 'face' : 'faces') + ' and 1 curved surface. It can roll.' };
+    return { name: D.name, faces: D.faces, edges: D.edges, vertices: D.vertices, rolls: false, say: 'It has ' + D.faces + ' faces, ' + D.edges + ' edges and ' + D.vertices + ' corners.' };
+  }
   const RACE_STOPS = 6;
   const isZuriSkill = (id) => /^(GE|MS|DA)\d/.test(id);
   const GAME_ROUNDS = 5;
@@ -3270,7 +3504,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

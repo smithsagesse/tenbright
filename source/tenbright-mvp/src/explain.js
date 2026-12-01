@@ -995,6 +995,32 @@
       if (st.length !== 2) return null;
       return { meaning: ['Shapes belong to families, like animals do.', 'Every square is also a rectangle, a rhombus and a parallelogram.'], say: [st[0], st[1]], check: 'Check: does the shape have everything the name needs?' };
     },
+    // Shape Families completion: the engine's two steps (what to look at, then the result), with a plain frame
+    GE10(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A shape gets its name from its sides and corners.', 'Color, size and turning do not change it.'], say: [st[0], st[1]], check: 'Check: trace the shape with your finger.' };
+    },
+    GE11(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A solid shape is not flat. You can hold it.', 'Look for flat faces and curved parts.'], say: [st[0], st[1]], check: 'Check: think of a real thing with this shape.' };
+    },
+    GE14(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['Small shapes can fit together to make a bigger one.', 'They fill it with no gaps.'], say: [st[0], st[1]], check: 'Check: count the pieces one more time.' };
+    },
+    GE12(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A face is flat. An edge is a line where faces meet.', 'A corner is a point where edges meet.'], say: [st[0], st[1]], check: 'Check: count the back again, slowly.' };
+    },
+    GE13(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['A polygon gets its name from its number of sides.', 'The sides can have different lengths.'], say: [st[0], st[1]], check: 'Check: count the corners too. There are as many as sides.' };
+    },
     MS10(it) {
       const st = it.steps;
       if (st.length !== 2) return null;
