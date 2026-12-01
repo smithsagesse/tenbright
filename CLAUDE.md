@@ -471,6 +471,15 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   area, fence, split into 2 to 4 equal parts, tomato rows × plants, tomatoes from all plants, liters of water for the rows;
   idea: equal rows are quick to count. `projPic` draws bed, fence, parts, plants, tomatoes and water drops. Pip's Path and the
   Builder badges of step 5: the five level titles are already the Maker badges.
+- **Pip's Path (done Dec 1; Real-World plan step 5, "coding"):** a card in the Build Lab, open once GE03 is open (`pathOpenOk`),
+  view `pathlab`. A 7 × 7 across-and-up grid; the child taps arrow blocks (each moves Pip 1 square; tapping the same arrow again
+  makes it 2 or 3), taps a block to remove it, and runs the program; Pip walks the path (instantly under Still). Three kinds of
+  puzzle in turn (`E.PATH_KINDS`, `E.pathPuzzle`): straight to the lantern (4 blocks), around the rocks (5 blocks), and a
+  staircase that needs the repeat (2 blocks, × 2 or × 3). `E.pathRun` stops Pip before a rock or the edge; `E.pathCheck` gives a
+  kind clue ("Pip stopped at 3 across and 1 up. The lantern is at …") or one question about the child's own path (steps in all,
+  GE03; or blocks × repeats, MU06), whose first answer is story evidence. Nothing else is kept (decision 4). Tests:
+  `test/path.test.js` (12,000 puzzles: each solvable within its limit, rocks block the straight route, repeat puzzles need the
+  repeat) and `test/path_test.py`.
 - **Page size budget:** `build.js` fails if the release page passes 6 MB (it is about 4.2 MB).
 - **Next (curriculum review):** GE06 shape families (5.G.B.3–4) needs a careful wording review for children first. Wait on protractors, drawing shapes and estimation.
   A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.

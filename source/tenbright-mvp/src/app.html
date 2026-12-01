@@ -163,9 +163,9 @@ td.num, th.num { text-align: right; }
 .gl-table tr.ll-sel th, .gl-table tr.ll-sel td { background: #FFF3C4; font-weight: 800; }
 .it-panel { gap: 12px; }
 .it-card { width: 100%; }
-.panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #FFFFFF; border: 2px solid #9AA6B8; color: #1C1C1E; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; } }
-:root[data-theme="dark"] .panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; }
+.panel .it-card .kbtn:not(.mic):not(.big):not(.go), .panel .pl-card .kbtn:not(.mic):not(.big):not(.go) { background: #FFFFFF; border: 2px solid #9AA6B8; color: #1C1C1E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .panel .it-card .kbtn:not(.mic):not(.big):not(.go), :root:not([data-theme="light"]) .panel .pl-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; } }
+:root[data-theme="dark"] .panel .it-card .kbtn:not(.mic):not(.big):not(.go), :root[data-theme="dark"] .panel .pl-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; }
 @media (max-width: 600px) { .it-panel .pip-say { flex-direction: column; align-items: stretch; } .it-panel .pip-say .pip-fig { align-self: center; } }
 .it-h2 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
 .it-goal, .it-ask { margin: 0 0 10px; font-size: 19px; line-height: 1.4; color: var(--ink); }
@@ -4528,7 +4528,7 @@ html.motion-still .z-notes { opacity: 1; }
     pathlab() {
       const v = view.pl, pz = v.pz, build = v.phase === 'build';
       const fb = v.fb ? `<div class="feedback ${v.fb.ok ? 'ok' : 'clue'} pop">${v.fb.ok ? icoCheck : icoClue}<div>${escM(v.fb.text)}</div></div>` : '';
-      const prog = v.prog.length ? v.prog.map(([d, n], i) => `<button class="kbtn pl-block" data-act="plBlock" data-i="${i}" ${build ? '' : 'disabled'} aria-label="${esc(T(n + ' ' + PATH_WORD[d]) + '. ' + T('Tap to remove.'))}"><span aria-hidden="true">${PATH_ARROW[d]} ${n}</span></button>`).join('') : `<p class="hint-text">${esc(T('Tap the arrows to give Pip a path.'))}</p>`;
+      const prog = v.prog.length ? v.prog.map(([d, n], i) => `<button class="kbtn pl-block" data-act="plBlock" data-i="${i}" ${build ? '' : 'disabled'} aria-label="${esc(n + ' ' + PATH_WORD[d] + '. Tap to remove.')}"><span aria-hidden="true">${PATH_ARROW[d]} ${n}</span></button>`).join('') : '<p class="hint-text">Tap the arrows to give Pip a path.</p>';
       const pal = ['U', 'L', 'R', 'D'].map((d) => `<button class="kbtn pl-arrow" data-act="plArrow" data-d="${d}" ${build ? '' : 'disabled'} aria-label="${esc(PATH_WORD[d])}"><span aria-hidden="true">${PATH_ARROW[d]}</span></button>`).join('');
       let card;
       if (v.phase === 'ask' || v.phase === 'done') {
@@ -4540,13 +4540,13 @@ html.motion-still .z-notes { opacity: 1; }
       return `<main class="stage"><div class="game-stage">
         <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="buildlab">${icoBack} Build Lab</button><h1 style="margin:0;font-size:26px">Pip’s Path</h1><button class="kbtn" data-act="say" data-text="${esc(pathSay(pz))}">${icoSpeaker} Listen</button></div>
         <div class="panel game-panel pl-panel" style="width:100%">
-          <div class="pip-say"><div class="pip-fig pose-point">${pipPose(90, 'point', { react: reactNow() })}</div><div class="bubble">${card}</div></div>
+          <div class="pip-say"><div class="pip-fig pose-point">${pipPose(90, 'point', { react: reactNow() })}</div><div class="bubble pl-card">${card}</div></div>
           <div class="pl-wrap">${pathGrid(v)}
             <div class="pl-side">
-              <div class="pl-prog" role="group" aria-label="${esc(T('Your path'))}">${prog}${pz.repeat && v.rep > 1 ? `<span class="pl-rep">× ${v.rep}</span>` : ''}</div>
-              <div class="pl-pal" role="group" aria-label="${esc(T('Arrows'))}">${pal}</div>
+              <div class="pl-prog" role="group" aria-label="Your path">${prog}${pz.repeat && v.rep > 1 ? `<span class="pl-rep">× ${v.rep}</span>` : ''}</div>
+              <div class="pl-pal" role="group" aria-label="Arrows">${pal}</div>
               <div class="row">${pz.repeat ? `<button class="kbtn" data-act="plRep" ${build ? '' : 'disabled'}>Repeat × ${v.rep}</button>` : ''}<button class="kbtn" data-act="plClear" ${build && v.prog.length ? '' : 'disabled'}>Clear</button><button class="kbtn big" data-act="plRun" ${build && v.prog.length ? '' : 'disabled'}>Run</button></div>
-              <p class="hint-text">${esc(T('Each arrow moves Pip 1 square. Tap an arrow again to move up to 3 squares.'))}${pz.maxBlocks ? ' ' + esc(T('Use at most ' + pz.maxBlocks + ' blocks.')) : ''}</p>
+              <p class="hint-text">Each arrow moves Pip 1 square. Tap an arrow again to move up to 3 squares. Use at most ${pz.maxBlocks} blocks.</p>
             </div>
           </div>
         </div>
@@ -5488,6 +5488,10 @@ html.motion-still .z-notes { opacity: 1; }
       });
       // Build Lab: intros, steps, "here is how", the end lines (Pip's and Zuri's projects in their own voices)
       // My Journey: Listen reads an entry's name and idea in Pip's voice
+      // Pip's Path: every position Pip can be told, and the fixed lines
+      if (!ZU) { for (let x = 0; x < E.PATH_SIZE; x++) for (let y = 0; y < E.PATH_SIZE; y++) { F('Help Pip reach the lantern at ' + x + ' across and ' + y + ' up.'); F('Pip stopped at ' + x + ' across and ' + y + ' up.'); F('The lantern is at ' + x + ' across and ' + y + ' up.'); }
+        ['Go around the rocks.', 'Use at most 2 blocks and a repeat.', 'Tap the arrows to give Pip a path.', 'Use at most 4 blocks.', 'Use at most 5 blocks.', 'Use at most 2 blocks. Try the repeat.', 'Pip bumped into a rock. Find a way around it.', 'Pip came to the edge of the grid. Check each arrow.', 'Pip reached the lantern!', 'How many steps did Pip take in all?', 'How many steps does he take in all?', 'Count the squares on each arrow. Try again.', PATH_REAL].forEach(F);
+        [2, 3].forEach((r) => F('Your path repeats ' + r + ' times.')); for (let k = 1; k <= 9; k++) F('Each time Pip takes ' + k + ' steps.'); }
       if (!ZU) { Object.values(E.PROJECTS).concat(Object.values(E.ADVENTURES)).forEach((X) => F(X.name + '. ' + X.idea)); }
       Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
       if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
