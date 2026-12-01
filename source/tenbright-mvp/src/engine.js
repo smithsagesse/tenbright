@@ -269,7 +269,11 @@
     // Dec 1, 2026, third slice: line plots with fractions (answers are top numbers, as in the fraction skills)
     DA05: S('Line plots with halves and quarters', 'workshop', ['DA04', 'F302'], '3.MD.B.4'),
     DA06: S('Add and subtract on a line plot', 'workshop', ['DA05', 'F415', 'F416'], '4.MD.B.4'),
-    DA07: S('Share equally from a line plot', 'workshop', ['DA06', 'F512'], '5.MD.B.2')
+    DA07: S('Share equally from a line plot', 'workshop', ['DA06', 'F512'], '5.MD.B.2'),
+    // Dec 1, 2026, fourth slice: shapes and measuring (new leaves; Zuri guides GE and MS)
+    GE04: S('Equal shares', 'shapes', ['GE01'], '2.G.A.3'),
+    MS07: S('Liquid volume and mass', 'workshop', ['MS01', 'WP04'], '3.MD.A.2'),
+    GE07: S('Kinds of angles and lines', 'shapes', ['GE02'], '4.G.A.1')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -446,6 +450,7 @@
     }
     return DATA_THINGS.slice(0, n).map((t, i) => ({ t, n: lo + i }));
   }
+  const SHARE_NAMES = { 2: 'halves', 3: 'thirds', 4: 'fourths' };
   // a length in quarters, written as a child reads it on a line plot: 3 -> "3/4", 9 -> "2 1/4", 8 -> "2"
   const quarterName = (q) => { const w = Math.floor(q / 4), f = q % 4; return f ? (w ? w + ' ' : '') + f + '/4' : String(w); };
   // converting units: big unit, small unit, how many small in one big, the big unit's singular
@@ -1433,6 +1438,39 @@
       }
       return GEN.DA07(r);
     },
+    GE04(r) {
+      const n = r.pick([2, 3, 4]), shape = r.pick(['circle', 'rectangle']), name = SHARE_NAMES[n], k = r.next();
+      if (k < 0.3) {
+        const equal = r.next() < 0.5;
+        return textChoice('GE04', 'Is this ' + shape + ' cut into equal shares?', equal ? 'Yes' : 'No', [equal ? 'No' : 'Yes'], equal ? ['Look at each part. They are all the same size.', 'So they are equal shares.'] : ['Look at each part. Some parts are bigger than others.', 'So they are not equal shares.'], { type: 'shares', shape, n, equal }, r);
+      }
+      if (k < 0.65) return textChoice('GE04', 'The ' + shape + ' is cut into equal shares. What is each share called?', name, Object.values(SHARE_NAMES).filter((x) => x !== name), ['Count the equal shares: there are ' + n + '.', n + ' equal shares are called ' + name + '.'], { type: 'shares', shape, n, equal: true }, r);
+      return num('GE04', 'How many ' + name + ' make the whole ' + shape + '?', n, { M15: n + 1 }, ['Count the equal shares: ' + Array.from({ length: n }, (_, i) => i + 1).join(', ') + '.', n + ' ' + name + ' make 1 whole.'], { type: 'shares', shape, n, equal: true });
+    },
+    MS07(r) {
+      const k = r.next();
+      if (k < 0.3) {
+        const max = 10, level = r.int(2, 8), add = r.int(2, max - level);
+        if (r.next() < 0.5) return num('MS07', 'How many liters of water are in the jug?', level, {}, ['Each mark on the jug is 1 liter.', 'The water reaches the mark for ' + level + '. So there are ' + level + ' liters.'], { type: 'jug', max, level });
+        return num('MS07', 'Zuri pours ' + add + ' more liters into the jug. How many liters are in it now?', level + add, { M14: level - add > 0 ? level - add : null }, ['The jug has ' + level + ' liters now.', level + ' + ' + add + ' = ' + (level + add)], { type: 'jug', max, level });
+      }
+      const kg = r.next() < 0.5, unit = kg ? 'kilograms' : 'grams', thing = r.pick(kg ? ['melons', 'pumpkins', 'bags of rice'] : ['pencils', 'erasers', 'apples']);
+      if (k < 0.6) { const a = r.int(2, 9), n = r.int(2, 9); return num('MS07', 'Each of the ' + thing + ' has a mass of ' + a + ' ' + unit + '. What is the mass of ' + n + ' of them in ' + unit + '?', a * n, { M14: a + n }, ['There are ' + n + ' equal groups of ' + a + ' ' + unit + '.', n + ' × ' + a + ' = ' + a * n], { type: 'paper' }); }
+      const a = kg ? r.int(12, 60) : r.int(120, 600), b = kg ? r.int(5, a - 3) : r.int(50, a - 20);
+      if (r.next() < 0.5) return num('MS07', 'One box has a mass of ' + a + ' ' + unit + '. Another box has a mass of ' + b + ' ' + unit + '. What is the total mass in ' + unit + '?', a + b, { M14: a - b }, ['Total means put the masses together.', a + ' + ' + b + ' = ' + (a + b)], { type: 'paper' });
+      return num('MS07', 'One box has a mass of ' + a + ' ' + unit + '. Another box has a mass of ' + b + ' ' + unit + '. How many ' + unit + ' heavier is the first box?', a - b, { M14: a + b }, ['How much heavier means find the difference.', a + ' − ' + b + ' = ' + (a - b)], { type: 'paper' });
+    },
+    GE07(r) {
+      if (r.next() < 0.6) {
+        const kind = r.pick(['acute', 'right', 'obtuse']), a = kind === 'right' ? 90 : kind === 'acute' ? r.int(4, 15) * 5 : r.int(21, 33) * 5, rot = r.int(0, 3) * 15;
+        if (kind === 'acute' && r.next() < 0.4) return num('GE07', 'This acute angle is ' + a + ' degrees. How many more degrees would make it a right angle?', 90 - a, { MG1: 100 - a }, ['A right angle is 90 degrees.', '90 − ' + a + ' = ' + (90 - a)], { type: 'angle1', a, rot, show: true });
+        const why = kind === 'right' ? 'It makes a square corner, exactly 90 degrees.' : kind === 'acute' ? 'It is smaller than a square corner, less than 90 degrees.' : 'It is bigger than a square corner, more than 90 degrees.';
+        return textChoice('GE07', 'What kind of angle is this?', kind, ['acute', 'right', 'obtuse'].filter((x) => x !== kind), ['Compare it with a square corner: 90 degrees.', why], { type: 'angle1', a, rot }, r);
+      }
+      const kind = r.pick(['parallel', 'perpendicular', 'neither']), rot = r.int(0, 5) * 15;
+      const why = kind === 'parallel' ? 'The lines stay the same distance apart and never meet.' : kind === 'perpendicular' ? 'The lines meet and make square corners.' : 'The lines meet, but not at square corners.';
+      return textChoice('GE07', 'Are these lines parallel or perpendicular?', kind, ['parallel', 'perpendicular', 'neither'].filter((x) => x !== kind), ['Look at where the lines go.', why], { type: 'lines', kind, rot }, r);
+    },
     // ===== Phase 7: measurement and geometry =====
     MS01(r) {
       const cm = r.next() < 0.5, max = cm ? 15 : 12, len = r.int(2, max - 2), start = r.next() < 0.5 ? 0 : r.int(1, max - len), end = start + len;
@@ -1812,7 +1850,10 @@
     DA04: 'Scientists mark each measurement on a line plot to see the pattern.',
     DA05: 'Rulers mark halves and quarters, so careful measurements land between whole inches.',
     DA06: 'Builders add the lengths of boards cut to the quarter inch.',
-    DA07: 'Sharing water or juice equally means finding the total, then dividing it.'
+    DA07: 'Sharing water or juice equally means finding the total, then dividing it.',
+    GE04: 'Cutting a pizza or a sandwich fairly means making equal shares.',
+    MS07: 'Shops weigh fruit in kilograms, and recipes measure water in liters.',
+    GE07: 'Builders check for square corners, and roads can run parallel.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1878,7 +1919,10 @@
     DA04: () => 'The class measured what they found and marked each length.',
     DA05: () => 'The class measured to the nearest quarter inch.',
     DA06: () => 'Zuri lines up what the class measured.',
-    DA07: () => 'The class is getting ready for a science experiment.'
+    DA07: () => 'The class is getting ready for a science experiment.',
+    GE04: () => 'Zuri shares food fairly with the class.',
+    MS07: () => 'Zuri measures for a science experiment.',
+    GE07: () => 'Zuri checks the corners of a picture frame she is building.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

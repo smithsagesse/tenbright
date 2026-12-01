@@ -3138,13 +3138,56 @@ html.motion-still .z-notes { opacity: 1; }
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
   // the star is, so a child using a screen reader can answer: owner's decision, Nov 26, 2026)
   const INK = '#1E2A3B', unitAb = (cm) => (cm ? 'cm' : 'in'); // the screen translator handles "{N} cm" and "{N} in"
   const svgT = (x, y, t, size, extra) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size || 18}" font-weight="800" fill="${INK}" ${extra || ''}>${t}</text>`;
+  // ---------- Shapes and measuring, Dec 1, 2026 (fourth slice) ----------
+  // a circle or rectangle cut into 2, 3 or 4 parts; unequal cuts are clearly unequal
+  function sharesHtml(m) {
+    const cut = m.equal ? Array.from({ length: m.n }, () => 1 / m.n) : ({ 2: [0.32, 0.68], 3: [0.18, 0.32, 0.5], 4: [0.12, 0.2, 0.3, 0.38] })[m.n];
+    const fill = ['#FFE7A8', '#CFE6FF', '#CDEBDD', '#F7C6D4'];
+    let g = '';
+    if (m.shape === 'circle') {
+      const cx = 110, cy = 110, R = 92; let a0 = -90;
+      cut.forEach((f, i) => { const a1 = a0 + f * 360, p = (a) => [cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(1)).join(' '); g += `<path d="M${cx} ${cy} L${p(a0)} A${R} ${R} 0 ${f > 0.5 ? 1 : 0} 1 ${p(a1)} Z" fill="${fill[i]}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"></path>`; a0 = a1; });
+      return `<svg class="mpic sq" viewBox="0 0 220 220" role="img" aria-label="${esc(T(m.equal ? 'A circle cut into ' + m.n + ' parts that are all the same size.' : 'A circle cut into ' + m.n + ' parts that are not the same size.'))}" data-notr>${g}</svg>`;
+    }
+    const W = 300, H = 150; let x = 10;
+    cut.forEach((f, i) => { g += `<rect x="${x.toFixed(1)}" y="10" width="${(f * W).toFixed(1)}" height="${H}" fill="${fill[i]}" stroke="${INK}" stroke-width="4"></rect>`; x += f * W; });
+    return `<svg class="mpic" viewBox="0 0 320 170" role="img" aria-label="${esc(T(m.equal ? 'A rectangle cut into ' + m.n + ' parts that are all the same size.' : 'A rectangle cut into ' + m.n + ' parts that are not the same size.'))}" data-notr>${g}</svg>`;
+  }
+  // a jug marked in liters from 0 to max, with water up to a mark
+  function jugHtml(m) {
+    const top = 20, bot = 260, x0 = 80, w = 130, Y = (v) => bot - (v / m.max) * (bot - top);
+    let g = `<rect x="${x0}" y="${Y(m.level)}" width="${w}" height="${bot - Y(m.level)}" fill="#7EC3FF"></rect><path d="M${x0} ${top - 6} V${bot} H${x0 + w} V${top - 6}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></path><path d="M${x0 + w} ${top + 30} q36 0 36 40 q0 40 -36 40" fill="none" stroke="${INK}" stroke-width="5"></path>`;
+    for (let v = 1; v <= m.max; v++) g += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + (v % 2 ? 18 : 30)}" y2="${Y(v)}" stroke="${INK}" stroke-width="3"></line>` + (v % 2 ? '' : svgT(x0 - 26, Y(v) + 6, v, 17));
+    g += svgT(x0 - 26, bot + 6, 0, 17) + svgT(x0 + w / 2, bot + 30, esc(T('liters')), 16);
+    return `<svg class="mpic sq" viewBox="0 0 260 300" role="img" data-notr aria-label="${esc(T('A jug marked from 0 to ' + m.max + ' liters. The water reaches the mark for ' + m.level + '.'))}">${g}</svg>`;
+  }
+  // one angle (its size is said only when the question gives it)
+  function angle1Html(m) {
+    const rad = (d) => d * Math.PI / 180, vx = 120, vy = 150, L = 110, r0 = rad(m.rot), r1 = rad(m.rot + m.a);
+    const P = (r, l) => [vx + l * Math.cos(r), vy - l * Math.sin(r)].map((v) => v.toFixed(1)).join(' ');
+    let g = `<path d="M${P(r0, L)} L${vx} ${vy} L${P(r1, L)}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>`;
+    if (m.a === 90) { const q = 18, a = [Math.cos(r0), -Math.sin(r0)], b = [Math.cos(r1), -Math.sin(r1)]; g += `<path d="M${vx + q * a[0]} ${vy + q * a[1]} L${vx + q * (a[0] + b[0])} ${vy + q * (a[1] + b[1])} L${vx + q * b[0]} ${vy + q * b[1]}" fill="none" stroke="#1F5FBF" stroke-width="3"></path>`; }
+    else g += `<path d="M${P(r0, 30)} A30 30 0 0 0 ${P(r1, 30)}" fill="none" stroke="#1F5FBF" stroke-width="3"></path>`;
+    if (m.show) g += svgT(vx + 58 * Math.cos(rad(m.rot + m.a / 2)), vy - 58 * Math.sin(rad(m.rot + m.a / 2)) + 6, m.a + '°', 18);
+    const label = m.show ? 'An angle of ' + m.a + ' degrees.' : m.a === 90 ? 'An angle with a square corner mark.' : 'An angle with two straight sides.';
+    return `<svg class="mpic sq" viewBox="0 0 260 190" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // two lines: parallel, perpendicular or neither
+  function linesHtml(m) {
+    const cx = 130, cy = 100, rad = (d) => d * Math.PI / 180, seg = (x, y, d, l) => `<line x1="${(x - l * Math.cos(rad(d))).toFixed(1)}" y1="${(y + l * Math.sin(rad(d))).toFixed(1)}" x2="${(x + l * Math.cos(rad(d))).toFixed(1)}" y2="${(y - l * Math.sin(rad(d))).toFixed(1)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"></line>`;
+    let g;
+    if (m.kind === 'parallel') g = seg(cx - 30 * Math.sin(rad(m.rot)), cy - 30 * Math.cos(rad(m.rot)), m.rot, 100) + seg(cx + 30 * Math.sin(rad(m.rot)), cy + 30 * Math.cos(rad(m.rot)), m.rot, 100);
+    else g = seg(cx, cy, m.rot, 100) + seg(cx, cy, m.rot + (m.kind === 'perpendicular' ? 90 : 50), 80);
+    const label = m.kind === 'parallel' ? 'Two straight lines that stay the same distance apart.' : m.kind === 'perpendicular' ? 'Two straight lines that cross and make square corners.' : 'Two straight lines that cross, but not at square corners.';
+    return `<svg class="mpic" viewBox="0 0 260 200" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
   // ---------- Data and graphs (Dec 1, 2026) ----------
   // each description says what the chart shows, built from short translated pieces (like the coins), so a child using a
   // screen reader can answer; category words are the story things, translated in every language
@@ -3291,6 +3334,10 @@ html.motion-still .z-notes { opacity: 1; }
   function newModel(item, hint, k) {
     const m = item.model, steps = item.steps || [], last = k >= steps.length - 1;
     switch (m.type) {
+      case 'shares': return sharesHtml(m);
+      case 'jug': return jugHtml(m);
+      case 'angle1': return angle1Html(m);
+      case 'lines': return linesHtml(m);
       case 'tally': return tallyHtml(m);
       case 'convtable': return convTableHtml(m);
       case 'lineplot': return linePlotHtml(m);

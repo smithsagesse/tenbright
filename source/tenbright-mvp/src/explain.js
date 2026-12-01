@@ -962,6 +962,29 @@
       if (!d || st.length !== 3) return null;
       return { meaning: ['Sharing equally means find the total, then divide it.', 'Work in quarters of a liter, so the numbers stay whole.'], say: ['Find the water in each group of jars. ' + st[0].replace(/^Write each amount in quarters: /, 'In quarters: '), 'Add the groups to get the total. ' + st[1], 'Share the total among the jars. ' + st[2]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
     },
+    GE04(it) {
+      const st = it.steps, meaning = ['Equal shares are parts that are all the same size.', '2 equal shares are halves, 3 are thirds, 4 are fourths.'];
+      if (st.length !== 2) return null;
+      return { meaning, say: [st[0], st[1]], check: 'Check: would each share be fair if you shared it?' };
+    },
+    MS07(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const m = /^(\d+) ([+−×]) (\d+) = (\d+)$/.exec(st[1]);
+      if (!m) return { meaning: ['A liter is a unit for how much water a jug holds.'], say: ['Look at the marks. ' + st[0], 'Find the top of the water. ' + st[1]], check: 'Check: count the marks up from the bottom.' };
+      const meaning = ['Mass tells how heavy something is. Liters tell how much a jug holds.'];
+      if (m[2] === '×') return { meaning, say: [st[0], 'Equal groups means multiply. ' + st[1]], check: 'Check: ' + m[3] + ' + '.repeat(Number(m[1]) - 1) + m[3] + ' = ' + m[4] + '.' };
+      if (m[2] === '+') return { meaning, say: [st[0], 'Add the two amounts. ' + st[1]], check: 'Check: ' + m[4] + ' − ' + m[3] + ' = ' + m[1] + '.' };
+      return { meaning, say: [st[0], 'Take the lighter from the heavier. ' + st[1]], check: 'Check: ' + m[4] + ' + ' + m[3] + ' = ' + m[1] + '.' };
+    },
+    GE07(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const d = /^90 − (\d+) = (\d+)$/.exec(st[1]);
+      if (d) return { meaning: ['A right angle is a square corner: 90 degrees.'], say: ['A square corner is 90 degrees. ' + st[0].replace(/^A right angle is 90 degrees\.$/, '').trim(), 'Take the angle from 90. ' + st[1]].map((x) => x.trim()), check: 'Check: ' + d[1] + ' + ' + d[2] + ' = 90.' };
+      const lines = /lines/.test(it.prompt);
+      return { meaning: lines ? ['Parallel lines never meet. Perpendicular lines meet at square corners.'] : ['A right angle is a square corner: 90 degrees.', 'Acute is smaller. Obtuse is bigger.'], say: [st[0], st[1]], check: lines ? 'Check: hold a book corner where the lines meet.' : 'Check: hold the corner of a paper against the angle.' };
+    },
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!d || it.steps.length !== 2) return null;
