@@ -46,18 +46,18 @@ try:
         tile.click(); pg.wait_for_timeout(120)
         card = pg.locator('.dest-card'); assert card.count() == 1
         txt = card.inner_text()
-        for name in ['Bridge Builder', 'Dream House', 'Lemonade Company', 'Building with Math']: assert name in txt, name
+        for name in ['Bridge Builder', 'Dream House', 'Lemonade Company', 'Garden Plot', 'Building with Math']: assert name in txt, name
         pg.locator('.dest-go').click(); pg.wait_for_timeout(150)
         assert pg.evaluate("() => document.querySelectorAll('[data-act=\"projStart\"]').length") == 0, 'projects open before their skills are lit'
-        assert pg.locator('.game-card.locked').count() == 3
+        assert pg.locator('.game-card.locked').count() == 4
         assert pg.evaluate("(id) => window.__tbProject(id)", 'bridge') == 0, 'a closed project started'
         # 2. light the skills they need: all three open
-        pg.evaluate("() => { const c = window.__tbChild(); ['MS03', 'MS04', 'FN02'].forEach((s) => { c.skills[s].status = 'mastered'; }); }")
+        pg.evaluate("() => { const c = window.__tbChild(); ['MS03', 'MS04', 'FN02', 'MU02'].forEach((s) => { c.skills[s].status = 'mastered'; }); }")
         pg.evaluate("() => window.__tbView('buildlab')"); pg.wait_for_timeout(120)
-        assert pg.locator('[data-act="projStart"]').count() == 3
+        assert pg.locator('[data-act="projStart"]').count() == 4
         before = pg.evaluate("() => { const c = window.__tbChild(); return Object.keys(c.skills).filter((s) => ['mastered', 'certified', 'placed'].includes(c.skills[s].status)).length; }")
         # 3. play each project: a miss gives a clue, two misses show how; every step adds a part and none is lost
-        for pid, guide in [('bridge', 'zuri'), ('house', 'zuri'), ('company', 'pip')]:
+        for pid, guide in [('bridge', 'zuri'), ('house', 'zuri'), ('company', 'pip'), ('garden', 'zuri')]:
             pg.evaluate("() => window.__tbView('buildlab')"); pg.wait_for_timeout(80)
             pg.locator('[data-act="projStart"][data-id="%s"]' % pid).click(); pg.wait_for_timeout(150)
             assert pg.evaluate("() => window.__tbGuide()") == guide, (pid, 'guide')
@@ -90,7 +90,7 @@ try:
             assert pg.get_by_role('button', name='Build again').count() == 1
         # 4. what is kept, and that no lantern was lit by a project
         kept = pg.evaluate("() => window.__tbChild().projects")
-        assert set(kept) == {'bridge', 'house', 'company'}, kept
+        assert set(kept) == {'bridge', 'house', 'company', 'garden'}, kept
         for pid, runs in kept.items():
             assert len(runs) == 1 and set(runs[0]) == {'at', 'first', 'steps', 'idea'}, runs
         after = pg.evaluate("() => { const c = window.__tbChild(); return Object.keys(c.skills).filter((s) => ['mastered', 'certified', 'placed'].includes(c.skills[s].status)).length; }")
@@ -104,7 +104,7 @@ try:
         for lang in ['es', 'ar']:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
             pg.evaluate("() => window.__tbView('buildlab')"); pg.wait_for_timeout(80)
-            for pid in ['bridge', 'house', 'company']:
+            for pid in ['bridge', 'house', 'company', 'garden']:
                 n = pg.evaluate("(id) => window.__tbProject(id)", pid); pg.wait_for_timeout(60)
                 for i in range(n):
                     rd = pg.evaluate("() => { const s = window.__tbSession(); return s.rounds[s.i]; }")
@@ -117,8 +117,8 @@ try:
         ph = b.new_page(viewport={'width': 360, 'height': 740})
         ph.on('pageerror', lambda e: errors.append(str(e)))
         setup(ph)
-        ph.evaluate("() => { const c = window.__tbChild(); ['MS03', 'MS04', 'FN02'].forEach((s) => { c.skills[s].status = 'mastered'; }); }")
-        for pid in ['bridge', 'house', 'company']:
+        ph.evaluate("() => { const c = window.__tbChild(); ['MS03', 'MS04', 'FN02', 'MU02'].forEach((s) => { c.skills[s].status = 'mastered'; }); }")
+        for pid in ['bridge', 'house', 'company', 'garden']:
             ph.evaluate("(id) => window.__tbProject(id)", pid); ph.wait_for_timeout(150)
             for i in range(4):
                 assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', pid, i)

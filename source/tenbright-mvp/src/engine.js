@@ -2362,6 +2362,7 @@
   const PROJECTS = {
     bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges because a triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
     house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy flooring and perimeter to buy fencing, and they keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
+    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Rows of equal plants are quick to count', real: 'Farmers and gardeners plant in rows so they can count, water and pick quickly.', home: 'Plan a small garden on paper: how many rows, how many plants in each row, and how many in all?' },
     company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Break even, then grow by reinvesting', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'Ask: if a lemonade stand cost $12 to start, how many cups must it sell to earn that back?' }
   };
   const PROJ_BUILD = {
@@ -2387,6 +2388,19 @@
         advStep('F405', 'Carpet costs ' + D(p) + ' for each square meter. How many dollars to carpet the bedroom?', cost, A2 + ' × ' + p + ' = ' + cost, [['Bedroom', A2], ['Price', D(p)]], { M15: A2 + p }),
         advStep('AS12', 'The budget is ' + D(budget) + '. How many dollars are left after the carpet?', left, budget + ' − ' + cost + ' = ' + left, [['Budget', D(budget)], ['Carpet', D(cost)]], { M14: budget + cost }),
         idea('Which do you need to buy a fence?', 'Perimeter', ['Perimeter', 'Area'], 'A fence goes around the edge, so you need the perimeter.', [['Fence', per + ' m']])
+      ] };
+    },
+    garden(r) {
+      let L, W; do { L = r.int(6, 10); W = r.int(3, 6); } while (L * W % 2 && L * W % 3);
+      const A = L * W, k = r.pick([2, 3, 4].filter((x) => A % x === 0)), rows = r.int(3, 6), per = r.int(4, 8), plants = rows * per, h = r.int(2, 5), w = r.int(2, 5);
+      return { intro: 'Zuri is planning a vegetable garden. Each right answer adds a part to the garden.', plan: { L, W, k, rows, per }, steps: [
+        advStep('MS04', 'The garden bed is ' + L + ' meters long and ' + W + ' meters wide. What is its area in square meters?', A, L + ' × ' + W + ' = ' + A, [['Length', L + ' m'], ['Width', W + ' m']], { MM3: 2 * (L + W) }),
+        advStep('MS03', 'How many meters of fence go all the way around the bed?', 2 * (L + W), L + ' + ' + W + ' + ' + L + ' + ' + W + ' = ' + 2 * (L + W), [['Length', L + ' m'], ['Width', W + ' m']], { MM2: L + W, MM3: A }),
+        advStep('F408', 'Zuri splits the bed into ' + k + ' equal parts for different vegetables. How many square meters is each part?', A / k, A + ' ÷ ' + k + ' = ' + A / k, [['Bed', A + ' m²'], ['Parts', k]], { M15: A - k }),
+        advStep('MU02', 'In the tomato part she plants ' + rows + ' rows with ' + per + ' plants in each row. How many tomato plants?', plants, rows + ' × ' + per + ' = ' + plants, [['Rows', rows], ['In each row', per]], { M15: rows + per }),
+        advStep('F405', 'Each plant gives ' + h + ' tomatoes. How many tomatoes from all the plants?', plants * h, plants + ' × ' + h + ' = ' + plants * h, [['Plants', plants], ['Each plant', h]], { M15: plants + h }),
+        advStep('MS07', 'Each row needs ' + w + ' liters of water a day. How many liters for the ' + rows + ' rows?', rows * w, rows + ' × ' + w + ' = ' + rows * w, [['Rows', rows], ['Each row', w + ' L']], { M15: rows + w }),
+        idea('Why do gardeners plant in equal rows?', 'Rows times plants in each row counts them fast', ['Rows times plants in each row counts them fast', 'Plants only grow in rows'], 'Equal rows make an array, so you can multiply to count, water and pick.', [['Plants', plants]])
       ] };
     },
     company(r) {

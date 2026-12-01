@@ -30,6 +30,10 @@ if (/\(\?<[=!]/.test(release)) throw new Error('regex lookbehind in release buil
 // the page must stand on its own (standards mode, phone viewport, browser-enforced no-outside-connections policy)
 if (!/^<!doctype html>/i.test(release) || !/name="viewport"/.test(release) || !/Content-Security-Policy/.test(release)) throw new Error('release page is missing its doctype, viewport or security policy');
 // test hooks must never ship to families (compliance finding F11)
+// size budget (architecture review, Dec 1, 2026): translations and the audio maps are inline, so every phrase adds to the
+// page in six languages. Raise this only on purpose, after checking load time on an older phone.
+const PAGE_BUDGET = 6 * 1024 * 1024;
+if (Buffer.byteLength(release) > PAGE_BUDGET) throw new Error('release page is ' + Buffer.byteLength(release) + ' bytes, over the ' + PAGE_BUDGET + '-byte budget');
 if (/__tb[A-Z]|SELFTEST/.test(release)) throw new Error('test hook in release build: ' + release.match(/__tb[A-Z]\w*|SELFTEST\w*/)[0]);
 fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, 'dist/index.html'), release);

@@ -1737,9 +1737,9 @@ html.motion-still .z-notes { opacity: 1; }
   const LAB_NAME = { growlab: 'Growth Lab', loanlab: 'Loan Lab' };
   const LAB_DONE = { growlab: 'Nice thinking! You worked out how money grows.', loanlab: 'Nice thinking! You worked out how a loan is paid back.' };
   const LL_ART = '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><rect x="10" y="44" width="14" height="26" rx="2" fill="#D9534F"></rect><rect x="10" y="22" width="14" height="22" rx="2" fill="#2D6FD1"></rect><rect x="32" y="50" width="14" height="20" rx="2" fill="#D9534F"></rect><rect x="32" y="26" width="14" height="24" rx="2" fill="#2D6FD1"></rect><rect x="54" y="56" width="14" height="14" rx="2" fill="#D9534F"></rect><rect x="54" y="30" width="14" height="26" rx="2" fill="#2D6FD1"></rect><path d="M6 70 H90" stroke="#1E2A3B" stroke-width="3"></path><circle cx="80" cy="30" r="9" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></circle><text x="80" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#8A5A12">$</text></svg>';
-  const PROJ_DONE = { bridge: 'Your bridge is built!', house: 'Your dream house is planned!', company: 'Your lemonade company grew!' };
+  const PROJ_DONE = { garden: 'Your garden is planted!', bridge: 'Your bridge is built!', house: 'Your dream house is planned!', company: 'Your lemonade company grew!' };
   // the pictures on the Build Lab cards: every part, with fixed sample numbers
-  const PROJ_SAMPLE = { bridge: { k: 4, s: 3, a: 40 }, house: { a: 5, b: 4, c: 4, d: 3, e: 6, f: 4, left: 152 }, company: { R: 40, C: 20, S: 8, G: 20 } };
+  const PROJ_SAMPLE = { garden: { L: 8, W: 4, k: 2, rows: 4, per: 6 }, bridge: { k: 4, s: 3, a: 40 }, house: { a: 5, b: 4, c: 4, d: 3, e: 6, f: 4, left: 152 }, company: { R: 40, C: 20, S: 8, G: 20 } };
   const GAME_DONE = { race: 'Pip crossed the finish line!', zrace: 'Zuri crossed the finish line!', adventure: 'Adventure complete!', trial: 'You tried a new way to solve!', bridge: 'The bridge is built!', pizza: 'Every order is served!', detective: 'Case closed!' };
   const GAME_CLUE = { race: 'A clue! Read the question again, one step at a time. Try again.', zrace: 'A clue! Read the question again, one step at a time. Try again.', adventure: 'A clue! Look at the story so far. Try again.', trial: 'A clue! Think of the steps in the lesson. Try again.', bridge: 'A clue! The gap is the whole take away the part. Try again.', pizza: 'A clue! Count the slices again. Look at the bottom number of the order. Try again.', detective: 'A clue! Look at how each number changes, or what the hidden number must make. Try again.' };
   // ---------- Money & Wealth Adventures (owner approved Nov 26, 2026): pretend money inside one story ----------
@@ -1974,6 +1974,19 @@ html.motion-still .z-notes { opacity: 1; }
       if (n >= 6) g += `<g${nw(5)}><path d="M246 ${gy + 6} H300 V${gy + 30} H246 L238 ${gy + 18} Z" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path><circle cx="250" cy="${gy + 18}" r="3" fill="#8A5A12"></circle><text x="276" y="${gy + 23}" text-anchor="middle" font-size="13" font-weight="800" fill="#1E2A3B">$${P.left}</text></g>`;
       if (n >= 7) g += `<g${nw(6)}><path d="M${X + P.a * u / 2 - 10} ${Y + ha / 2} l7 7 l13 -14" fill="none" stroke="#1F8A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g>`;
       return `<div class="bl-pic" aria-hidden="true"><svg viewBox="0 0 320 ${gy + P.f * u + 12}">${g}</svg></div>`;
+    }
+    if (id === 'garden') {
+      // the bed (L × W meters at 26 px), its fence, the split into parts, the tomato rows, the tomatoes and the water
+      const u = Math.min(26, 260 / P.L), X = 30, Y = 22, BW = P.L * u, BH = P.W * u, pw = BW / P.k;
+      let g = `<rect x="${X}" y="${Y}" width="${BW}" height="${BH}" fill="none" stroke="#9AA6B8" stroke-width="2" stroke-dasharray="4 4"></rect>`;
+      if (n >= 1) g += `<g${nw(0)}><rect x="${X}" y="${Y}" width="${BW}" height="${BH}" fill="#C79A6B" stroke="#6B4520" stroke-width="3"></rect></g>`;
+      if (n >= 2) g += `<g${nw(1)}><rect x="${X - 8}" y="${Y - 8}" width="${BW + 16}" height="${BH + 16}" fill="none" stroke="#2E7D4F" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"></rect></g>`;
+      if (n >= 3) g += `<g${nw(2)}>` + Array.from({ length: P.k - 1 }, (_, i) => `<path d="M${X + (i + 1) * pw} ${Y} V${Y + BH}" stroke="#FFFDF6" stroke-width="4"></path>`).join('') + '</g>';
+      const pos = []; for (let i = 0; i < P.rows; i++) for (let j = 0; j < P.per; j++) pos.push([X + 8 + (j + 0.5) * ((pw - 16) / P.per), Y + 8 + (i + 0.5) * ((BH - 16) / P.rows)]);
+      if (n >= 4) g += `<g${nw(3)}>` + pos.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#2E9E4F"></circle>`).join('') + '</g>';
+      if (n >= 5) g += `<g${nw(4)}>` + pos.map(([x, y]) => `<circle cx="${(x + 3).toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="2.6" fill="#E0623C"></circle>`).join('') + '</g>';
+      if (n >= 6) g += `<g${nw(5)}>` + Array.from({ length: P.rows }, (_, i) => `<path d="M${X + pw + 10} ${Y + 8 + (i + 0.5) * ((BH - 16) / P.rows) - 6} q5 7 0 10 q-5 -3 0 -10 Z" fill="#4FA3E3"></path>`).join('') + '</g>';
+      return `<div class="bl-pic" aria-hidden="true"><svg viewBox="0 0 320 ${Y + BH + 24}">${g}</svg></div>`;
     }
     // the lemonade company: one stand, its money bars, then a second stand bought with saved profit
     const stand = ADV_ART.lemonade, bars = [];

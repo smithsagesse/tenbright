@@ -181,7 +181,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 CLAUDE.md                 ← this file
 START_HERE.md             ← owner's step-by-step setup guide
 app/                      ← the latest BUILT app, refreshed from source/tenbright-mvp/dist/ after every source change
-  index.html              ← the whole app (about 1.7 MB: inline JS, CSS, embedded fonts and translations)
+  index.html              ← the whole app (about 4.2 MB on Dec 1, 2026: inline JS, CSS, embedded fonts, translations and the audio maps; build.js fails above 6 MB)
   sw.js, manifest.webmanifest, icon-*.png, art/, audio/
 source/tenbright-mvp/     ← the full source (v22 plus the Tenbright 2.0 work) (build.js, src/, test/, narration/); dist/ is build output, not committed
 docs/                     ← planning and legal documents (Phases 1–3, compliance, accounts plan, art brief, release plan)
@@ -467,6 +467,11 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   of parallel sides; picture `quad`) and GE08 Lines of symmetry (4.G.A.3; how many for a square 4, rectangle 2, equal-sided
   triangle 3, pentagon 5, hexagon 6, slanted parallelogram 0; is the dashed line a line of symmetry; picture `sym`). Geometry
   Galaxy now has a Grade 3 skill (e2e's "regions with no Grade 3 skill" count is now 2, its minimum). Totals 16, 41, 34, 28, 20.
+- **Garden Plot (done Dec 1, overnight; Real-World plan step 5):** a fourth Build Lab project (Zuri; needs MS04 and MU02): bed
+  area, fence, split into 2 to 4 equal parts, tomato rows × plants, tomatoes from all plants, liters of water for the rows;
+  idea: equal rows are quick to count. `projPic` draws bed, fence, parts, plants, tomatoes and water drops. Pip's Path and the
+  Builder badges of step 5: the five level titles are already the Maker badges.
+- **Page size budget:** `build.js` fails if the release page passes 6 MB (it is about 4.2 MB).
 - **Next (curriculum review):** GE06 shape families (5.G.B.3–4) needs a careful wording review for children first. Wait on protractors, drawing shapes and estimation.
   A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.

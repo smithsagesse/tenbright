@@ -47,6 +47,10 @@ for (const id of Object.keys(E.PROJECTS)) {
       if (L.left <= 0) fail('house: over budget');
       if (L.a * 14 + L.c * 14 > 300 || L.e * 14 > 300) fail('house: plan does not fit the picture');
     }
+    if (id === 'garden') {
+      if (A[0] !== L.L * L.W || A[1] !== 2 * (L.L + L.W) || A[2] * L.k !== A[0] || A[3] !== L.rows * L.per) fail('garden: plan and answers disagree');
+      if (Math.min(26, 260 / L.L) * L.L > 280) fail('garden: plan does not fit the picture');
+    }
     if (id === 'company') {
       const [R, C, P1, m, days, two] = A;
       if (R !== L.R || C !== L.C || P1 !== L.R - L.C - L.S || two !== 2 * L.G) fail('company: plan and answers disagree');
