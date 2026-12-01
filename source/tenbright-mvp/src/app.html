@@ -3183,14 +3183,17 @@ html.motion-still .z-notes { opacity: 1; }
   }
   // a line plot: X marks stacked above each length on a number line
   function linePlotHtml(m) {
-    const n = m.hi - m.lo, x0 = 30, sp = 52, W = x0 * 2 + n * sp, base = 190, X = (v) => x0 + (v - m.lo) * sp;
+    const n = m.hi - m.lo, x0 = 34, sp = m.q ? 56 : 52, W = x0 * 2 + n * sp, base = 190, X = (v) => x0 + (v - m.lo) * sp;
     let g = `<line x1="${x0 - 16}" y1="${base}" x2="${W - x0 + 16}" y2="${base}" stroke="${INK}" stroke-width="3"></line>`;
+    // quarters (m.q = 4): every mark is a quarter, whole numbers get a longer mark and bold labels
+    const lab = (v) => (m.q ? (Math.floor(v / 4) && v % 4 ? Math.floor(v / 4) + ' ' : '') + (v % 4 ? (v % 4) + '/4' : String(v / 4)) : String(v));
     for (let v = m.lo; v <= m.hi; v++) {
-      g += `<line x1="${X(v)}" y1="${base - 8}" x2="${X(v)}" y2="${base + 8}" stroke="${INK}" stroke-width="2.5"></line>` + svgT(X(v), base + 30, v, 17);
+      const whole = !m.q || v % 4 === 0;
+      g += `<line x1="${X(v)}" y1="${base - (whole ? 12 : 7)}" x2="${X(v)}" y2="${base + (whole ? 12 : 7)}" stroke="${INK}" stroke-width="${whole ? 3 : 2}"></line>` + svgT(X(v), base + 30, lab(v), whole ? 18 : 15);
       for (let j = 0; j < m.counts[v - m.lo]; j++) g += svgT(X(v), base - 18 - j * 34, '×', 34, 'fill="#1F5FBF"');
     }
     g += svgT(W / 2, base + 56, esc(T(m.unit)), 15);
-    const label = [T('A line plot of the ' + m.t + ', in ' + m.unit + '.')].concat(m.counts.map((c, i) => T('Above ' + (m.lo + i) + ': ' + c + '.'))).join(dataSep());
+    const label = [T('A line plot of the ' + m.t + ', in ' + m.unit + '.')].concat(m.counts.map((c, i) => T('Above ' + lab(m.lo + i) + ': ' + c + '.'))).join(dataSep());
     return `<svg class="mpic" viewBox="0 0 ${W} ${base + 66}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
   }
   // a price line: one point per week, joined; the description reads each week's price
@@ -5267,7 +5270,7 @@ html.motion-still .z-notes { opacity: 1; }
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
       // data and graphs: every pair of things, so each question sentence has Zuri's clip
-      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
+      if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');

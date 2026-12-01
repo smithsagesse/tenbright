@@ -942,6 +942,26 @@
       if (/ = \d+$/.test(st[1] || '') && st.length === 2) return { meaning, say: [st[0], 'Add the marks. ' + st[1]], check: 'Check: add them in another order.' };
       return null;
     },
+    DA05(it) {
+      const st = it.steps, meaning = ['This line plot has a mark for every quarter inch.', 'Four quarters make one whole inch.'];
+      let m = /^Find ([\d /]+) on the line\. Each mark is one quarter\.$/.exec(st[0] || '');
+      if (m && st.length === 2) return { meaning, say: ['Find ' + m[1] + ' on the line. Count the quarter marks after the whole number.', 'Count the X marks above it, one at a time. ' + st[1].replace(/^Count the X marks above [\d /]+\. /, '')], check: 'Check: point to each X as you count.' };
+      if (/ = \d+$/.test(st[1] || '') && st.length === 2) return { meaning, say: [st[0], 'Add the marks. ' + st[1]], check: 'Check: add them in another order.' };
+      return null;
+    },
+    DA06(it) {
+      const st = it.steps, meaning = ['To add or subtract lengths, write them in quarters.', 'Then the top numbers do the work, and the bottom stays 4.'];
+      const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[st.length - 1] || '');
+      if (d && st.length === 3) return { meaning, say: ['Change the longest to quarters. ' + st[0], 'Then the shortest. ' + st[1], 'Take away the top numbers. ' + st[2]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      const m = /^(\d+) × (\d+) = (\d+)$/.exec(st[1] || '');
+      if (m && st.length === 2) return { meaning, say: [st[0], 'Each one is ' + m[2] + ' quarters, so multiply. ' + st[1]], check: 'Check: add ' + m[2] + ' quarters ' + m[1] + ' times.' };
+      return null;
+    },
+    DA07(it) {
+      const st = it.steps, d = /^(\d+) ÷ (\d+) = (\d+)$/.exec(st[2] || '');
+      if (!d || st.length !== 3) return null;
+      return { meaning: ['Sharing equally means find the total, then divide it.', 'Work in quarters of a liter, so the numbers stay whole.'], say: ['Find the water in each group of jars. ' + st[0].replace(/^Write each amount in quarters: /, 'In quarters: '), 'Add the groups to get the total. ' + st[1], 'Share the total among the jars. ' + st[2]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
+    },
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!d || it.steps.length !== 2) return null;

@@ -102,6 +102,7 @@
     MM4: { name: 'Added the units', parent: 'Adds the number of big units to the number of small units in one, instead of multiplying.', clue: 'A clue! Each big unit holds the same number of small units. Multiply.' },
     MM5: { name: 'Used 100 for every unit', parent: 'Converts as if every big unit held 100 small units.', clue: 'A clue! Not every unit has 100 parts. Check how many small units make one big unit.' },
     DG6: { name: 'Length, not the count', parent: 'Gives the number on the line plot instead of counting the X marks above it.', clue: 'A clue! The number on the line is the length. Count the X marks above it.' },
+    DG7: { name: 'The total, not each share', parent: 'Gives the total amount when the question asks how much each one gets after sharing equally.', clue: 'A clue! That is all of it together. Share it equally: divide by how many there are.' },
     DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
   };
@@ -264,7 +265,11 @@
     DA03: S('Graphs with a scale', 'workshop', ['DA02', 'MU06'], '3.MD.B.3'),
     // Dec 1, 2026, second slice: also new leaves, appended last
     MS06: S('Convert to smaller units', 'workshop', ['MU16', 'F405', 'MS01'], '4.MD.A.1'),
-    DA04: S('Line plots', 'workshop', ['DA02', 'MS01'], '2.MD.D.9')
+    DA04: S('Line plots', 'workshop', ['DA02', 'MS01'], '2.MD.D.9'),
+    // Dec 1, 2026, third slice: line plots with fractions (answers are top numbers, as in the fraction skills)
+    DA05: S('Line plots with halves and quarters', 'workshop', ['DA04', 'F302'], '3.MD.B.4'),
+    DA06: S('Add and subtract on a line plot', 'workshop', ['DA05', 'F415', 'F416'], '4.MD.B.4'),
+    DA07: S('Share equally from a line plot', 'workshop', ['DA06', 'F512'], '5.MD.B.2')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -441,6 +446,8 @@
     }
     return DATA_THINGS.slice(0, n).map((t, i) => ({ t, n: lo + i }));
   }
+  // a length in quarters, written as a child reads it on a line plot: 3 -> "3/4", 9 -> "2 1/4", 8 -> "2"
+  const quarterName = (q) => { const w = Math.floor(q / 4), f = q % 4; return f ? (w ? w + ' ' : '') + f + '/4' : String(w); };
   // converting units: big unit, small unit, how many small in one big, the big unit's singular
   const UNIT_PAIRS = [['feet', 'inches', 12, 'foot'], ['yards', 'feet', 3, 'yard'], ['meters', 'centimeters', 100, 'meter'], ['kilograms', 'grams', 1000, 'kilogram'], ['hours', 'minutes', 60, 'hour'], ['minutes', 'seconds', 60, 'minute']];
   // two different groups, the bigger first
@@ -1384,6 +1391,48 @@
       const parts = sum(vals), T = parts.reduce((a, b) => a + b, 0);
       return num('DA04', 'How many ' + t + ' were measured in all?', T, { DG3: T - parts[parts.length - 1] }, ['Count the X marks above every number.', parts.join(' + ') + ' = ' + T], model);
     },
+    DA05(r) {
+      const t = r.pick(['leaves', 'shells']), w = r.int(1, 3), qlo = 4 * w, qhi = qlo + 8;
+      let counts;
+      do { counts = Array.from({ length: 9 }, () => (r.next() < 0.35 ? 0 : r.int(1, 3))); } while (counts.filter((c) => c).length < 4 || counts.reduce((a, b) => a + b, 0) > 16 || !counts[0] || !counts[8]);
+      const at = (q) => counts[q - qlo], qs = counts.map((c, i) => qlo + i), model = { type: 'lineplot', lo: qlo, hi: qhi, counts, unit: 'inches', t, q: 4 }, k = r.next();
+      const many = qs.filter((q) => at(q) >= 2 && q % 4);
+      if (k < 0.4 && many.length) {
+        const q = r.pick(many), L = quarterName(q);
+        return num('DA05', 'How many ' + t + ' are ' + L + ' inches long?', at(q), { DG6: q % 4 }, ['Find ' + L + ' on the line. Each mark is one quarter.', 'Count the X marks above ' + L + '. There are ' + at(q) + '.'], model);
+      }
+      const cut = qlo + 4, above = qs.filter((q) => q > cut && at(q)), parts = above.map(at), S = parts.reduce((a, b) => a + b, 0);
+      if (k < 0.75 && parts.length >= 2) return num('DA05', 'How many ' + t + ' are longer than ' + quarterName(cut) + ' inches?', S, { DG3: S - parts[parts.length - 1] }, ['Look at the marks to the right of ' + quarterName(cut) + '.', parts.join(' + ') + ' = ' + S], model);
+      const all = qs.map(at).filter((c) => c), T = all.reduce((a, b) => a + b, 0);
+      return num('DA05', 'How many ' + t + ' were measured in all?', T, { DG3: T - all[all.length - 1] }, ['Count the X marks above every mark.', all.join(' + ') + ' = ' + T], model);
+    },
+    DA06(r) {
+      const t = r.pick(['leaves', 'shells']), qlo = r.int(1, 3), qhi = qlo + r.int(5, 7);
+      let counts;
+      do { counts = Array.from({ length: qhi - qlo + 1 }, () => (r.next() < 0.3 ? 0 : r.int(1, 4))); } while (!counts[0] || !counts[counts.length - 1] || counts.filter((c) => c).length < 4);
+      const at = (q) => counts[q - qlo], model = { type: 'lineplot', lo: qlo, hi: qhi, counts, unit: 'inches', t, q: 4 }, H = quarterName(qhi), L = quarterName(qlo);
+      if (r.next() < 0.5) {
+        const steps = [];
+        if (qhi > 4) steps.push(H + ' is ' + qhi + ' quarters: ' + Math.floor(qhi / 4) + ' × 4 = ' + 4 * Math.floor(qhi / 4) + ', ' + 4 * Math.floor(qhi / 4) + ' + ' + qhi % 4 + ' = ' + qhi);
+        else steps.push('The longest is ' + H + ' inch, ' + qhi + ' quarters.');
+        steps.push('The shortest is ' + L + ' inch, ' + qlo + ' quarters.', qhi + ' − ' + qlo + ' = ' + (qhi - qlo));
+        return num('DA06', 'How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch', qhi - qlo, { M14: qhi + qlo, MF4: qhi > 4 && qhi % 4 ? Math.floor(qhi / 4) + qhi % 4 - qlo : null }, steps, model);
+      }
+      const q = r.pick(counts.map((c, i) => qlo + i).filter((x) => at(x) >= 2 && x < 4)), n = q ? at(q) : 0;
+      if (!q) return GEN.DA06(r);
+      return num('DA06', 'Put all the ' + t + ' that are ' + quarterName(q) + ' inch long end to end. How long is that? Write it in quarters: ?/4 inch', n * q, { M15: n + q, DG6: n }, ['There are ' + n + ' ' + t + ' that are ' + q + '/4 inch long.', n + ' × ' + q + ' = ' + n * q], model);
+    },
+    DA07(r) {
+      for (let tries = 0; tries < 200; tries++) {
+        const counts = [r.int(0, 4), r.int(1, 4), r.int(0, 4), r.int(1, 3)], n = counts.reduce((a, b) => a + b, 0);
+        const T = counts.reduce((a, c, i) => a + c * (i + 1), 0);
+        if (n < 4 || n > 10 || T % n || !counts[0] && !counts[2]) continue;
+        const parts = counts.map((c, i) => [c, i + 1]).filter(([c]) => c), A = T / n, model = { type: 'lineplot', lo: 1, hi: 4, counts, unit: 'liters', t: 'jars', q: 4 };
+        return num('DA07', 'Zuri filled ' + n + ' jars with water. The line plot shows how much each jar holds. If she shares all the water equally among the ' + n + ' jars, how much will each jar hold? ?/4 liter', A, { DG7: T },
+          ['Write each amount in quarters: ' + parts.map(([c, v]) => c + ' × ' + v + ' = ' + c * v).join(', ') + '.', parts.map(([c, v]) => c * v).join(' + ') + ' = ' + T, T + ' ÷ ' + n + ' = ' + A], model);
+      }
+      return GEN.DA07(r);
+    },
     // ===== Phase 7: measurement and geometry =====
     MS01(r) {
       const cm = r.next() < 0.5, max = cm ? 15 : 12, len = r.int(2, max - 2), start = r.next() < 0.5 ? 0 : r.int(1, max - len), end = start + len;
@@ -1542,12 +1591,13 @@
     DG2: 'Pip counted the pictures instead of using the key.',
     DG3: 'Pip left out one group.',
     DG6: 'Pip gave the length instead of counting the marks.',
+    DG7: 'Pip gave the total instead of each share.',
     MM4: 'Pip added instead of multiplying.',
     MM5: 'Pip used 100 small units for one big unit.'
   };
   const MIS_FAMILIES = [
     ['MW1', 'MW2', 'MW3', 'M14', 'MN6'], ['MW4', 'MW5', 'M15', 'MN6'], ['MW6', 'MW7', 'MW1', 'MN6'],
-    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'M14'], ['MM4', 'MM5', 'MT4', 'M15'],
+    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'DG7', 'M14'], ['MM4', 'MM5', 'MT4', 'M15'],
     ['MY1', 'MY2', 'M12', 'M13'], ['MT4', 'M01', 'M02', 'M13'],
     ['M01', 'M02', 'M04', 'M05', 'M06', 'M12', 'M13', 'M1T', 'MP1', 'ME1', 'MC1', 'M14', 'MN6'],
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
@@ -1759,7 +1809,10 @@
     DA02: 'A bar graph shows at a glance which choice has the most.',
     DA03: 'Graphs with a scale show big numbers, like visitors to a park each day.',
     MS06: 'Cooks and builders change feet to inches or kilograms to grams.',
-    DA04: 'Scientists mark each measurement on a line plot to see the pattern.'
+    DA04: 'Scientists mark each measurement on a line plot to see the pattern.',
+    DA05: 'Rulers mark halves and quarters, so careful measurements land between whole inches.',
+    DA06: 'Builders add the lengths of boards cut to the quarter inch.',
+    DA07: 'Sharing water or juice equally means finding the total, then dividing it.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1822,7 +1875,10 @@
     DA02: () => 'The class made a graph of what they collected.',
     DA03: () => 'A museum shows its big collection on a graph.',
     MS06: () => 'Zuri is building a bookshelf and checks her measurements.',
-    DA04: () => 'The class measured what they found and marked each length.'
+    DA04: () => 'The class measured what they found and marked each length.',
+    DA05: () => 'The class measured to the nearest quarter inch.',
+    DA06: () => 'Zuri lines up what the class measured.',
+    DA07: () => 'The class is getting ready for a science experiment.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

@@ -37,7 +37,8 @@ def expect_label(it, lab):
         want = 'A table of %s and %s. 1: %d. 2: %d. 3: %d. %d: not known.' % (m['big'], m['small'], m['f'], 2 * m['f'], 3 * m['f'], m['k'])
         assert lab == want, (lab, want); return
     if m['type'] == 'lineplot':
-        want = 'A line plot of the %s, in %s. ' % (m['t'], m['unit']) + ' '.join('Above %d: %d.' % (m['lo'] + i, c) for i, c in enumerate(m['counts']))
+        qlab = lambda v: (('%d ' % (v // 4) if v // 4 and v % 4 else '') + ('%d/4' % (v % 4) if v % 4 else '%d' % (v // 4))) if m.get('q') else '%d' % v
+        want = 'A line plot of the %s, in %s. ' % (m['t'], m['unit']) + ' '.join('Above %s: %d.' % (qlab(m['lo'] + i), c) for i, c in enumerate(m['counts']))
         assert lab == want, (lab, want); return
     cats = m['cats']
     if m['type'] == 'tally': want = 'A tally chart. ' + ' '.join('%d %s.' % (c['n'], c['t']) for c in cats)
@@ -56,10 +57,10 @@ with sync_playwright() as p:
         pg.on('request', lambda r: outside.append(r.url) if r.url.startswith('http') else None)
         setup(pg)
         # 1. the skills sit in Zuri's Measurement Workshop, Grades 1 to 3; Zuri guides them
-        info = pg.evaluate("() => ['DA01', 'DA02', 'DA03', 'MS06', 'DA04'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
-        assert info == [['workshop', 1], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 2]], info
+        info = pg.evaluate("() => ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
+        assert info == [['workshop', 1], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 5]], info
         # 2. every chart kind renders, with a description that says exactly what it shows
-        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot')]:
+        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot')]:
             for _ in range(4 if scheme == 'light' else 1):
                 it = show(pg, sid, kind)
                 expect_label(it, pg.locator(SEL[kind]).first.get_attribute('aria-label'))
@@ -85,8 +86,13 @@ with sync_playwright() as p:
         for ch in it['predicted']['DG6']: pg.locator('.pad button[data-d="%s"]' % ch).click()
         pg.locator('.checkbtn').click(); fb = pg.locator('.feedback').inner_text()
         assert 'Count the X marks above it.' in fb, fb
+        # sharing: giving the total instead of each share gets its clue
+        it = show(pg, 'DA07', 'lineplot', lambda it: 'DG7' in it['predicted'])
+        for ch in it['predicted']['DG7']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); fb = pg.locator('.feedback').inner_text()
+        assert 'Share it equally' in fb, fb
         # 5. lessons, Fix Pip's mistake and Where will I use this? play through
-        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04']:
+        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07']:
             n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
             for f in range(n):
                 pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
@@ -97,14 +103,14 @@ with sync_playwright() as p:
             pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
         # 6. every sentence Zuri can say about these skills has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('zuri') : []")
-        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured|quarter|jars|liter|end to end', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish and Arabic: nothing left in English
         for lang in ['es', 'ar']:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
-            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot')]:
+            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot')]:
                 for _ in range(6): show(pg, sid, kind)
-            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04']:
+            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07']:
                 n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
@@ -113,7 +119,7 @@ with sync_playwright() as p:
     # 8. a phone: charts fit, no sideways scroll
     ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
     setup(ph, '1')
-    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot')]:
+    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot')]:
         show(ph, sid, kind); ph.wait_for_timeout(100)
         assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
     b.close()
