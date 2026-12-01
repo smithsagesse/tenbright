@@ -49,7 +49,7 @@ try:
         for name in ['Bridge Builder', 'Dream House', 'Lemonade Company', 'Garden Plot', 'Building with Math']: assert name in txt, name
         pg.locator('.dest-go').click(); pg.wait_for_timeout(150)
         assert pg.evaluate("() => document.querySelectorAll('[data-act=\"projStart\"]').length") == 0, 'projects open before their skills are lit'
-        assert pg.locator('.game-card.locked').count() == 4
+        assert pg.locator('.game-card.locked').count() == 5  # the 4 projects and Pip's Path
         assert pg.evaluate("(id) => window.__tbProject(id)", 'bridge') == 0, 'a closed project started'
         # 2. light the skills they need: all three open
         pg.evaluate("() => { const c = window.__tbChild(); ['MS03', 'MS04', 'FN02', 'MU02'].forEach((s) => { c.skills[s].status = 'mastered'; }); }")

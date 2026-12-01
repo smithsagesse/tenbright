@@ -54,7 +54,8 @@ with sync_playwright() as p:
             fb = pg.locator('.feedback.clue').inner_text(); assert 'edge' in fb and 'wrong' not in fb.lower(), fb
             pg.locator('[data-act="plClear"]').click()
             if kind == 'rocks':
-                pg.locator('[data-act="plArrow"][data-d="R"]').click(); pg.locator('[data-act="plArrow"][data-d="R"]').click(); pg.locator('[data-act="plArrow"][data-d="R"]').click()
+                rx = min(x for x, y in pz['rocks'] if y == 0)
+                for i in range(rx): pg.locator('[data-act="plArrow"][data-d="R"]').click()
                 pg.locator('[data-act="plRun"]').click(); pg.wait_for_function("() => window.__tbPathState().phase === 'build' && window.__tbPathState().fb", timeout=8000)
                 assert 'rock' in pg.locator('.feedback.clue').inner_text()
                 pg.locator('[data-act="plClear"]').click()
