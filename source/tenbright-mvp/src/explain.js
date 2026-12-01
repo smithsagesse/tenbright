@@ -995,6 +995,20 @@
       if (st.length !== 2) return null;
       return { meaning: ['Shapes belong to families, like animals do.', 'Every square is also a rectangle, a rhombus and a parallelogram.'], say: [st[0], st[1]], check: 'Check: does the shape have everything the name needs?' };
     },
+    MS09(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
+      if (d) return { meaning: ['To compare lengths, line up one end of each.'], say: [st[0], 'How many longer asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      return { meaning: ['To compare lengths, line up one end of each.', 'The one that goes farthest is the longest.'], say: [st[0], st[1]], check: 'Check: look at where each ribbon ends.' };
+    },
+    MS08(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
+      if (d) return { meaning: ['A length can be measured in clips, when each clip is the same size.'], say: [st[0], 'How many longer asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      return { meaning: ['A length can be measured in clips, when each clip is the same size.', 'Put them end to end, with no gaps and no overlaps.'], say: [st[0], st[1]], check: 'Check: touch each clip as you count.' };
+    },
     GE08(it) {
       const st = it.steps;
       if (st.length !== 2) return null;

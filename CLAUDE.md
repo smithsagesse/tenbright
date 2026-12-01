@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 140 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 142 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -489,6 +489,10 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
   rectangle or rhombus (3), parallelogram (2). Picture `quad` gains `para`. Wording flagged for the specialist review.
+- **Grade 1 measuring (done Dec 1):** MS09 Order by length (1.MD.A.1; which ribbon is longest or shortest from a picture of
+  ribbons in squares lined up at one end, by reasoning "red is longer than blue, blue is longer than green", and how many
+  squares longer; picture `ribbons`) and MS08 Measure with paper clips (1.MD.A.2; clips end to end under a pencil, crayon or
+  ribbon whose end meets the last clip, and how many clips longer; picture `clips`). Grade 1 now has 18 skills (141 in all).
 - **Still waiting (curriculum review):** protractors (4.MD.C.5–6), drawing shapes and estimation. The data spot check in the
   Discovery Adventure is done (Dec 1, owner's consent; see the Discovery Adventure notes above).
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.

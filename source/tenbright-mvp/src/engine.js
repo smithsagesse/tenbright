@@ -279,7 +279,10 @@
     GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3'),
     // shape families (5.G.B.3-4): only the families every Common Core source agrees on; trapezoids are left out because
     // textbooks define them two ways
-    GE06: S('Shape families', 'shapes', ['GE05'], '5.G.B.3')
+    GE06: S('Shape families', 'shapes', ['GE05'], '5.G.B.3'),
+    // Grade 1 measuring (Dec 1, 2026): ordering lengths and measuring with same-size units
+    MS09: S('Order by length', 'workshop', ['C101'], '1.MD.A.1'),
+    MS08: S('Measure with paper clips', 'workshop', ['C101', 'C103'], '1.MD.A.2')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -1498,6 +1501,27 @@
       }
       return num('GE08', 'How many lines of symmetry does this ' + sh + ' have?', n, { M15: n + 1, M14: n ? n * 2 : null }, ['A line of symmetry folds the shape into two matching halves.', n ? 'This ' + sh + ' has ' + n + ' such lines.' : 'No fold makes two matching halves, so it has 0.'], { type: 'sym', kind: sh });
     },
+    MS09(r) {
+      const cols = ['red', 'blue', 'green'], k = r.next();
+      if (k < 0.35) {
+        // reasoning without a picture: red > blue and blue > green, so red is the longest
+        const o = cols.slice().sort(() => r.next() - 0.5), [a, b, c] = o, ask = r.next() < 0.5 ? 'longest' : 'shortest';
+        const ans = ask === 'longest' ? a : c;
+        return textChoice('MS09', 'The ' + a + ' ribbon is longer than the ' + b + ' ribbon. The ' + b + ' ribbon is longer than the ' + c + ' ribbon. Which ribbon is the ' + ask + '?', ans, cols.filter((x) => x !== ans), ['The ' + a + ' ribbon is longer than the ' + b + ' one. The ' + b + ' one is longer than the ' + c + ' one.', 'So the ' + ans + ' ribbon is the ' + ask + '.'], { type: 'paper' }, r);
+      }
+      const lens = []; while (lens.length < 3) { const v = r.int(3, 10); if (!lens.includes(v)) lens.push(v); }
+      const rib = cols.map((c, i) => ({ c, n: lens[i] })), model = { type: 'ribbons', rib };
+      const long = rib.reduce((a, b) => (b.n > a.n ? b : a)), short = rib.reduce((a, b) => (b.n < a.n ? b : a));
+      if (k < 0.7) { const ask = r.next() < 0.5 ? 'longest' : 'shortest', ans = ask === 'longest' ? long : short; return textChoice('MS09', 'Which ribbon is the ' + ask + '?', ans.c, cols.filter((x) => x !== ans.c), ['Line up the ends and compare: ' + rib.map((x) => x.c + ' ' + x.n).join(', ') + ' squares.', 'The ' + ans.c + ' ribbon is the ' + ask + '.'], model, r); }
+      return num('MS09', 'How many squares longer is the ' + long.c + ' ribbon than the ' + short.c + ' ribbon?', long.n - short.n, { M14: long.n + short.n }, ['The ' + long.c + ' ribbon is ' + long.n + ' squares. The ' + short.c + ' ribbon is ' + short.n + ' squares.', long.n + ' − ' + short.n + ' = ' + (long.n - short.n)], model);
+    },
+    MS08(r) {
+      const thing = r.pick(['pencil', 'crayon', 'ribbon']), n = r.int(3, 10);
+      if (r.next() < 0.6) return num('MS08', 'How many paper clips long is the ' + thing + '?', n, { M15: n + 1 }, ['The clips go end to end, with no gaps. They cover the ' + thing + ' from end to end.', 'Count the clips: 1 to ' + n + '. So the ' + thing + ' is ' + n + ' clips long.'], { type: 'clips', thing, n });
+      const other = r.pick(['pencil', 'crayon', 'ribbon'].filter((x) => x !== thing)); let m; do { m = r.int(2, 9); } while (m === n);
+      const [hi, lo, a, b] = n > m ? [thing, other, n, m] : [other, thing, m, n];
+      return num('MS08', 'The ' + thing + ' is ' + n + ' paper clips long. The ' + other + ' is ' + m + ' paper clips long. How many clips longer is the ' + hi + '?', a - b, { M14: a + b }, ['Compare the two lengths in clips: ' + a + ' and ' + b + '.', a + ' − ' + b + ' = ' + (a - b)], { type: 'paper' });
+    },
     GE06(r) {
       const k = r.next();
       if (k < 0.4) {
@@ -1926,7 +1950,9 @@
     GE07: 'Builders check for square corners, and roads can run parallel.',
     GE05: 'Windows, doors and tiles are quadrilaterals with their own names.',
     GE08: 'Butterflies, faces and logos often have a line of symmetry.',
-    GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.'
+    GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.',
+    MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
+    MS08: 'You can measure with anything the same size, like clips or blocks.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1998,7 +2024,9 @@
     GE07: () => 'Zuri checks the corners of a picture frame she is building.',
     GE05: () => 'Zuri sorts the tiles for a mosaic.',
     GE08: () => 'Zuri folds paper shapes to make a mirror pattern.',
-    GE06: () => 'Zuri labels the shapes in her art book.'
+    GE06: () => 'Zuri labels the shapes in her art book.',
+    MS09: () => 'Zuri picks ribbons for a present.',
+    MS08: () => 'Zuri has no ruler, so she uses paper clips.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

@@ -233,12 +233,12 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
 // graph integrity: every prerequisite exists and appears earlier in the order or in another strand without cycles
 E.SKILL_ORDER.forEach((id) => E.SKILLS[id].prereqs.forEach((p) => ok(E.SKILLS[p], id + ' has unknown prereq ' + p)));
 E.SKILL_ORDER.forEach((id) => ok(!E.ancestors(id).has(id), 'cycle at ' + id));
-ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 139, '139 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs + unit conversion and line plots)');
+ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 141, '141 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs + unit conversion and line plots)');
 // data and graphs (Dec 1, 2026) are new leaves: no older skill needs them, and a child saved before them keeps every status
 {
-  const DA = ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06'];
+  const DA = ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08'];
   E.SKILL_ORDER.filter((id) => !DA.includes(id)).forEach((id) => ok(!E.SKILLS[id].prereqs.some((p) => DA.includes(p)), id + ' must not need a data skill'));
-  ok(E.SKILL_ORDER.slice(-14).join() === DA.join(), 'the Dec 1 skills come last in the order');
+  ok(E.SKILL_ORDER.slice(-16).join() === DA.join(), 'the Dec 1 skills come last in the order');
   for (const lit of [[], ['C102', 'C103', 'C114'], E.SKILL_ORDER.filter((id) => !DA.includes(id))]) {
     const make = () => { const L = E.newLearner(); lit.forEach((id) => { L.skills[id].status = 'mastered'; L.skills[id].masteredAt = 1; }); return L; };
     const ctl = make(), old = make();
@@ -251,7 +251,7 @@ ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 139, '139 cor
     ok((old.skills.DA01.status === 'learning') === (lit.length > 0), 'DA01 opens only when its prerequisites are lit');
   }
   for (const id of DA) { const RG = E.makeRng(41); for (let i = 0; i < 4000; i++) { const it = E.generate(id, RG); ok(!/undefined|NaN/.test(it.prompt + it.steps.join(' ')) && (/^\d+$/.test(it.answer) || it.format === 'choice'), id + ': a whole-number answer and no gaps: ' + it.prompt); } }
-  [['DA01', 1], ['DA02', 2], ['DA03', 3], ['MS06', 4], ['DA04', 2], ['DA05', 3], ['DA06', 4], ['DA07', 5], ['GE04', 2], ['MS07', 3], ['GE07', 4], ['GE05', 3], ['GE08', 4], ['GE06', 5]].forEach(([id, g]) => ok(E.gradeOf(id) === g, id + ' grade'));
+  [['DA01', 1], ['DA02', 2], ['DA03', 3], ['MS06', 4], ['DA04', 2], ['DA05', 3], ['DA06', 4], ['DA07', 5], ['GE04', 2], ['MS07', 3], ['GE07', 4], ['GE05', 3], ['GE08', 4], ['GE06', 5], ['MS09', 1], ['MS08', 1]].forEach(([id, g]) => ok(E.gradeOf(id) === g, id + ' grade'));
 }
 // every clue code is defined once: a repeated key in an object literal silently replaces the earlier one
 {
@@ -429,7 +429,7 @@ ok(E.numberName(406) === 'four hundred six' && E.numberName(570) === 'five hundr
 // grade levels: every skill has grade 2 or 3; a grade focus picks on-grade work first, never locks anything
 const per = [1, 2, 3, 4, 5].map((g) => E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g).length);
 ok(E.SKILL_ORDER.every((id) => [1, 2, 3, 4, 5].includes(E.gradeOf(id))), 'every skill has a grade 1-5');
-ok(per.join() === '16,41,34,28,21', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
+ok(per.join() === '18,41,34,28,21', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
 ok(E.defaultFocus('1') === 1 && E.defaultFocus('2') === 2 && E.defaultFocus('3') === 3 && E.defaultFocus('5') === 5 && E.defaultFocus('other') === 'all', 'default focus');
 const LG = E.newLearner('G', 2017, 'pv', '3');
 ok(LG.grade === '3' && LG.focus === 3, 'grade stored with default focus');
