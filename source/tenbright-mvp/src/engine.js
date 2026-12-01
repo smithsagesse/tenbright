@@ -2416,6 +2416,52 @@
       ] };
     }
   };
+  // ---------- Pip's Path (Real-World plan step 5, Dec 1, 2026): a route for Pip on the across-and-up grid ----------
+  // The child taps arrow blocks (each moves Pip 1 to 3 squares) and, in the last kind of puzzle, a repeat; then runs it.
+  // Every puzzle has a known solution within its block limit. Nothing is kept (decision 4: self-contained).
+  const PATH_SIZE = 7, PATH_MAX_N = 3, PATH_DIRS = { R: [1, 0], U: [0, 1], L: [-1, 0], D: [0, -1] };
+  const PATH_KINDS = ['straight', 'rocks', 'repeat'];
+  function pathPuzzle(kind, r) {
+    if (kind === 'repeat') {
+      for (;;) { const a = r.int(1, 2), b = r.int(1, 2), k = r.int(2, 3); if (a * k > PATH_MAX_N || b * k > PATH_MAX_N) return { kind, goal: [a * k, b * k], rocks: [], maxBlocks: 2, repeat: true, sol: { prog: [['R', a], ['U', b]], rep: k } }; }
+    }
+    for (;;) {
+      const a = r.int(2, 5), b = r.int(2, 5);
+      if (kind === 'straight') { if (a > PATH_MAX_N && b > PATH_MAX_N) continue; return { kind, goal: [a, b], rocks: [], maxBlocks: 4, repeat: false, sol: { prog: blocksFor('R', a).concat(blocksFor('U', b)), rep: 1 } }; }
+      // rocks: one on the corner of each L-shaped route, so the child goes up part way, across, then up again
+      const m = r.int(1, b - 1), rocks = [[a, 0], [0, b], [r.int(1, a - 1), 0]].filter((x, i, A) => A.findIndex((y) => y[0] === x[0] && y[1] === x[1]) === i);
+      const sol = { prog: blocksFor('U', m).concat(blocksFor('R', a), blocksFor('U', b - m)), rep: 1 };
+      const res = pathRun(sol.prog, 1, { goal: [a, b], rocks });
+      if (res.hit || res.end[0] !== a || res.end[1] !== b || sol.prog.length > 5) continue;
+      return { kind, goal: [a, b], rocks, maxBlocks: 5, repeat: false, sol };
+    }
+  }
+  function blocksFor(d, n) { const out = []; while (n > 0) { const k = Math.min(PATH_MAX_N, n); out.push([d, k]); n -= k; } return out; }
+  // run a program: the squares Pip visits, where he stops, and what stopped him early
+  function pathRun(prog, rep, pz) {
+    let x = 0, y = 0; const path = [[0, 0]];
+    for (let t = 0; t < (rep || 1); t++) for (const [d, n] of prog) for (let i = 0; i < n; i++) {
+      const nx = x + PATH_DIRS[d][0], ny = y + PATH_DIRS[d][1];
+      if (nx < 0 || ny < 0 || nx >= PATH_SIZE || ny >= PATH_SIZE) return { path, end: [x, y], hit: 'edge' };
+      if ((pz.rocks || []).some(([rx, ry]) => rx === nx && ry === ny)) return { path, end: [x, y], hit: 'rock', at: [nx, ny] };
+      x = nx; y = ny; path.push([x, y]);
+    }
+    return { path, end: [x, y], hit: null };
+  }
+  // the island-style check: a kind clue for a near miss, or the question about the child's own path
+  function pathCheck(pz, prog, rep) {
+    if (!prog.length) return { ok: false, clue: 'Tap the arrows to give Pip a path.' };
+    if (prog.length > pz.maxBlocks) return { ok: false, clue: pz.repeat ? 'Use at most ' + pz.maxBlocks + ' blocks. Try the repeat.' : 'Use at most ' + pz.maxBlocks + ' blocks.' };
+    const res = pathRun(prog, rep, pz);
+    if (res.hit === 'rock') return { ok: false, res, clue: 'Pip bumped into a rock. Find a way around it.' };
+    if (res.hit === 'edge') return { ok: false, res, clue: 'Pip came to the edge of the grid. Check each arrow.' };
+    if (res.end[0] !== pz.goal[0] || res.end[1] !== pz.goal[1]) return { ok: false, res, clue: 'Pip stopped at ' + res.end[0] + ' across and ' + res.end[1] + ' up. The lantern is at ' + pz.goal[0] + ' across and ' + pz.goal[1] + ' up.' };
+    const steps = prog.map(([, n]) => n), one = steps.reduce((a, b) => a + b, 0), total = one * (rep || 1);
+    const ask = (rep || 1) > 1
+      ? { skill: 'MU06', prompt: 'Your path repeats ' + rep + ' times. Each time Pip takes ' + one + ' steps. How many steps does he take in all?', answer: String(total), how: one + ' × ' + rep + ' = ' + total }
+      : { skill: 'GE03', prompt: 'How many steps did Pip take in all?', answer: String(total), how: steps.length > 1 ? steps.join(' + ') + ' = ' + total : 'Pip took ' + total + ' steps.' };
+    return { ok: true, res, ask };
+  }
   // ---------- Growth Lab and Prices Then and Now (Real-World Math plan, step 3, Nov 28, 2026) ----------
   // Growth is taught in tenths (owner's decision): each year a jar grows by 1 or 2 tenths. Amounts are exact fractions
   // (start × (10 + t)^y / 10^y); a value shown to the cent says when it was rounded. Nothing here is kept.
@@ -3123,7 +3169,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
