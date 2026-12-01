@@ -99,7 +99,7 @@ with sync_playwright() as p:
         # 4. the parent page lists games played
         pg.evaluate("() => window.__tbView('dashboard')")
         main = pg.locator('main').inner_text()
-        assert 'Build the Bridge: played' in main and 'Games never count toward mastery.' in main, main[:300]
+        assert 'Build the Bridge: played' in main and 'Games and Shape Lab activities never count toward mastery.' in main, main[:300]
         axe(pg, 'parent page ' + scheme)
         ctx.close()
     # 5. Arabic: the games read right to left and nothing is left in English on the pizza round
