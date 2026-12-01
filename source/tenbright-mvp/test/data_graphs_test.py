@@ -125,7 +125,7 @@ with sync_playwright() as p:
         for ch in it['predicted']['MG3']: pg.locator('.pad button[data-d="%s"]' % ch).click()
         pg.locator('.checkbtn').click(); assert 'read that row of numbers' in pg.locator('.feedback').inner_text()
         # 5. lessons, Fix Pip's mistake and Where will I use this? play through
-        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09']:
+        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09', 'MS10']:
             n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
             for f in range(n):
                 pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
@@ -145,7 +145,7 @@ with sync_playwright() as p:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
             for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad'), ('MS09', 'ribbons'), ('MS08', 'clips'), ('GE09', 'protractor')]:
                 for _ in range(6): show(pg, sid, kind)
-            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09']:
+            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09', 'MS10']:
                 n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])

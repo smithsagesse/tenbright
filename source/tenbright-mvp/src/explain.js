@@ -995,6 +995,16 @@
       if (st.length !== 2) return null;
       return { meaning: ['Shapes belong to families, like animals do.', 'Every square is also a rectangle, a rhombus and a parallelogram.'], say: [st[0], st[1]], check: 'Check: does the shape have everything the name needs?' };
     },
+    MS10(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      const meaning = ['To a smaller unit, multiply: there are more of them.', 'To a bigger unit, divide: there are fewer of them.'];
+      const d = /^(\d+) ÷ (\d+) = (\d+)$/.exec(st[1]), a = /^(\d+) \+ (\d+) = (\d+)$/.exec(st[1]);
+      if (d && /^\d+ × /.test(st[0])) return { meaning, say: ['First change to the smaller unit. ' + st[0], 'Then share it into equal pieces. ' + st[1]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
+      if (d) return { meaning, say: [st[0], 'The unit gets bigger, so divide. ' + st[1]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
+      if (a) return { meaning, say: ['Change the big units first. ' + st[0], 'Then add the small units. ' + st[1]], check: 'Check: ' + a[3] + ' − ' + a[2] + ' = ' + a[1] + '.' };
+      return null;
+    },
     GE09(it) {
       const st = it.steps;
       if (st.length !== 2) return null;

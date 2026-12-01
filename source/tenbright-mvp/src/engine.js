@@ -105,6 +105,7 @@
     DG7: { name: 'The total, not each share', parent: 'Gives the total amount when the question asks how much each one gets after sharing equally.', clue: 'A clue! That is all of it together. Share it equally: divide by how many there are.' },
     MG3: { name: 'Read the other scale', parent: 'Reads the protractor row that starts at the wrong side.', clue: 'A clue! Start at the 0 where the first side lies, and read that row of numbers.' },
     MG4: { name: 'Read the end, not the angle', parent: 'Gives the number where the second side points when the first side is not on 0.', clue: 'A clue! The first side is not on 0. Take the start from the end.' },
+    MM6: { name: 'Multiplied to a bigger unit', parent: 'Multiplies when changing to a bigger unit, so the number grows instead of shrinking.', clue: 'A clue! A bigger unit needs fewer of them. Divide.' },
     DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
   };
@@ -285,7 +286,8 @@
     // Grade 1 measuring (Dec 1, 2026): ordering lengths and measuring with same-size units
     MS09: S('Order by length', 'workshop', ['C101'], '1.MD.A.1'),
     MS08: S('Measure with paper clips', 'workshop', ['C101', 'C103'], '1.MD.A.2'),
-    GE09: S('Measure angles with a protractor', 'shapes', ['GE07', 'GE02'], '4.MD.C.6')
+    GE09: S('Measure angles with a protractor', 'shapes', ['GE07', 'GE02'], '4.MD.C.6'),
+    MS10: S('Convert units both ways', 'workshop', ['MS06', 'F408'], '5.MD.A.1')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -1504,6 +1506,23 @@
       }
       return num('GE08', 'How many lines of symmetry does this ' + sh + ' have?', n, { M15: n + 1, M14: n ? n * 2 : null }, ['A line of symmetry folds the shape into two matching halves.', n ? 'This ' + sh + ' has ' + n + ' such lines.' : 'No fold makes two matching halves, so it has 0.'], { type: 'sym', kind: sh });
     },
+    MS10(r) {
+      const [big, small, f, one] = r.pick(UNIT_PAIRS), k = r.next();
+      if (k < 0.4) {
+        const n = r.int(2, 9), S0 = n * f;
+        return num('MS10', 'How many ' + big + ' are ' + S0 + ' ' + small + '?', n, { MM6: S0 * f <= 99999 ? S0 * f : null, M15: S0 - f > 0 ? S0 - f : null }, [f + ' ' + small + ' make 1 ' + one + '.', S0 + ' ÷ ' + f + ' = ' + n], { type: 'paper' });
+      }
+      if (k < 0.7) {
+        const n = r.int(2, 6), extra = f === 1000 ? r.pick([100, 250, 500, 750]) : r.int(1, f - 1 > 9 ? 9 : f - 1), T = n * f + extra;
+        if (f < 3) return GEN.MS10(r);
+        return num('MS10', 'How many ' + small + ' are ' + n + ' ' + big + ' and ' + extra + ' ' + small + '?', T, { MM4: n + f + extra, M15: n * f }, [n + ' × ' + f + ' = ' + n * f, n * f + ' + ' + extra + ' = ' + T], { type: 'paper' });
+      }
+      const PIECES = { inches: [3, 4, 6], centimeters: [20, 25, 50], grams: [100, 200, 250, 500], minutes: [15, 20, 30], seconds: [10, 15, 20, 30], feet: [] };
+      const p = r.pick(PIECES[small] || []); if (!p) return GEN.MS10(r);
+      const n = r.int(2, 5), S0 = n * f;
+      const what = { inches: ['A board is', 'Zuri cuts it into pieces', 'long'], centimeters: ['A rope is', 'Zuri cuts it into pieces', 'long'], grams: ['A bag of rice is', 'Zuri fills small bags of', ''], minutes: ['Zuri has', 'She plans activities of', 'each'], seconds: ['A song is', 'Zuri splits it into parts of', 'each'] }[small];
+      return num('MS10', what[0] + ' ' + n + ' ' + big + (what[2] === 'long' ? ' long' : '') + '. ' + what[1] + ' ' + p + ' ' + small + (what[2] ? ' ' + what[2] : '') + '. How many does she get?', S0 / p, { MM4: n + f, M15: S0 - p }, [n + ' × ' + f + ' = ' + S0, S0 + ' ÷ ' + p + ' = ' + S0 / p], { type: 'paper' });
+    },
     GE09(r) {
       const k = r.next();
       if (k < 0.15) { const [t, d] = r.pick([['a quarter turn', 90], ['a half turn', 180], ['a full turn', 360]]); return num('GE09', 'How many degrees are in ' + t + '?', d, { MG1: d === 90 ? 100 : null }, ['A full turn is 360 one-degree turns.', t === 'a full turn' ? 'So a full turn is 360 degrees.' : (t === 'a half turn' ? '360 ÷ 2 = 180' : '360 ÷ 4 = 90')], { type: 'paper' }); }
@@ -1737,6 +1756,7 @@
     DG3: 'Pip left out one group.',
     MG3: 'Pip read the other row of numbers.',
     MG4: 'Pip gave the end number, not the angle.',
+    MM6: 'Pip multiplied when the unit got bigger.',
     DG6: 'Pip gave the length instead of counting the marks.',
     DG7: 'Pip gave the total instead of each share.',
     MM4: 'Pip added instead of multiplying.',
@@ -1744,7 +1764,7 @@
   };
   const MIS_FAMILIES = [
     ['MW1', 'MW2', 'MW3', 'M14', 'MN6'], ['MW4', 'MW5', 'M15', 'MN6'], ['MW6', 'MW7', 'MW1', 'MN6'],
-    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MG3', 'MG4', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'DG7', 'M14'], ['MM4', 'MM5', 'MT4', 'M15'],
+    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MG3', 'MG4', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'DG6', 'DG7', 'M14'], ['MM4', 'MM5', 'MM6', 'MT4', 'M15'],
     ['MY1', 'MY2', 'M12', 'M13'], ['MT4', 'M01', 'M02', 'M13'],
     ['M01', 'M02', 'M04', 'M05', 'M06', 'M12', 'M13', 'M1T', 'MP1', 'ME1', 'MC1', 'M14', 'MN6'],
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
@@ -1968,7 +1988,8 @@
     GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.',
     MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
     MS08: 'You can measure with anything the same size, like clips or blocks.',
-    GE09: 'Builders and designers measure angles for ramps, roofs and kites.'
+    GE09: 'Builders and designers measure angles for ramps, roofs and kites.',
+    MS10: 'Cooks, tailors and builders change units both ways to plan and cut.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -2043,7 +2064,8 @@
     GE06: () => 'Zuri labels the shapes in her art book.',
     MS09: () => 'Zuri picks ribbons for a present.',
     MS08: () => 'Zuri has no ruler, so she uses paper clips.',
-    GE09: () => 'Zuri measures the angle of a kite she is building.'
+    GE09: () => 'Zuri measures the angle of a kite she is building.',
+    MS10: () => 'Zuri plans supplies for a class project.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

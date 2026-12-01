@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 143 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 144 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -498,6 +498,9 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   with a light outline). One side on 0 (read the angle), or both sides off 0 (end − start), and degrees in a quarter, half or
   full turn. Clues MG3 read the other row, MG4 gave the end number. The description says where each side points on the outer
   row, as the ruler's does. 143 skills.
+- **MS10 Convert units both ways (done Dec 1; 5.MD.A.1):** to a bigger unit by dividing (60 inches is 5 feet; clue MM6
+  multiplied to a bigger unit), mixed units (4 kilograms and 500 grams in grams), and two steps (a 3 m rope cut into 25 cm
+  pieces: 3 × 100 = 300, 300 ÷ 25 = 12). Uses `UNIT_PAIRS`. 144 skills.
 - **Still waiting (curriculum review):** drawing shapes and estimation. The data spot check in the
   Discovery Adventure is done (Dec 1, owner's consent; see the Discovery Adventure notes above).
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
