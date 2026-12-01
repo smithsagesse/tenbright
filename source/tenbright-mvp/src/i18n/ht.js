@@ -6154,4 +6154,5 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "{N} {N}/{N} is {N} quarters: {N} × {N} = {N}, {N} + {N} = {Q}": "{N} {N}/{N} se {N} ka: {N} × {N} = {N}, {N} + {N} = {Q}",
   "The total, not each share": "Total la, pa chak pati",
   "Gives the total amount when the question asks how much each one gets after sharing equally.": "Bay kantite total la lè kesyon an mande konbyen chak moun jwenn apre yo pataje egalman.",
+  "Check: point to each X as you count.": "Tcheke: lonje dwèt sou chak X pandan w ap konte.",
 });

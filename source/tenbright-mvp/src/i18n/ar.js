@@ -6154,4 +6154,5 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "{N} {N}/{N} is {N} quarters: {N} × {N} = {N}, {N} + {N} = {Q}": "{N} {N}/{N} هي {N} أرباع: {N} × {N} = {N}، {N} + {N} = {Q}",
   "The total, not each share": "المجموع وليس كل حصة",
   "Gives the total amount when the question asks how much each one gets after sharing equally.": "يعطي المقدار الكلي عندما يسأل السؤال عن نصيب كل واحد بعد التوزيع بالتساوي.",
+  "Check: point to each X as you count.": "تحقّق: أشِر إلى كل X وأنت تعدّ.",
 });

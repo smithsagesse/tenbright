@@ -6154,4 +6154,5 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "{N} {N}/{N} is {N} quarters: {N} × {N} = {N}, {N} + {N} = {Q}": "{N} {N}/{N}是{N}個四分之一：{N} × {N} = {N}，{N} + {N} = {Q}",
   "The total, not each share": "說了總數，不是每一份",
   "Gives the total amount when the question asks how much each one gets after sharing equally.": "題目問平分後每一份是多少，卻說了總量。",
+  "Check: point to each X as you count.": "檢查：數的時候指著每個X。",
 });

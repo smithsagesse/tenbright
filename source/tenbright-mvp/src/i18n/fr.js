@@ -6154,4 +6154,5 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
   "{N} {N}/{N} is {N} quarters: {N} × {N} = {N}, {N} + {N} = {Q}": "{N} {N}/{N}, c'est {N} quarts : {N} × {N} = {N}, {N} + {N} = {Q}",
   "The total, not each share": "Le total, pas chaque part",
   "Gives the total amount when the question asks how much each one gets after sharing equally.": "Donne la quantité totale quand la question demande combien chacun reçoit après un partage égal.",
+  "Check: point to each X as you count.": "Vérifie : montre chaque X en comptant.",
 });
