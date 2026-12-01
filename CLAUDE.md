@@ -151,7 +151,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 51 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 50 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

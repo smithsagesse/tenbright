@@ -1355,6 +1355,22 @@ html:not(.motion-still) .rt-run.dash { animation: rtDash .75s cubic-bezier(.25,.
   radial-gradient(140% 70% at 50% -8%, #33408A 0%, #1F2A5E 42%, #141C46 78%, #0F1638 100%); }
 .cursive { font-family: "Tenbright Script", "Nunito", system-ui, sans-serif; font-weight: 400; letter-spacing: .01em; word-spacing: .08em; -webkit-text-stroke: .032em currentColor; paint-order: stroke fill; }
 .twin { display: block; font-size: var(--fs-small); font-weight: 700; letter-spacing: .02em; opacity: .9; }
+/* The night sky is one fixed layer the size of the window, kept across screens (QA TB-QA-004, Dec 2, 2026). Painted on
+   the page-tall <main>, which every render replaces, it was drawn again on each map visit: 600 to 1,000 ms on a computer
+   without graphics acceleration. The layer is drawn once, does not move and does not scroll with the page. */
+#sky { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict; transform: translateZ(0); background-color: #141C46; }
+html.sky-on #sky { display: block; background-image: radial-gradient(140% 70% at 50% -8%, #2A3A73 0%, #1A2450 42%, #10173A 78%, #0C1230 100%); }
+html.sky-map #sky { background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.85) 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, rgba(255,255,255,.75) 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 32%, rgba(255,255,255,.65) 50%, transparent 51%), radial-gradient(1px 1px at 34% 41%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 58% 64%, rgba(255,255,255,.55) 50%, transparent 51%), radial-gradient(1px 1px at 8% 77%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.4px 1.4px at 93% 86%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(55% 28% at 12% 0%, rgba(255,120,200,.30), transparent 70%), radial-gradient(50% 30% at 100% 28%, rgba(64,200,255,.26), transparent 70%),
+  radial-gradient(60% 30% at 0% 62%, rgba(120,90,255,.26), transparent 70%), radial-gradient(50% 26% at 100% 88%, rgba(255,190,60,.18), transparent 70%),
+  radial-gradient(140% 70% at 50% -8%, #33408A 0%, #1F2A5E 42%, #141C46 78%, #0F1638 100%); }
+html.sky-on .stage:not(.w2), html.sky-on .map-universe { background: transparent; }
+/* the page itself is the sky's darkest colour too: overscroll, forced colours and contrast checkers see a dark page */
+html.sky-on body { background-color: #141C46; }
 html[lang^="zh"] .cursive, html[lang^="ar"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
 html[lang^="zh"] .twin, html[lang^="ar"] .twin { display: none; }
 .universe-head h1.cursive { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }
@@ -1461,6 +1477,7 @@ textarea { font-size: var(--fs-min); }
 @media (max-width: 560px) { svg.mpic.prot { width: calc(100% + 24px); max-width: none; margin-inline: -12px; } }
 </style>
 
+<div id="sky" aria-hidden="true"></div>
 <div id="app" aria-live="polite"></div>
 
 <script>
@@ -5055,7 +5072,7 @@ textarea { font-size: var(--fs-min); }
     SKILL_ORDER.forEach((id) => { skills[id] = newSkillState(); });
     refreshUnlocks(skills);
     const grade = SCHOOL_GRADES.includes(String(schoolGrade)) ? String(schoolGrade) : null;
-    return { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nickname, birthYear, startHint, grade, focus: grade ? defaultFocus(grade) : 'all', skills, placementDone: false, sessions: [], created: Date.now() };
+    return { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nickname, birthYear, grade, focus: grade ? defaultFocus(grade) : 'all', skills, placementDone: false, sessions: [], created: Date.now() };
   }
 
   // ---------- placement (Phase 2, section 5) ----------
@@ -14860,6 +14877,8 @@ TBi18n.add("es", {"Count to {N}":"Contar hasta {N}",
   "T": "D",
   "O": "U",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "El diario de su hijo o hija muestra esto en Cosas que hice. Los experimentos del Laboratorio de crecimiento y del Laboratorio de préstamos no se guardan.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "Con el consentimiento de un padre o madre, la aplicación guarda el apodo, el año de nacimiento y el grado escolar del niño (usado solo para elegir por dónde empezar y qué grado mostrar primero), y un registro de sus respuestas: qué habilidad, si fue correcta, qué pistas usó, qué estrategia eligió y cuánto tardó, además de qué tan cerca estuvieron sus estimaciones en los calentamientos de la recta numérica.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "Con el consentimiento de un padre o madre, la aplicación guarda el apodo, el año de nacimiento y el grado escolar del niño (usado solo para elegir por dónde empezar y qué grado mostrar primero), y un registro de sus respuestas: qué habilidad, si fue correcta, qué pistas usó, qué estrategia eligió y cuánto tardó, además de qué tan cerca estuvieron sus estimaciones en los calentamientos de la recta numérica, las insignias que ganó y el estilo que eligió para Pip.",
 });
 
 /* Tenbright French (international) — machine-drafted, pending native-speaker review */
@@ -22299,6 +22318,8 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
   "T": "D",
   "O": "U",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "Le journal de votre enfant les montre dans Ce que j'ai fait. Les expériences du Labo de croissance et du Labo des prêts ne sont pas enregistrées.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "Avec le consentement d'un parent, l'application conserve le surnom, l'année de naissance et la classe de l'enfant (utilisée seulement pour choisir où commencer et quelle classe montrer d'abord), ainsi qu'un relevé de ses réponses : quelle compétence, si c'était juste, quels indices ont été utilisés, quelle stratégie a été choisie et le temps mis, plus la précision de ses estimations lors des échauffements sur la droite numérique.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "Avec le consentement d'un parent, l'application conserve le surnom, l'année de naissance et la classe de l'enfant (utilisée seulement pour choisir où commencer et quelle classe montrer d'abord), ainsi qu'un relevé de ses réponses : quelle compétence, si c'était juste, quels indices ont été utilisés, quelle stratégie a été choisie et le temps mis, plus la précision de ses estimations lors des échauffements sur la droite numérique, les badges gagnés et le look choisi pour Pip.",
 });
 
 /* Tenbright Haitian Creole (standard spelling) — machine-drafted, pending native-speaker review */
@@ -29738,6 +29759,8 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "T": "D",
   "O": "I",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "Jounal pitit ou a montre yo nan Bagay mwen fè. Eksperyans nan Laboratwa Kwasans lan ak Laboratwa Prè a pa anrejistre.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "Avèk konsantman yon paran, aplikasyon an kenbe ti non, ane nesans ak klas lekòl timoun nan (sèlman pou chwazi kote pou kòmanse ak ki klas pou montre anvan), ak yon dosye repons li yo: ki konpetans, si li te bon, ki endis li te itilize, ki estrateji li te chwazi ak konbyen tan li te pran, plis kijan estimasyon li yo te pre nan echofman liy nonb yo.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "Avèk konsantman yon paran, aplikasyon an kenbe ti non, ane nesans ak klas lekòl timoun nan (sèlman pou chwazi kote pou kòmanse ak ki klas pou montre anvan), ak yon dosye repons li yo: ki konpetans, si li te bon, ki endis li te itilize, ki estrateji li te chwazi ak konbyen tan li te pran, plis kijan estimasyon li yo te pre nan echofman liy nonb yo, badj li genyen yo ak stil li chwazi pou Pip.",
 });
 
 /* Tenbright Traditional Chinese (Taiwan) — machine-drafted, pending native-speaker review */
@@ -37177,6 +37200,8 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "T": "十",
   "O": "個",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "孩子的日記會在「我完成的作品」中顯示這些。成長實驗室和貸款實驗室裡的實驗不會被儲存。",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "經家長同意後，應用程式會保存孩子的暱稱、出生年份和年級（只用來決定從哪裡開始、先顯示哪個年級），以及作答紀錄：哪項技能、是否答對、用了哪些提示、選了哪種策略、花了多久，還有數線暖身時估計得多準。",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "經家長同意後，應用程式會保存孩子的暱稱、出生年份和年級（只用來決定從哪裡開始、先顯示哪個年級），以及作答紀錄：哪項技能、是否答對、用了哪些提示、選了哪種策略、花了多久，還有數線暖身時估計得多準、獲得的徽章，以及為Pip選的造型。",
 });
 
 /* Tenbright Modern Standard Arabic — machine-drafted, pending native-speaker review */
@@ -44616,6 +44641,8 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "T": "ع",
   "O": "آ",
   "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "تعرض يوميات طفلك هذه الأشياء في «أشياء صنعتها». لا تُحفظ التجارب في مختبر النمو ومختبر القروض.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were.": "بموافقة أحد الوالدين، يحتفظ التطبيق بالاسم المستعار للطفل وسنة ميلاده وصفّه الدراسي (لاختيار نقطة البداية والصف الذي يظهر أولًا فقط)، وبسجل لإجاباته: أي مهارة، وهل كانت صحيحة، وأي تلميحات استخدم، وأي استراتيجية اختار، وكم استغرق من الوقت، إضافة إلى مدى قرب تقديراته في تمارين إحماء خط الأعداد.",
+  "With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip.": "بموافقة أحد الوالدين، يحتفظ التطبيق بالاسم المستعار للطفل وسنة ميلاده وصفّه الدراسي (لاختيار نقطة البداية والصف الذي يظهر أولًا فقط)، وبسجل لإجاباته: أي مهارة، وهل كانت صحيحة، وأي تلميحات استخدم، وأي استراتيجية اختار، وكم استغرق من الوقت، إضافة إلى مدى قرب تقديراته في تمارين إحماء خط الأعداد، والأوسمة التي كسبها، والمظهر الذي اختاره لبيب.",
 });
 
 </script>
@@ -44668,6 +44695,7 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
       [c.adventures, c.trials, c.projects].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
       if (c.games) Object.values(c.games).forEach((g) => { g.plays = keep(g.plays); });
       if (c.line) c.line = keep(c.line);
+      delete c.startHint; // never used; collected until Dec 2, 2026 (data minimization)
     });
     if (S.children.length) save(); // written back at once, so the old records are gone from storage too
   })();
@@ -47429,6 +47457,10 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
     const newScreen = lastRendered !== view.name; lastRendered = view.name;
     app.innerHTML = DATA.otherTab ? `<main class="paper"><section class="card" role="alert"><h1 style="font-size:24px">Tenbright is open in another window.</h1><p>Progress was saved there. Please use that window, or tap Reload to continue here with the newest progress.</p><div class="row"><button class="btn primary" data-act="reloadData">Reload</button></div></section></main>` : fn ? fn() : '';
     document.documentElement.classList.toggle('big-text', !!(S.settings && S.settings.bigText));
+    // the night sky behind stage screens is one kept layer (#sky), never repainted with the page
+    const stage = app.querySelector('main.stage:not(.w2)');
+    document.documentElement.classList.toggle('sky-on', !!stage);
+    document.documentElement.classList.toggle('sky-map', !!(stage && stage.classList.contains('map-universe')));
     // accessibility: every screen has one main heading, and labelled pictures are announced as pictures
     if (!app.querySelector('h1')) app.insertAdjacentHTML('afterbegin', `<h1 class="sr-only">${esc(VIEW_TITLES[view.name] || 'Tenbright')}</h1>`);
     app.querySelectorAll('div[aria-label]:not([role]), span[aria-label]:not([role])').forEach((el) => el.setAttribute('role', el.querySelector('button, input, a') ? 'group' : 'img'));
@@ -47521,7 +47553,7 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
           <h2 style="font-size:20px">Who runs Tenbright</h2>
           <p>Tenbright is a product of the Global Mathematics Intelligence Academy (GMIA). Contact: [operator legal name, mailing address, email and phone, to be added before public launch].</p>
           <h2 style="font-size:20px">What we collect from children, and how</h2>
-          <p>With a parent's consent, the app keeps a child's nickname and birth year, and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip. If a parent turns on secret pictures, only a scrambled code of the child's pictures is kept, so that only that child opens the profile. If a parent chooses to answer them, two optional answers about how the child feels about math are kept, only to start the first puzzles more gently. Children type numbers and tap choices. The app has no chat, camera, photos, location or contacts, and asks for no real name.</p>
+          <p>With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip. If a parent turns on secret pictures, only a scrambled code of the child's pictures is kept, so that only that child opens the profile. If a parent chooses to answer them, two optional answers about how the child feels about math are kept, only to start the first puzzles more gently. Children type numbers and tap choices. The app has no chat, camera, photos, location or contacts, and asks for no real name.</p>
           <h2 style="font-size:20px">Maker Island (added in v1.4)</h2>
           <p>What your child builds on Maker Island is kept on this device so they can come back to it: the island's tiles, which building challenges they finished and which floor shapes they found. It is never sent anywhere, and it is erased with the rest of your child's data.</p>
           <h2 style="font-size:20px">Voice answers (off unless you turn them on)</h2>
@@ -47593,7 +47625,6 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
           <div class="field"><label for="nick">Nickname</label><input type="text" id="nick" maxlength="16" autocomplete="off" data-autofocus><span class="hint-text">A first name or a fun name. No last names.</span></div>
           <div class="field"><label for="byear">Birth year</label><select id="byear">${years.map((y) => `<option value="${y}" ${y === 2019 ? 'selected' : ''}>${y}</option>`).join('')}</select><span class="hint-text">Age sets reading level, session length and safety rules. It never limits what math they can reach.</span></div>
           <div class="field"><label for="sgrade">School grade this year</label><select id="sgrade">${gradeOptions('2')}</select><span class="hint-text">Sets where the placement walk starts and which grade's skills Pip suggests first. It never locks any skill, and you can change it any time. Tenbright covers numbers, adding, subtracting, multiplying, dividing, fractions, decimals, money, time, measuring and shapes for Grades 1 to 5 (Common Core).</span><span class="hint-text" id="sgrade-note"></span></div>
-          <div class="field"><label for="now-math">What math is your child working on now?</label><select id="now-math"><option value="early">Counting and adding small numbers</option><option value="pv" selected>Tens and ones, 2-digit adding</option><option value="regroup">Regrouping in adding and taking away</option><option value="times">Starting times tables</option></select></div>
           ${consentCurrent() ? `<div class="field"><label for="feel-enjoy">Does your child enjoy math? (optional)</label><select id="feel-enjoy"><option value="">Skip</option><option value="yes">Yes</option><option value="sometimes">Sometimes</option><option value="notyet">Not yet</option></select></div>
           <div class="field"><label for="feel-conf">How does your child feel about math? (optional)</label><select id="feel-conf"><option value="">Skip</option><option value="confident">Confident</option><option value="unsure">Unsure</option><option value="worried">Worried</option></select><span class="hint-text">If math feels hard right now, the first puzzles start easier. These answers stay on this device.</span></div>` : ''}
           <label class="check"><input type="checkbox" id="pic-lock" ${S.children.some((c) => !c.sample) ? 'checked' : ''}> Give this child secret pictures to open their profile</label>
@@ -48894,7 +48925,7 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
       const nick = document.getElementById('nick').value.trim();
       const err = document.getElementById('child-error');
       if (!nick) { err.textContent = T('Add a nickname so your child can find their profile.'); err.hidden = false; return; }
-      const L = E.newLearner(nick.slice(0, 16), +document.getElementById('byear').value, document.getElementById('now-math').value, document.getElementById('sgrade').value);
+      const L = E.newLearner(nick.slice(0, 16), +document.getElementById('byear').value, null, document.getElementById('sgrade').value);
       const fe = document.getElementById('feel-enjoy'), fc = document.getElementById('feel-conf');
       if (consentCurrent() && ((fe && fe.value) || (fc && fc.value))) L.feel = { enjoy: (fe && fe.value) || null, confidence: (fc && fc.value) || null };
       S.children.push(L); S.activeChild = L.id; save();
