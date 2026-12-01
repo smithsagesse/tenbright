@@ -178,6 +178,14 @@ td.num, th.num { text-align: right; }
 .it-scroll { width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
 .it-grid { position: relative; display: grid; grid-template-columns: repeat(10, 64px); grid-auto-rows: 64px; gap: 2px; width: max-content; margin: 0 auto; padding: 6px; background: #4FA3E3; border-radius: 14px; }
 .it-grid.mirror::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: calc(50% - 2px); width: 4px; background: #FFD45E; border-radius: 2px; box-shadow: 0 0 0 1px #8A5A12; pointer-events: none; }
+.journey h3 { margin: 14px 0 6px; font-size: 18px; }
+.jy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.jy-item { display: flex; gap: 14px; align-items: flex-start; }
+.jy-pic { flex: 0 0 96px; width: 96px; height: 80px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.jy-pic svg { max-width: 96px; max-height: 80px; width: auto; height: auto; }
+.jy-txt { flex: 1; min-width: 0; }
+.jy-txt p { margin: 4px 0 8px; }
+.jy-quests { margin: 4px 0 8px; padding-inline-start: 20px; }
 .it-tile { position: relative; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; }
 .it-tile svg { width: 100%; height: 100%; display: block; }
 .it-tile.h2 { box-shadow: inset 0 -5px 0 rgba(0,0,0,.25); } .it-tile.h3 { box-shadow: inset 0 -8px 0 rgba(0,0,0,.28); } .it-tile.h4, .it-tile.h5 { box-shadow: inset 0 -11px 0 rgba(0,0,0,.32); }
@@ -223,6 +231,17 @@ td.num, th.num { text-align: right; }
 .region.clock { background: #7A3E8C; }
 .region.workshop { background: #1F6E5A; }
 .region.shapes { background: #A23B5C; }
+.dg-tally table, .dg-picto table { margin: 0 auto; border-collapse: collapse; }
+.dg-tally th, .dg-picto th { text-align: start; padding: 6px 12px 6px 4px; font-size: 18px; white-space: nowrap; }
+.dg-tally td, .dg-picto td { padding: 6px 4px; border-inline-start: 2px solid var(--ink, #1E2A3B); }
+.dg-tally tr + tr th, .dg-tally tr + tr td, .dg-picto tr + tr th, .dg-picto tr + tr td { border-top: 1px solid #C9CED6; }
+.dg-ico { display: inline-block; vertical-align: middle; margin-inline-end: 6px; }
+.dg-picto td { white-space: nowrap; }
+.dg-picto td .oi, .dg-tally th .oi { display: inline-block; width: 28px; height: 28px; margin: 0 2px; vertical-align: middle; }
+.dg-half .oi { margin: 0 !important; }
+.dg-half { display: inline-block; width: 15px; margin-inline-start: 2px; overflow: hidden; vertical-align: middle; }
+[dir="rtl"] .dg-half { direction: rtl; }
+.dg-key { text-align: center; font-weight: 800; margin: 8px 0 0; }
 .mpic { width: min(460px, 100%); height: auto; display: block; margin: 0 auto; }
 .mpic.sq { width: min(300px, 80vw); }
 .coins-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
@@ -1356,9 +1375,9 @@ html.motion-still .z-notes { opacity: 1; }
     S.children.forEach((c) => {
       c.sessions = (c.sessions || []).filter((x) => x.end > cutoff);
       Object.values(c.skills).forEach((st) => { st.attempts = st.attempts.filter((a) => !a.at || a.at > cutoff); });
-      // the same for answers given in adventures, trial methods, games and the Lantern Line
+      // the same for answers given in adventures, Build Lab projects, trial methods, games and the Lantern Line
       const keep = (list) => (list || []).filter((x) => !x.at || x.at > cutoff);
-      [c.adventures, c.trials].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
+      [c.adventures, c.trials, c.projects].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
       if (c.games) Object.values(c.games).forEach((g) => { g.plays = keep(g.plays); });
       if (c.line) c.line = keep(c.line);
     });
@@ -1609,6 +1628,23 @@ html.motion-still .z-notes { opacity: 1; }
       ${chart('Lanterns lit, in all', rows.map((r) => r.lit), (v) => v)}
       <p class="hint-text">Each column is one week, starting on the date shown. On their own means right or wrong without a hint beyond the first nudge. A dash means no answers that week.</p></section>`;
   }
+  // My Journey (Dec 1, 2026, after three expert reviews): what the child built and solved, newest first, drawn only from
+  // what is already kept (ch.projects, ch.adventures, the island). No counts, scores, empty slots or dates: a record, not a checklist.
+  function journeyHtml(ch) {
+    const last = (list) => (list && list.length ? list[list.length - 1].at || 0 : 0);
+    const built = Object.keys(E.PROJECTS).filter((id) => ((ch.projects || {})[id] || []).length).map((id) => ({ kind: 'proj', id, at: last(ch.projects[id]) }));
+    const solved = Object.keys(E.ADVENTURES).filter((id) => ((ch.adventures || {})[id] || []).length).map((id) => ({ kind: 'adv', id, at: last(ch.adventures[id]) }));
+    const I = islandData(ch), quests = E.QUEST_ORDER.filter((id) => (I.done || {})[id]);
+    const byTime = (a, b) => b.at - a.at;
+    if (!built.length && !solved.length && !quests.length) return `<section class="card journey"><span class="eyebrow">My Journey</span><p>When you finish a Build Lab project, a money adventure or a Maker Island challenge, it goes here.</p></section>`;
+    const row = (pic, name, idea, btn) => `<li class="jy-item"><div class="jy-pic" aria-hidden="true">${pic}</div><div class="jy-txt"><b>${esc(name)}</b><p>${esc(idea)}</p><div class="row">${btn}<button class="kbtn" data-act="say" data-text="${esc(name + '. ' + idea)}">${icoSpeaker} Listen</button></div></div></li>`;
+    const projRows = built.sort(byTime).map((x) => { const P = E.PROJECTS[x.id]; const pic = x.id === 'company' ? ADV_ART.lemonade : projPic(x.id, PROJ_SAMPLE[x.id], 9, false).replace(/<text[\s\S]*?<\/text>/g, ''); return row(pic, P.name, P.idea, E.projectOpen(ch.skills, x.id) ? `<button class="kbtn" data-act="projStart" data-id="${x.id}">Build it again</button>` : ''); }).join('');
+    const isl = quests.length ? `<li class="jy-item"><div class="jy-pic" aria-hidden="true">${tileSvg('stone')}</div><div class="jy-txt"><b>Maker Island</b><ul class="jy-quests">${quests.map((id) => `<li>${esc(E.ISLAND_QUESTS[id].name)}</li>`).join('')}</ul><div class="row"><button class="kbtn" data-act="islandOpen">Go to the island</button></div></div></li>` : '';
+    const advRows = solved.sort(byTime).map((x) => { const A = E.ADVENTURES[x.id]; return row(ADV_ART[x.id] || '', A.name, A.idea, advOpen(ch, x.id) ? `<button class="kbtn" data-act="advStart" data-id="${x.id}">Play it again</button>` : ''); }).join('');
+    return `<section class="card journey"><span class="eyebrow">My Journey</span>
+      ${projRows || isl ? `<h3>Things I built</h3><ul class="jy-list">${projRows}${isl}</ul>` : ''}
+      ${advRows ? `<h3>Stories I solved</h3><ul class="jy-list">${advRows}</ul>` : ''}</section>`;
+  }
   function mathRealLifeHtml(ch) {
     const done = Object.keys(E.ADVENTURES).filter((id) => ((ch.adventures || {})[id] || []).length);
     const next = Object.keys(E.ADVENTURES).filter((id) => !done.includes(id) && !advOpen(ch, id) && !E.ADVENTURES[id].investing).slice(0, 2);
@@ -1622,6 +1658,7 @@ html.motion-still .z-notes { opacity: 1; }
       <label class="check"><input type="checkbox" id="invest-on" ${investOn() ? 'checked' : ''}> Investing stories: owning a share of a company and savings that grow</label>
       <label class="check"><input type="checkbox" id="invite-on" ${invitesOn() ? 'checked' : ''}> Invitations after a skill is learned</label>
       <label class="check"><input type="checkbox" id="loan-on" ${loansOn() ? 'checked' : ''}> Loan stories (Grades 4 and 5): how a loan, its interest and paying it back work. Off unless you turn it on.</label>
+      <p class="hint-text">Your child's journal shows these under My Journey. Experiments in the Growth Lab and the Loan Lab are not saved.</p>
       <p class="hint-text">Adventures use pretend money and invented companies. They teach the math of money; they are not financial advice, and the app never connects to real money or accounts.</p>
     </section>`;
   }
@@ -2493,7 +2530,7 @@ html.motion-still .z-notes { opacity: 1; }
   // Like Pip she says she is a computer-made helper and never claims to be a friend (hard rule 6).
   const ZURI = { met: false };
   const ZURI_HI = "Hi, I'm Zuri! I'm a helper the Tenbright team made with a computer, and my voice is made by a computer too. I draw shapes with light. Let's measure and build together!";
-  const zuriSkill = (id) => /^(GE|MS)\d/.test(id || '');
+  const zuriSkill = (id) => /^(GE|MS|DA)\d/.test(id || '');
   // the guide on screen now: Zuri for her skills (a "Fix Pip's mistake" question stays Pip's), Pip everywhere else
   function guideId() {
     if (view.name === 'learn' && session && zuriSkill(session.skill)) return 'zuri';
@@ -3094,13 +3131,43 @@ html.motion-still .z-notes { opacity: 1; }
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['tally', 'bargraph', 'picto', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
   // the star is, so a child using a screen reader can answer: owner's decision, Nov 26, 2026)
   const INK = '#1E2A3B', unitAb = (cm) => (cm ? 'cm' : 'in'); // the screen translator handles "{N} cm" and "{N} in"
   const svgT = (x, y, t, size, extra) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size || 18}" font-weight="800" fill="${INK}" ${extra || ''}>${t}</text>`;
+  // ---------- Data and graphs (Dec 1, 2026) ----------
+  // each description says what the chart shows, built from short translated pieces (like the coins), so a child using a
+  // screen reader can answer; category words are the story things, translated in every language
+  const DATA_OBJ = { shells: 'shell', leaves: 'leaf', acorns: 'acorn', beads: 'bead', marbles: 'marble', stamps: 'stamp', stickers: 'sticker', cards: 'card' };
+  const DATA_COL = ['#2D6FD1', '#E07A10', '#1F8A5B', '#7A3E8C'];
+  const dataSep = () => (lang() === 'zh' ? '' : ' ');
+  const dataLabel = (head, parts) => [T(head)].concat(parts.map((x) => T(x))).join(dataSep());
+  const capWord = (t) => { const w = T(t); return lang() === 'en' ? w.charAt(0).toUpperCase() + w.slice(1) : w; };
+  function tallyHtml(m) {
+    const marks = (n) => { let g = '', x = 6; for (let i = 0; i < n; i++) { const five = i % 5 === 4; if (five) g += `<line x1="${x - 4 * 11 - 4}" y1="30" x2="${x - 4}" y2="6" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"></line>`; else g += `<line x1="${x}" y1="4" x2="${x}" y2="32" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"></line>`; x += five ? 18 : 11; } return `<svg viewBox="0 0 ${x + 8} 36" width="${x + 8}" height="36" aria-hidden="true">${g}</svg>`; };
+    const label = dataLabel('A tally chart.', m.cats.map((c) => c.n + ' ' + c.t + '.'));
+    return `<div class="dg-tally" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true">${m.cats.map((c) => `<tr><th scope="row"><span class="dg-ico">${objImg(DATA_OBJ[c.t], 'oi', 30)}</span>${esc(capWord(c.t))}</th><td>${marks(c.n)}</td></tr>`).join('')}</table></div>`;
+  }
+  function barGraphHtml(m) {
+    const n = m.cats.length, x0 = 52, top = 14, ph = 240, bw = 56, gap = 30, W = x0 + n * (bw + gap) + 10, Y = (v) => top + ph - (v / m.max) * ph;
+    let g = '';
+    for (let v = 0; v <= m.max; v += m.scale) g += `<line x1="${x0}" y1="${Y(v)}" x2="${W - 6}" y2="${Y(v)}" stroke="${v ? '#C9CED6' : INK}" stroke-width="${v ? 1 : 2.5}"></line>` + svgT(x0 - 22, Y(v) + 5, v, 14);
+    g += `<line x1="${x0}" y1="${top}" x2="${x0}" y2="${top + ph}" stroke="${INK}" stroke-width="2.5"></line>`;
+    m.cats.forEach((c, i) => { const x = x0 + gap / 2 + i * (bw + gap); g += `<rect x="${x}" y="${Y(c.n)}" width="${bw}" height="${(c.n / m.max) * ph}" rx="4" fill="${DATA_COL[i % 4]}"></rect>` + svgT(x + bw / 2, top + ph + 24, esc(capWord(c.t)), 15); });
+    const head = m.scale === 1 ? 'A bar graph.' : 'A bar graph. The scale counts by ' + m.scale + '.';
+    const label = dataLabel(head, m.cats.map((c) => c.n + ' ' + c.t + '.'));
+    return `<svg class="mpic" viewBox="0 0 ${W} ${top + ph + 36}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+  }
+  function pictoHtml(m) {
+    const k = (c) => (m.scale === 1 ? c.n : c.k), h = (c) => (m.scale === 1 ? 0 : c.h);
+    const row = (c) => `<tr><th scope="row">${esc(capWord(c.t))}</th><td>${Array.from({ length: k(c) }, () => objImg(DATA_OBJ[c.t], 'oi', 28)).join('')}${h(c) ? `<span class="dg-half">${objImg(DATA_OBJ[c.t], 'oi', 28)}</span>` : ''}</td></tr>`;
+    const parts = m.cats.map((c) => (h(c) ? k(c) + ' and a half pictures of ' + c.t + '.' : k(c) + ' pictures of ' + c.t + '.'));
+    const label = dataLabel('A picture graph. Each picture stands for ' + m.scale + '.', parts);
+    return `<div class="dg-picto" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true">${m.cats.map(row).join('')}</table><p class="dg-key" aria-hidden="true">${esc(T('Key: each picture stands for ' + m.scale + '.'))}</p></div>`;
+  }
   // a price line: one point per week, joined; the description reads each week's price
   function priceLineHtml(m) {
     const W = 420, H = 230, x0 = 60, y0 = 20, ph = 160, max = 14, X = (i) => x0 + 40 + i * ((W - x0 - 80) / (m.prices.length - 1)), Y = (v) => y0 + ph - (v / max) * ph;
@@ -3196,6 +3263,9 @@ html.motion-still .z-notes { opacity: 1; }
   function newModel(item, hint, k) {
     const m = item.model, steps = item.steps || [], last = k >= steps.length - 1;
     switch (m.type) {
+      case 'tally': return tallyHtml(m);
+      case 'bargraph': return barGraphHtml(m);
+      case 'picto': return pictoHtml(m);
       case 'priceline': return priceLineHtml(m);
       case 'ruler': return rulerHtml(m);
       case 'lengths': return lengthsHtml(m);
@@ -4337,6 +4407,7 @@ html.motion-still .z-notes { opacity: 1; }
         <div class="topbar"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="font-size:24px">${esc(ch.nickname)}'s journal</h1><span style="width:64px"></span></div>
         <div class="panel journal">
           <div class="pip-say"><div class="pip-fig pose-cheer">${pipPose(110, 'proud', { react: reactNow() })}</div><div class="bubble"><p>${month.length ? `This month you learned ${month.length} new thing${month.length > 1 ? 's' : ''}. Before, you couldn't do ${month.length > 1 ? 'them' : 'it'}. Now you can!` : 'Every lantern you light goes in this journal. Let\'s light one!'}</p></div></div>
+          ${journeyHtml(ch)}
           <div class="grid2">
             <section class="card"><span class="eyebrow">Things I can do now</span>${lit.length ? `<ol class="jlist">${lit.slice(0, 12).map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><span class="hint-text" data-notr>${new Date(ch.skills[id].masteredAt).toLocaleDateString(I.HTML_LANG[lang()], { month: 'short', day: 'numeric' })}</span></li>`).join('')}</ol>` : '<p>Nothing yet. Your first lantern is waiting!</p>'}${placed ? `<p class="hint-text">Plus ${placed} skill${placed > 1 ? 's' : ''} I already knew when I started.</p>` : ''}</section>
             <section class="card"><span class="eyebrow">My number sense</span>${spark || '<p>Play a Lantern Line warm-up to start your number-sense line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. Lower is sharper.</p>` : ''}</section>
@@ -5144,6 +5215,7 @@ html.motion-still .z-notes { opacity: 1; }
     window.__tbFrame = (f) => { session.frame = f; render(); };
     window.__tbSetLang = (l) => { S.settings.lang = l; applyLang(l); render(); };
     window.__tbView = (name) => { view = { name }; render(); return app.innerText; };
+    window.__tbSave = () => save();
     window.__tbSession = () => session;
     window.__tbChild = () => child();
     window.__tbForceDive = (on) => { FX.forceDive = !!on; };
@@ -5192,6 +5264,8 @@ html.motion-still .z-notes { opacity: 1; }
         }
       });
       // Build Lab: intros, steps, "here is how", the end lines (Pip's and Zuri's projects in their own voices)
+      // My Journey: Listen reads an entry's name and idea in Pip's voice
+      if (!ZU) { Object.values(E.PROJECTS).concat(Object.values(E.ADVENTURES)).forEach((X) => F(X.name + '. ' + X.idea)); }
       Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
       if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
       // Maker Island: the welcome, every challenge's goal, clue, question and real-life line, in its guide's voice

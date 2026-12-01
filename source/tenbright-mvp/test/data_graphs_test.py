@@ -1,0 +1,110 @@
+"""Data and graphs (Dec 1, 2026, after three expert reviews): DA01 tally charts (Grade 1), DA02 picture and bar graphs
+(Grade 2) and DA03 graphs with a scale (Grade 3), in Zuri's Measurement Workshop. Every chart is drawn from the engine's
+numbers and has a description built from translated pieces; a known mistake gets its clue; lessons and Fix Pip's mistake
+play through; light and dark pass axe; Spanish and Arabic have no untranslated text; a phone shows no sideways scroll.
+Run after build: python3 test/data_graphs_test.py"""
+import pathlib, re
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = (ROOT / 'dist' / 'test.html').as_uri() + '#selftest'
+AXE = (ROOT / 'test' / 'axe.min.js').read_text()
+errors, outside = [], []
+SEL = {'tally': '.dg-tally[role="img"]', 'picto': '.dg-picto[role="img"]', 'bargraph': 'svg.mpic[role="img"]'}
+
+def axe(pg, name):
+    pg.wait_for_function("() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity)", timeout=8000)
+    if not pg.evaluate('!!window.axe'): pg.add_script_tag(content=AXE)
+    v = pg.evaluate("async () => (await axe.run(document, { runOnly: ['wcag2a','wcag2aa','wcag21aa','wcag22aa'] })).violations.map(v => v.id + ':' + v.nodes.length + ' ' + v.nodes.slice(0, 2).map(n => n.html.slice(0, 80)).join(' | '))")
+    assert not v, (name, v)
+
+def setup(pg, grade='3'):
+    pg.goto(URL); pg.evaluate('localStorage.clear()'); pg.reload()
+    pg.get_by_text('Set up as a parent').click(); pg.fill('#gate-year', '1980'); pg.get_by_role('button', name='Continue').click()
+    pg.check('#c-guardian'); pg.check('#c-record'); pg.fill('#pin', '2580'); pg.get_by_role('button', name='Agree and continue').click()
+    pg.fill('#nick', 'Ana'); pg.select_option('#sgrade', grade); pg.uncheck('#pic-lock'); pg.get_by_role('button', name='Add child').click()
+    pg.evaluate("() => { const c = window.__tbChild(); c.placementDone = true; c.focus = 'all'; }")
+
+def show(pg, sid, kind, extra=None):
+    for _ in range(200):
+        pg.evaluate("(s) => window.__tbShow(s, 0)", sid)
+        it = pg.evaluate("() => window.__tbSession().item")
+        if it['model']['type'] == kind and (extra is None or extra(it)): return it
+    raise AssertionError('no %s %s' % (sid, kind))
+
+def expect_label(it, lab):
+    m, cats = it['model'], it['model']['cats']
+    if m['type'] == 'tally': want = 'A tally chart. ' + ' '.join('%d %s.' % (c['n'], c['t']) for c in cats)
+    elif m['type'] == 'bargraph': want = ('A bar graph.' if m['scale'] == 1 else 'A bar graph. The scale counts by %d.' % m['scale']) + ' ' + ' '.join('%d %s.' % (c['n'], c['t']) for c in cats)
+    else:
+        k = lambda c: c['n'] if m['scale'] == 1 else c['k']
+        h = lambda c: 0 if m['scale'] == 1 else c['h']
+        want = 'A picture graph. Each picture stands for %d. ' % m['scale'] + ' '.join(('%d and a half pictures of %s.' if h(c) else '%d pictures of %s.') % (k(c), c['t']) for c in cats)
+    assert lab == want, (lab, want)
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    for scheme in ['light', 'dark']:
+        ctx = b.new_context(viewport={'width': 1100, 'height': 900}, color_scheme=scheme, reduced_motion='reduce')
+        pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.on('request', lambda r: outside.append(r.url) if r.url.startswith('http') else None)
+        setup(pg)
+        # 1. the skills sit in Zuri's Measurement Workshop, Grades 1 to 3; Zuri guides them
+        info = pg.evaluate("() => ['DA01', 'DA02', 'DA03'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
+        assert info == [['workshop', 1], ['workshop', 2], ['workshop', 3]], info
+        # 2. every chart kind renders, with a description that says exactly what it shows
+        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto')]:
+            for _ in range(4 if scheme == 'light' else 1):
+                it = show(pg, sid, kind)
+                expect_label(it, pg.locator(SEL[kind]).first.get_attribute('aria-label'))
+            assert pg.evaluate("() => window.__tbGuide()") == 'zuri', sid
+            if kind == 'picto' and sid == 'DA02': assert pg.locator('.dg-picto td .oi').count() == sum(c['n'] for c in it['model']['cats'])
+            if kind == 'tally': assert pg.locator('.dg-tally tr').count() == 3
+            axe(pg, '%s %s %s' % (sid, kind, scheme))
+        if scheme == 'dark': ctx.close(); continue
+        # 3. a half picture is drawn when the key is 2 or 10
+        it = show(pg, 'DA03', 'picto', lambda it: any(c['h'] for c in it['model']['cats']))
+        assert pg.locator('.dg-half').count() == sum(c['h'] for c in it['model']['cats'])
+        # 4. counting the pictures instead of using the key gets its clue
+        it = show(pg, 'DA03', 'picto', lambda it: it['format'] == 'number' and 'DG2' in it['predicted'])
+        for ch in it['predicted']['DG2']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); fb = pg.locator('.feedback').inner_text()
+        assert 'Each picture or space stands for more than 1.' in fb, fb
+        # the right answer is accepted
+        it = show(pg, 'DA01', 'tally')
+        for ch in it['answer']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); assert pg.locator('.feedback.ok').count() == 1
+        # 5. lessons, Fix Pip's mistake and Where will I use this? play through
+        for sid in ['DA01', 'DA02', 'DA03']:
+            n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
+            for f in range(n):
+                pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
+                assert not re.search(r'undefined|NaN|\[object', t), (sid, f)
+            for _ in range(5):
+                pg.evaluate("(s) => window.__tbShowMistake(s)", sid); t = pg.locator('main').inner_text()
+                assert 'Pip' in t and not re.search(r'undefined|NaN', t), sid
+            pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
+        # 6. every sentence Zuri can say about these skills has a recorded clip
+        miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('zuri') : []")
+        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum', m, re.I)]
+        assert not dm, dm[:5]
+        # 7. Spanish and Arabic: nothing left in English
+        for lang in ['es', 'ar']:
+            pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
+            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto')]:
+                for _ in range(6): show(pg, sid, kind)
+            for sid in ['DA01', 'DA02', 'DA03']:
+                n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
+                for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
+        pg.evaluate("() => window.__tbSetLang('en')")
+        ctx.close()
+    # 8. a phone: charts fit, no sideways scroll
+    ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
+    setup(ph, '1')
+    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto')]:
+        show(ph, sid, kind); ph.wait_for_timeout(100)
+        assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
+    b.close()
+assert not errors, errors
+assert not outside, outside[:3]
+print('All data and graph checks passed')

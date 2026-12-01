@@ -186,8 +186,8 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
   ok(E.GAME_ROUNDS === 5 && Object.keys(E.GAMES).join() === 'bridge,pizza,detective,race,zrace', 'three games and two races');
   // the races: Pip's pool is every skill but Zuri's (GE, MS); hers is exactly those; rounds come only from lit skills
   ok(E.GAMES.race.levels.length === 1 && E.GAMES.zrace.levels.length === 1, 'one level per race');
-  ok(E.GAMES.zrace.levels[0].length > 0 && E.GAMES.zrace.levels[0].every((id) => /^(GE|MS)\d/.test(id)), 'Zuri race: her skills');
-  ok(E.GAMES.race.levels[0].every((id) => !/^(GE|MS)\d/.test(id)) && E.GAMES.race.levels[0].length + E.GAMES.zrace.levels[0].length === E.SKILL_ORDER.length, 'Pip race: every other skill');
+  ok(E.GAMES.zrace.levels[0].length > 0 && E.GAMES.zrace.levels[0].every((id) => /^(GE|MS|DA)\d/.test(id)), 'Zuri race: her skills');
+  ok(E.GAMES.race.levels[0].every((id) => !/^(GE|MS|DA)\d/.test(id)) && E.GAMES.race.levels[0].length + E.GAMES.zrace.levels[0].length === E.SKILL_ORDER.length, 'Pip race: every other skill');
   {
     const L = E.newLearner('R'); ['AS05', 'MU03', 'MS01', 'GE01'].forEach((id) => { L.skills[id].status = 'mastered'; });
     ok(E.raceRounds('race', E.newLearner('Q').skills, R5).length === 0, 'no race for a child with nothing lit');
@@ -233,7 +233,25 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
 // graph integrity: every prerequisite exists and appears earlier in the order or in another strand without cycles
 E.SKILL_ORDER.forEach((id) => E.SKILLS[id].prereqs.forEach((p) => ok(E.SKILLS[p], id + ' has unknown prereq ' + p)));
 E.SKILL_ORDER.forEach((id) => ok(!E.ancestors(id).has(id), 'cycle at ' + id));
-ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 125, '125 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math)');
+ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 128, '128 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs)');
+// data and graphs (Dec 1, 2026) are new leaves: no older skill needs them, and a child saved before them keeps every status
+{
+  const DA = ['DA01', 'DA02', 'DA03'];
+  E.SKILL_ORDER.filter((id) => !DA.includes(id)).forEach((id) => ok(!E.SKILLS[id].prereqs.some((p) => DA.includes(p)), id + ' must not need a data skill'));
+  ok(E.SKILL_ORDER.slice(-3).join() === DA.join(), 'data skills come last in the order');
+  for (const lit of [[], ['C102', 'C103', 'C114'], E.SKILL_ORDER.filter((id) => !DA.includes(id))]) {
+    const make = () => { const L = E.newLearner(); lit.forEach((id) => { L.skills[id].status = 'mastered'; L.skills[id].masteredAt = 1; }); return L; };
+    const ctl = make(), old = make();
+    DA.forEach((id) => delete old.skills[id]); // saved before the data skills existed
+    E.migrateLearner(ctl); E.migrateLearner(old);
+    const before = JSON.stringify(Object.fromEntries(Object.entries(ctl.skills).filter(([k]) => !DA.includes(k)).map(([k, v]) => [k, v.status])));
+    const after = Object.fromEntries(Object.entries(old.skills).filter(([k]) => !DA.includes(k)).map(([k, v]) => [k, v.status]));
+    ok(JSON.stringify(after) === before, 'migration keeps every older status');
+    DA.forEach((id) => ok(['locked', 'learning'].includes(old.skills[id].status) && !old.skills[id].masteredAt, id + ' starts unlit after migration: ' + old.skills[id].status));
+    ok((old.skills.DA01.status === 'learning') === (lit.length > 0), 'DA01 opens only when its prerequisites are lit');
+  }
+  ['DA01', 'DA02', 'DA03'].forEach((id, g) => ok(E.gradeOf(id) === g + 1, id + ' grade'));
+}
 // every clue code is defined once: a repeated key in an object literal silently replaces the earlier one
 {
   const src = require('fs').readFileSync(require('path').join(__dirname, '../src/engine.js'), 'utf8');
@@ -410,7 +428,7 @@ ok(E.numberName(406) === 'four hundred six' && E.numberName(570) === 'five hundr
 // grade levels: every skill has grade 2 or 3; a grade focus picks on-grade work first, never locks anything
 const per = [1, 2, 3, 4, 5].map((g) => E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g).length);
 ok(E.SKILL_ORDER.every((id) => [1, 2, 3, 4, 5].includes(E.gradeOf(id))), 'every skill has a grade 1-5');
-ok(per.join() === '15,38,30,24,19', 'grade split (with money, time, measurement, geometry and money math) ' + per.join());
+ok(per.join() === '16,39,31,24,19', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
 ok(E.defaultFocus('1') === 1 && E.defaultFocus('2') === 2 && E.defaultFocus('3') === 3 && E.defaultFocus('5') === 5 && E.defaultFocus('other') === 'all', 'default focus');
 const LG = E.newLearner('G', 2017, 'pv', '3');
 ok(LG.grade === '3' && LG.focus === 3, 'grade stored with default focus');
@@ -432,7 +450,7 @@ ok(nAll.skill, 'all still works');
 mid.skills.PV01.activeMis = 'M09';
 ok(E.nextActivity(mid.skills, now, 3).kind === 'remediate', 'remediation beats grade focus');
 const gp = E.gradeProgress(mid.skills);
-ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 38 && gp[2].total === 30, 'grade progress (with money, time, measurement, geometry and money math)');
+ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 39 && gp[2].total === 31, 'grade progress (with money, time, measurement, geometry and money math)');
 const oldL = { skills: {} }; E.migrateLearner(oldL); ok(oldL.grade === null && oldL.focus === 'all', 'migration adds grade fields');
 
 // grade-aware placement

@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 126 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 129 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data and graphs since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 29 questions (25 until Nov 26; raised so the strand spot checks cost no core check).
@@ -202,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -426,6 +426,31 @@ Innovator (2 rectangles for one floor), Future Builder (all 7). **Privacy notice
 characters), done, ways, quest } is kept on this device only once a parent agrees to v1.4; before that the island works in
 memory only and says "Your island is not saved yet."; the update card names Maker Island. Tests: `test/island.test.js`
 (15,000+ builds and near misses) and `test/island_test.py`.
+**Course after the Global Educational Architecture report (Dec 1, 2026).** The owner asked for expert agents to decide
+the next step and gave permission to proceed. Three reviews (curriculum, learning science, architecture and privacy) agreed:
+1 do **not** make the "Tenbright Journey" the product's organizing measure yet; 2 build a quiet **My Journey** record from
+data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.MD.C, 2.MD.D, 3.MD.B, 4.MD.B or 5.MD.B before).
+- **Retention fix:** Build Lab results (`ch.projects`) were not pruned at 13 months (hard rule 9); the load-time clean-up now
+  includes them.
+- **My Journey** (`journeyHtml`, top of the child journal): "Things I built" (Build Lab projects, Maker Island challenges) and
+  "Stories I solved" (money adventures), newest first, each with Listen and "Build it again" / "Play it again" / "Go to the
+  island". No counts, scores, percentages, dates or empty slots; nothing new is stored (opening it leaves saved data
+  byte-identical), so the notice stays v1.4. The parent card says lab experiments are not saved. Test: `test/journey_test.py`.
+- **Data and graphs** (`SKILLS_DA`, appended last; Zuri guides them in the Measurement Workshop, `isZuriSkill`/`zuriSkill` match
+  `DA`): DA01 Count with a tally chart (1.MD.C.4), DA02 Picture and bar graphs (2.MD.D.10), DA03 Graphs with a scale (3.MD.B.3,
+  keys of 2, 5 or 10, half pictures). Categories are story things with object art and a `{T}` translation slot (`DATA_THINGS`).
+  Pictures `tally`, `bargraph`, `picto` (descriptions built from translated pieces, like the coins). Clues DG1 read the wrong
+  group, DG2 counted pictures not the key, DG3 left out a group (not `MD`: MD1–MD7 are decimal clues). **Rules kept:** no
+  existing skill lists a DA skill as a prerequisite (so `migrateLearner` cannot mark one placed), and the Discovery Adventure
+  does not ask them (placement results unchanged); `test/engine.test.js` checks both and that an older saved child keeps every
+  status. Grade totals on the parent page rise by one each for Grades 1–3 (16, 39, 31). Test: `test/data_graphs_test.py`.
+- Chinese translations drop a thing's measure word when it does not follow a number (`fill` in i18n.js: "比較貝殼和橡實").
+- **Next, in order (curriculum review):** MS06 convert units (4.MD.A.1), DA04 line plots in whole units (2.MD.D.9), DA05 halves
+  and quarters (3.MD.B.4), DA06 fraction sums (4.MD.B.4), DA07 share equally (5.MD.B.2); then GE04 equal shares, MS05 volume
+  (MS05 is reserved for volume), MS07 liquid volume and mass, GE05–GE07. Wait on protractors, drawing shapes and estimation.
+  A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.
+- Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
+
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card
 (`.useit`) with the skill's line `E.USE_REAL[id]` (126 lines, 16 words or fewer, no outcome claims), which Pip or Zuri says

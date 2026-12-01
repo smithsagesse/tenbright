@@ -100,6 +100,16 @@
     };
   }
 
+  // data and graphs: read two groups, then take away or add (the question says which)
+  function diffSay(it, meaning) {
+    const st = it.steps, r = /^There are (\d+) (\w+) and (\d+) (\w+)\.$/.exec(st[0] || ''), d = /^(\d+) ([−+]) (\d+) = (\d+)$/.exec(st[1] || '');
+    if (!r || !d || st.length !== 2) return null;
+    const read = 'Read the two groups. There are ' + r[1] + ' ' + r[2] + ' and ' + r[3] + ' ' + r[4] + '.';
+    if (d[2] === '+') return { meaning, say: [read, '"Together" means we put them together, so we add. ' + st[1]], check: 'Check: ' + d[4] + ' − ' + d[3] + ' = ' + d[1] + '.' };
+    const why = /fewer/.test(it.prompt) ? '"How many fewer" asks for the difference too, so we take away. ' : '"How many more" asks for the difference, so we take away. ';
+    return { meaning, say: [read, why + st[1]], check: 'Check: ' + d[4] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+  }
+
   // ---------- Grade 1 ----------
   const B = {
     C101(it) {
@@ -888,6 +898,34 @@
       const s = /^It starts at (\d+), not at 0\.$/.exec(it.steps[0] || ''), d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[2] || '');
       if (!s || !d || it.steps.length !== 3) return null;
       return { meaning, say: ['Look where it starts. ' + it.steps[0], 'So the end mark is not the length. Count the spaces from ' + d[2] + ' to ' + d[1] + '.', 'Or take the start from the end. ' + d[0]], check: 'Check: count on from ' + d[2] + ' to ' + d[1] + '. You make ' + plural(+d[3], 'jump', 'jumps') + '.' };
+    },
+    // ===== Data and graphs =====
+    DA01(it) {
+      const st = it.steps, meaning = ['A tally chart counts things. Each mark is 1.', 'Every fifth mark goes across the other 4.'];
+      let m = /^Find the row for the (\w+)\. One group of 5 marks and (\d+) more\.$/.exec(st[0] || '');
+      if (m && st.length === 2) return { meaning, say: ['Find the row for the ' + m[1] + '. The marks come in groups of 5.', 'Count the group of 5, then count on ' + m[2] + ' more. ' + st[1]], check: 'Check: count every mark in the row, one at a time.' };
+      m = /^Read every row: (\d+), (\d+) and (\d+)\.$/.exec(st[0] || '');
+      const t = /^\d+ \+ \d+ = (\d+)$/.exec(st[2] || '');
+      if (m && t && st.length === 3) return { meaning, say: ['Read the number in every row: ' + m[1] + ', ' + m[2] + ' and ' + m[3] + '.', 'Add the first two rows. ' + st[1], 'Then add the last row. ' + st[2]], check: 'Check: add them in another order. ' + m[3] + ' + ' + m[2] + ' + ' + m[1] + ' = ' + t[1] };
+      return diffSay(it, meaning);
+    },
+    DA02(it) {
+      const meaning = it.model && it.model.type === 'picto' ? ['A picture graph shows each thing as a picture. Here each picture is 1.'] : ['A bar graph shows each group as a bar. Read the number at the top of the bar.'];
+      return diffSay(it, meaning);
+    },
+    DA03(it) {
+      const st = it.steps, s = it.model && it.model.scale, pic = it.model && it.model.type === 'picto';
+      if (!s) return null;
+      const meaning = [pic ? 'In this graph each picture stands for ' + s + ', not 1.' : 'In this graph each space on the scale stands for ' + s + ', not 1.'];
+      const unit = pic ? 'pictures' : 'spaces';
+      if (/^How many \w+ are there\?$/.test(it.prompt) && (st.length === 3 || st.length === 4)) {
+        const say = ['Look at the key first. ' + st[0], st[1], 'Multiply the whole ' + unit + ' by ' + s + '. ' + st[2]];
+        if (st.length === 4) say.push('Add the half picture. ' + st[3]);
+        return { meaning, say, check: 'Check: count by ' + s + 's along the ' + unit + '.' };
+      }
+      const a = /^For the (\w+): (.+)$/.exec(st[1] || ''), b = /^For the (\w+): (.+)$/.exec(st[2] || ''), d = /^(\d+) − (\d+) = (\d+)$/.exec(st[3] || '');
+      if (!a || !b || !d || st.length !== 4) return null;
+      return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], '"How many more" asks for the difference, so we take away. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
     },
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');

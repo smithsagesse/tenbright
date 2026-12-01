@@ -178,12 +178,16 @@
     const used = {};
     // Arabic verbs agree with the person in the story: ⟨masculine|feminine⟩
     if (/⟨/.test(tr)) { const p = (byType.P || [])[0], fem = !!(p && FEMALE[p.value]); tr = tr.replace(/⟨([^|⟩]*)\|([^⟩]*)⟩/g, (m0, m, f) => (fem ? f : m)); }
-    return tr.replace(/\{([NWPTQC])(\d*)\}/g, (m, type, idx) => {
+    return tr.replace(/\{([NWPTQC])(\d*)\}/g, (m, type, idx, off) => {
       const arr = byType[type] || [];
       let slot;
       if (idx) slot = arr[Number(idx) - 1];
       else { used[type] = (used[type] || 0); slot = arr[used[type]++]; }
-      return slot ? renderSlot(lang, slot) : m;
+      if (!slot) return m;
+      const out = renderSlot(lang, slot);
+      // Chinese things carry a measure word ("個貝殼"): it belongs after a number, so drop it anywhere else ("比較貝殼")
+      if (lang === 'zh' && type === 'T' && out !== slot.value && !/\{N\d*\}$/.test(tr.slice(0, off))) return out.slice(1);
+      return out;
     });
   }
   // sentence wrappers: the inside is translated on its own

@@ -97,6 +97,9 @@
     MW6: { name: 'Price, not the change', parent: 'Gives a price from the line when the question asks how much it changed.', clue: 'A clue! The question asks how much it changed. Take one price from the other.' },
     MW7: { name: 'Price, not the week', parent: 'Gives the highest price when the question asks which week.', clue: 'A clue! The question asks which week. Look below the highest point.' },
     MW5: { name: 'Whole instead of part', parent: 'Gives the whole company\u2019s profit to one owner instead of the owner\u2019s share of it.', clue: 'A clue! You own only some of the shares. Find your part.' },
+    DG1: { name: 'Read the wrong row', parent: 'Reads the number for another group on a chart or graph instead of the group the question names.', clue: 'A clue! Find the group the question names, then read its number.' },
+    DG2: { name: 'Counted pictures, not the scale', parent: 'Counts the pictures or the spaces on a graph instead of using what each one stands for.', clue: 'A clue! Look at the key. Each picture or space stands for more than 1.' },
+    DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
   };
 
@@ -249,7 +252,15 @@
     FN07: S('Growth year by year', 'market', ['F513', 'F404'], '5.NF.B.4'),
     FN08: S('Read a price line', 'market', ['GE03', 'F508'], '5.G.A.2')
   };
-  const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7);
+  // Data and graphs (Dec 1, 2026, after three expert reviews): new leaves appended last, in Zuri's Measurement Workshop.
+  // No existing skill lists them as a prerequisite and the Discovery Adventure does not ask them, so saved progress and
+  // placement results do not change; they open through refreshUnlocks when their prerequisites are lit.
+  const SKILLS_DA = {
+    DA01: S('Count with a tally chart', 'workshop', ['C102', 'C103', 'C114'], '1.MD.C.4'),
+    DA02: S('Picture and bar graphs', 'workshop', ['DA01', 'AS03', 'WP02'], '2.MD.D.10'),
+    DA03: S('Graphs with a scale', 'workshop', ['DA02', 'MU06'], '3.MD.B.3')
+  };
+  const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
 
   // ---------- item generators ----------
@@ -414,6 +425,18 @@
     return parts.join(' ') || 'zero';
   }
   const roundTo = (n, b) => Math.floor((n + b / 2) / b) * b;
+  // data and graphs: things with pictures (art/obj) and with a translated word in every language
+  const DATA_THINGS = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards'];
+  function dataCats(r, n, lo, hi, maxTotal) {
+    for (let tries = 0; tries < 200; tries++) {
+      const things = DATA_THINGS.slice().sort(() => r.next() - 0.5).slice(0, n), vals = [];
+      while (vals.length < n) { const v = r.int(lo, hi); if (!vals.includes(v)) vals.push(v); }
+      if (vals.reduce((a, b) => a + b, 0) <= maxTotal) return things.map((t, i) => ({ t, n: vals[i] }));
+    }
+    return DATA_THINGS.slice(0, n).map((t, i) => ({ t, n: lo + i }));
+  }
+  // two different groups, the bigger first
+  function pickPair(r, cats) { const a = r.pick(cats); let b; do { b = r.pick(cats); } while (b === a); return a.n > b.n ? [a, b] : [b, a]; }
 
   Object.assign(GEN, {
     PV01(r) {
@@ -1289,6 +1312,44 @@
       const hi = Math.max(...prices), wk = prices.indexOf(hi) + 1;
       return num('FN08', 'In which week was the price highest?', wk, { MW7: hi }, ['The highest point is ' + hi + ' dollars.', 'That point is above week ' + wk + '. So the week is ' + wk + '.'], model);
     },
+    // ===== Data and graphs: things the class sorted, counted on a chart; every number comes from here =====
+    DA01(r) {
+      const cats = dataCats(r, 3, 2, 9, 20), [A, B, C] = cats, total = A.n + B.n + C.n, model = { type: 'tally', cats };
+      const big = cats.filter((x) => x.n >= 6), k = r.next();
+      if (big.length && k < 0.34) {
+        const X = r.pick(big), other = cats.find((y) => y !== X && y.n !== X.n);
+        return num('DA01', 'How many ' + X.t + ' are there?', X.n, { DG1: other ? other.n : null }, ['Find the row for the ' + X.t + '. One group of 5 marks and ' + (X.n - 5) + ' more.', '5 + ' + (X.n - 5) + ' = ' + X.n], model);
+      }
+      if (k < 0.67) return num('DA01', 'How many things are there in all?', total, { DG3: A.n + B.n, DG1: C.n }, ['Read every row: ' + A.n + ', ' + B.n + ' and ' + C.n + '.', A.n + ' + ' + B.n + ' = ' + (A.n + B.n), (A.n + B.n) + ' + ' + C.n + ' = ' + total], model);
+      const [hi, lo] = pickPair(r, cats);
+      return num('DA01', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many more ' + hi.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: hi.n }, ['There are ' + hi.n + ' ' + hi.t + ' and ' + lo.n + ' ' + lo.t + '.', hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
+    },
+    DA02(r) {
+      const cats = dataCats(r, 4, 2, 12, 40), pic = r.next() < 0.4, model = { type: pic ? 'picto' : 'bargraph', cats, scale: 1, max: 12 };
+      const [hi, lo] = pickPair(r, cats), k = r.next();
+      const read = 'There are ' + hi.n + ' ' + hi.t + ' and ' + lo.n + ' ' + lo.t + '.';
+      if (k < 0.4) return num('DA02', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many more ' + hi.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: hi.n }, [read, hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
+      if (k < 0.75) return num('DA02', 'Put the ' + hi.t + ' and the ' + lo.t + ' together. How many is that?', hi.n + lo.n, { DG1: hi.n, M14: hi.n - lo.n }, [read, hi.n + ' + ' + lo.n + ' = ' + (hi.n + lo.n)], model);
+      return num('DA02', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many fewer of the ' + lo.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: lo.n }, [read, hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
+    },
+    DA03(r) {
+      const s = r.pick([2, 5, 10]), pic = r.next() < 0.5, half = pic && s !== 5;
+      // each value is a whole number of pictures or spaces, or (pictures, scale 2 or 10) a half picture more
+      const cats = dataCats(r, 4, 2, pic ? 7 : 8, 99).map((x) => ({ t: x.t, k: x.n, h: half && r.next() < 0.4 ? 1 : 0 }));
+      cats.forEach((x) => { x.n = x.k * s + x.h * s / 2; });
+      if (new Set(cats.map((x) => x.n)).size < cats.length) cats.forEach((x, i) => { x.k = i + 2; x.h = 0; x.n = x.k * s; });
+      const model = { type: pic ? 'picto' : 'bargraph', cats, scale: s, max: 8 * s };
+      const unit = pic ? 'picture' : 'space';
+      const how = (X) => X.h ? [X.k + ' × ' + s + ' = ' + X.k * s, X.k * s + ' + ' + s / 2 + ' = ' + X.n] : [X.k + ' × ' + s + ' = ' + X.n];
+      const key = pic ? 'The key says each picture stands for ' + s + '.' : 'Each space on the scale stands for ' + s + '.';
+      if (r.next() < 0.5) {
+        const X = r.pick(cats), pre = X.h ? 'There are ' + X.k + ' whole pictures and half a picture. Half a picture is ' + s / 2 + '.' : 'There are ' + X.k + ' ' + unit + 's for the ' + X.t + '.';
+        return num('DA03', 'How many ' + X.t + ' are there?', X.n, { DG2: X.k + X.h, DG1: cats.find((y) => y !== X).n }, [key, pre].concat(how(X)), model);
+      }
+      const [hi, lo] = pickPair(r, cats), d = hi.n - lo.n;
+      const pred = { DG2: (hi.k + hi.h) - (lo.k + lo.h), M14: hi.n + lo.n };
+      return num('DA03', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many more ' + hi.t + ' are there?', d, pred, [key, 'For the ' + hi.t + ': ' + how(hi).pop(), 'For the ' + lo.t + ': ' + how(lo).pop(), hi.n + ' − ' + lo.n + ' = ' + d], model);
+    },
     // ===== Phase 7: measurement and geometry =====
     MS01(r) {
       const cm = r.next() < 0.5, max = cm ? 15 : 12, len = r.int(2, max - 2), start = r.next() < 0.5 ? 0 : r.int(1, max - len), end = start + len;
@@ -1442,11 +1503,14 @@
     MX1: 'Pip wrote the parts side by side instead of adding them.',
     MX2: 'Pip found only two of the four parts.',
     MR1: 'Pip left a remainder big enough for one more group.',
-    MO1: 'Pip worked left to right and ignored the order rules.'
+    MO1: 'Pip worked left to right and ignored the order rules.',
+    DG1: 'Pip read the number for the wrong group.',
+    DG2: 'Pip counted the pictures instead of using the key.',
+    DG3: 'Pip left out one group.'
   };
   const MIS_FAMILIES = [
     ['MW1', 'MW2', 'MW3', 'M14', 'MN6'], ['MW4', 'MW5', 'M15', 'MN6'], ['MW6', 'MW7', 'MW1', 'MN6'],
-    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'],
+    ['MM1', 'MM2', 'MM3', 'M12', 'M15'], ['MG1', 'MG2', 'MT4', 'M14'], ['DG1', 'DG2', 'DG3', 'M14'],
     ['MY1', 'MY2', 'M12', 'M13'], ['MT4', 'M01', 'M02', 'M13'],
     ['M01', 'M02', 'M04', 'M05', 'M06', 'M12', 'M13', 'M1T', 'MP1', 'ME1', 'MC1', 'M14', 'MN6'],
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
@@ -1653,7 +1717,10 @@
     FN05: 'Owning a share means owning a part of a company.',
     FN06: 'The price for one helps you find the better buy.',
     FN07: 'Savings can grow year by year, and growth can grow on itself.',
-    FN08: 'A price line shows how a price went up and down.'
+    FN08: 'A price line shows how a price went up and down.',
+    DA01: 'A tally chart helps a class count votes for a game or a snack.',
+    DA02: 'A bar graph shows at a glance which choice has the most.',
+    DA03: 'Graphs with a scale show big numbers, like visitors to a park each day.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1711,7 +1778,10 @@
     TM03: () => 'Lunch starts at the time on this clock.',
     GE01: () => 'Builders use shapes like this in bridges and roofs.',
     GE02: () => 'A carpenter fits two pieces of wood into a corner.',
-    GE03: () => 'A map uses a grid to show where places are.'
+    GE03: () => 'A map uses a grid to show where places are.',
+    DA01: () => 'After a nature walk, the class sorted what they found.',
+    DA02: () => 'The class made a graph of what they collected.',
+    DA03: () => 'A museum shows its big collection on a graph.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;
@@ -1799,7 +1869,7 @@
     zrace: { name: 'Zuri’s Shape Race', levels: [] }
   };
   const RACE_STOPS = 6;
-  const isZuriSkill = (id) => /^(GE|MS)\d/.test(id);
+  const isZuriSkill = (id) => /^(GE|MS|DA)\d/.test(id);
   const GAME_ROUNDS = 5;
   // ---------- Money & Wealth Adventures: pretend money inside one story, fresh each time ----------
   // Each adventure is a short story of engine questions. A step names the math skill it uses (its first answer counts as
