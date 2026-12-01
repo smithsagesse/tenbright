@@ -1,0 +1,527 @@
+{
+ "amara's": {
+  "verdict": "name",
+  "note": "uh-MAR-uhz",
+  "heard": "æmˈɑːɹɹəz"
+ },
+ "any": {
+  "verdict": "ok",
+  "note": "EN-ee, correct (secondary stress only)",
+  "heard": "ˌɛni"
+ },
+ "ava's": {
+  "verdict": "name",
+  "note": "AH-vuhz",
+  "heard": "ˈɑːvəz"
+ },
+ "bharati": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "bæɹˈɑːɾi"
+ },
+ "capoeira": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "kˌæpoʊˈiəɹə"
+ },
+ "cross-subtract": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as kɹˈɔssʌbtɹˈækt",
+  "heard": "kɹˈɔssʌbtɹˈækt"
+ },
+ "decagon": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "dᵻkˈæɡən"
+ },
+ "different-size": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as dˈɪfɹəntsˈaɪz",
+  "heard": "dˈɪfɹəntsˈaɪz"
+ },
+ "eighteenths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈeɪtiːnθs",
+  "heard": "ˈeɪtiːnθs"
+ },
+ "eighty-eight": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈeɪɾiˈeɪt",
+  "heard": "ˈeɪɾiˈeɪt"
+ },
+ "eighty-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈeɪɾisˈɛvən",
+  "heard": "ˈeɪɾisˈɛvən"
+ },
+ "eighty-six": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈeɪɾisˈɪks",
+  "heard": "ˈeɪɾisˈɪks"
+ },
+ "eighty-two": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈeɪɾitˈuː",
+  "heard": "ˈeɪɾitˈuː"
+ },
+ "elevenths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ᵻlˈɛvənθs",
+  "heard": "ᵻlˈɛvənθs"
+ },
+ "elijah's": {
+  "verdict": "name",
+  "note": "ih-LIE-juhz",
+  "heard": "ᵻlˈaɪdʒəz"
+ },
+ "fifteenths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɪftiːnθs",
+  "heard": "fˈɪftiːnθs"
+ },
+ "fiftieths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɪftiəθs",
+  "heard": "fˈɪftiəθs"
+ },
+ "fifty-five": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɪftifˈaɪv",
+  "heard": "fˈɪftifˈaɪv"
+ },
+ "fifty-four": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɪftifˈɔːɹ",
+  "heard": "fˈɪftifˈɔːɹ"
+ },
+ "forty-one": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɔːɹɾiwˌʌn",
+  "heard": "fˈɔːɹɾiwˌʌn"
+ },
+ "forty-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɔːɹɾisˈɛvən",
+  "heard": "fˈɔːɹɾisˈɛvən"
+ },
+ "forty-six": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɔːɹɾisˈɪks",
+  "heard": "fˈɔːɹɾisˈɪks"
+ },
+ "fourteenths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɔːɹtiːnθs",
+  "heard": "fˈɔːɹtiːnθs"
+ },
+ "hana's": {
+  "verdict": "name",
+  "note": "HAH-nuhz",
+  "heard": "hˈɑːnəz"
+ },
+ "heptagon": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as hˈɛptæɡən",
+  "heard": "hˈɛptæɡən"
+ },
+ "hexa": {
+  "verdict": "name",
+  "note": "HEK-suh (the prefix)",
+  "heard": "hˈɛksə"
+ },
+ "hexagonal": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "hˈɛksɐɡənəl"
+ },
+ "hexagons": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as hˈɛksæɡənz",
+  "heard": "hˈɛksæɡənz"
+ },
+ "kai's": {
+  "verdict": "name",
+  "note": "KYZ",
+  "heard": "kˈaɪz"
+ },
+ "kofi's": {
+  "verdict": "name",
+  "note": "KOH-feez",
+  "heard": "kˈoʊfiz"
+ },
+ "lemonade": {
+  "verdict": "ok",
+  "note": "lem-uh-NADE, correct",
+  "heard": "lˌɛmənˈeɪd"
+ },
+ "mateo's": {
+  "verdict": "name",
+  "note": "mah-TAY-ohz",
+  "heard": "mɐtˈeɪoʊz"
+ },
+ "maya's": {
+  "verdict": "name",
+  "note": "MY-uhz",
+  "heard": "mˈaɪəz"
+ },
+ "mei's": {
+  "verdict": "name",
+  "note": "MAYZ",
+  "heard": "mˈeɪz"
+ },
+ "money-growing": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as mˈʌniɡɹˈoʊɪŋ",
+  "heard": "mˈʌniɡɹˈoʊɪŋ"
+ },
+ "multiple": {
+  "verdict": "ok",
+  "note": "MUL-ti-pul, correct",
+  "heard": "mˌʌltɪpəl"
+ },
+ "multiplied": {
+  "verdict": "ok",
+  "note": "as multiply",
+  "heard": "mˌʌltɪplˈaɪd"
+ },
+ "multiply": {
+  "verdict": "ok",
+  "note": "MUL-ti-ply and mul-ti-PLY are both standard American English",
+  "heard": "mˌʌltɪplˈaɪ"
+ },
+ "multiplying": {
+  "verdict": "ok",
+  "note": "as multiply",
+  "heard": "mˌʌltɪplˈaɪɪŋ"
+ },
+ "nearby": {
+  "verdict": "ok",
+  "note": "neer-BY, correct",
+  "heard": "nɪɹbˈaɪ"
+ },
+ "nia": {
+  "verdict": "name",
+  "note": "NEE-uh",
+  "heard": "nˈiə"
+ },
+ "nia's": {
+  "verdict": "name",
+  "note": "NEE-uh",
+  "heard": "nˈiəz"
+ },
+ "ninety-five": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as nˈaɪntifˈaɪv",
+  "heard": "nˈaɪntifˈaɪv"
+ },
+ "ninety-nine": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as nˈaɪntinˈaɪn",
+  "heard": "nˈaɪntinˈaɪn"
+ },
+ "ninety-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as nˈaɪntisˈɛvən",
+  "heard": "nˈaɪntisˈɛvən"
+ },
+ "ninety-six": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as nˈaɪntisˈɪks",
+  "heard": "nˈaɪntisˈɪks"
+ },
+ "ninety-two": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as nˈaɪntitˈuː",
+  "heard": "nˈaɪntitˈuː"
+ },
+ "nonagon": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "nˌɑːnˈæɡɑːn"
+ },
+ "octagons": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ˈɑːktæɡənz",
+  "heard": "ˈɑːktæɡənz"
+ },
+ "omar's": {
+  "verdict": "name",
+  "note": "OH-marz",
+  "heard": "ˈoʊmɑːɹz"
+ },
+ "one-degree": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as wˈʌndᵻɡɹˈiː",
+  "heard": "wˈʌndᵻɡɹˈiː"
+ },
+ "overlaps": {
+  "verdict": "ok",
+  "note": "verb, oh-ver-LAPS, correct",
+  "heard": "ˌoʊvɚlˈæps"
+ },
+ "parallelogram": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as pˌæɹəlˈɛləɡɹˌæm",
+  "heard": "pˌæɹəlˈɛləɡɹˌæm"
+ },
+ "parallelograms": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as pˌæɹəlˈɛləɡɹˌæmz",
+  "heard": "pˌæɹəlˈɛləɡɹˌæmz"
+ },
+ "pattern-block": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as pˈætɚnblˈɑːk",
+  "heard": "pˈætɚnblˈɑːk"
+ },
+ "pentagonal": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "pˈɛntɐɡənəl"
+ },
+ "pip's": {
+  "verdict": "name",
+  "note": "Pip",
+  "heard": "pˈɪps"
+ },
+ "priya": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "pɹˈɪjə"
+ },
+ "priya's": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "pɹˈɪjəz"
+ },
+ "protractor": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as pɹətɹˈæktɚ",
+  "heard": "pɹətɹˈæktɚ"
+ },
+ "quadrilateral": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as kwˌɑːdɹɪlˈæɾɚɹəl",
+  "heard": "kwˌɑːdɹɪlˈæɾɚɹəl"
+ },
+ "quadrilaterals": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as kwˌɑːdɹɪlˈæɾɚɹəlz",
+  "heard": "kwˌɑːdɹɪlˈæɾɚɹəlz"
+ },
+ "rhombus": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ɹˈɑːmbəs",
+  "heard": "ɹˈɑːmbəs"
+ },
+ "rhombuses": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "ɹˈɑːmbjuːsᵻz"
+ },
+ "same-size": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈeɪmsˈaɪz",
+  "heard": "sˈeɪmsˈaɪz"
+ },
+ "seventy-three": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɛvəntiθɹˈiː",
+  "heard": "sˈɛvəntiθɹˈiː"
+ },
+ "seventy-two": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɛvəntitˈuː",
+  "heard": "sˈɛvəntitˈuː"
+ },
+ "sixty-four": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɪkstifˈɔːɹ",
+  "heard": "sˈɪkstifˈɔːɹ"
+ },
+ "sixty-nine": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɪkstinˈaɪn",
+  "heard": "sˈɪkstinˈaɪn"
+ },
+ "sixty-one": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɪkstiwˌʌn",
+  "heard": "sˈɪkstiwˌʌn"
+ },
+ "sixty-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɪkstisˈɛvən",
+  "heard": "sˈɪkstisˈɛvən"
+ },
+ "sixty-two": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as sˈɪkstitˈuː",
+  "heard": "sˈɪkstitˈuː"
+ },
+ "skip-count": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as skˈɪpkˈaʊnt",
+  "heard": "skˈɪpkˈaʊnt"
+ },
+ "skip-counting": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as skˈɪpkˈaʊntɪŋ",
+  "heard": "skˈɪpkˈaʊntɪŋ"
+ },
+ "sofia": {
+  "verdict": "ok",
+  "note": "SO-fee-uh is a standard variant",
+  "heard": "sˈoʊfiə"
+ },
+ "sofia's": {
+  "verdict": "ok",
+  "note": "as Sofia",
+  "heard": "sˈoʊfiəz"
+ },
+ "soroban": {
+  "verdict": "name",
+  "note": "SOR-oh-bahn, close to Japanese soroban",
+  "heard": "sˈɔːɹɑːbən"
+ },
+ "ten-frame": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tˈɛnfɹˈeɪm",
+  "heard": "tˈɛnfɹˈeɪm"
+ },
+ "ten-rod": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tˈɛnɹˈɑːd",
+  "heard": "tˈɛnɹˈɑːd"
+ },
+ "tenbright": {
+  "verdict": "name",
+  "note": "TEN-bright",
+  "heard": "tˈɛnbɹaɪt"
+ },
+ "thirtieths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾiəθs",
+  "heard": "θˈɜːɾiəθs"
+ },
+ "thirty-eight": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾiˈeɪt",
+  "heard": "θˈɜːɾiˈeɪt"
+ },
+ "thirty-nine": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːtinˈaɪn",
+  "heard": "θˈɜːtinˈaɪn"
+ },
+ "thirty-one": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾiwˌʌn",
+  "heard": "θˈɜːɾiwˌʌn"
+ },
+ "thirty-seconds": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɛkəndz",
+  "heard": "θˈɜːɾisˈɛkəndz"
+ },
+ "thirty-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɛvən",
+  "heard": "θˈɜːɾisˈɛvən"
+ },
+ "thirty-six": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɪks",
+  "heard": "θˈɜːɾisˈɪks"
+ },
+ "thirty-sixths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɪksθs",
+  "heard": "θˈɜːɾisˈɪksθs"
+ },
+ "thirty-three": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾiθɹˈiː",
+  "heard": "θˈɜːɾiθɹˈiː"
+ },
+ "tirtha": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "tˈɜːθə"
+ },
+ "trapezoid": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tɹˈæpɪzˌɔɪd",
+  "heard": "tɹˈæpɪzˌɔɪd"
+ },
+ "trapezoids": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tɹˈæpɪzˌɔɪdz",
+  "heard": "tɹˈæpɪzˌɔɪdz"
+ },
+ "turn-around": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tˈɜːnɚɹˈaʊnd",
+  "heard": "tˈɜːnɚɹˈaʊnd"
+ },
+ "twelfths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as twˈɛlfθs",
+  "heard": "twˈɛlfθs"
+ },
+ "twentieths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as twˈɛntiəθs",
+  "heard": "twˈɛntiəθs"
+ },
+ "twenty-fifths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as twˈɛntifˈɪfθs",
+  "heard": "twˈɛntifˈɪfθs"
+ },
+ "twenty-fourths": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as twˈɛntifˈɔːɹθs",
+  "heard": "twˈɛntifˈɔːɹθs"
+ },
+ "twenty-seven": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as twˈɛntisˈɛvən",
+  "heard": "twˈɛntisˈɛvən"
+ },
+ "two-digit": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tˈuːdˈɪdʒɪt",
+  "heard": "tˈuːdˈɪdʒɪt"
+ },
+ "two-step": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as tˈuːstˈɛp",
+  "heard": "tˈuːstˈɛp"
+ },
+ "two-wood": {
+  "verdict": "name",
+  "note": "the Two-Wood Wall challenge",
+  "heard": "tˈuːwˈʊd"
+ },
+ "undoes": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as ʌndˈʌz",
+  "heard": "ʌndˈʌz"
+ },
+ "vedas": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "vˈɛdəz"
+ },
+ "vedic": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "vˈɛdɪk"
+ },
+ "zara's": {
+  "verdict": "name",
+  "note": "ZAR-uhz",
+  "heard": "zˈɑːɹɹəz"
+ }
+}

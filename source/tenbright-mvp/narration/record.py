@@ -10,6 +10,10 @@ Usage (from source/tenbright-mvp, after `node build.js`):
   python3 narration/record.py --all           re-record every clip (e.g. after changing the voice); about 40 minutes
   python3 narration/record.py --say "Text"    write one test sentence to narration/say.wav and stop
   python3 narration/record.py --speaker zuri  the same for Zuri's voice (narration/voice-zuri.json, narration/audio-zuri)
+  python3 narration/record.py --jobs 3        record with 3 processes (faster on a 4-core machine)
+
+Pronunciation: words in the lexicon of src/speech.js (LEXICON) get their checked phonemes; every clip is levelled to
+-20 dBFS speech with a ceiling, so no clip clips and Pip and Zuri play at the same loudness (docs/narration-standard.md).
 
 Settings come from narration/voice.json: kokoro_voice, speed, lang.
 Needs: pip install kokoro-onnx soundfile playwright; ffmpeg; the Kokoro v1.0 model files
@@ -89,17 +93,87 @@ def all_clips(parts, have):
     return text, missing
 
 
+def load_lexicon():
+    """The pronunciation lexicon lives in src/speech.js (one source for the app and the recordings)."""
+    import re
+    out = subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./src/speech.js').LEXICON))"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [(re.compile(e['match'], re.I), e) for e in json.loads(out)]
+
+
 class Voice:
     def __init__(self, cfg):
         from kokoro_onnx import Kokoro
         d = pathlib.Path(os.environ.get('KOKORO_MODEL_DIR', pathlib.Path.home() / 'kokoro-model'))
         self.k = Kokoro(str(d / 'kokoro-v1.0.onnx'), str(d / 'voices-v1.0.bin'))
         self.voice, self.speed, self.lang = cfg['kokoro_voice'], float(cfg['speed']), cfg.get('lang', 'en-us')
+        # pauses Kokoro leaves at a comma, colon or semicolon (clause) and between sentences: narration-standard.md
+        self.clause, self.sentence = float(cfg.get('clause_pause', 0.1)), float(cfg.get('sentence_pause', 0.25))
+        self.lex = load_lexicon()
+
+    def phonemes(self, text):
+        """Kokoro's own phonemes for the whole sentence, with each lexicon word given its checked pronunciation; None if no
+        lexicon word occurs. Each lexicon word is first replaced by a placeholder ("Tobber", always phonemized tˈɑːbɚ), so
+        every other word keeps its context (a lone "A" would otherwise be read as the letter)."""
+        import re
+        hits, used = [], []
+        for rx, e in self.lex:
+            for m in rx.finditer(text):
+                hits.append((m.start(), m.end(), e, m.group(0)))
+        if not hits:
+            return None
+        hits.sort(key=lambda h: h[0])
+        out, pos, ipas = '', 0, []
+        for s, e_, ent, word in hits:
+            if s < pos:
+                continue
+            out += text[pos:s] + 'Tobber'
+            ipas.append(ent['plural'] if ent.get('plural') and word.lower().endswith('s') else ent['ipa'])
+            pos = e_
+        ph = self.k.tokenizer.phonemize(out + text[pos:], self.lang)
+        it = iter(ipas)
+        ph, n = re.subn(r't[ˈˌ]?ɑːbɚ', lambda m: next(it), ph)
+        assert n == len(ipas), ('lexicon placeholder lost', text, ph)
+        return ph
 
     def say(self, text):
-        a, sr = self.k.create(text, voice=self.voice, speed=self.speed, lang=self.lang)
+        ph = self.phonemes(text)
+        a, sr = self.k.create(ph if ph else text, voice=self.voice, speed=self.speed, lang=self.lang, is_phonemes=bool(ph),
+                              clause_pause=self.clause, sentence_pause=self.sentence)
         assert sr == SR, sr
-        return trim(np.asarray(a, dtype=np.float32))
+        return level(trim(np.asarray(a, dtype=np.float32)))
+
+
+TARGET_DB, PEAK = -20.0, 0.84  # speech level of every clip (Pip's measured median) and its ceiling (about -1.5 dBFS)
+
+
+def level(a):
+    """Every clip at the same speech level, never clipping: gain to -20 dBFS over the frames that hold speech, then a ceiling."""
+    fr = a[: len(a) // 240 * 240].reshape(-1, 240)
+    if not len(fr):
+        return a
+    e = np.sqrt((fr * fr).mean(1))
+    act = e[e > 0.01]
+    if not len(act):
+        return a
+    g = 10 ** (TARGET_DB / 20) / float(np.sqrt((act ** 2).mean()))
+    p = float(np.abs(a).max()) * g
+    if p > PEAK:
+        g *= PEAK / p
+    return (a * g).astype(np.float32)
+
+
+_V = None
+
+
+def _init(cfg):
+    global _V
+    _V = Voice(cfg)
+
+
+def _say(item):
+    key, text = item
+    return key, _V.say(text)
 
 
 def trim(a, thresh=0.01, keep=0.04):
@@ -148,6 +222,7 @@ def main():
     ap.add_argument('--say')
     ap.add_argument('--per', type=int, default=CORPUS_PER_SKILL)
     ap.add_argument('--speaker', choices=sorted(SPEAKERS), default='pip')
+    ap.add_argument('--jobs', type=int, default=1, help='record with this many processes (each loads the model)')
     args = ap.parse_args()
     global SPEAKER, AUDIO, MAP
     SPEAKER = args.speaker
@@ -181,10 +256,18 @@ def main():
         print(len(todo), 'new clips needed')
         first = len(m['sprites'])
     recorded, t0 = [], time.time()
-    for i, (key, text) in enumerate(todo.items(), 1):
-        recorded.append((key, voice.say(text)))
-        if i % 100 == 0 or i == len(todo):
-            print('  %d/%d recorded (%.0f s)' % (i, len(todo), time.time() - t0), flush=True)
+    if args.jobs > 1:
+        import multiprocessing as mp
+        with mp.get_context('spawn').Pool(args.jobs, initializer=_init, initargs=(cfg,)) as pool:
+            for i, kv in enumerate(pool.imap(_say, list(todo.items()), chunksize=8), 1):
+                recorded.append(kv)
+                if i % 200 == 0 or i == len(todo):
+                    print('  %d/%d recorded (%.0f s)' % (i, len(todo), time.time() - t0), flush=True)
+    else:
+        for i, (key, text) in enumerate(todo.items(), 1):
+            recorded.append((key, voice.say(text)))
+            if i % 100 == 0 or i == len(todo):
+                print('  %d/%d recorded (%.0f s)' % (i, len(todo), time.time() - t0), flush=True)
     entries, sprites = write_sprites(recorded, first)
     m['clips'].update(entries)
     m['sprites'] += sprites

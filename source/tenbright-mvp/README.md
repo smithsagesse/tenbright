@@ -89,7 +89,8 @@ Pip's recorded voice (English). Run after `node build.js` whenever Pip's wording
 ```
 python3 narration/record.py                       # record only the clips the app needs and does not have yet
 python3 narration/record.py --drop "P:old phrase"  # also remove clips that are no longer used
-python3 narration/record.py --all                  # re-record everything after changing the voice in narration/voice.json (about 40 minutes)
+python3 narration/record.py --all --jobs 3         # re-record everything after changing the voice or pace in narration/voice.json (about 2.5 hours for Pip)
+python3 tools/narration/pron_audit.py              # pronunciation of every word against CMUdict (docs/narration-standard.md)
 python3 narration/record.py --say "Hi, I'm Pip!"   # try a sentence; writes narration/say.wav
 ```
 

@@ -95,7 +95,8 @@ These hold for every release. A change that breaks one is a P0 or P1 defect (sec
 | Change | Must pass (in addition to the build) |
 | --- | --- |
 | Engine math, a new skill, clues | `engine.test.js`, `explain.test.js`, `useit.test.js`, `qa_content.test.js`, the strand's own suite |
-| Lessons or wording | `explain.test.js`, `language_test.py`, `qa_reading.test.js`, `i18n_test.py`, `audio_test.py` |
+| Lessons or wording | `explain.test.js`, `language_test.py`, `qa_reading.test.js`, `i18n_test.py`, `audio_test.py`, `zuri_test.py`, `qa_narration_test.py`; then `tools/narration/pron_audit.py` and `narration/record.py` (both voices) |
+| Speech, symbols, narration, audio | `speech.test.js`, `qa_narration_test.py`, `audio_test.py`, `zuri_test.py`; follow `docs/narration-standard.md` section 7 |
 | Any screen or style | `readability_test.py`, `i18n_test.py` (axe, all languages), `keyboard_test.py`, `qa_visual_test.py` (compare) |
 | Map, Journey, navigation | `map_test.py`, `shapelab_test.py`, `e2e.py`, `qa_scenarios_test.py` |
 | Stored data, profiles, consent | `data_safety_test.py`, `separation_test.py`, `qa_security_test.py`, `e2e.py` |
@@ -113,6 +114,7 @@ These hold for every release. A change that breaks one is a P0 or P1 defect (sec
 | 5 Math accuracy | `engine.test.js`, `explain.test.js`, `qa_content.test.js` | Specialist review of wording and grade fit |
 | 6 Child usability | `qa_reading.test.js` (cognitive load proxies) | Supervised sessions with children (Gate G3) |
 | 7 Accessibility | `readability_test.py`, `i18n_test.py`, `keyboard_test.py` | Real screen readers (VoiceOver, TalkBack) |
+| 7b Narration and audio | `speech.test.js`, `qa_narration_test.py`, `audio_test.py`, `zuri_test.py`, `pron_audit.py` | Listening review by speech and math professionals; devices and headphones (`docs/narration-standard.md` section 8) |
 | 8 Visual regression | `qa_visual_test.py` (18 screens, baseline in `test/visual-baseline/`; `--update` re-records after a reviewed design change) | Review of any flagged difference |
 | 9 Cross-platform | Chromium at phone, tablet, desktop sizes | Safari, Firefox, Edge, real devices |
 | 10 Performance | `qa_perf_test.py` (budgets in section 9) | Low-end Android device |
@@ -156,6 +158,22 @@ Full rules: `docs/design-system.md` ("Readability standard"). Summary of the gat
 - Screen readers: every picture that carries information has a description from translated pieces; decorative art is hidden.
 - Disabled controls keep readable words and a dashed outline; state never by color alone.
 - Phones keep 64/88 px targets and no sideways page scroll; text never clipped or overlapping.
+
+## 6b. Narration standard (Dec 2, 2026)
+
+Full rules: `source/tenbright-mvp/docs/narration-standard.md`. Summary of the gates:
+
+- One narration engine (`speakable()` in `src/speech.js`) for recordings, clip playback and the device voice; no local math-to-words code.
+- What a child hears keeps every symbol's meaning: money, cents, degrees, comparison signs, parentheses, a missing number, ordinals
+  and counting units are spoken as words; no stray letters; commas are pauses between clips.
+- Pronunciation: lexicon entries for words the model gets wrong; every word reviewed against CMUdict (`pron_audit.py`).
+- Recordings: speech at -20 dBFS (within 1.5 dB per voice, voices within 1.5 dB of each other), no clip over 0.9 peak, median rate at
+  most 205 words a minute; at most 0.2% of sentences without a recording.
+- Listening: a Standard and a Slower pace; one voice at a time; a speaker button to replay every question, lesson step, clue and
+  activity; words always on screen.
+- Third-party material only after a row in `docs/THIRD_PARTY_REGISTER.md` with a verified licence; non-commercial, no-derivatives and
+  research-only material is excluded.
+- Narration quality is never approved from automated checks alone: a human listening review is a release gate (section 11).
 
 ## 7. Child usability guidelines
 
@@ -226,6 +244,9 @@ A release needs, with evidence in the QA report:
 - [ ] Educational content verified by tests and, before public launch, by the subject specialist.
 - [ ] Cross-device check on real iPhone, iPad, Android phone and tablet, and Safari, Chrome, Firefox, Edge (manual list).
 - [ ] Usability sessions with children (Gate G3) before public launch.
+- [ ] Narration: listening review of a sample of at least 300 lines per voice by a speech professional and an elementary math
+      educator (all lexicon words, every spoken-math rule, both paces), on a phone speaker, a laptop and headphones.
+- [ ] Every third-party asset in the build has a verified row in `docs/THIRD_PARTY_REGISTER.md`.
 - [ ] Owner's written approval.
 
 Never report a test as passed unless it ran and passed; mark tests not run and tests blocked by missing infrastructure as such.

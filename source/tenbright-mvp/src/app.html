@@ -2591,23 +2591,46 @@ textarea { font-size: var(--fs-min); }
     AUDIO.map.sprites.reduce((p, _, i) => p.then(() => loadSprite(i)).catch(() => {}), Promise.resolve());
   }
   function stopClips() { AUDIO.sources.forEach((src) => { try { src.stop(); } catch (e) {} }); AUDIO.sources = []; }
+  // Speaking pace (grown-ups page): standard, or slower (every clip stretched to 1 / 0.85 of its length with the pitch kept,
+  // and longer pauses). Pauses: between clips, at a comma (TBSpeech.PAUSE) and between sentences. narration-standard.md.
+  const PACE = { standard: { rate: 1, gap: 0.05, comma: 0.22, sent: 0.5 }, slower: { rate: 0.85, gap: 0.08, comma: 0.38, sent: 0.85 } };
+  const pace = () => PACE[S.settings && S.settings.pace] || PACE.standard;
+  function stretchedClip(ctx, who, k, rate) {
+    const key = who + '|' + k + '|' + rate;
+    if (AUDIO.stretched && AUDIO.stretched.has(key)) return AUDIO.stretched.get(key);
+    const [si, start, dur] = voiceMap(who).clips[k], buf = AUDIO.buffers[bufKey(who, si)], sr = buf.sampleRate;
+    const a = Math.max(0, Math.round((start - 0.03) * sr)), b = Math.min(buf.length, Math.round((start + dur + 0.03) * sr));
+    const y = TBSpeech.stretch(buf.getChannelData(0).slice(a, b), rate);
+    const nb = ctx.createBuffer(1, y.length, sr); nb.copyToChannel(y, 0);
+    if (!AUDIO.stretched) AUDIO.stretched = new Map();
+    if (AUDIO.stretched.size > 400) AUDIO.stretched.clear();
+    AUDIO.stretched.set(key, nb);
+    return nb;
+  }
   function playPlan(planned, token, done, who) {
     AUDIO.lastWho = who || 'pip';
-    const ctx = audioCtx(), PAD = 0.03, GAP = 0.05, SENT = 0.32;
+    const ctx = audioCtx(), PAD = 0.03, P = pace();
     let t = ctx.currentTime + 0.06;
     planned.forEach((sentence) => {
       sentence.forEach((k) => {
+        if (k === TBSpeech.PAUSE) { t += P.comma; return; }
         const [si, start, dur] = voiceMap(who).clips[k];
         const src = ctx.createBufferSource();
-        src.buffer = AUDIO.buffers[bufKey(who, si)];
+        if (P.rate !== 1) {
+          try { src.buffer = stretchedClip(ctx, who, k, P.rate); } catch (e) { src.buffer = null; }
+        }
         src.connect(voiceOut(ctx));
-        src.start(t, Math.max(0, start - PAD), dur + 2 * PAD);
+        if (src.buffer) { src.start(t); t += src.buffer.duration + P.gap; } else {
+          src.buffer = AUDIO.buffers[bufKey(who, si)];
+          src.start(t, Math.max(0, start - PAD), dur + 2 * PAD);
+          t += dur + P.gap;
+        }
         AUDIO.sources.push(src);
         AUDIO.played = (AUDIO.played || 0) + 1;
-        t += dur + GAP;
       });
-      t += SENT;
+      t += P.sent;
     });
+    AUDIO.lastPlan = { length: t - ctx.currentTime, pace: S.settings && S.settings.pace || 'standard' };
     setTimeout(() => { if (token === speakToken) { AUDIO.sources = []; done(); } }, Math.max(0, (t - ctx.currentTime) * 1000));
   }
   // speak(text, onDone): onDone runs after Pip finishes (or after a reading-time pause when no voice is available)
@@ -2628,7 +2651,7 @@ textarea { font-size: var(--fs-min); }
     const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
     if (vm && !planned && AUDIO.misses.length < 200) AUDIO.misses.push(String(text));
     if (planned && location.protocol !== 'file:' && audioCtx()) {
-      const need = new Set(); planned.forEach((sen) => sen.forEach((k) => need.add(vm.clips[k][0])));
+      const need = new Set(); planned.forEach((sen) => sen.forEach((k) => { if (k !== TBSpeech.PAUSE) need.add(vm.clips[k][0]); }));
       Promise.all([...need].map((i) => loadSprite(i, who))).then(() => { if (token === speakToken) playPlan(planned, token, done, who); }, () => { if (token === speakToken) deviceSpeak(text, done); });
       return;
     }
@@ -2643,10 +2666,11 @@ textarea { font-size: var(--fs-min); }
       const dv = guideId() === 'zuri' ? zuriVoice || pipVoice : pipVoice;
       if (!dv) { fallback(); return; }
       // One utterance per sentence gives natural pauses between sentences (decimal points are not sentence ends).
-      const parts = ready ? (String(text).match(/[^.!?。！？]*(?:[.!?。！？]+|$)\s*/g) || []).map((x) => x.replace(/\s+$/, '')).filter((x) => x.trim()) : TBSpeech.sentences(text);
+      // English goes through the narration engine (math words, then the lexicon's respellings for device voices)
+      const parts = ready ? (String(text).match(/[^.!?。！？]*(?:[.!?。！？]+|$)\s*/g) || []).map((x) => x.replace(/\s+$/, '')).filter((x) => x.trim()) : TBSpeech.sentences(text).map(TBSpeech.deviceText);
       parts.forEach((p, i) => {
         const u = new SpeechSynthesisUtterance(p);
-        u.voice = dv; u.lang = dv.lang; u.rate = 0.95; u.pitch = guideId() === 'zuri' ? 1.15 : 1.05; u.volume = voiceVol();
+        u.voice = dv; u.lang = dv.lang; u.rate = 0.9 * pace().rate; u.pitch = guideId() === 'zuri' ? 1.15 : 1.05; u.volume = voiceVol();
         if (i === parts.length - 1) { u.onend = done; u.onerror = done; }
         window.speechSynthesis.speak(u);
       });
@@ -5191,6 +5215,8 @@ textarea { font-size: var(--fs-min); }
             <label class="check"><input type="checkbox" id="narr-on" ${setting('narrate', true) ? 'checked' : ''}> Pip reads his words aloud by himself</label>
             <span class="hint-text">When this is off, Pip speaks only when your child taps a speaker button.</span>
             <div class="range-row"><label for="voice-vol">Pip's voice volume</label><input type="range" id="voice-vol" min="0" max="100" step="5" value="${Math.round(voiceVol() * 100)}"></div>
+            <div class="field"><label for="speech-pace">Speaking pace for Pip and Zuri</label><select id="speech-pace">${[['standard', 'Standard: a calm, steady pace'], ['slower', 'Slower: words more slowly, with longer pauses']].map(([v, l]) => `<option value="${v}" ${setting('pace', 'standard') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+            <span class="hint-text">Slower can help children who are new to English or who need more time to listen. Every speaker button repeats what was said.</span></div>
             <label class="check"><input type="checkbox" id="sfx-on" ${setting('sfx', true) ? 'checked' : ''}> Sound effects: soft chimes for answers and celebrations</label>
             <div class="range-row"><label for="sfx-vol">Sound effects volume</label><input type="range" id="sfx-vol" min="0" max="100" step="5" value="${Math.round(+setting('sfxVol', 0.6) * 100)}" ${setting('sfx', true) ? '' : 'disabled'}><button class="btn" type="button" data-act="testSound" style="min-height:40px;padding:0 14px">Play a sample</button></div>
             <div class="field"><label for="anim-level">Animation</label><select id="anim-level">${[['full', 'Full: Pip moves, dances and celebrates'], ['gentle', 'Gentle: Pip blinks and changes expression, nothing bounces'], ['still', 'Still: nothing moves']].map(([v, l]) => `<option value="${v}" ${setting('anim', 'full') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -5727,6 +5753,7 @@ textarea { font-size: var(--fs-min); }
     if (e.target.id === 'app-lang') { S.settings.lang = e.target.value; save(); applyLang(S.settings.lang); render(); }
     if (e.target.id === 'big-text') { S.settings.bigText = !!e.target.checked; save(); render(); }
     if (e.target.id === 'narr-on') { S.settings.narrate = !!e.target.checked; save(); }
+    if (e.target.id === 'speech-pace') { S.settings.pace = PACE[e.target.value] ? e.target.value : 'standard'; save(); speak('This is how I sound at this pace.', null, true); }
     if (e.target.id === 'voice-vol') { S.settings.voiceVol = +e.target.value / 100; save(); if (SND.voice) SND.voice.gain.value = voiceVol(); }
     if (e.target.id === 'sfx-on') { S.settings.sfx = !!e.target.checked; save(); render(); const el = document.getElementById('sfx-on'); if (el) el.focus(); }
     if (e.target.id === 'sfx-vol') { S.settings.sfxVol = +e.target.value / 100; save(); sfx('correct'); }
@@ -5927,7 +5954,7 @@ textarea { font-size: var(--fs-min); }
       if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); ['longest', 'shortest'].forEach((w) => F('Which ribbon is the ' + w + '?')); F('How many degrees is this angle?'); ['a quarter turn', 'a half turn', 'a full turn'].forEach((t) => F('How many degrees are in ' + t + '?')); ['pencil', 'crayon', 'ribbon'].forEach((t) => F('How many paper clips long is the ' + t + '?')); F('What is the best name for this quadrilateral?'); F('Is the dashed line a line of symmetry?'); ['Is every square a rectangle?', 'Is every rectangle a square?', 'Is every square a rhombus?', 'Is a trapezoid a quadrilateral?', 'Is every quadrilateral a rectangle?'].forEach(F); ['square', 'rectangle', 'rhombus', 'trapezoid'].forEach((q) => { F('How many right angles does this ' + q + ' have?'); F('How many pairs of parallel sides does this ' + q + ' have?'); }); ['square', 'rectangle', 'triangle', 'hexagon', 'parallelogram', 'pentagon'].forEach((q) => F('How many lines of symmetry does this ' + q + ' have?')); ['square', 'rectangle', 'rhombus', 'parallelogram'].forEach((q) => F('How many of these names fit every ' + q + ': quadrilateral, parallelogram, rectangle, rhombus?')); ['Is every square a parallelogram?', 'Is every rectangle a parallelogram?', 'Is every rhombus a parallelogram?', 'Is every rhombus a square?', 'Is every parallelogram a rectangle?', 'Is every parallelogram a quadrilateral?', 'Is every rectangle a rhombus?'].forEach(F); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
-      F('Got it!'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
+      F('Got it!'); F('This is how I sound at this pace.'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });
       Object.values(E.MISCONCEPTIONS).forEach((m) => F(m.clue + ' Try again.'));
       SK.forEach((id) => {
@@ -6042,7 +6069,8 @@ textarea { font-size: var(--fs-min); }
     window.__tbGuide = () => guideId();
     window.__tbAudioMap = (who) => voiceMap(who);
     window.__tbSay = (t, cb) => speak(t, cb);
-    window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '' });
+    window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '', active: AUDIO.sources.length, plan: AUDIO.lastPlan || null });
+    window.__tbSetPace = (v) => { S.settings.pace = v; };
     window.__tbPractice = (id) => startSession('practice', id);
     window.__tbUseIt = (id) => { startSession('learn', id); child().skills[id].learned = true; session.count = session.cap - 1; nextItem(); return session.item; };
     window.__tbZuriHi = () => ZURI_HI;

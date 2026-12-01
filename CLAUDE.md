@@ -95,7 +95,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Lessons:** illustrated step-by-step walkthroughs with Pip and "Work it with Pip" guided practice. Models include
   base-ten blocks, place-value charts, number lines, ten-frames, bar models, arrays and an interactive soroban.
 - **Lantern Line**, a number-line warm-up game, plus a child journal and a parent dashboard.
-- **Narration:** free, on-device **Kokoro TTS**, voice **`am_eric`** (American English, male) at speed 0.95 since Nov 27, 2026
+- **Narration:** free, on-device **Kokoro TTS**, voice **`am_eric`** (American English, male) since Nov 27, 2026, at speed 0.8 since Dec 2, 2026 (was 0.95; see the narration standard below)
   (the owner's choice from 12 samples, to match Pip drawn as a boy; `af_heart` was used Nov 3 to 27), pre-recorded to `audio/pip-*.mp3`.
   Where the device voice speaks for Pip (other languages, or a line with no clip), `rankVoice` prefers a male device voice (`MALE_VOICE`).
   An earlier ElevenLabs "Simone" voice was dropped because the paid plan was insufficient.
@@ -160,6 +160,27 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   gradients on the element a render replaces.
 - The child record's keys are checked against an allow-list in `qa_security_test.py`: a new stored field fails until it is
   reviewed against the privacy notice.
+
+## Narration standard (owner's narration directive, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/narration-standard.md`)
+
+- **One narration engine:** `speakable()` in `src/speech.js` turns written math into spoken words for the recordings, the clip
+  player and the device voice; `speakableL()` in `src/i18n.js` does the same in the five other languages. Never convert math to
+  words anywhere else. Rules: money ("4 dollars and 50 cents"), cents, clock times ("4 oh 5", "4 o'clock"), mixed numbers ("2 and
+  3 fourths"), ordinals ("twentieths"), counting units ("tens"), a group in parentheses ("the sum of 2 and 9, then times 3"), a
+  missing number ("plus what", "the missing number"), a sign on its own ("the less-than sign"), degrees, percent, short units,
+  negatives, powers, millions. Commas are pauses between clips (`TBSpeech.PAUSE` in the plan). Tests: `node test/speech.test.js`.
+- **Pronunciation lexicon** (`LEXICON` in speech.js): checked IPA for Kokoro (applied by `record.py` through a placeholder) and a
+  respelling for device voices: Zuri (ZOO-ree), Priya, rhombuses, nonagon, decagon, hexagonal, pentagonal, "live" as a verb, Vedic,
+  Vedas, Bharati, Tirtha, capoeira, berimbau. Every word is audited against CMUdict with `tools/narration/pron_audit.py`
+  (verdicts in `narration/pron_reviewed.json`); a new flagged word fails until reviewed.
+- **Recordings:** Kokoro speed 0.8, 0.2 s pause at commas, every clip levelled to -20 dBFS speech with a 0.84 peak ceiling (both
+  voices). `record.py --jobs 3` records in parallel. Before Dec 2 the median rate was 216 words a minute and Zuri had 3 clipped clips.
+- **Listening:** grown-ups choose "Speaking pace for Pip and Zuri" (`S.settings.pace`: standard or slower; slower stretches clips
+  with `TBSpeech.stretch`, pitch kept, and lengthens pauses). One voice at a time; every screen has a speaker button to replay.
+- Test: `test/qa_narration_test.py` (heard words, levels, clipping, rate cap 205 wpm, pauses, pace, no overlap, replay buttons).
+- **Third-party register:** `docs/THIRD_PARTY_REGISTER.md`; nothing third-party enters the build without a verified row
+  (BEEP excluded: research only; PhET, Illustrative Mathematics, OER Commons: ideas only).
+- Human listening review by speech and math professionals is a release gate and has not been done.
 
 ## Readability standard (owner, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/design-system.md`)
 

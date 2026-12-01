@@ -295,9 +295,38 @@
     ar: { plus: ' زائد ', minus: ' ناقص ', times: ' ضرب ', div: ' قسمة ', eqq: ' يساوي كم؟', eq: ' يساوي ', lt: ' أصغر من ', gt: ' أكبر من ', rem: ' والباقي ', blank: ' فراغ ' },
     zh: { plus: '加', minus: '減', times: '乘以', div: '除以', eqq: '等於多少？', eq: '等於', lt: '小於', gt: '大於', rem: '餘', blank: '空格' }
   };
+  // the narration standard's meaning-keeping rules in each language (docs/narration-standard.md): money, clock times, mixed
+  // numbers, a group in parentheses, a missing number, a comparison sign on its own, degrees. Machine-drafted wording,
+  // pending native-speaker review like every translation.
+  const MW = {
+    es: { and: ' y ', sum: (a, b) => 'la suma de ' + a + ' y ' + b, prod: (a, b) => 'el producto de ' + a + ' y ' + b, res: (a, o, b) => 'el resultado de ' + a + o + b, then: ', luego ', what: ' cu\u00e1nto', missing: 'el n\u00famero que falta', next: ', \u00bfqu\u00e9 n\u00famero sigue?', lts: 'el signo menor que', gts: 'el signo mayor que', deg: ['grado', 'grados'], usd: ['d\u00f3lar', 'd\u00f3lares'], cent: ['centavo', 'centavos'], mj: ' con ', clock: (h, m) => (m === '00' ? h + ' en punto' : h + ' y ' + +m) },
+    fr: { and: ' et ', sum: (a, b) => 'la somme de ' + a + ' et ' + b, prod: (a, b) => 'le produit de ' + a + ' et ' + b, res: (a, o, b) => 'le r\u00e9sultat de ' + a + o + b, then: ', puis ', what: ' combien', missing: 'le nombre manquant', next: ', quel nombre vient ensuite ?', lts: 'le signe plus petit que', gts: 'le signe plus grand que', deg: ['degr\u00e9', 'degr\u00e9s'], usd: ['dollar', 'dollars'], cent: ['cent', 'cents'], mj: ' et ', clock: (h, m) => h + (h === '1' ? ' heure' : ' heures') + (m === '00' ? '' : ' ' + +m) },
+    ht: { and: ' ak ', sum: (a, b) => 's\u00f2m ' + a + ' ak ' + b, prod: (a, b) => 'pwodwi ' + a + ' ak ' + b, res: (a, o, b) => 'rezilta ' + a + o + b, then: ', apre sa ', what: ' konbyen', missing: 'nonb ki manke a', next: ', ki nonb ki vini apre?', lts: 'siy pi piti pase a', gts: 'siy pi gran pase a', deg: ['degre', 'degre'], usd: ['dola', 'dola'], cent: ['santim', 'santim'], mj: ' ak ', clock: (h, m) => h + ' \u00e8' + (m === '00' ? '' : ' ' + +m) },
+    zh: { and: '\u53c8', sum: (a, b) => a + '\u52a0' + b + '\u7684\u548c', prod: (a, b) => a + '\u4e58\u4ee5' + b + '\u7684\u7a4d', res: (a, o, b) => a + o + b + '\u7684\u7d50\u679c', then: '\uff0c\u518d', what: '\u591a\u5c11', missing: '\u7f3a\u5c11\u7684\u6578', next: '\uff0c\u4e0b\u4e00\u500b\u6578\u662f\u591a\u5c11\uff1f', lts: '\u5c0f\u65bc\u865f', gts: '\u5927\u65bc\u865f', deg: ['\u5ea6', '\u5ea6'], usd: ['\u7f8e\u5143', '\u7f8e\u5143'], cent: ['\u7f8e\u5206', '\u7f8e\u5206'], mj: '', clock: (h, m) => h + '\u9ede' + (m === '00' ? '\u6574' : +m + '\u5206') },
+    ar: { and: ' \u0648', sum: (a, b) => '\u0645\u062c\u0645\u0648\u0639 ' + a + ' \u0648' + b, prod: (a, b) => '\u062d\u0627\u0635\u0644 \u0636\u0631\u0628 ' + a + ' \u0648' + b, res: (a, o, b) => '\u0646\u0627\u062a\u062c ' + a + o + b, then: '\u060c \u062b\u0645 ', what: ' \u0643\u0645', missing: '\u0627\u0644\u0639\u062f\u062f \u0627\u0644\u0646\u0627\u0642\u0635', next: '\u060c \u0645\u0627 \u0627\u0644\u0639\u062f\u062f \u0627\u0644\u062a\u0627\u0644\u064a\u061f', lts: '\u0625\u0634\u0627\u0631\u0629 \u0623\u0635\u063a\u0631 \u0645\u0646', gts: '\u0625\u0634\u0627\u0631\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646', deg: ['\u062f\u0631\u062c\u0629', '\u062f\u0631\u062c\u0629'], usd: ['\u062f\u0648\u0644\u0627\u0631', '\u062f\u0648\u0644\u0627\u0631'], cent: ['\u0633\u0646\u062a', '\u0633\u0646\u062a'], mj: ' \u0648', clock: (h, m) => '\u0627\u0644\u0633\u0627\u0639\u0629 ' + h + (m === '00' ? '' : ' \u0648' + +m + ' \u062f\u0642\u064a\u0642\u0629') }
+  };
   function speakableL(lang, text) {
     const y = SYM[lang]; if (!y) return text;
+    const w = MW[lang];
     let s = String(text).replace(/[\u2066-\u2069\u200e\u200f]/g, '');
+    const one = (n, pair) => n + (lang === 'zh' ? '' : ' ') + (+String(n).replace(/[^\d]/g, '') === 1 ? pair[0] : pair[1]);
+    const cash = (d, c) => { d = String(d).replace(/[\s,]/g, ''); return (+d || !c || c === '00' ? one(d, w.usd) : '') + (c && c !== '00' ? (+d ? w.mj : '') + one(String(+c), w.cent) : ''); };
+    s = s.replace(/\$\s?(\d[\d,]*)(?:\.(\d\d))?(?!\d)/g, (m0, d, c) => cash(d, c))   // $3.00 (es, ht)
+      .replace(/(\d[\d\u202f\u00a0 ]*),(\d\d)\s?\$/g, (m0, d, c) => cash(d, c))         // 3,00 $ (fr)
+      .replace(/(\d+)\s?\$/g, (m0, d) => cash(d))
+      .replace(/(\d+)\.(\d\d)\u5143/g, (m0, d, c) => d + '\u5143' + (c === '00' ? '' : +c + '\u5206'))                       // 3.05\u5143 (zh)
+      .replace(/(\d+)\.(\d\d) \u062f\u0648\u0644\u0627\u0631/g, (m0, d, c) => d + ' \u062f\u0648\u0644\u0627\u0631' + (c === '00' ? '' : ' \u0648' + +c + ' \u0633\u0646\u062a'))   // 3.05 \u062f\u0648\u0644\u0627\u0631 (ar)
+      .replace(/\b(\d{1,2}):(\d\d)\b/g, (m0, h, m) => w.clock(h, m))
+      .replace(/(\d+)\s?\u00b0/g, (m0, n) => one(n, w.deg))
+      .replace(/(\d+) (\d+|\?)\/(\d+)/g, '$1' + w.and + '$2/$3')
+      .replace(/\((\d[\d,.]*|\?) ([+\u00d7\u00f7\u2212-]) (\d[\d,.]*|\?)\)( (?=[+\u00d7\u00f7\u2212-]))?/g, (m0, a, op, b, after) => {
+        const o = { '+': y.plus, '\u00d7': y.times, '\u00f7': y.div, '\u2212': y.minus, '-': y.minus }[op];
+        return (op === '+' ? w.sum(a, b) : op === '\u00d7' ? w.prod(a, b) : w.res(a, o, b)) + (after ? w.then : '');
+      })
+      .replace(/(^|[\s,:(])\?\s*=/g, '$1' + w.missing + ' =')
+      .replace(/(\d), \?\s*$/g, '$1' + w.next)
+      .replace(/([+\u00d7\u00f7\u2212=-])\s*\?(?=[\s,.)]|$)/g, (m0, op) => (op === '=' ? m0 : op + w.what))
+      .replace(/(^|\s)<(?=[\s.,!?\u061f\u3002]|$)/g, '$1' + w.lts).replace(/(^|\s)>(?=[\s.,!?\u061f\u3002]|$)/g, '$1' + w.gts);
     s = s.replace(/(\d+|\?)\/(\d+|\?)/g, (m0, a, b) => {
       if (lang === 'ar') {
         const nm = FRAC_W.ar[b];
