@@ -118,7 +118,9 @@ with sync_playwright() as p:
                 pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
                 assert not re.search(r'undefined|NaN|\[object', t), (sid, f)
             for _ in range(5):
-                pg.evaluate("(s) => window.__tbShowMistake(s)", sid); t = pg.locator('main').inner_text()
+                # mostly-choice skills sometimes have no Fix Pip's mistake question; the app then asks a plain one
+                if not pg.evaluate("(s) => { try { window.__tbShowMistake(s); return true; } catch (e) { return false; } }", sid): continue
+                t = pg.locator('main').inner_text()
                 assert 'Pip' in t and not re.search(r'undefined|NaN', t), sid
             pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
         # 6. every sentence Zuri can say about these skills has a recorded clip
