@@ -7434,4 +7434,5 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
   "H": "C",
   "T": "D",
   "O": "U",
+  "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "Le journal de votre enfant les montre dans Ce que j'ai fait. Les expériences du Labo de croissance et du Labo des prêts ne sont pas enregistrées.",
 });

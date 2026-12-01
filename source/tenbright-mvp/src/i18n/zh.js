@@ -7434,4 +7434,5 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "H": "百",
   "T": "十",
   "O": "個",
+  "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "孩子的日記會在「我完成的作品」中顯示這些。成長實驗室和貸款實驗室裡的實驗不會被儲存。",
 });

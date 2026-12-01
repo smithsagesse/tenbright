@@ -7434,4 +7434,5 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "H": "S",
   "T": "D",
   "O": "I",
+  "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "Jounal pitit ou a montre yo nan Bagay mwen fè. Eksperyans nan Laboratwa Kwasans lan ak Laboratwa Prè a pa anrejistre.",
 });

@@ -7434,4 +7434,5 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "H": "م",
   "T": "ع",
   "O": "آ",
+  "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "تعرض يوميات طفلك هذه الأشياء في «أشياء صنعتها». لا تُحفظ التجارب في مختبر النمو ومختبر القروض.",
 });

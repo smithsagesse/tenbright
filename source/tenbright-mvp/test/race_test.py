@@ -52,7 +52,7 @@ with sync_playwright() as p:
             before = pg.evaluate("() => JSON.stringify(window.__tbChild().skills)")
             pg.locator('[data-act="gameStart"][data-g="%s"]' % g).click(); pg.wait_for_timeout(150)
             s = pg.evaluate("() => window.__tbSession()")
-            assert s['game'] == g and len(s['rounds']) == 6 and not s['timed']
+            assert s['game'] == g and len(s['rounds']) == 6 and not s.get('timed')
             assert all(r['skill'] in pool for r in s['rounds']), [r['skill'] for r in s['rounds']]
             assert pg.evaluate("() => window.__tbGuide()") == who
             # no clock on screen

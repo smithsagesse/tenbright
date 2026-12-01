@@ -15,7 +15,7 @@ AXE = (ROOT / 'test' / 'axe.min.js').read_text()
 errors, problems = [], []
 SCAN = r"""() => {
   const out = [], seen = new Set();
-  const vis = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity !== 0; };
+  const vis = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); /* visually hidden text for screen readers is not on screen */ if (r.width <= 1 || r.height <= 1 || cs.clip === 'rect(0px, 0px, 0px, 0px)') return false; return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity !== 0; };
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (tw.nextNode()) {
     const n = tw.currentNode, t = n.textContent.trim(); if (!t || !/[A-Za-z0-9]/.test(t)) continue;

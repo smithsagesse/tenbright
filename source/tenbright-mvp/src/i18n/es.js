@@ -7434,4 +7434,5 @@ TBi18n.add("es", {"Count to {N}":"Contar hasta {N}",
   "H": "C",
   "T": "D",
   "O": "U",
+  "Your child's journal shows these under Things I made. Experiments in the Growth Lab and the Loan Lab are not saved.": "El diario de su hijo o hija muestra esto en Cosas que hice. Los experimentos del Laboratorio de crecimiento y del Laboratorio de préstamos no se guardan.",
 });
