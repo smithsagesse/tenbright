@@ -1,0 +1,1231 @@
+{
+ "made": "Tenbright shape engine (src/shapes.js), exported by tools/art/shapes-export.js",
+ "count": 245,
+ "files": [
+  {
+   "path": "2d/circle.svg",
+   "about": "A circle, filled",
+   "bytes": 264
+  },
+  {
+   "path": "2d/outline/circle.svg",
+   "about": "A circle, outline only",
+   "bytes": 273
+  },
+  {
+   "path": "2d/oval.svg",
+   "about": "A oval, filled",
+   "bytes": 262
+  },
+  {
+   "path": "2d/outline/oval.svg",
+   "about": "A oval, outline only",
+   "bytes": 271
+  },
+  {
+   "path": "2d/semicircle.svg",
+   "about": "A half circle, filled",
+   "bytes": 291
+  },
+  {
+   "path": "2d/outline/semicircle.svg",
+   "about": "A half circle, outline only",
+   "bytes": 300
+  },
+  {
+   "path": "2d/triangle.svg",
+   "about": "A triangle, filled",
+   "bytes": 261
+  },
+  {
+   "path": "2d/outline/triangle.svg",
+   "about": "A triangle, outline only",
+   "bytes": 270
+  },
+  {
+   "path": "2d/square.svg",
+   "about": "A square, filled",
+   "bytes": 261
+  },
+  {
+   "path": "2d/outline/square.svg",
+   "about": "A square, outline only",
+   "bytes": 270
+  },
+  {
+   "path": "2d/rectangle.svg",
+   "about": "A rectangle, filled",
+   "bytes": 264
+  },
+  {
+   "path": "2d/outline/rectangle.svg",
+   "about": "A rectangle, outline only",
+   "bytes": 273
+  },
+  {
+   "path": "2d/rhombus.svg",
+   "about": "A rhombus, filled",
+   "bytes": 264
+  },
+  {
+   "path": "2d/outline/rhombus.svg",
+   "about": "A rhombus, outline only",
+   "bytes": 273
+  },
+  {
+   "path": "2d/parallelogram.svg",
+   "about": "A parallelogram, filled",
+   "bytes": 268
+  },
+  {
+   "path": "2d/outline/parallelogram.svg",
+   "about": "A parallelogram, outline only",
+   "bytes": 277
+  },
+  {
+   "path": "2d/trapezoid.svg",
+   "about": "A trapezoid, filled",
+   "bytes": 264
+  },
+  {
+   "path": "2d/outline/trapezoid.svg",
+   "about": "A trapezoid, outline only",
+   "bytes": 273
+  },
+  {
+   "path": "2d/kite.svg",
+   "about": "A kite, filled",
+   "bytes": 259
+  },
+  {
+   "path": "2d/outline/kite.svg",
+   "about": "A kite, outline only",
+   "bytes": 268
+  },
+  {
+   "path": "2d/pentagon.svg",
+   "about": "A pentagon, filled",
+   "bytes": 278
+  },
+  {
+   "path": "2d/outline/pentagon.svg",
+   "about": "A pentagon, outline only",
+   "bytes": 287
+  },
+  {
+   "path": "2d/hexagon.svg",
+   "about": "A hexagon, filled",
+   "bytes": 285
+  },
+  {
+   "path": "2d/outline/hexagon.svg",
+   "about": "A hexagon, outline only",
+   "bytes": 294
+  },
+  {
+   "path": "2d/heptagon.svg",
+   "about": "A heptagon, filled",
+   "bytes": 309
+  },
+  {
+   "path": "2d/outline/heptagon.svg",
+   "about": "A heptagon, outline only",
+   "bytes": 318
+  },
+  {
+   "path": "2d/octagon.svg",
+   "about": "A octagon, filled",
+   "bytes": 322
+  },
+  {
+   "path": "2d/outline/octagon.svg",
+   "about": "A octagon, outline only",
+   "bytes": 331
+  },
+  {
+   "path": "2d/nonagon.svg",
+   "about": "A nonagon, filled",
+   "bytes": 321
+  },
+  {
+   "path": "2d/outline/nonagon.svg",
+   "about": "A nonagon, outline only",
+   "bytes": 330
+  },
+  {
+   "path": "2d/decagon.svg",
+   "about": "A decagon, filled",
+   "bytes": 321
+  },
+  {
+   "path": "2d/outline/decagon.svg",
+   "about": "A decagon, outline only",
+   "bytes": 330
+  },
+  {
+   "path": "2d/triangle-right.svg",
+   "about": "A triangle with one right angle",
+   "bytes": 343
+  },
+  {
+   "path": "2d/triangle-scalene.svg",
+   "about": "A triangle with three different side lengths",
+   "bytes": 277
+  },
+  {
+   "path": "2d/turned/triangle-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 278
+  },
+  {
+   "path": "2d/turned/triangle-30.svg",
+   "about": "Turned 30 degrees",
+   "bytes": 279
+  },
+  {
+   "path": "2d/turned/triangle-60.svg",
+   "about": "Turned 60 degrees",
+   "bytes": 278
+  },
+  {
+   "path": "2d/turned/triangle-90.svg",
+   "about": "Turned 90 degrees",
+   "bytes": 278
+  },
+  {
+   "path": "2d/turned/square-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 278
+  },
+  {
+   "path": "2d/turned/square-30.svg",
+   "about": "Turned 30 degrees",
+   "bytes": 295
+  },
+  {
+   "path": "2d/turned/square-60.svg",
+   "about": "Turned 60 degrees",
+   "bytes": 295
+  },
+  {
+   "path": "2d/turned/square-90.svg",
+   "about": "Turned 90 degrees",
+   "bytes": 279
+  },
+  {
+   "path": "2d/turned/hexagon-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 302
+  },
+  {
+   "path": "2d/turned/hexagon-30.svg",
+   "about": "Turned 30 degrees",
+   "bytes": 303
+  },
+  {
+   "path": "2d/turned/hexagon-60.svg",
+   "about": "Turned 60 degrees",
+   "bytes": 303
+  },
+  {
+   "path": "2d/turned/hexagon-90.svg",
+   "about": "Turned 90 degrees",
+   "bytes": 303
+  },
+  {
+   "path": "2d/turned/rectangle-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 281
+  },
+  {
+   "path": "2d/turned/rectangle-30.svg",
+   "about": "Turned 30 degrees",
+   "bytes": 298
+  },
+  {
+   "path": "2d/turned/rectangle-60.svg",
+   "about": "Turned 60 degrees",
+   "bytes": 297
+  },
+  {
+   "path": "2d/turned/rectangle-90.svg",
+   "about": "Turned 90 degrees",
+   "bytes": 282
+  },
+  {
+   "path": "2d/colors/circle-pink.svg",
+   "about": "Circle in pink",
+   "bytes": 269
+  },
+  {
+   "path": "2d/colors/circle-blue.svg",
+   "about": "Circle in blue",
+   "bytes": 269
+  },
+  {
+   "path": "2d/colors/circle-green.svg",
+   "about": "Circle in green",
+   "bytes": 270
+  },
+  {
+   "path": "2d/colors/circle-yellow.svg",
+   "about": "Circle in yellow",
+   "bytes": 271
+  },
+  {
+   "path": "2d/colors/circle-orange.svg",
+   "about": "Circle in orange",
+   "bytes": 271
+  },
+  {
+   "path": "2d/colors/circle-purple.svg",
+   "about": "Circle in purple",
+   "bytes": 271
+  },
+  {
+   "path": "2d/colors/circle-teal.svg",
+   "about": "Circle in teal",
+   "bytes": 269
+  },
+  {
+   "path": "2d/proportions/rectangle-0.svg",
+   "about": "Rectangle stretched 1 by 1",
+   "bytes": 264
+  },
+  {
+   "path": "2d/proportions/rectangle-1.svg",
+   "about": "Rectangle stretched 1.2 by 0.7",
+   "bytes": 272
+  },
+  {
+   "path": "2d/proportions/rectangle-2.svg",
+   "about": "Rectangle stretched 0.7 by 1.15",
+   "bytes": 280
+  },
+  {
+   "path": "irregular/polygon-3-1.svg",
+   "about": "Irregular triangle, example 1",
+   "bytes": 297
+  },
+  {
+   "path": "irregular/polygon-3-2.svg",
+   "about": "Irregular triangle, example 2",
+   "bytes": 298
+  },
+  {
+   "path": "irregular/polygon-4-1.svg",
+   "about": "Irregular quadrilateral, example 1",
+   "bytes": 314
+  },
+  {
+   "path": "irregular/polygon-4-2.svg",
+   "about": "Irregular quadrilateral, example 2",
+   "bytes": 312
+  },
+  {
+   "path": "irregular/polygon-5-1.svg",
+   "about": "Irregular pentagon, example 1",
+   "bytes": 322
+  },
+  {
+   "path": "irregular/polygon-5-2.svg",
+   "about": "Irregular pentagon, example 2",
+   "bytes": 317
+  },
+  {
+   "path": "irregular/polygon-6-1.svg",
+   "about": "Irregular hexagon, example 1",
+   "bytes": 328
+  },
+  {
+   "path": "irregular/polygon-6-2.svg",
+   "about": "Irregular hexagon, example 2",
+   "bytes": 330
+  },
+  {
+   "path": "irregular/polygon-7-1.svg",
+   "about": "Irregular heptagon, example 1",
+   "bytes": 341
+  },
+  {
+   "path": "irregular/polygon-7-2.svg",
+   "about": "Irregular heptagon, example 2",
+   "bytes": 344
+  },
+  {
+   "path": "irregular/polygon-8-1.svg",
+   "about": "Irregular octagon, example 1",
+   "bytes": 352
+  },
+  {
+   "path": "irregular/polygon-8-2.svg",
+   "about": "Irregular octagon, example 2",
+   "bytes": 354
+  },
+  {
+   "path": "irregular/polygon-9-1.svg",
+   "about": "Irregular nonagon, example 1",
+   "bytes": 363
+  },
+  {
+   "path": "irregular/polygon-9-2.svg",
+   "about": "Irregular nonagon, example 2",
+   "bytes": 356
+  },
+  {
+   "path": "irregular/polygon-10-1.svg",
+   "about": "Irregular decagon, example 1",
+   "bytes": 375
+  },
+  {
+   "path": "irregular/polygon-10-2.svg",
+   "about": "Irregular decagon, example 2",
+   "bytes": 374
+  },
+  {
+   "path": "properties/sides/triangle.svg",
+   "about": "Sides numbered",
+   "bytes": 825
+  },
+  {
+   "path": "properties/vertices/triangle.svg",
+   "about": "Vertices marked",
+   "bytes": 534
+  },
+  {
+   "path": "properties/sides/square.svg",
+   "about": "Sides numbered",
+   "bytes": 1009
+  },
+  {
+   "path": "properties/vertices/square.svg",
+   "about": "Vertices marked",
+   "bytes": 610
+  },
+  {
+   "path": "properties/sides/pentagon.svg",
+   "about": "Sides numbered",
+   "bytes": 1236
+  },
+  {
+   "path": "properties/vertices/pentagon.svg",
+   "about": "Vertices marked",
+   "bytes": 716
+  },
+  {
+   "path": "properties/sides/hexagon.svg",
+   "about": "Sides numbered",
+   "bytes": 1431
+  },
+  {
+   "path": "properties/vertices/hexagon.svg",
+   "about": "Vertices marked",
+   "bytes": 805
+  },
+  {
+   "path": "properties/sides/octagon.svg",
+   "about": "Sides numbered",
+   "bytes": 1835
+  },
+  {
+   "path": "properties/vertices/octagon.svg",
+   "about": "Vertices marked",
+   "bytes": 1027
+  },
+  {
+   "path": "properties/right-angles/square.svg",
+   "about": "Right-angle marks",
+   "bytes": 596
+  },
+  {
+   "path": "properties/right-angles/rectangle.svg",
+   "about": "Right-angle marks",
+   "bytes": 596
+  },
+  {
+   "path": "properties/right-angles/righttriangle.svg",
+   "about": "Right-angle marks",
+   "bytes": 346
+  },
+  {
+   "path": "properties/parallel/square.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 1269
+  },
+  {
+   "path": "properties/parallel/rectangle.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 1391
+  },
+  {
+   "path": "properties/parallel/rhombus.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 1334
+  },
+  {
+   "path": "properties/parallel/parallelogram.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 1493
+  },
+  {
+   "path": "properties/parallel/trapezoid.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 1159
+  },
+  {
+   "path": "properties/parallel/hexagon.svg",
+   "about": "Parallel arrows and equal-side ticks",
+   "bytes": 2190
+  },
+  {
+   "path": "properties/diagonals/square.svg",
+   "about": "Diagonals",
+   "bytes": 464
+  },
+  {
+   "path": "properties/diagonals/rectangle.svg",
+   "about": "Diagonals",
+   "bytes": 464
+  },
+  {
+   "path": "properties/diagonals/rhombus.svg",
+   "about": "Diagonals",
+   "bytes": 468
+  },
+  {
+   "path": "properties/diagonals/pentagon.svg",
+   "about": "Diagonals",
+   "bytes": 789
+  },
+  {
+   "path": "properties/diagonals/hexagon.svg",
+   "about": "Diagonals",
+   "bytes": 1200
+  },
+  {
+   "path": "symmetry/square.svg",
+   "about": "Lines of symmetry",
+   "bytes": 692
+  },
+  {
+   "path": "symmetry/rectangle.svg",
+   "about": "Lines of symmetry",
+   "bytes": 484
+  },
+  {
+   "path": "symmetry/rhombus.svg",
+   "about": "Lines of symmetry",
+   "bytes": 478
+  },
+  {
+   "path": "symmetry/kite.svg",
+   "about": "Lines of symmetry",
+   "bytes": 381
+  },
+  {
+   "path": "symmetry/trapezoid.svg",
+   "about": "Lines of symmetry",
+   "bytes": 380
+  },
+  {
+   "path": "symmetry/triangle.svg",
+   "about": "Lines of symmetry",
+   "bytes": 582
+  },
+  {
+   "path": "symmetry/pentagon.svg",
+   "about": "Lines of symmetry",
+   "bytes": 821
+  },
+  {
+   "path": "symmetry/hexagon.svg",
+   "about": "Lines of symmetry",
+   "bytes": 915
+  },
+  {
+   "path": "symmetry/octagon.svg",
+   "about": "Lines of symmetry",
+   "bytes": 1182
+  },
+  {
+   "path": "symmetry/circle.svg",
+   "about": "Lines of symmetry",
+   "bytes": 815
+  },
+  {
+   "path": "symmetry/oval.svg",
+   "about": "Lines of symmetry",
+   "bytes": 539
+  },
+  {
+   "path": "3d/cube.svg",
+   "about": "A cube",
+   "bytes": 902
+  },
+  {
+   "path": "3d/vertices/cube.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1617
+  },
+  {
+   "path": "3d/faces/cube.svg",
+   "about": "Faces shaded",
+   "bytes": 924
+  },
+  {
+   "path": "3d/edges/cube.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 924
+  },
+  {
+   "path": "3d/views/cube-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 986
+  },
+  {
+   "path": "3d/views/cube-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 902
+  },
+  {
+   "path": "3d/views/cube-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 909
+  },
+  {
+   "path": "3d/cuboid.svg",
+   "about": "A rectangular prism",
+   "bytes": 911
+  },
+  {
+   "path": "3d/vertices/cuboid.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1626
+  },
+  {
+   "path": "3d/faces/cuboid.svg",
+   "about": "Faces shaded",
+   "bytes": 933
+  },
+  {
+   "path": "3d/edges/cuboid.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 933
+  },
+  {
+   "path": "3d/views/cuboid-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 1035
+  },
+  {
+   "path": "3d/views/cuboid-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 894
+  },
+  {
+   "path": "3d/views/cuboid-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 925
+  },
+  {
+   "path": "3d/triprism.svg",
+   "about": "A triangular prism",
+   "bytes": 762
+  },
+  {
+   "path": "3d/vertices/triprism.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1305
+  },
+  {
+   "path": "3d/faces/triprism.svg",
+   "about": "Faces shaded",
+   "bytes": 784
+  },
+  {
+   "path": "3d/edges/triprism.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 784
+  },
+  {
+   "path": "3d/views/triprism-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 902
+  },
+  {
+   "path": "3d/views/triprism-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 778
+  },
+  {
+   "path": "3d/views/triprism-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 778
+  },
+  {
+   "path": "3d/squarepyramid.svg",
+   "about": "A square pyramid",
+   "bytes": 655
+  },
+  {
+   "path": "3d/vertices/squarepyramid.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1105
+  },
+  {
+   "path": "3d/faces/squarepyramid.svg",
+   "about": "Faces shaded",
+   "bytes": 677
+  },
+  {
+   "path": "3d/edges/squarepyramid.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 677
+  },
+  {
+   "path": "3d/views/squarepyramid-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 657
+  },
+  {
+   "path": "3d/views/squarepyramid-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 650
+  },
+  {
+   "path": "3d/views/squarepyramid-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 662
+  },
+  {
+   "path": "3d/tripyramid.svg",
+   "about": "A triangular pyramid",
+   "bytes": 515
+  },
+  {
+   "path": "3d/vertices/tripyramid.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 874
+  },
+  {
+   "path": "3d/faces/tripyramid.svg",
+   "about": "Faces shaded",
+   "bytes": 537
+  },
+  {
+   "path": "3d/edges/tripyramid.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 537
+  },
+  {
+   "path": "3d/views/tripyramid-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 527
+  },
+  {
+   "path": "3d/views/tripyramid-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 532
+  },
+  {
+   "path": "3d/views/tripyramid-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 527
+  },
+  {
+   "path": "3d/hexprism.svg",
+   "about": "A hexagonal prism",
+   "bytes": 1375
+  },
+  {
+   "path": "3d/vertices/hexprism.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 2440
+  },
+  {
+   "path": "3d/faces/hexprism.svg",
+   "about": "Faces shaded",
+   "bytes": 1397
+  },
+  {
+   "path": "3d/edges/hexprism.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 1397
+  },
+  {
+   "path": "3d/views/hexprism-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 1312
+  },
+  {
+   "path": "3d/views/hexprism-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 1328
+  },
+  {
+   "path": "3d/views/hexprism-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 1312
+  },
+  {
+   "path": "3d/pentpyramid.svg",
+   "about": "A pentagonal pyramid",
+   "bytes": 791
+  },
+  {
+   "path": "3d/vertices/pentpyramid.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1327
+  },
+  {
+   "path": "3d/faces/pentpyramid.svg",
+   "about": "Faces shaded",
+   "bytes": 813
+  },
+  {
+   "path": "3d/edges/pentpyramid.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 813
+  },
+  {
+   "path": "3d/views/pentpyramid-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 798
+  },
+  {
+   "path": "3d/views/pentpyramid-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 791
+  },
+  {
+   "path": "3d/views/pentpyramid-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 795
+  },
+  {
+   "path": "3d/octahedron.svg",
+   "about": "A octahedron",
+   "bytes": 1104
+  },
+  {
+   "path": "3d/vertices/octahedron.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 1646
+  },
+  {
+   "path": "3d/faces/octahedron.svg",
+   "about": "Faces shaded",
+   "bytes": 1126
+  },
+  {
+   "path": "3d/edges/octahedron.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 1126
+  },
+  {
+   "path": "3d/views/octahedron-0.svg",
+   "about": "Turned 0 degrees",
+   "bytes": 1094
+  },
+  {
+   "path": "3d/views/octahedron-45.svg",
+   "about": "Turned 45 degrees",
+   "bytes": 1006
+  },
+  {
+   "path": "3d/views/octahedron-120.svg",
+   "about": "Turned 120 degrees",
+   "bytes": 1111
+  },
+  {
+   "path": "3d/sphere.svg",
+   "about": "A sphere",
+   "bytes": 520
+  },
+  {
+   "path": "3d/vertices/sphere.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 545
+  },
+  {
+   "path": "3d/faces/sphere.svg",
+   "about": "Faces shaded",
+   "bytes": 542
+  },
+  {
+   "path": "3d/edges/sphere.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 542
+  },
+  {
+   "path": "3d/hemisphere.svg",
+   "about": "A hemisphere",
+   "bytes": 329
+  },
+  {
+   "path": "3d/vertices/hemisphere.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 354
+  },
+  {
+   "path": "3d/faces/hemisphere.svg",
+   "about": "Faces shaded",
+   "bytes": 351
+  },
+  {
+   "path": "3d/edges/hemisphere.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 351
+  },
+  {
+   "path": "3d/cylinder.svg",
+   "about": "A cylinder",
+   "bytes": 549
+  },
+  {
+   "path": "3d/vertices/cylinder.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 574
+  },
+  {
+   "path": "3d/faces/cylinder.svg",
+   "about": "Faces shaded",
+   "bytes": 571
+  },
+  {
+   "path": "3d/edges/cylinder.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 571
+  },
+  {
+   "path": "3d/cone.svg",
+   "about": "A cone",
+   "bytes": 472
+  },
+  {
+   "path": "3d/vertices/cone.svg",
+   "about": "Vertices marked; hidden ones hollow",
+   "bytes": 578
+  },
+  {
+   "path": "3d/faces/cone.svg",
+   "about": "Faces shaded",
+   "bytes": 494
+  },
+  {
+   "path": "3d/edges/cone.svg",
+   "about": "Edges marked; hidden edges dashed",
+   "bytes": 494
+  },
+  {
+   "path": "geometry/tessellations/squares.svg",
+   "about": "Squares tessellate",
+   "bytes": 1942
+  },
+  {
+   "path": "geometry/tessellations/triangles.svg",
+   "about": "Triangles tessellate",
+   "bytes": 4212
+  },
+  {
+   "path": "geometry/tessellations/hexagons.svg",
+   "about": "Hexagons tessellate",
+   "bytes": 3502
+  },
+  {
+   "path": "geometry/transformations/flip.svg",
+   "about": "Reflection across a dashed line",
+   "bytes": 522
+  },
+  {
+   "path": "geometry/transformations/turn.svg",
+   "about": "Rotation by a quarter turn",
+   "bytes": 419
+  },
+  {
+   "path": "geometry/transformations/slide.svg",
+   "about": "Translation",
+   "bytes": 424
+  },
+  {
+   "path": "geometry/decomposition/hexTriangles.svg",
+   "about": "6 triangles make a hexagon",
+   "bytes": 1009
+  },
+  {
+   "path": "activities/puzzles/hexTriangles-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 293
+  },
+  {
+   "path": "geometry/decomposition/hexRhombuses.svg",
+   "about": "3 rhombuss make a hexagon",
+   "bytes": 683
+  },
+  {
+   "path": "activities/puzzles/hexRhombuses-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 293
+  },
+  {
+   "path": "geometry/decomposition/hexTrapezoids.svg",
+   "about": "2 trapezoids make a hexagon",
+   "bytes": 561
+  },
+  {
+   "path": "activities/puzzles/hexTrapezoids-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 293
+  },
+  {
+   "path": "geometry/decomposition/squareTriangles.svg",
+   "about": "2 triangles make a square",
+   "bytes": 509
+  },
+  {
+   "path": "activities/puzzles/squareTriangles-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 270
+  },
+  {
+   "path": "geometry/decomposition/rectSquares.svg",
+   "about": "2 squares make a rectangle",
+   "bytes": 526
+  },
+  {
+   "path": "activities/puzzles/rectSquares-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 270
+  },
+  {
+   "path": "geometry/decomposition/squareSquares.svg",
+   "about": "4 squares make a square",
+   "bytes": 769
+  },
+  {
+   "path": "activities/puzzles/squareSquares-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 270
+  },
+  {
+   "path": "geometry/decomposition/trapTriangles.svg",
+   "about": "3 triangles make a trapezoid",
+   "bytes": 648
+  },
+  {
+   "path": "activities/puzzles/trapTriangles-empty.svg",
+   "about": "Empty outline for building",
+   "bytes": 278
+  },
+  {
+   "path": "activities/drag-and-drop/piece-triangle.svg",
+   "about": "Pattern-block piece",
+   "bytes": 245
+  },
+  {
+   "path": "activities/drag-and-drop/piece-rhombus.svg",
+   "about": "Pattern-block piece",
+   "bytes": 249
+  },
+  {
+   "path": "activities/drag-and-drop/piece-trapezoid.svg",
+   "about": "Pattern-block piece",
+   "bytes": 247
+  },
+  {
+   "path": "activities/drag-and-drop/piece-square.svg",
+   "about": "Pattern-block piece",
+   "bytes": 247
+  },
+  {
+   "path": "geometry/perimeter/rectangle.svg",
+   "about": "Perimeter: number every side",
+   "bytes": 1476
+  },
+  {
+   "path": "geometry/area/square-units.svg",
+   "about": "Area by unit squares",
+   "bytes": 1934
+  },
+  {
+   "path": "geometry/volume/cube.svg",
+   "about": "A unit cube",
+   "bytes": 890
+  },
+  {
+   "path": "geometry/fractions/hexagon-sixths.svg",
+   "about": "Sixths of a hexagon",
+   "bytes": 1009
+  },
+  {
+   "path": "geometry/fractions/square-halves.svg",
+   "about": "Halves of a square",
+   "bytes": 513
+  },
+  {
+   "path": "geometry/fractions/square-fourths.svg",
+   "about": "Fourths of a square",
+   "bytes": 773
+  },
+  {
+   "path": "activities/real-world/ball.svg",
+   "about": "A ball: a sphere",
+   "bytes": 326
+  },
+  {
+   "path": "activities/real-world/orange.svg",
+   "about": "A orange: a sphere",
+   "bytes": 323
+  },
+  {
+   "path": "activities/real-world/dice.svg",
+   "about": "A number cube: a cube",
+   "bytes": 693
+  },
+  {
+   "path": "activities/real-world/box.svg",
+   "about": "A cereal box: a rectangular prism",
+   "bytes": 557
+  },
+  {
+   "path": "activities/real-world/can.svg",
+   "about": "A soup can: a cylinder",
+   "bytes": 500
+  },
+  {
+   "path": "activities/real-world/partyhat.svg",
+   "about": "A party hat: a cone",
+   "bytes": 435
+  },
+  {
+   "path": "activities/real-world/tent.svg",
+   "about": "A tent: a triangular prism",
+   "bytes": 397
+  },
+  {
+   "path": "activities/real-world/bowl.svg",
+   "about": "A bowl: a hemisphere",
+   "bytes": 320
+  },
+  {
+   "path": "activities/real-world/pyramid.svg",
+   "about": "A pyramid: a square pyramid",
+   "bytes": 529
+  },
+  {
+   "path": "activities/real-world/clock.svg",
+   "about": "A clock: a circle",
+   "bytes": 1254
+  },
+  {
+   "path": "activities/real-world/egg.svg",
+   "about": "A egg: a oval",
+   "bytes": 231
+  },
+  {
+   "path": "activities/real-world/stopsign.svg",
+   "about": "A stop sign: a octagon",
+   "bytes": 391
+  },
+  {
+   "path": "activities/real-world/honeycomb.svg",
+   "about": "A honeycomb cell: a hexagon",
+   "bytes": 292
+  },
+  {
+   "path": "activities/real-world/pizzaslice.svg",
+   "about": "A pizza slice: a triangle",
+   "bytes": 405
+  },
+  {
+   "path": "activities/real-world/window.svg",
+   "about": "A window: a square",
+   "bytes": 307
+  },
+  {
+   "path": "activities/real-world/door.svg",
+   "about": "A door: a rectangle",
+   "bytes": 322
+  },
+  {
+   "path": "activities/real-world/kiteToy.svg",
+   "about": "A kite: a kite",
+   "bytes": 423
+  },
+  {
+   "path": "activities/matching/triangle.svg",
+   "about": "Matching card",
+   "bytes": 286
+  },
+  {
+   "path": "activities/matching/square.svg",
+   "about": "Matching card",
+   "bytes": 286
+  },
+  {
+   "path": "activities/matching/circle.svg",
+   "about": "Matching card",
+   "bytes": 289
+  },
+  {
+   "path": "activities/matching/hexagon.svg",
+   "about": "Matching card",
+   "bytes": 310
+  },
+  {
+   "path": "activities/matching/rectangle.svg",
+   "about": "Matching card",
+   "bytes": 289
+  },
+  {
+   "path": "activities/matching/pentagon.svg",
+   "about": "Matching card",
+   "bytes": 303
+  },
+  {
+   "path": "activities/sorting/cube.svg",
+   "about": "Sorting card",
+   "bytes": 902
+  },
+  {
+   "path": "activities/sorting/sphere.svg",
+   "about": "Sorting card",
+   "bytes": 520
+  },
+  {
+   "path": "activities/sorting/cylinder.svg",
+   "about": "Sorting card",
+   "bytes": 549
+  },
+  {
+   "path": "activities/sorting/cone.svg",
+   "about": "Sorting card",
+   "bytes": 472
+  },
+  {
+   "path": "thumbnails/triangle.svg",
+   "about": "48 px thumbnail",
+   "bytes": 268
+  },
+  {
+   "path": "thumbnails/square.svg",
+   "about": "48 px thumbnail",
+   "bytes": 270
+  },
+  {
+   "path": "thumbnails/hexagon.svg",
+   "about": "48 px thumbnail",
+   "bytes": 293
+  },
+  {
+   "path": "thumbnails/circle.svg",
+   "about": "48 px thumbnail",
+   "bytes": 273
+  },
+  {
+   "path": "thumbnails/cube.svg",
+   "about": "48 px thumbnail",
+   "bytes": 913
+  }
+ ]
+}
