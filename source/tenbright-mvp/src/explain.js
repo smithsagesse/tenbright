@@ -990,6 +990,11 @@
       if (st.length !== 2) return null;
       return { meaning: ['A quadrilateral is any shape with 4 straight sides.', 'Some have special names because of their sides and corners.'], say: [st[0], st[1]], check: 'Check: look at the sides, then the corners.' };
     },
+    GE06(it) {
+      const st = it.steps;
+      if (st.length !== 2) return null;
+      return { meaning: ['Shapes belong to families, like animals do.', 'Every square is also a rectangle, a rhombus and a parallelogram.'], say: [st[0], st[1]], check: 'Check: does the shape have everything the name needs?' };
+    },
     GE08(it) {
       const st = it.steps;
       if (st.length !== 2) return null;

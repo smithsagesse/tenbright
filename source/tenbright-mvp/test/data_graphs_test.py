@@ -76,7 +76,7 @@ with sync_playwright() as p:
         info = pg.evaluate("() => ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
         assert info == [['workshop', 1], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 2], ['workshop', 3], ['workshop', 4], ['workshop', 5]], info
         # 2. every chart kind renders, with a description that says exactly what it shows
-        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym')]:
+        for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad')]:
             for _ in range(4 if scheme == 'light' else 1):
                 it = show(pg, sid, kind)
                 expect_label(it, pg.locator(SEL[kind]).first.get_attribute('aria-label'))
@@ -112,7 +112,7 @@ with sync_playwright() as p:
         pg.locator('button', has_text=it['answer']).first.click(); pg.locator('.checkbtn').click()
         assert pg.locator('.feedback.ok').count() == 1, it['answer']
         # 5. lessons, Fix Pip's mistake and Where will I use this? play through
-        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08']:
+        for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06']:
             n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
             for f in range(n):
                 pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
@@ -125,14 +125,14 @@ with sync_playwright() as p:
             pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
         # 6. every sentence Zuri can say about these skills has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('zuri') : []")
-        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured|quarter|jars|liter|end to end|equal shares|halves|thirds|fourths|jug|mass|angle|parallel|perpendicular|quadrilateral|symmetry|rhombus|trapezoid', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'tally|graph|picture|key|scale|nature walk|collect|museum|line plot|X marks|table shows|feet|inches|centimeters|grams|minutes|seconds|longest|measured|quarter|jars|liter|end to end|equal shares|halves|thirds|fourths|jug|mass|angle|parallel|perpendicular|quadrilateral|symmetry|rhombus|trapezoid|parallelogram|exact name', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish and Arabic: nothing left in English
         for lang in ['es', 'ar']:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")
-            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym')]:
+            for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA02', 'picto'), ('DA03', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad')]:
                 for _ in range(6): show(pg, sid, kind)
-            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08']:
+            for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06']:
                 n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
@@ -141,7 +141,7 @@ with sync_playwright() as p:
     # 8. a phone: charts fit, no sideways scroll
     ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
     setup(ph, '1')
-    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym')]:
+    for sid, kind in [('DA01', 'tally'), ('DA02', 'bargraph'), ('DA03', 'picto'), ('MS06', 'convtable'), ('DA04', 'lineplot'), ('DA05', 'lineplot'), ('DA06', 'lineplot'), ('DA07', 'lineplot'), ('GE04', 'shares'), ('MS07', 'jug'), ('GE07', 'angle1'), ('GE07', 'lines'), ('GE05', 'quad'), ('GE08', 'sym'), ('GE06', 'quad')]:
         show(ph, sid, kind); ph.wait_for_timeout(100)
         assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
     b.close()

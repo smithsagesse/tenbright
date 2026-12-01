@@ -276,7 +276,10 @@
     GE07: S('Kinds of angles and lines', 'shapes', ['GE02'], '4.G.A.1'),
     // Dec 1, 2026, fifth slice
     GE05: S('Kinds of quadrilaterals', 'shapes', ['GE01'], '3.G.A.1'),
-    GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3')
+    GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3'),
+    // shape families (5.G.B.3-4): only the families every Common Core source agrees on; trapezoids are left out because
+    // textbooks define them two ways
+    GE06: S('Shape families', 'shapes', ['GE05'], '5.G.B.3')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -467,6 +470,22 @@
     ['Is every square a rhombus?', 'Yes', 'A square has 4 sides of the same length, so it is a rhombus too.'],
     ['Is a trapezoid a quadrilateral?', 'Yes', 'It has 4 sides, so it is a quadrilateral.'],
     ['Is every quadrilateral a rectangle?', 'No', 'Some quadrilaterals have no right angles.']
+  ];
+  // shape families: which names fit every shape of each kind (inclusive definitions)
+  const FAMILY = {
+    square: { clue: 'A shape has 4 sides of the same length and 4 right angles.', has: 'It has 4 equal sides and 4 right angles.', why: 'So it is a square, the most exact name.', names: ['quadrilateral', 'parallelogram', 'rectangle', 'rhombus'] },
+    rectangle: { clue: 'A shape has 4 right angles, but its sides are not all the same length.', has: 'It has 4 right angles.', why: 'Its sides are not all equal, so it is a rectangle, not a square.', names: ['quadrilateral', 'parallelogram', 'rectangle'] },
+    rhombus: { clue: 'A shape has 4 sides of the same length, but no right angles.', has: 'It has 4 equal sides.', why: 'It has no right angles, so it is a rhombus, not a square.', names: ['quadrilateral', 'parallelogram', 'rhombus'] },
+    parallelogram: { clue: 'A shape has 2 pairs of parallel sides, no right angles, and its sides are not all the same length.', has: 'It has 2 pairs of parallel sides.', why: 'No right angles and no 4 equal sides, so it is a parallelogram.', names: ['quadrilateral', 'parallelogram'] }
+  };
+  const FAMILY_FACTS = [
+    ['Is every square a parallelogram?', 'Yes', 'A square has 2 pairs of parallel sides, so it is a parallelogram.'],
+    ['Is every rectangle a parallelogram?', 'Yes', 'A rectangle has 2 pairs of parallel sides, so it is a parallelogram.'],
+    ['Is every rhombus a parallelogram?', 'Yes', 'A rhombus has 2 pairs of parallel sides, so it is a parallelogram.'],
+    ['Is every rhombus a square?', 'No', 'A square needs 4 right angles. Some rhombuses have none.'],
+    ['Is every parallelogram a rectangle?', 'No', 'A rectangle needs 4 right angles. Some parallelograms have none.'],
+    ['Is every parallelogram a quadrilateral?', 'Yes', 'A parallelogram has 4 sides, so it is a quadrilateral.'],
+    ['Is every rectangle a rhombus?', 'No', 'A rhombus needs 4 equal sides. Some rectangles do not have them.']
   ];
   // lines of symmetry of each drawn shape (picture 'sym')
   const SYM = { square: 4, rectangle: 2, triangle: 3, hexagon: 6, parallelogram: 0, pentagon: 5 };
@@ -1479,6 +1498,16 @@
       }
       return num('GE08', 'How many lines of symmetry does this ' + sh + ' have?', n, { M15: n + 1, M14: n ? n * 2 : null }, ['A line of symmetry folds the shape into two matching halves.', n ? 'This ' + sh + ' has ' + n + ' such lines.' : 'No fold makes two matching halves, so it has 0.'], { type: 'sym', kind: sh });
     },
+    GE06(r) {
+      const k = r.next();
+      if (k < 0.4) {
+        const [prompt, ans, why] = r.pick(FAMILY_FACTS);
+        return textChoice('GE06', prompt, ans, [ans === 'Yes' ? 'No' : 'Yes'], ['Check what the second shape must have.', why], { type: 'paper' }, r);
+      }
+      const q = r.pick(Object.keys(FAMILY)), F = FAMILY[q];
+      if (k < 0.75) return textChoice('GE06', F.clue + ' What is the most exact name for it?', q, Object.keys(FAMILY).filter((x) => x !== q), [F.has, F.why], { type: 'quad', kind: q === 'parallelogram' ? 'para' : q }, r);
+      return num('GE06', 'How many of these names fit every ' + q + ': quadrilateral, parallelogram, rectangle, rhombus?', F.names.length, { M15: F.names.length + 1 }, ['These names fit every ' + q + ': ' + F.names.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.', 'Count the names: ' + F.names.map((_, i) => i + 1).join(', ') + '. So ' + F.names.length + ' names fit.'], { type: 'quad', kind: q === 'parallelogram' ? 'para' : q });
+    },
     GE04(r) {
       const n = r.pick([2, 3, 4]), shape = r.pick(['circle', 'rectangle']), name = SHARE_NAMES[n], k = r.next();
       if (k < 0.3) {
@@ -1896,7 +1925,8 @@
     MS07: 'Shops weigh fruit in kilograms, and recipes measure water in liters.',
     GE07: 'Builders check for square corners, and roads can run parallel.',
     GE05: 'Windows, doors and tiles are quadrilaterals with their own names.',
-    GE08: 'Butterflies, faces and logos often have a line of symmetry.'
+    GE08: 'Butterflies, faces and logos often have a line of symmetry.',
+    GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -1967,7 +1997,8 @@
     MS07: () => 'Zuri measures for a science experiment.',
     GE07: () => 'Zuri checks the corners of a picture frame she is building.',
     GE05: () => 'Zuri sorts the tiles for a mosaic.',
-    GE08: () => 'Zuri folds paper shapes to make a mirror pattern.'
+    GE08: () => 'Zuri folds paper shapes to make a mirror pattern.',
+    GE06: () => 'Zuri labels the shapes in her art book.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;

@@ -69,7 +69,7 @@ The working MVP is a single-page HTML/JS app plus assets. The live private link 
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 139 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 140 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 29 questions (25 until Nov 26; raised so the strand spot checks cost no core check).
@@ -481,7 +481,12 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   `test/path.test.js` (12,000 puzzles: each solvable within its limit, rocks block the straight route, repeat puzzles need the
   repeat) and `test/path_test.py`.
 - **Page size budget:** `build.js` fails if the release page passes 6 MB (it is about 4.2 MB).
-- **Next (curriculum review):** GE06 shape families (5.G.B.3–4) needs a careful wording review for children first. Wait on protractors, drawing shapes and estimation.
+- **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
+  rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
+  rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
+  rectangle or rhombus (3), parallelogram (2). Picture `quad` gains `para`. Wording flagged for the specialist review.
+- **Still waiting (curriculum review):** protractors (4.MD.C.5–6), drawing shapes and estimation; a data spot check in the
+  Discovery Adventure needs the 42 walk simulations re-run first. Wait on protractors, drawing shapes and estimation.
   A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
 
