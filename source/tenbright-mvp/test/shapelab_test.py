@@ -120,7 +120,7 @@ with sync_playwright() as p:
         before = pg.evaluate("() => { const c = JSON.parse(localStorage.getItem('%s')).children[0]; return { skills: JSON.stringify(c.skills), keys: Object.keys(c).sort() }; }" % KEY)
         for act in ['detective', 'sort', 'match', 'missing', 'real', 'builder', 'explorer']:
             pg.evaluate("() => window.__tbView('shapelab')")
-            play(pg, act, shoot=(lambda name: axe(pg, 'activity %s %s' % (name, scheme))) if scheme == 'light' or name in ('explorer', 'builder') else None)
+            play(pg, act, shoot=(lambda name: axe(pg, 'activity %s %s' % (name, scheme))) if scheme == 'light' or act in ('explorer', 'builder') else None)
         # 3. mastery never changes; each activity is kept as a play in ch.games; nothing else new is stored
         after = pg.evaluate("() => { const c = JSON.parse(localStorage.getItem('%s')).children[0]; return { skills: JSON.stringify(c.skills), keys: Object.keys(c).sort(), games: Object.fromEntries(Object.entries(c.games || {}).map(([k, g]) => [k, g.plays.map((x) => Object.keys(x).sort().join())])) }; }" % KEY)
         assert after['skills'] == before['skills'], 'Shape Lab changed a skill record'

@@ -560,17 +560,17 @@
   {
    "path": "3d/cube.svg",
    "about": "A cube",
-   "bytes": 902
+   "bytes": 908
   },
   {
    "path": "3d/vertices/cube.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1617
+   "bytes": 1623
   },
   {
    "path": "3d/faces/cube.svg",
    "about": "Faces shaded",
-   "bytes": 924
+   "bytes": 930
   },
   {
    "path": "3d/edges/cube.svg",
@@ -580,32 +580,32 @@
   {
    "path": "3d/views/cube-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 986
+   "bytes": 998
   },
   {
    "path": "3d/views/cube-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 902
+   "bytes": 908
   },
   {
    "path": "3d/views/cube-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 909
+   "bytes": 915
   },
   {
    "path": "3d/cuboid.svg",
    "about": "A rectangular prism",
-   "bytes": 911
+   "bytes": 917
   },
   {
    "path": "3d/vertices/cuboid.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1626
+   "bytes": 1632
   },
   {
    "path": "3d/faces/cuboid.svg",
    "about": "Faces shaded",
-   "bytes": 933
+   "bytes": 939
   },
   {
    "path": "3d/edges/cuboid.svg",
@@ -615,207 +615,207 @@
   {
    "path": "3d/views/cuboid-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 1035
+   "bytes": 1047
   },
   {
    "path": "3d/views/cuboid-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 894
+   "bytes": 900
   },
   {
    "path": "3d/views/cuboid-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 925
+   "bytes": 931
   },
   {
    "path": "3d/triprism.svg",
    "about": "A triangular prism",
-   "bytes": 762
+   "bytes": 777
   },
   {
    "path": "3d/vertices/triprism.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1305
+   "bytes": 1324
   },
   {
    "path": "3d/faces/triprism.svg",
    "about": "Faces shaded",
-   "bytes": 784
+   "bytes": 799
   },
   {
    "path": "3d/edges/triprism.svg",
    "about": "Edges marked; hidden edges dashed",
-   "bytes": 784
+   "bytes": 793
   },
   {
    "path": "3d/views/triprism-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 902
+   "bytes": 912
   },
   {
    "path": "3d/views/triprism-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 778
+   "bytes": 783
   },
   {
    "path": "3d/views/triprism-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 778
+   "bytes": 783
   },
   {
    "path": "3d/squarepyramid.svg",
    "about": "A square pyramid",
-   "bytes": 655
+   "bytes": 766
   },
   {
    "path": "3d/vertices/squarepyramid.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1105
+   "bytes": 1230
   },
   {
    "path": "3d/faces/squarepyramid.svg",
    "about": "Faces shaded",
-   "bytes": 677
+   "bytes": 788
   },
   {
    "path": "3d/edges/squarepyramid.svg",
    "about": "Edges marked; hidden edges dashed",
-   "bytes": 677
+   "bytes": 782
   },
   {
    "path": "3d/views/squarepyramid-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 657
+   "bytes": 652
   },
   {
    "path": "3d/views/squarepyramid-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 650
+   "bytes": 762
   },
   {
    "path": "3d/views/squarepyramid-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 662
+   "bytes": 773
   },
   {
    "path": "3d/tripyramid.svg",
    "about": "A triangular pyramid",
-   "bytes": 515
+   "bytes": 522
   },
   {
    "path": "3d/vertices/tripyramid.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 874
+   "bytes": 885
   },
   {
    "path": "3d/faces/tripyramid.svg",
    "about": "Faces shaded",
-   "bytes": 537
+   "bytes": 544
   },
   {
    "path": "3d/edges/tripyramid.svg",
    "about": "Edges marked; hidden edges dashed",
-   "bytes": 537
+   "bytes": 542
   },
   {
    "path": "3d/views/tripyramid-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 527
+   "bytes": 641
   },
   {
    "path": "3d/views/tripyramid-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 532
+   "bytes": 529
   },
   {
    "path": "3d/views/tripyramid-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 527
+   "bytes": 641
   },
   {
    "path": "3d/hexprism.svg",
    "about": "A hexagonal prism",
-   "bytes": 1375
+   "bytes": 1331
   },
   {
    "path": "3d/vertices/hexprism.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 2440
+   "bytes": 2404
   },
   {
    "path": "3d/faces/hexprism.svg",
    "about": "Faces shaded",
-   "bytes": 1397
+   "bytes": 1353
   },
   {
    "path": "3d/edges/hexprism.svg",
    "about": "Edges marked; hidden edges dashed",
-   "bytes": 1397
+   "bytes": 1343
   },
   {
    "path": "3d/views/hexprism-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 1312
+   "bytes": 1338
   },
   {
    "path": "3d/views/hexprism-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 1328
+   "bytes": 1338
   },
   {
    "path": "3d/views/hexprism-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 1312
+   "bytes": 1338
   },
   {
    "path": "3d/pentpyramid.svg",
    "about": "A pentagonal pyramid",
-   "bytes": 791
+   "bytes": 1007
   },
   {
    "path": "3d/vertices/pentpyramid.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1327
+   "bytes": 1567
   },
   {
    "path": "3d/faces/pentpyramid.svg",
    "about": "Faces shaded",
-   "bytes": 813
+   "bytes": 1029
   },
   {
    "path": "3d/edges/pentpyramid.svg",
    "about": "Edges marked; hidden edges dashed",
-   "bytes": 813
+   "bytes": 1019
   },
   {
    "path": "3d/views/pentpyramid-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 798
+   "bytes": 897
   },
   {
    "path": "3d/views/pentpyramid-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 791
+   "bytes": 896
   },
   {
    "path": "3d/views/pentpyramid-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 795
+   "bytes": 896
   },
   {
    "path": "3d/octahedron.svg",
    "about": "A octahedron",
-   "bytes": 1104
+   "bytes": 1112
   },
   {
    "path": "3d/vertices/octahedron.svg",
    "about": "Vertices marked; hidden ones hollow",
-   "bytes": 1646
+   "bytes": 1654
   },
   {
    "path": "3d/faces/octahedron.svg",
    "about": "Faces shaded",
-   "bytes": 1126
+   "bytes": 1134
   },
   {
    "path": "3d/edges/octahedron.svg",
@@ -825,17 +825,17 @@
   {
    "path": "3d/views/octahedron-0.svg",
    "about": "Turned 0 degrees",
-   "bytes": 1094
+   "bytes": 1102
   },
   {
    "path": "3d/views/octahedron-45.svg",
    "about": "Turned 45 degrees",
-   "bytes": 1006
+   "bytes": 1012
   },
   {
    "path": "3d/views/octahedron-120.svg",
    "about": "Turned 120 degrees",
-   "bytes": 1111
+   "bytes": 1119
   },
   {
    "path": "3d/sphere.svg",
@@ -1010,12 +1010,12 @@
   {
    "path": "geometry/decomposition/trapTriangles.svg",
    "about": "3 triangles make a trapezoid",
-   "bytes": 648
+   "bytes": 639
   },
   {
    "path": "activities/puzzles/trapTriangles-empty.svg",
    "about": "Empty outline for building",
-   "bytes": 278
+   "bytes": 274
   },
   {
    "path": "activities/drag-and-drop/piece-triangle.svg",
@@ -1050,7 +1050,7 @@
   {
    "path": "geometry/volume/cube.svg",
    "about": "A unit cube",
-   "bytes": 890
+   "bytes": 896
   },
   {
    "path": "geometry/fractions/hexagon-sixths.svg",
@@ -1080,12 +1080,12 @@
   {
    "path": "activities/real-world/dice.svg",
    "about": "A number cube: a cube",
-   "bytes": 693
+   "bytes": 698
   },
   {
    "path": "activities/real-world/box.svg",
    "about": "A cereal box: a rectangular prism",
-   "bytes": 557
+   "bytes": 553
   },
   {
    "path": "activities/real-world/can.svg",
@@ -1100,7 +1100,7 @@
   {
    "path": "activities/real-world/tent.svg",
    "about": "A tent: a triangular prism",
-   "bytes": 397
+   "bytes": 395
   },
   {
    "path": "activities/real-world/bowl.svg",
@@ -1110,7 +1110,7 @@
   {
    "path": "activities/real-world/pyramid.svg",
    "about": "A pyramid: a square pyramid",
-   "bytes": 529
+   "bytes": 391
   },
   {
    "path": "activities/real-world/clock.svg",
@@ -1185,7 +1185,7 @@
   {
    "path": "activities/sorting/cube.svg",
    "about": "Sorting card",
-   "bytes": 902
+   "bytes": 908
   },
   {
    "path": "activities/sorting/sphere.svg",
@@ -1225,7 +1225,7 @@
   {
    "path": "thumbnails/cube.svg",
    "about": "48 px thumbnail",
-   "bytes": 913
+   "bytes": 919
   }
  ]
 }
