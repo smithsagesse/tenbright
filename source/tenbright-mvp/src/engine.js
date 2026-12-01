@@ -1821,6 +1821,7 @@
     cents: { name: 'Dollars and Cents', needs: ['FN03'], skills: ['FN03'], idea: 'Money as decimals', real: 'Prices use a decimal point: dollars on the left, cents on the right.', home: 'Read prices on a receipt together and say the dollars and the cents.' },
     better: { name: 'The Better Buy', needs: ['FN06'], skills: ['FN06'], idea: 'Unit price', real: 'Shelf labels often show the price for one, so shoppers can compare packs.', home: 'At the store, find two pack sizes of the same thing and work out the price for one.' },
     split: { name: 'Split the Bill', needs: ['F408'], skills: ['F408', 'AS05'], idea: 'Sharing a cost fairly', real: 'Friends who share a meal often divide the bill so each pays the same.', home: 'Share a pretend bill for a family meal and work out each person\u2019s part.' },
+    twoshops: { name: 'Two Shops', needs: ['FN05'], skills: ['FN05', 'AS05'], idea: 'Spreading money makes ups and downs smaller', real: 'People who own parts of different companies are less hurt when one company has a bad year. It does not promise more money.', home: 'Ask: if it rained all summer, which shop would sell more? What if it was sunny?', investing: true },
     dividend: { name: 'Dividend Day', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'Dividends', real: 'Some companies pay part of their profit to the people who own shares.', home: 'Ask: if a company makes more profit, what happens to each owner\u2019s part? And if it makes less?', investing: true },
     bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one item costs a business', real: 'Businesses compare the cost of one item in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
     early: { name: 'Start a Year Early', needs: ['FN07'], skills: ['FN07'], idea: 'Time helps growth', real: 'Money saved earlier has more years to grow.', home: 'Look at how a savings jar would grow if you started this year or next year.', investing: true },
@@ -2046,6 +2047,18 @@
         idea('Where does a dividend come from?', 'The company\u2019s profit', ['The company\u2019s profit', 'A promise from a bank'], 'A dividend is part of the profit. If the profit is smaller, the dividend can be smaller or nothing.', [['Your dividend', D(k * m2)]])
       ] };
     },
+    twoshops(r) {
+      // a written scenario, the same every time: a rainy year, then a sunny year; only the dollar amounts change
+      const hi = r.int(5, 8), lo = r.int(1, 2), n = r.pick([4, 6]), h = n / 2;
+      const aRain = n * hi, aSun = n * lo, bRain = h * hi + h * lo, aAll = aRain + aSun, bAll = 2 * bRain;
+      return { intro: 'Two pretend shops: an umbrella shop and a sunscreen shop. Each share pays part of its shop’s profit. The money is pretend.', steps: [
+        advStep('FN05', 'In a rainy year each umbrella share pays ' + D(hi) + '. You own ' + n + ' umbrella shares. How many dollars do you get?', aRain, n + ' × ' + hi + ' = ' + aRain, [['Umbrella shares', n], ['Each pays', D(hi)]], { M15: n + hi }),
+        advStep('FN05', 'In a sunny year each umbrella share pays only ' + D(lo) + '. How many dollars do your ' + n + ' shares get?', aSun, n + ' × ' + lo + ' = ' + aSun, [['Umbrella shares', n], ['Each pays', D(lo)]], { M15: n + lo }),
+        advStep('FN05', 'Now you own ' + h + ' umbrella shares and ' + h + ' sunscreen shares. In the rainy year umbrella shares pay ' + D(hi) + ' and sunscreen shares pay ' + D(lo) + '. How many dollars in all?', bRain, h + ' × ' + hi + ' + ' + h + ' × ' + lo + ' = ' + bRain, [['Umbrella', h], ['Sunscreen', h]], {}),
+        advStep('AS05', 'In the sunny year it flips: sunscreen pays ' + D(hi) + ' and umbrella pays ' + D(lo) + '. Both years together, how many dollars does owning both shops get?', bAll, bRain + ' + ' + bRain + ' = ' + bAll, [['Rainy year', D(bRain)], ['Sunny year', D(bRain)]], { MN6: bRain }),
+        idea('Owning only umbrella shares got ' + D(aRain) + ' and then ' + D(aSun) + '. Owning both got ' + D(bRain) + ' each year. Which has smaller ups and downs?', 'Owning both shops', ['Owning both shops', 'Owning only one shop'], 'Spreading money over different shops makes the ups and downs smaller. It does not promise more money.', [['One shop', D(aAll)], ['Both shops', D(bAll)]])
+      ] };
+    },
     bulk(r) {
       let u1, u2; do { u1 = r.int(5, 12) * 5; u2 = r.int(4, 11) * 5; } while (u2 >= u1);
       const n1 = 12, n2 = 20, P1 = n1 * u1, P2 = n2 * u2, packs = r.int(2, 5), cost = packs * P2;
@@ -2151,34 +2164,67 @@
     return { mode, start, t, years: Y, rows };
   }
   const TENTHS_WORD = { 1: 'one tenth', 2: 'two tenths' };
+  const DC = (n) => '$' + Number(n).toLocaleString('en-US'); // $1,000 with a comma
   const cap1 = (w) => w.charAt(0).toUpperCase() + w.slice(1);
   // questions about the child's own settings (answers always whole dollars), then one idea check
   function growthQuiz(mode, start, t) {
     const r = 10 + t, g1 = start * t / 10, y1 = start * r / 10, y2 = start * r * r / 100, flat2 = start + 2 * g1, grow = TENTHS_WORD[t], G = cap1(grow);
     if (mode === 'early') {
-      return { intro: 'Maya and Kai each save ' + D(start) + '. Maya starts a year earlier. The money is pretend.', steps: [
-        advStep('FN07', 'Maya’s savings grow by ' + grow + ' each year. How many dollars does Maya have after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['Maya', D(start)]], {}),
-        advStep('FN07', 'How many dollars does Maya have after 2 years?', y2, G + ' of ' + y1 + ' is ' + (y2 - y1) + '. ' + y1 + ' + ' + (y2 - y1) + ' = ' + y2, [['Maya', D(y1)]], { MW4: y1 + g1 }),
-        advStep('FN07', 'Kai started a year later and has ' + D(y1) + '. How many more dollars does Maya have?', y2 - y1, y2 + ' − ' + y1 + ' = ' + (y2 - y1), [['Maya', D(y2)], ['Kai', D(y1)]], {}),
-        idea('Why does Maya have more?', 'Her money had more time to grow', ['Her money had more time to grow', 'She put in more money'], 'They put in the same amount. Maya’s money grew for one more year.', [['Maya', D(y2)], ['Kai', D(y1)]])
+      return { intro: 'Maya and Kai each save ' + DC(start) + '. Maya starts a year earlier. The money is pretend.', steps: [
+        advStep('FN07', 'Maya’s savings grow by ' + grow + ' each year. How many dollars does Maya have after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['Maya', DC(start)]], {}),
+        advStep('FN07', 'How many dollars does Maya have after 2 years?', y2, G + ' of ' + y1 + ' is ' + (y2 - y1) + '. ' + y1 + ' + ' + (y2 - y1) + ' = ' + y2, [['Maya', DC(y1)]], { MW4: y1 + g1 }),
+        advStep('FN07', 'Kai started a year later and has ' + DC(y1) + '. How many more dollars does Maya have?', y2 - y1, y2 + ' − ' + y1 + ' = ' + (y2 - y1), [['Maya', DC(y2)], ['Kai', DC(y1)]], {}),
+        idea('Why does Maya have more?', 'Her money had more time to grow', ['Her money had more time to grow', 'She put in more money'], 'They put in the same amount. Maya’s money grew for one more year.', [['Maya', DC(y2)], ['Kai', DC(y1)]])
       ] };
     }
     if (mode === 'each') {
       const part = start / 5, p1 = part * r / 10;
-      return { intro: 'Two ways to save ' + D(start) + ': all at once, or ' + D(part) + ' each year for 5 years. The money is pretend.', steps: [
-        advStep('FN07', 'All at once: ' + D(start) + ' grows by ' + grow + ' in a year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['All at once', D(start)]], {}),
-        advStep('FN07', 'Each year: the first ' + D(part) + ' grows by ' + grow + '. How many dollars after 1 year?', p1, G + ' of ' + part + ' is ' + (p1 - part) + '. ' + part + ' + ' + (p1 - part) + ' = ' + p1, [['Each year', D(part)]], {}),
-        advStep('FN07', 'Then the next ' + D(part) + ' goes in. How many dollars does each year have now?', p1 + part, p1 + ' + ' + part + ' = ' + (p1 + part), [['Each year', D(p1)], ['Goes in', D(part)]], {}),
-        idea('After 5 years, which has more?', 'All at once', ['All at once', 'A part each year'], 'Both put in ' + D(start) + ' in all. Money put in sooner has more years to grow.', [['All at once', D(y1)]])
+      return { intro: 'Two ways to save ' + DC(start) + ': all at once, or ' + DC(part) + ' each year for 5 years. The money is pretend.', steps: [
+        advStep('FN07', 'All at once: ' + DC(start) + ' grows by ' + grow + ' in a year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['All at once', DC(start)]], {}),
+        advStep('FN07', 'Each year: the first ' + DC(part) + ' grows by ' + grow + '. How many dollars after 1 year?', p1, G + ' of ' + part + ' is ' + (p1 - part) + '. ' + part + ' + ' + (p1 - part) + ' = ' + p1, [['Each year', DC(part)]], {}),
+        advStep('FN07', 'Then the next ' + DC(part) + ' goes in. How many dollars does each year have now?', p1 + part, p1 + ' + ' + part + ' = ' + (p1 + part), [['Each year', DC(p1)], ['Goes in', DC(part)]], {}),
+        idea('After 5 years, which has more?', 'All at once', ['All at once', 'A part each year'], 'Both put in ' + DC(start) + ' in all. Money put in sooner has more years to grow.', [['All at once', DC(y1)]])
       ] };
     }
-    return { intro: 'Two jars each start with ' + D(start) + '. The money is pretend.', steps: [
-      advStep('FN07', 'Jar A adds ' + D(g1) + ' each year. How many dollars after 2 years?', flat2, start + ' + ' + g1 + ' + ' + g1 + ' = ' + flat2, [['Jar A', D(start)]], {}),
-      advStep('FN07', 'Jar B grows by ' + grow + ' of what is in it each year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['Jar B', D(start)]], {}),
-      advStep('FN07', 'How many dollars are in Jar B after 2 years?', y2, G + ' of ' + y1 + ' is ' + (y2 - y1) + '. ' + y1 + ' + ' + (y2 - y1) + ' = ' + y2, [['Jar B', D(y1)]], { MW4: y1 + g1 }),
-      advStep('FN07', 'How many more dollars does Jar B have than Jar A after 2 years?', y2 - flat2, y2 + ' − ' + flat2 + ' = ' + (y2 - flat2), [['Jar A', D(flat2)], ['Jar B', D(y2)]], {}),
-      idea('Why does Jar B grow more?', 'It grows on its growth', ['It grows on its growth', 'It started with more'], 'Both started the same. Jar B adds a part of a bigger amount each year.', [['Jar B', D(y2)]])
+    return { intro: 'Two jars each start with ' + DC(start) + '. The money is pretend.', steps: [
+      advStep('FN07', 'Jar A adds ' + DC(g1) + ' each year. How many dollars after 2 years?', flat2, start + ' + ' + g1 + ' + ' + g1 + ' = ' + flat2, [['Jar A', DC(start)]], {}),
+      advStep('FN07', 'Jar B grows by ' + grow + ' of what is in it each year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['Jar B', DC(start)]], {}),
+      advStep('FN07', 'How many dollars are in Jar B after 2 years?', y2, G + ' of ' + y1 + ' is ' + (y2 - y1) + '. ' + y1 + ' + ' + (y2 - y1) + ' = ' + y2, [['Jar B', DC(y1)]], { MW4: y1 + g1 }),
+      advStep('FN07', 'How many more dollars does Jar B have than Jar A after 2 years?', y2 - flat2, y2 + ' − ' + flat2 + ' = ' + (y2 - flat2), [['Jar A', DC(flat2)], ['Jar B', DC(y2)]], {}),
+      idea('Why does Jar B grow more?', 'It grows on its growth', ['It grows on its growth', 'It started with more'], 'Both started the same. Jar B adds a part of a bigger amount each year.', [['Jar B', DC(y2)]])
     ] };
+  }
+  // ---------- Loan Lab (Real-World Math plan, step 4, Nov 28, 2026; owner's decision 2) ----------
+  // Grades 4-5, whole-dollar loans, interest in tenths of what is still owed, paid once a year. Each year: interest on what
+  // is owed (rounded to the nearest cent), then the payment pays that interest first and the rest pays down the loan.
+  // Children read "loan" and "pay back", never "borrow" (hard rule 5 keeps that word out of child text). Nothing is kept.
+  const LOAN_AMOUNTS = [100, 500, 1000], LOAN_TENTHS = [1, 2], LOAN_PAYS = [[1, 4], [2, 5], [1, 2]]; // payment = loan × fraction
+  const loanPay = (P, k) => P * LOAN_PAYS[k][0] / LOAN_PAYS[k][1];
+  function loanSim(P, t, k, extra) {
+    const pay = loanPay(P, k) * 100, more = extra ? P * 10 : 0, rows = [];
+    let owed = P * 100, interestAll = 0, paidAll = 0, rounded = false;
+    for (let y = 1; owed > 0 && y <= 40; y++) {
+      const exact = owed * t;                                  // interest in tenths of a cent
+      const interest = Math.floor((exact + 5) / 10);           // to the nearest cent, half up
+      if (exact % 10) rounded = true;
+      const due = owed + interest, payment = Math.min(due, pay + (y === 1 ? more : 0));
+      const down = payment - interest, end = due - payment;
+      rows.push({ y, start: owed, interest, payment, down, end });
+      interestAll += interest; paidAll += payment; owed = end;
+    }
+    return { P, t, k, extra: !!extra, pay: pay / 100, rows, years: rows.length, interest: interestAll, paid: paidAll, rounded };
+  }
+  // whole-dollar questions on the child's own settings, then one idea check
+  function loanQuiz(P, t, k) {
+    const pay = loanPay(P, k), i1 = P * t / 10, down1 = pay - i1, owe1 = P - down1, i2 = owe1 * t / 10, word = TENTHS_WORD[t];
+    const steps = [
+      advStep('FN07', 'You take a loan of ' + DC(P) + '. Each year the interest is ' + word + ' of what you still owe. How many dollars of interest in year 1?', i1, cap1(word) + ' of ' + P + ' is ' + i1 + '. ' + P + ' × ' + t + ' ÷ 10 = ' + i1, [['Loan', DC(P)]], {}),
+      advStep('AS12', 'You pay ' + DC(pay) + ' at the end of year 1. ' + DC(i1) + ' of it is interest. How many dollars pay down the loan?', down1, pay + ' − ' + i1 + ' = ' + down1, [['Payment', DC(pay)], ['Interest', DC(i1)]], { M14: pay + i1 }),
+      advStep('AS12', 'How many dollars do you still owe after year 1?', owe1, P + ' − ' + down1 + ' = ' + owe1, [['Loan', DC(P)], ['Paid down', DC(down1)]], { M14: P - pay })
+    ];
+    if (Number.isInteger(i2)) steps.push(advStep('FN07', 'In year 2 the interest is ' + word + ' of ' + DC(owe1) + '. How many dollars is that?', i2, cap1(word) + ' of ' + owe1 + ' is ' + i2 + '. ' + owe1 + ' × ' + t + ' ÷ 10 = ' + i2, [['Still owed', DC(owe1)]], {}));
+    steps.push(idea('Is a smaller payment each year cheaper in all?', 'No, it costs more interest', ['No, it costs more interest', 'Yes, it is always cheaper'], 'A smaller payment takes more years, and you pay interest every year.', [['Loan', DC(P)]]));
+    return { intro: 'A loan is money you get now and pay back later, with interest. The money is pretend.', steps };
   }
   function project(id, r) { const b = PROJ_BUILD[id]; return b ? Object.assign({ id }, b(r)) : null; }
   function projectOpen(skills, id) { return PROJECTS[id].needs.every((s) => skills[s] && litStatus(skills[s])); }
@@ -2648,7 +2694,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

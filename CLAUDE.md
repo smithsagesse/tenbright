@@ -202,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -362,7 +362,7 @@ adventure (`session.wasLit`), with Later. Parent card "Math in real life" with s
 adventure keypad gets a decimal key and answers are compared with `E.check`, so 0.30 = 0.3), FN06 unit price, FN08 read
 a price line (picture `priceline`); clues MW6 price not the change, MW7 price not the week; ten more adventures
 (pricetest, rainy, shopping, cents, better, split, dividend, bulk, early, updown; dividend, early and updown are
-investing stories). All 20 adventures of the plan are built (21 with Prices Then and Now, Nov 28). Story names must come from `NAMES` in i18n.js so they
+investing stories). All 20 adventures of the plan are built (22 with Prices Then and Now, Nov 28, and Two Shops, Dec 1). Story names must come from `NAMES` in i18n.js so they
 translate (a name outside it stays English).
 **Real-World Math & Build Lab (owner's master prompt, Nov 28, 2026):** plan in the doc "Real-World Math & Build Lab: Audit and
 Integration Plan" (https://claude.ai/artifact/X1gbHsyQhzfw8LmtBzXhQF). **Owner approved all five recommendations (Nov 28,
@@ -393,7 +393,23 @@ story evidence). Nothing the child picks is stored (decision 4). The Lemonade Co
 adventure `prices` (Prices Then and Now, needs FN03): loaves at $2 to $5, prices up one tenth a year (exact cents), change
 after 9 loaves, then "$100 today or in 5 years?" (Today). Tests: `test/growthlab.test.js` (every amount against BigInt
 fractions) and `test/growthlab_test.py`.
-Next: step 4 Borrow and Pay Back and Two Shops, step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
+**Loan Lab and Two Shops (step 4, done Dec 1, 2026):** the Loan Lab (`loanlab` view, a card at the top of Money Adventures)
+shows only when a grown-up turns on "Loan stories" (`S.settings.loans`, checkbox `#loan-on`, off by default), is for Grades 4
+and 5 only (`ch.grade` >= 4; a younger child sees "For Grades 4 and 5.") and opens once FN07 is lit. The child taps the loan
+($100, $500, $1,000), the interest (one or two tenths of what is still owed, once a year), the payment each year (a quarter,
+two fifths or half of the loan, `E.LOAN_PAYS`) and an extra payment in year 1 (a tenth of the loan). `E.loanSim` works in
+cents: interest = owed × t / 10 rounded half up (flagged, "Interest is rounded to the nearest cent."), the payment pays the
+interest first, the rest pays the loan down. Stacked bars (interest red, paid down blue, aria-hidden), the year-by-year
+table (the "Owed at the start" column hides under 600 px), the summary and "Compare the payments" (every payment: years,
+interest in all, paid back in all; "A smaller payment takes more years and costs more interest."). Plan doc figures:
+$1,000 at one tenth costs $1,207.70 over 4 years paying $400, $1,342.66 over 6 paying $250. `E.loanQuiz` asks whole-dollar
+questions on the child's own settings plus the idea "Is a smaller payment each year cheaper in all?" (No). **Child text says
+"loan" and "pay back", never "borrow"** (hard rule 5 and test/language_test.py keep that word out of child text); nothing the
+child picks is kept. New investing adventure `twoshops` (Two Shops, needs FN05, behind "Investing stories"): a fixed written
+scenario, a rainy year then a sunny year, umbrella and sunscreen shares; owning both pays the same in all as one shop but the
+same each year; the idea check says it "does not promise more money" (decision 5). Shared lab plumbing: `session.lab`
+(`growlab` or `loanlab`), `LAB_NAME`, `LAB_DONE`. Tests: `test/loanlab.test.js` and `test/loanlab_test.py`.
+Next: step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card
 (`.useit`) with the skill's line `E.USE_REAL[id]` (126 lines, 16 words or fewer, no outcome claims), which Pip or Zuri says

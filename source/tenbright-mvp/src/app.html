@@ -152,6 +152,15 @@ td.num, th.num { text-align: right; }
 .gl-table th, .gl-table td { padding: 4px 12px; border-bottom: 1px solid var(--hairline); text-align: right; }
 .gl-table thead th { text-align: right; }
 @media (prefers-reduced-motion: reduce) { .gl-bar { transition: none; } }
+.ll-stack { width: 60%; display: flex; flex-direction: column; border-radius: 6px 6px 0 0; overflow: hidden; }
+.ll-int, .gl-sw.ll-i { background: #C0392B; }
+.ll-down { flex: 1; background: #2D6FD1; }
+.gl-sw.ll-d { background: #2D6FD1; }
+.ll-scroll { width: 100%; overflow-x: auto; }
+.gl-table tbody th { font-size: 16px; font-weight: 700; color: var(--ink); }
+@media (max-width: 600px) { .ll-start { display: none; } .gl-table { font-size: 14px; min-width: 0; } .gl-table th, .gl-table td, .gl-table tbody th { padding: 4px 5px; font-size: 14px; } .gl-table thead th { font-size: 12px; } }
+.ll-h { margin: 10px 0 0; color: var(--ink); font-size: 20px; text-align: center; }
+.gl-table tr.ll-sel th, .gl-table tr.ll-sel td { background: #FFF3C4; font-weight: 800; }
 .bl-pic { width: 100%; max-width: 520px; margin: 6px auto 10px; background: #F4F8FF; border: 2px solid var(--hairline); border-radius: 16px; padding: 8px; box-sizing: border-box; }
 .bl-pic svg { display: block; width: 100%; height: auto; }
 .bl-co { display: flex; flex-direction: column; gap: 6px; align-items: center; }
@@ -1431,7 +1440,7 @@ html.motion-still .z-notes { opacity: 1; }
     ['Saving and budgeting', ['piggy', 'kite', 'jar', 'twenty', 'shopping']],
     ['Spending wisely', ['shelf', 'change', 'better', 'split', 'cents', 'prices']],
     ['Running a business', ['stall', 'lemonade', 'pricetest', 'rainy', 'bulk']],
-    ['Growing money and investing', ['growth', 'early', 'company', 'dividend', 'updown']]
+    ['Growing money and investing', ['growth', 'early', 'company', 'dividend', 'updown', 'twoshops']]
   ];
   // pictures of each subject: drawn here, or the app's own 3D-style object art (art/obj, Microsoft Fluent Emoji, MIT)
   const oimg = (k, w, x, y) => `<img class="da-img" src="art/obj/${k}.svg" alt="" width="${w}" height="${w}" style="left:${x}%;top:${y}%;width:${w}%" decoding="async" draggable="false">`;
@@ -1575,6 +1584,7 @@ html.motion-still .z-notes { opacity: 1; }
       <label class="check"><input type="checkbox" id="adv-on" ${advOn() ? 'checked' : ''}> Money adventures (pretend money, built on math your child has learned)</label>
       <label class="check"><input type="checkbox" id="invest-on" ${investOn() ? 'checked' : ''}> Investing stories: owning a share of a company and savings that grow</label>
       <label class="check"><input type="checkbox" id="invite-on" ${invitesOn() ? 'checked' : ''}> Invitations after a skill is learned</label>
+      <label class="check"><input type="checkbox" id="loan-on" ${loansOn() ? 'checked' : ''}> Loan stories (Grades 4 and 5): how a loan, its interest and paying it back work. Off unless you turn it on.</label>
       <p class="hint-text">Adventures use pretend money and invented companies. They teach the math of money; they are not financial advice, and the app never connects to real money or accounts.</p>
     </section>`;
   }
@@ -1643,6 +1653,9 @@ html.motion-still .z-notes { opacity: 1; }
   GAME_ART.race = () => pipChar(96, 'wave', { hidden: true });
   GAME_ART.zrace = () => zuriChar(80, 'wave');
   const GAME_PURPOSE = { race: 'Answer to light the lanterns and help Pip run to the finish.', zrace: 'Answer to help Zuri draw shape stones and cross to the finish.', bridge: 'Find the missing part to finish the bridge.', pizza: 'Serve fractions of a pizza.', detective: 'Find the hidden number in patterns and number sentences.' };
+  const LAB_NAME = { growlab: 'Growth Lab', loanlab: 'Loan Lab' };
+  const LAB_DONE = { growlab: 'Nice thinking! You worked out how money grows.', loanlab: 'Nice thinking! You worked out how a loan is paid back.' };
+  const LL_ART = '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><rect x="10" y="44" width="14" height="26" rx="2" fill="#D9534F"></rect><rect x="10" y="22" width="14" height="22" rx="2" fill="#2D6FD1"></rect><rect x="32" y="50" width="14" height="20" rx="2" fill="#D9534F"></rect><rect x="32" y="26" width="14" height="24" rx="2" fill="#2D6FD1"></rect><rect x="54" y="56" width="14" height="14" rx="2" fill="#D9534F"></rect><rect x="54" y="30" width="14" height="26" rx="2" fill="#2D6FD1"></rect><path d="M6 70 H90" stroke="#1E2A3B" stroke-width="3"></path><circle cx="80" cy="30" r="9" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></circle><text x="80" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#8A5A12">$</text></svg>';
   const PROJ_DONE = { bridge: 'Your bridge is built!', house: 'Your dream house is planned!', company: 'Your lemonade company grew!' };
   // the pictures on the Build Lab cards: every part, with fixed sample numbers
   const PROJ_SAMPLE = { bridge: { k: 4, s: 3, a: 40 }, house: { a: 5, b: 4, c: 4, d: 3, e: 6, f: 4, left: 152 }, company: { R: 40, C: 20, S: 8, G: 20 } };
@@ -1672,6 +1685,7 @@ html.motion-still .z-notes { opacity: 1; }
     dividend: ADV_ART_MORE.company,
     bulk: '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><rect x="10" y="30" width="76" height="40" rx="4" fill="#B07A3E" stroke="#7A4A1E" stroke-width="3"></rect><circle cx="28" cy="28" r="10" fill="#F4E04D"></circle><circle cx="48" cy="24" r="10" fill="#F4E04D"></circle><circle cx="68" cy="28" r="10" fill="#F4E04D"></circle></svg>',
     early: ADV_ART_MORE.growth,
+    twoshops: '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M8 40 Q24 18 40 40 Z" fill="#2D6FD1" stroke="#1E2A3B" stroke-width="2"></path><path d="M24 40 V64 Q24 70 30 68" fill="none" stroke="#1E2A3B" stroke-width="3" stroke-linecap="round"></path><circle cx="68" cy="26" r="11" fill="#FFD45E" stroke="#C98A12" stroke-width="2"></circle><rect x="58" y="44" width="20" height="26" rx="5" fill="#F4A425" stroke="#8A5A12" stroke-width="2"></rect><rect x="63" y="38" width="10" height="7" rx="2" fill="#FFFDF6" stroke="#8A5A12" stroke-width="2"></rect></svg>',
     prices: '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M14 58 Q14 30 40 30 Q66 30 66 58 Z" fill="#E8B878" stroke="#8A5A12" stroke-width="3"></path><path d="M24 44 Q30 38 36 44 M44 44 Q50 38 56 44" fill="none" stroke="#8A5A12" stroke-width="2"></path><path d="M78 62 V18 M68 28 L78 16 L88 28" fill="none" stroke="#D9534F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
     updown: '<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><path d="M8 8 V72 H90" fill="none" stroke="#1E2A3B" stroke-width="3"></path><polyline points="16,52 36,30 56,44 80,18" fill="none" stroke="#2D6FD1" stroke-width="4"></polyline><circle cx="16" cy="52" r="4" fill="#2D6FD1"></circle><circle cx="36" cy="30" r="4" fill="#2D6FD1"></circle><circle cx="56" cy="44" r="4" fill="#2D6FD1"></circle><circle cx="80" cy="18" r="4" fill="#2D6FD1"></circle></svg>'
   });
@@ -1734,6 +1748,39 @@ html.motion-still .z-notes { opacity: 1; }
     const g = view.gl, q = E.growthQuiz(g.mode, g.start, g.t);
     session = { mode: 'game', game: 'adventure', lab: 'growlab', gl: g, intro: q.intro, rounds: q.steps, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now(), ideaRight: null };
     view = { name: 'game', gl: g }; react('hello'); sfx('start'); render(); speak(q.intro + ' ' + q.steps[0].prompt);
+  }
+  // ---------- Loan Lab (Real-World Math plan, step 4; owner's decision 2): Grades 4-5, behind a parent switch that is off ----------
+  const loansOn = () => !!(S.settings && S.settings.loans);
+  const llGradeOk = (ch) => Number(ch.grade) >= 4;
+  const llOpen = (ch) => advOn() && loansOn() && llGradeOk(ch) && !!ch.skills.FN07 && LIT.includes(ch.skills.FN07.status);
+  const LL_SAY = 'A loan is money you get now and pay back later. Each year you pay interest on what you still owe. The rest of your payment makes the loan smaller.';
+  const LL_NOTE = 'The money is pretend. Real loans have their own rates and fees. A loan costs more than the money you get.';
+  const llSummary = (sim) => 'You pay back ' + usd(sim.paid) + ' in ' + sim.years + ' years: the ' + usd(sim.P * 100) + ' loan plus ' + usd(sim.interest) + ' of interest.';
+  function openLoanLab() {
+    const ch = child(); if (!llOpen(ch)) return;
+    view = { name: 'loanlab', ll: view.ll || { P: 500, t: 1, k: 1, extra: 0 } };
+    session = null; render(); speak(LL_SAY + ' ' + llSummary(E.loanSim(view.ll.P, view.ll.t, view.ll.k, view.ll.extra)));
+  }
+  function llSet(k, v) {
+    const g = Object.assign({}, view.ll); g[k] = Number(v); view.ll = g;
+    render(); speak(llSummary(E.loanSim(g.P, g.t, g.k, g.extra)));
+  }
+  function llChart(sim) {
+    const max = Math.max(...sim.rows.map((r) => r.payment));
+    const bars = sim.rows.map((r) => `<div class="gl-col"><div class="gl-bars"><span class="ll-stack" style="height:${Math.max(3, Math.round(100 * r.payment / max))}%"><span class="ll-int" style="height:${Math.round(100 * r.interest / r.payment)}%"></span><span class="ll-down"></span></span></div><span class="gl-year">${r.y}</span></div>`).join('');
+    return `<div class="gl-chart" aria-hidden="true">${bars}</div><p class="gl-axis" aria-hidden="true">Years</p>
+      <div class="gl-key"><span><i class="gl-sw ll-i"></i>Interest</span><span><i class="gl-sw ll-d"></i>Pays down the loan</span></div>
+      <div class="ll-scroll"><table class="gl-table"><thead><tr><th scope="col">Year</th><th scope="col" class="ll-start">Owed at the start</th><th scope="col">Interest</th><th scope="col">Payment</th><th scope="col">Still owed</th></tr></thead><tbody>${sim.rows.map((r) => `<tr><th scope="row" class="num">${r.y}</th><td class="num ll-start">${usd(r.start)}</td><td class="num">${usd(r.interest)}</td><td class="num">${usd(r.payment)}</td><td class="num">${usd(r.end)}</td></tr>`).join('')}</tbody></table></div>
+      ${sim.rounded ? '<p class="hint-text">Interest is rounded to the nearest cent.</p>' : ''}`;
+  }
+  // the same loan with each payment: a smaller payment takes longer and costs more interest
+  function llCompare(g) {
+    return `<h3 class="ll-h">Compare the payments</h3><div class="ll-scroll"><table class="gl-table"><thead><tr><th scope="col">Payment each year</th><th scope="col">Years</th><th scope="col">Interest in all</th><th scope="col">Paid back in all</th></tr></thead><tbody>${E.LOAN_PAYS.map((_, k) => { const s = E.loanSim(g.P, g.t, k, g.extra); return `<tr${k === g.k ? ' class="ll-sel"' : ''}><th scope="row" class="num">${usd(E.loanPay(g.P, k) * 100)}</th><td class="num">${s.years}</td><td class="num">${usd(s.interest)}</td><td class="num">${usd(s.paid)}</td></tr>`; }).join('')}</tbody></table></div><p class="speech">A smaller payment takes more years and costs more interest.</p>`;
+  }
+  function startLoanQuiz() {
+    const g = view.ll, q = E.loanQuiz(g.P, g.t, g.k);
+    session = { mode: 'game', game: 'adventure', lab: 'loanlab', ll: g, intro: q.intro, rounds: q.steps, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now(), ideaRight: null };
+    view = { name: 'game', ll: g }; react('hello'); sfx('start'); render(); speak(q.intro + ' ' + q.steps[0].prompt);
   }
   // ---------- Build Lab: projects built from the child's own answers (Real-World Math plan, step 2) ----------
   function startProject(id) {
@@ -1852,7 +1899,7 @@ html.motion-still .z-notes { opacity: 1; }
       if (ch.sessions.length > 200) ch.sessions.shift();
       save();
       session.result = { ms, badges: [] };
-      view = { name: 'gameEnd', gl: session.gl }; react('dance'); render(); celebrate({ small: true, badges: [] }); speak('Nice thinking! You worked out how money grows.');
+      view = { name: 'gameEnd', gl: session.gl, ll: session.ll }; react('dance'); render(); celebrate({ small: true, badges: [] }); speak(LAB_DONE[session.lab]);
       return;
     }
     if (session.project) {
@@ -3960,6 +4007,7 @@ html.motion-still .z-notes { opacity: 1; }
       return `<main class="stage"><div class="game-stage">
         <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Money adventures</h1><span style="width:64px"></span></div>
         <p class="hint-text" style="text-align:center">Use your math in a money story. The money is pretend.</p>
+        ${loansOn() ? `<div class="games-grid"><div class="game-card ll-card ${llOpen(ch) ? '' : 'locked'}"><div class="gc-pic">${LL_ART}</div><h2>Loan Lab</h2><p>See how a loan is paid back, year by year.</p>${llOpen(ch) ? '<button class="kbtn big" data-act="llOpen">Open the lab</button>' : llGradeOk(ch) ? `<p class="hint-text"><span>Opens when this is lit:</span> <span>${esc(E.SKILLS.FN07.name)}</span></p>` : '<p class="hint-text">For Grades 4 and 5.</p>'}</div></div>` : ''}
         ${investOn() ? `<div class="games-grid"><div class="game-card gl-card ${glOpen(ch) ? '' : 'locked'}"><div class="gc-pic">${ADV_ART.growth || ''}</div><h2>Growth Lab</h2><p>Try your own numbers and watch savings grow.</p>${glOpen(ch) ? '<button class="kbtn big" data-act="glOpen">Open the lab</button>' : `<p class="hint-text"><span>Opens when this is lit:</span> <span>${esc(E.SKILLS.FN07.name)}</span></p>`}</div></div>` : ''}
         <div class="games-grid">${Object.keys(E.ADVENTURES).map((id) => {
           const A = E.ADVENTURES[id], open = advOpen(ch, id), plays = (ch.adventures || {})[id] || [], mathLit = E.adventureOpen(ch.skills, id, { investing: true });
@@ -4011,7 +4059,7 @@ html.motion-still .z-notes { opacity: 1; }
       const fbHtml = fb ? `<div class="feedback ${fb.ok ? 'ok' : 'clue'} pop">${fb.ok ? icoCheck : icoClue}<div>${escM(fb.text)}</div></div>` : '';
       const next = done ? `<button class="checkbtn" data-act="gameNext" data-autofocus>${session.i + 1 >= session.rounds.length ? 'Finish' : 'Next'}</button>` : '';
       return `<main class="stage"><div class="game-stage">
-        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : session.project ? 'buildlab' : session.lab ? 'growlab' : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : session.project ? 'Build Lab' : session.lab ? 'Growth Lab' : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? (session.project ? E.PROJECTS[session.project].name : session.lab ? 'Growth Lab' : E.ADVENTURES[session.adv].name) : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span>${session.timed ? `<span class="game-time" id="game-time">${secs(Date.now() - session.start)} s</span>` : ''}</div><button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div>
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : session.project ? 'buildlab' : session.lab ? session.lab : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : session.project ? 'Build Lab' : session.lab ? LAB_NAME[session.lab] : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? (session.project ? E.PROJECTS[session.project].name : session.lab ? LAB_NAME[session.lab] : E.ADVENTURES[session.adv].name) : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span>${session.timed ? `<span class="game-time" id="game-time">${secs(Date.now() - session.start)} s</span>` : ''}</div><button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div>
         <div class="panel game-panel" style="width:100%;align-items:center">
         ${g === 'race' || g === 'zrace' ? `<div class="bubble race-q"><p>${escM(rd.prompt)}</p></div>` : `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'point'}">${guideId() === 'zuri' ? zuriChar(100, fb && fb.ok ? 'spark' : fb ? 'calm' : 'point') : pipPose(100, fb && fb.ok ? 'cheer' : fb ? 'encourage' : 'point', { react: reactNow() })}</div><div class="bubble"><p>${escM(rd.prompt)}</p></div></div>`}
         ${play}${fbHtml}${action}${next}
@@ -4038,6 +4086,27 @@ html.motion-still .z-notes { opacity: 1; }
         </div>
       </div></main>`;
     },
+    loanlab() {
+      const g = view.ll || (view.ll = { P: 500, t: 1, k: 1, extra: 0 }), sim = E.loanSim(g.P, g.t, g.k, g.extra);
+      const opt = (k, v, label) => `<button class="kbtn" data-act="llSet" data-k="${k}" data-v="${v}" aria-pressed="${String(g[k]) === String(v)}">${label}</button>`;
+      return `<main class="stage"><div class="game-stage">
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="adventures">${icoBack} Adventures</button><h1 style="margin:0;font-size:26px">Loan Lab</h1><button class="kbtn" data-act="say" data-text="${esc(LL_SAY + ' ' + llSummary(sim))}">${icoSpeaker} Listen</button></div>
+        <div class="panel game-panel gl-panel" style="width:100%">
+          <div class="pip-say"><div class="pip-fig pose-point">${pipPose(90, 'point', { react: reactNow() })}</div><div class="bubble"><p>${esc(LL_SAY)}</p></div></div>
+          <div class="gl-controls">
+            <div class="gl-group" role="group" aria-label="Loan"><span class="gl-lab">Loan</span>${E.LOAN_AMOUNTS.map((v) => opt('P', v, usd(v * 100).replace('.00', ''))).join('')}</div>
+            <div class="gl-group" role="group" aria-label="Interest each year"><span class="gl-lab">Interest each year</span>${opt('t', 1, 'One tenth')}${opt('t', 2, 'Two tenths')}</div>
+            <div class="gl-group" role="group" aria-label="Payment each year"><span class="gl-lab">Payment each year</span>${E.LOAN_PAYS.map((_, k) => opt('k', k, usd(E.loanPay(g.P, k) * 100).replace('.00', ''))).join('')}</div>
+            <div class="gl-group" role="group" aria-label="Extra in year 1"><span class="gl-lab">Extra in year 1</span>${opt('extra', 0, 'No extra')}${opt('extra', 1, usd(g.P * 10).replace('.00', '') + ' more')}</div>
+          </div>
+          ${llChart(sim)}
+          <p class="speech">${esc(llSummary(sim))}</p>
+          ${llCompare(g)}
+          <p class="hint-text">${LL_NOTE}</p>
+          <button class="kbtn big" data-act="llQuiz">Answer questions about it</button>
+        </div>
+      </div></main>`;
+    },
     buildlab() {
       const ch = child();
       return `<main class="stage"><div class="game-stage">
@@ -4055,10 +4124,10 @@ html.motion-still .z-notes { opacity: 1; }
       if (session.lab) {
         const maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
         return `<main class="stage"><div class="end">
-          <h1>Nice thinking! You worked out how money grows.</h1>${pipPose(150, 'dance', { react: reactNow() })}
+          <h1>${LAB_DONE[session.lab]}</h1>${pipPose(150, 'dance', { react: reactNow() })}
           <p class="speech">You got ${first} of ${maths} calculations right on the first try.</p>
-          <section class="panel adv-recap"><h2>What math did you use?</h2><ul><li>${esc(E.SKILLS.FN07.name)}</li></ul><p class="hint-text">${GL_NOTE}</p></section>
-          <div class="row" style="justify-content:center"><button class="kbtn big" data-act="glOpen" data-autofocus>Back to the Growth Lab</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
+          <section class="panel adv-recap"><h2>What math did you use?</h2><ul>${[...new Set(session.rounds.filter((x) => x.skill).map((x) => x.skill))].map((id) => `<li>${esc(E.SKILLS[id].name)}</li>`).join('')}</ul><p class="hint-text">${session.lab === 'loanlab' ? LL_NOTE : GL_NOTE}</p></section>
+          <div class="row" style="justify-content:center"><button class="kbtn big" data-act="${session.lab === 'loanlab' ? 'llOpen' : 'glOpen'}" data-autofocus>${session.lab === 'loanlab' ? 'Back to the Loan Lab' : 'Back to the Growth Lab'}</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
         </div></main>`;
       }
       if (session.project) {
@@ -4673,6 +4742,9 @@ html.motion-still .z-notes { opacity: 1; }
       case 'glOpen': openGrowthLab(); break;
       case 'glSet': glSet(b.dataset.k, b.dataset.v); break;
       case 'glQuiz': startGrowQuiz(); break;
+      case 'llOpen': openLoanLab(); break;
+      case 'llSet': llSet(b.dataset.k, b.dataset.v); break;
+      case 'llQuiz': startLoanQuiz(); break;
       case 'advWatch': startExplainer(b.dataset.id, false); break;
       case 'xpNext': if (session.i < session.frames.length - 1) { session.i++; render(); speak(session.frames[session.i].say); } break;
       case 'xpBack': if (session.i > 0) { session.i--; render(); speak(session.frames[session.i].say); } break;
@@ -4741,7 +4813,7 @@ html.motion-still .z-notes { opacity: 1; }
     if (e.target.id === 'sfx-on') { S.settings.sfx = !!e.target.checked; save(); render(); const el = document.getElementById('sfx-on'); if (el) el.focus(); }
     if (e.target.id === 'sfx-vol') { S.settings.sfxVol = +e.target.value / 100; save(); sfx('correct'); }
     if (e.target.id === 'anim-level') { S.settings.anim = e.target.value; save(); render(); const el = document.getElementById('anim-level'); if (el) el.focus(); }
-    if (['adv-on', 'invest-on', 'invite-on'].includes(e.target.id)) { const k = { 'adv-on': 'adventures', 'invest-on': 'investing', 'invite-on': 'invites' }[e.target.id], id = e.target.id; S.settings[k] = !!e.target.checked; save(); render(); const el = document.getElementById(id); if (el) el.focus(); }
+    if (['adv-on', 'invest-on', 'invite-on', 'loan-on'].includes(e.target.id)) { const k = { 'adv-on': 'adventures', 'invest-on': 'investing', 'invite-on': 'invites', 'loan-on': 'loans' }[e.target.id], id = e.target.id; S.settings[k] = !!e.target.checked; save(); render(); const el = document.getElementById(id); if (el) el.focus(); }
     if (e.target.id === 'trial-on') { S.settings.trials = !!e.target.checked; save(); render(); const el = document.getElementById('trial-on'); if (el) el.focus(); }
     if (e.target.id === 'voice-on') { S.settings.voice = !!e.target.checked && VOICE.status === 'available'; S.settings.voiceAt = S.settings.voice ? Date.now() : null; save(); render(); }
     if (e.target.id === 'sgrade') { const n = document.getElementById('sgrade-note'); if (n) n.textContent = gradeNote(e.target.value); }
@@ -4955,6 +5027,8 @@ html.motion-still .z-notes { opacity: 1; }
       // Build Lab: intros, steps, "here is how", the end lines (Pip's and Zuri's projects in their own voices)
       Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
       if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
+      // Loan Lab: Pip's explanation, every summary and the questions for every setting
+      if (!ZU) { F(LL_SAY); F(LL_NOTE); F(LAB_DONE.loanlab); F('A smaller payment takes more years and costs more interest.'); E.LOAN_AMOUNTS.forEach((P) => E.LOAN_TENTHS.forEach((t) => E.LOAN_PAYS.forEach((_, k) => { [0, 1].forEach((x) => { const sim = E.loanSim(P, t, k, x); D(LL_SAY + ' ' + llSummary(sim)); D(llSummary(sim)); }); const q = E.loanQuiz(P, t, k); D(q.intro + ' ' + q.steps[0].prompt); q.steps.forEach((x) => { D(x.prompt); D('Here is how. ' + x.how); }); }))); }
       // Growth Lab: Pip's explanations, every summary the chart can give, and the questions for every setting
       if (!ZU) { Object.values(GL_SAY).forEach(F); F(GL_NOTE); F('Nice thinking! You worked out how money grows.'); E.GROWTH_MODES.forEach((m) => E.GROWTH_STARTS.forEach((st) => E.GROWTH_TENTHS.forEach((t) => { [1, 2, 3, 4, 5].forEach((y) => { const sim = E.growthSim(m, st, t, y); D(GL_SAY[m] + ' ' + glSummary(sim)); D(glSummary(sim)); }); const q = E.growthQuiz(m, st, t); D(q.intro + ' ' + q.steps[0].prompt); q.steps.forEach((x) => { D(x.prompt); D('Here is how. ' + x.how); }); }))); }
       // Real-World Math: "Where will I use this?" and its question set in real life
@@ -4999,6 +5073,7 @@ html.motion-still .z-notes { opacity: 1; }
       view = { name: 'item' }; render(); return true;
     };
     // open a game at a level for a test (unlocking the skill that opens it)
+    window.__tbLoanLab = (ll) => { if (ll) view.ll = ll; openLoanLab(); return view.name === 'loanlab'; };
     window.__tbGrowthLab = (gl) => { if (gl) view.gl = gl; openGrowthLab(); return view.name === 'growlab'; };
     window.__tbProject = (id) => { startProject(id); return session && session.project === id ? session.rounds.length : 0; };
     window.__tbAdventure = (id) => { startAdventureNow(id); return session && session.game === 'adventure' ? session.rounds.length : 0; };

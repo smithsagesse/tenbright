@@ -95,12 +95,12 @@ with sync_playwright() as p:
         pg.evaluate("() => { const c = window.__tbChild(), E = window.TBEngine; Object.keys(E.ADVENTURES).forEach((id) => E.ADVENTURES[id].needs.forEach((s) => { c.skills[s].status = 'mastered'; })); c.adventures = {}; c.badges = {}; window.__tbView('adventures'); }")
         ids = pg.evaluate("() => Object.keys(window.TBEngine.ADVENTURES)")
         inv = pg.evaluate("() => Object.keys(window.TBEngine.ADVENTURES).filter((id) => window.TBEngine.ADVENTURES[id].investing).length")
-        assert len(ids) == 21 and inv == 5  # 20 from the plan plus Prices Then and Now (Nov 28)
-        assert pg.locator('[data-act="advStart"]').count() == 21 - inv and pg.get_by_text('A grown-up can turn on investing stories.').count() == inv, 'investing stories off by default'
+        assert len(ids) == 22 and inv == 6  # 20 from the plan plus Prices Then and Now and Two Shops (an investing story)
+        assert pg.locator('[data-act="advStart"]').count() == 22 - inv and pg.get_by_text('A grown-up can turn on investing stories.').count() == inv, 'investing stories off by default'
         pg.evaluate("() => window.__tbView('dashboard')"); pg.check('#invest-on')
         assert pg.evaluate('() => JSON.parse(localStorage.getItem("tenbright-mvp-v1")).settings.investing') is True
         pg.evaluate("() => window.__tbView('adventures')")
-        assert pg.locator('[data-act="advStart"]').count() == 21
+        assert pg.locator('[data-act="advStart"]').count() == 22
         axe(pg, 'all adventures ' + scheme)
         for aid in ids:
             pg.evaluate("() => window.__tbView('adventures')")
