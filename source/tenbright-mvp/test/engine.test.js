@@ -502,6 +502,26 @@ ok(regroup.q.passed.join() === walk('2', (s, p) => (p ? true : E.gradeOf(s) <= 2
 ok(reader.rests.length >= 1 && reader.rests.every((d) => d % 3 === 0), 'rest stops: ' + reader.rests.join());
 const rq = E.newPlacement('2'); [1, 1, 1, 1, 1, 1, 1, 1, 1].forEach((x) => E.placementRecord(rq, x));
 ok(E.placementRestDue(rq) && E.placementStage(rq) === 2, 'rest due after 3 checks'); E.placementRested(rq); ok(!E.placementRestDue(rq), 'rest shown once');
+// the data spot check (Dec 1, 2026) changes no core check: the same 42 walks (6 grades x 7 answer profiles) decide the
+// same core checks and pass the same skills as the two-strand walk of 29 questions did (test/walks_core.json, recorded then)
+{
+  const before = require('./walks_core.json'), STR = ['market', 'clock', 'workshop', 'shapes'];
+  const profiles = { strong: () => true, weak: () => false, middling: (q) => q.answers.length !== 1, shaky: (q) => q.answers.length % 2 === 0, lateMiss: (q) => q.items < 14, earlyMiss: (q) => q.items > 3, random: (q) => { q._r = (q._r || 7) * 16807 % 2147483647; return q._r % 3 !== 0; } };
+  let walks = 0;
+  for (const g of ['1', '2', '3', '4', '5', 'other']) for (const [name, f] of Object.entries(profiles)) {
+    const q = E.newPlacement(g); let i = 0;
+    while (!q.done && i++ < 120) { const nx = E.placementNext(q); if (nx.probe) E.placementProbeRecord(q, f(q)); else E.placementRecord(q, f(q)); }
+    const dec = q.passed.concat(q.failed), core = dec.filter((x) => !STR.includes(E.SKILLS[x].region)).sort(), b = before[g + '/' + name];
+    ok(JSON.stringify(core) === JSON.stringify(b.core), g + '/' + name + ': core checks changed: ' + core.join() + ' vs ' + b.core.join());
+    ok(JSON.stringify(q.passed.filter((x) => !/^DA/.test(x)).sort()) === JSON.stringify(b.passed), g + '/' + name + ': passed checks changed');
+    ok(q.items <= E.PLACEMENT_MAX_ITEMS, g + '/' + name + ': over the limit');
+    walks++;
+  }
+  ok(walks === 42, '42 walks');
+  // a passed data check credits only data skills (not "Measure with a ruler", a measuring skill in the same region)
+  const L = E.newLearner(); E.applyPlacement(L, ['DA05'], 1);
+  ok(['DA01', 'DA02', 'DA04', 'DA05'].every((x) => L.skills[x].status === 'placed') && L.skills.MS01.status !== 'placed' && L.skills.F302.status !== 'placed', 'a data check credits only data skills');
+}
 // the walk is plain data, so it can be saved and resumed
 const saved = JSON.parse(JSON.stringify(rq)); E.placementRecord(saved, true); ok(saved.current === rq.current && saved.items === rq.items + 1, 'walk resumes from saved data');
 // gentle start: the parent said math feels hard, so the first check is an easier one
@@ -509,7 +529,8 @@ ok(E.newPlacement('3', { gentle: true }).current === 'C107' && E.newPlacement('3
 // Phase 7 strands in the walk: two grade-matched checks (money or time, measuring or shapes), asked within the question limit
 ['1', '2', '3', '4', '5', 'other'].forEach((g) => {
   const sa = E.strandAnchors(g);
-  ok(sa.length === 2 && sa.every((id) => ['market', 'clock', 'workshop', 'shapes'].includes(E.SKILLS[id].region)), g + ': two strand checks');
+  ok(sa.length === 3 && sa.every((id) => ['market', 'clock', 'workshop', 'shapes'].includes(E.SKILLS[id].region)), g + ': three strand checks');
+  ok(sa.filter((id) => /^DA\d/.test(id)).length === 1, g + ': one data and graphs check');
   ok(['market', 'clock'].includes(E.SKILLS[sa[0]].region) || ['market', 'clock'].includes(E.SKILLS[sa[1]].region), g + ': one money or time check');
   ok(sa.some((id) => ['workshop', 'shapes'].includes(E.SKILLS[id].region)), g + ': one measuring or shapes check');
   if (g !== 'other') ok(sa.every((id) => Math.abs(E.gradeOf(id) - Number(g)) <= 2), g + ': strand checks near the school grade: ' + sa.join());
@@ -523,7 +544,7 @@ ok(E.newPlacement('3', { gentle: true }).current === 'C107' && E.newPlacement('3
 });
 // the 29-question limit leaves room for both strands without dropping a core check: these were the checks pushed out at 25
 { const full = (g, f) => { const q = E.newPlacement(g); let i = 0; while (!q.done && i++ < 90) { const nx = E.placementNext(q); if (nx.probe) E.placementProbeRecord(q, true); else E.placementRecord(q, f(q.answers.length)); } return q.passed.concat(q.failed); };
-  ok(E.PLACEMENT_MAX_ITEMS === 29, 'walk limit 29');
+  ok(E.PLACEMENT_MAX_ITEMS === 31, 'walk limit 31 (29 before the data check)');
   [['2', 'MU03', 'AS12'], ['3', 'MU03', 'AS12'], ['4', 'F508', 'F413'], ['5', 'F511', 'F418']].forEach(([g, strongLast, midLast]) => {
     const st = full(g, () => true), md = full(g, (k) => k !== 1);
     ok(st.includes(strongLast) && E.strandAnchors(g).every((x) => st.includes(x)), g + ': strong walk keeps ' + strongLast + ' and both strands: ' + st.join());

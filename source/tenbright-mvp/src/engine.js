@@ -2991,7 +2991,7 @@
 
   // ---------- placement (Phase 2, section 5) ----------
   const PLACEMENT_ANCHORS = ['PV04', 'PV10', 'AS05', 'AS07', 'AS12', 'AS15', 'MU03', 'MU12'];
-  const PLACEMENT_MAX_ITEMS = 29;
+  const PLACEMENT_MAX_ITEMS = 31; // 29 until Dec 1, 2026: the data spot check adds 2, so no core check is lost
   function ancestors(id, acc) {
     acc = acc || new Set();
     SKILLS[id].prereqs.forEach((p) => { if (!acc.has(p)) { acc.add(p); ancestors(p, acc); } });
@@ -3013,7 +3013,8 @@
   // Phase 7 strands in the walk: one money or time check and one measuring or shapes check, matched to the school grade.
   // They wait at the end of the queue and move to the front once the questions left are just enough to ask them.
   const STRAND_REGIONS = ['market', 'clock', 'workshop', 'shapes'];
-  const STRAND_ANCHORS = { 1: ['TM01', 'GE01'], 2: ['MY02', 'MS01'], 3: ['TM03', 'MS04'], 4: ['MY04', 'GE02'], 5: ['GE03', 'TM04'] };
+  // the third check (owner's consent, Dec 1, 2026) is data and graphs, matched to the school grade
+  const STRAND_ANCHORS = { 1: ['TM01', 'GE01', 'DA01'], 2: ['MY02', 'MS01', 'DA02'], 3: ['TM03', 'MS04', 'DA03'], 4: ['MY04', 'GE02', 'DA05'], 5: ['GE03', 'TM04', 'DA06'] };
   const isStrandAnchor = (id) => STRAND_REGIONS.includes(SKILLS[id].region);
   function strandAnchors(schoolGrade) { return (STRAND_ANCHORS[parseInt(schoolGrade, 10)] || STRAND_ANCHORS[2]).slice(); }
   // a strand check is a 2-question spot check: 2 of 2 counts as known; anything less means the child practices that
@@ -3171,7 +3172,9 @@
   function applyPlacement(learner, passedAnchors, now) {
     passedAnchors.forEach((id) => {
       // a strand check (money, time, measuring, shapes) vouches only for the skills of its own strand
-      const under = [...ancestors(id)].filter((a) => !isStrandAnchor(id) || SKILLS[a].region === SKILLS[id].region);
+      // a data check (DA) vouches only for data skills, not for the measuring skills of the same region
+      const strandOf = (x) => (/^DA\d/.test(x) ? 'data' : SKILLS[x].region);
+      const under = [...ancestors(id)].filter((a) => !isStrandAnchor(id) || strandOf(a) === strandOf(id));
       [id, ...under].forEach((s) => {
         const st = learner.skills[s];
         st.status = 'placed';

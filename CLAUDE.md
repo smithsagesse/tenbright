@@ -72,11 +72,15 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   It covers 140 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
-  hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 29 questions (25 until Nov 26; raised so the strand spot checks cost no core check).
+  hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
   A miss can bring one follow-up question: a story missed → the same kind of math without a story ("reading");
   a check failed → one question from the skill underneath ("foundation" or "new step"). Follow-ups never change pass or fail.
-  Since Nov 26 each walk also has two 2-question spot checks from the new strands, matched to the school grade (Grade 1
-  TM01+GE01, 2 MY02+MS01, 3 TM03+MS04, 4 MY04+GE02, 5 GE03+TM04; `STRAND_ANCHORS`). They wait at the end of the queue and
+  Since Nov 26 each walk also has 2-question spot checks from the new strands, matched to the school grade, and since Dec 1
+  (owner's consent) a third one for data and graphs (Grade 1 TM01+GE01+DA01, 2 MY02+MS01+DA02, 3 TM03+MS04+DA03, 4
+  MY04+GE02+DA05, 5 GE03+TM04+DA06; `STRAND_ANCHORS`). A passed data check credits only data skills (`strandOf` in
+  `applyPlacement`), not the measuring skills of the same region. The 42 simulated walks (6 grades × 7 answer profiles)
+  decide the same core checks and pass the same skills as before (`test/walks_core.json`, checked in engine.test.js); walks are
+  at most 2 questions longer (3 with a follow-up) and walks that fail early are not longer at all. They wait at the end of the queue and
   move forward once the questions left are just enough (`strandsForward`), so the core number checks come first; 2 of 2
   counts as known, anything less means practice on the map, with no follow-up. A child who has passed nothing is not
   asked them, and a passed spot check credits only skills of its own strand (`applyPlacement`). With the 29-question
@@ -485,9 +489,8 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
   rectangle or rhombus (3), parallelogram (2). Picture `quad` gains `para`. Wording flagged for the specialist review.
-- **Still waiting (curriculum review):** protractors (4.MD.C.5–6), drawing shapes and estimation; a data spot check in the
-  Discovery Adventure needs the 42 walk simulations re-run first. Wait on protractors, drawing shapes and estimation.
-  A data spot check in the Discovery Adventure needs the 42 walk simulations re-run first.
+- **Still waiting (curriculum review):** protractors (4.MD.C.5–6), drawing shapes and estimation. The data spot check in the
+  Discovery Adventure is done (Dec 1, owner's consent; see the Discovery Adventure notes above).
 - Owner decisions still open: a paid subject specialist (spend), and whether the Journey ever becomes the organizing measure.
 
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
