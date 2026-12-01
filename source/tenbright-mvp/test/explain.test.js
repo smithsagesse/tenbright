@@ -44,6 +44,7 @@ for (const id of covered) {
     all.forEach((t) => {
       ok(!/undefined|NaN|null|\[object/.test(t), tag + ': bad text: ' + t);
       ok(!BANNED.test(t), tag + ': banned word in: ' + t);
+      ok(!/[+−×÷=]\s+[+−×÷=]/.test(t), tag + ': a broken number sentence: ' + t);
       sentencesTrue(t, tag);
       t.split(/(?<=[.!?])\s+/).forEach((sen) => ok(words(sen) <= 16, tag + ': sentence too long (' + words(sen) + ' words): ' + sen));
     });

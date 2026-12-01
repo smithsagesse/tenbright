@@ -973,7 +973,7 @@
       const m = /^(\d+) ([+−×]) (\d+) = (\d+)$/.exec(st[1]);
       if (!m) return { meaning: ['A liter is a unit for how much water a jug holds.'], say: ['Look at the marks. ' + st[0], 'Find the top of the water. ' + st[1]], check: 'Check: count the marks up from the bottom.' };
       const meaning = ['Mass tells how heavy something is. Liters tell how much a jug holds.'];
-      if (m[2] === '×') return { meaning, say: [st[0], 'Equal groups means multiply. ' + st[1]], check: 'Check: ' + m[3] + ' + '.repeat(Number(m[1]) - 1) + m[3] + ' = ' + m[4] + '.' };
+      if (m[2] === '×') return { meaning, say: [st[0], 'Equal groups means multiply. ' + st[1]], check: 'Check: ' + Array(Number(m[1])).fill(m[3]).join(' + ') + ' = ' + m[4] + '.' };
       if (m[2] === '+') return { meaning, say: [st[0], 'Add the two amounts. ' + st[1]], check: 'Check: ' + m[4] + ' − ' + m[3] + ' = ' + m[1] + '.' };
       return { meaning, say: [st[0], 'Take the lighter from the heavier. ' + st[1]], check: 'Check: ' + m[4] + ' + ' + m[3] + ' = ' + m[1] + '.' };
     },
