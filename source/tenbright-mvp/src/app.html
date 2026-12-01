@@ -1359,6 +1359,8 @@ html.sky-map #sky { background-image:
   radial-gradient(60% 30% at 0% 62%, rgba(120,90,255,.26), transparent 70%), radial-gradient(50% 26% at 100% 88%, rgba(255,190,60,.18), transparent 70%),
   radial-gradient(140% 70% at 50% -8%, #33408A 0%, #1F2A5E 42%, #141C46 78%, #0F1638 100%); }
 html.sky-on .stage:not(.w2), html.sky-on .map-universe { background: transparent; }
+/* the page itself is the sky's darkest colour too: overscroll, forced colours and contrast checkers see a dark page */
+html.sky-on body { background-color: #141C46; }
 html[lang^="zh"] .cursive, html[lang^="ar"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
 html[lang^="zh"] .twin, html[lang^="ar"] .twin { display: none; }
 .universe-head h1.cursive { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }

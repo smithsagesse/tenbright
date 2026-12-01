@@ -181,7 +181,7 @@ Measured by `test/qa_perf_test.py` on the cloud test machine (Chromium, desktop 
 
 | Measure | Desktop budget | Phone profile (CPU slowed 4x) |
 | --- | --- | --- |
-| Release page size (bytes on disk) | at most 6 MB (build fails above) | same |
+| Release page size (bytes on disk) | at most 6 MiB, 6,291,456 bytes (build fails above) | same |
 | First screen visible (file or local server) | at most 2.5 s | at most 6 s |
 | Map render, including the first painted frame | at most 300 ms | at most 900 ms |
 | Question render (95th percentile, including paint) | at most 150 ms | at most 450 ms |
@@ -190,10 +190,10 @@ Measured by `test/qa_perf_test.py` on the cloud test machine (Chromium, desktop 
 
 Render times include the painted frame, not only the JavaScript: the night sky once cost 1 s of painting per map visit with
 20 ms of script (TB-QA-004). Large painted effects (page-tall gradients, blur) belong on one kept layer, never on the element a
-render replaces. Page size on Dec 2, 2026: 5.26 MB, 0.74 MB under the budget. The five translations are 3.2 MB of it (61%), the app
+render replaces. Page size on Dec 2, 2026: 5,259,198 bytes, 1.03 MB under the 6 MiB (6,291,456-byte) budget. The five translations are 3.2 MB of it (61%), the app
 code 1.1 MB, the engine and lessons 0.5 MB, fonts 0.2 MB. Every new English sentence adds five translations, so watch the
 build's byte count; loading each language only when it is chosen (a separate cached file) is the remedy when headroom gets
-below 0.5 MB.
+below 0.5 MB. The sky layer's page colour (`html.sky-on body`) also keeps contrast checkers honest: a fixed layer with a negative z-index is invisible to axe.
 
 Reliability: unreadable saved data is copied aside and never overwritten; a second tab cannot overwrite; failed saves warn the
 parent; every interrupted session resumes without losing a lit lantern.
