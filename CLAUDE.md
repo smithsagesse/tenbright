@@ -148,6 +148,25 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   surface gets `prefers-reduced-transparency` and `prefers-contrast` fallbacks; `.stage` fills the window (100dvh);
   captions on the night sky use the light caption colour in both themes. Living Pip's animations are the owner's and stay.
 
+## Readability standard (owner, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/design-system.md`)
+
+- Readability is a core requirement. Tokens in `:root` of `src/app.html` plus one final style layer ("Tenbright readability
+  standard") apply to every screen; new screens inherit them. Fix root causes in the tokens, never screen by screen.
+- All text at least 7:1 contrast (WCAG AAA; large text 4.5:1). `--muted` is `#3C3C43` light / `#D1D1D6` dark (no mid
+  grays); text on the night sky is solid (`--text-on-sky`); text is never faded with opacity. Accent blue `--river` is
+  `#0052B5` (7.3:1 with white); `--clue` `#7E3A0E`, `--danger` `#96000D`, dark-mode links `#9ACBFF`.
+- Nothing visible smaller than 15 px (`--fs-min`); hints 17 px; worded questions 24–34 px (`--fs-question`); word answers
+  22 px (`--fs-choice`); questions, answers, speech and feedback bold (700), never negative letter spacing.
+- Disabled controls keep readable words and get a dashed outline; a selected answer gets a 3 px border and bolder text.
+- Dark mode: line drawings (`svg.mpic`, Shape Lab pictures) sit on a light paper card. Inline styles and SVG labels follow
+  the same sizes (protractor outer numbers 18 and inner 16 drawing units, full width on phones).
+- The six-place chart shows periods (THOUSANDS, ONES) and, under 560 px, H T O column letters (full names stay for screen
+  readers). `test/readability_test.py` enforces contrast, size, clipping, tokens, question sizes and cursive placement.
+- Conflicts resolved Dec 2, 2026: the journal record is **"Things I made"** (only the path is "Tenbright Journey"); Zuri's
+  Shape Race keeps one name everywhere (in the Shape Lab it is described as a geometry challenge); badges are named for what
+  the child did: "Why explainer" (was "Why wizard", a talent label against hard rule 5) and "Warm-up finisher" (was
+  "Warm-up friend"); the timed-run code is gone.
+
 ## Language rules (owner's language review, Nov 28, 2026)
 
 - Clear, simple English for children; educational clarity over sophisticated words. `test/language_test.py` enforces the
@@ -208,7 +227,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -437,7 +456,7 @@ the next step and gave permission to proceed. Three reviews (curriculum, learnin
 data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.MD.C, 2.MD.D, 3.MD.B, 4.MD.B or 5.MD.B before).
 - **Retention fix:** Build Lab results (`ch.projects`) were not pruned at 13 months (hard rule 9); the load-time clean-up now
   includes them.
-- **My Journey** (`journeyHtml`, top of the child journal): "Things I built" (Build Lab projects, Maker Island challenges) and
+- **Things I made** (was "My Journey" until Dec 2, 2026; `journeyHtml`, top of the child journal): "Things I built" (Build Lab projects, Maker Island challenges) and
   "Stories I solved" (money adventures), newest first, each with Listen and "Build it again" / "Play it again" / "Go to the
   island". No counts, scores, percentages, dates or empty slots; nothing new is stored (opening it leaves saved data
   byte-identical), so the notice stays v1.4. The parent card says lab experiments are not saved. Test: `test/journey_test.py`.

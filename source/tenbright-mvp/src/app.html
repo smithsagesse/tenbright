@@ -22,9 +22,9 @@
    Type is the system's rounded face (SF Pro Rounded on Apple devices) with Nunito embedded everywhere else. */
 :root {
   --surface: #F2F2F7; --raised: #FFFFFF; --ink: #1C1C1E; --muted: #3C3C43;
-  --fill: rgba(120,120,128,.12); --fill-solid: #F2F2F7; --fill-press: #E3E3E8; --link: #00438F; --danger: #D70015;
+  --fill: rgba(120,120,128,.12); --fill-solid: #F2F2F7; --fill-press: #E3E3E8; --link: #00438F; --danger: #96000D;
   --lantern: #F4A425; --lantern-soft: #FFD27A; --dusk: #172042; --dusk-2: #232D52; --dusk-line: #3B4672;
-  --meadow: #1A7F37; --meadow-tint: #E4F6E9; --river: #0052B5; --clue: #A3480B; --clue-tint: #FFF0E1;
+  --meadow: #1A7F37; --meadow-tint: #E4F6E9; --river: #0052B5; --clue: #7E3A0E; --clue-tint: #FFF0E1;
   --hairline: #D8D8DE; --on-dusk: #FFFFFF; --on-dusk-muted: #DCE2F2; --on-river: #FFFFFF; --focus: #0066D9;
   --wing: #6FA2EE; --switch-on: #34C759; --switch-off: #E3E3E8;
   --glass: rgba(255,255,255,.10); --glass-line: rgba(255,255,255,.16); --glass-hi: rgba(255,255,255,.22);
@@ -45,17 +45,17 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --surface: #000000; --raised: #1C1C1E; --ink: #FFFFFF; --muted: #D1D1D6;
-  --fill: rgba(120,120,128,.24); --fill-solid: #2C2C2E; --fill-press: #3A3A3C; --link: #4DA3FF; --danger: #FF6961;
+  --fill: rgba(120,120,128,.24); --fill-solid: #2C2C2E; --fill-press: #3A3A3C; --link: #9ACBFF; --danger: #FFA8A3;
   --lantern: #F7B547; --lantern-soft: #FFD27A; --dusk: #0E1430; --dusk-2: #1B2347; --dusk-line: #343F6A;
-  --meadow: #4CD27A; --meadow-tint: #12301C; --river: #0A6CDB; --clue: #FFA35C; --clue-tint: #3A2410;
+  --meadow: #4CD27A; --meadow-tint: #12301C; --river: #0052B5; --clue: #FFA35C; --clue-tint: #3A2410;
   --hairline: #38383A; --on-dusk: #FFFFFF; --on-dusk-muted: #DCE2F2; --on-river: #FFFFFF; --focus: #4DA3FF;
   --switch-off: #39393D; --card-shadow: none;
   color-scheme: dark } }
 :root[data-theme="dark"] {
   --surface: #000000; --raised: #1C1C1E; --ink: #FFFFFF; --muted: #D1D1D6;
-  --fill: rgba(120,120,128,.24); --fill-solid: #2C2C2E; --fill-press: #3A3A3C; --link: #4DA3FF; --danger: #FF6961;
+  --fill: rgba(120,120,128,.24); --fill-solid: #2C2C2E; --fill-press: #3A3A3C; --link: #9ACBFF; --danger: #FFA8A3;
   --lantern: #F7B547; --lantern-soft: #FFD27A; --dusk: #0E1430; --dusk-2: #1B2347; --dusk-line: #343F6A;
-  --meadow: #4CD27A; --meadow-tint: #12301C; --river: #0A6CDB; --clue: #FFA35C; --clue-tint: #3A2410;
+  --meadow: #4CD27A; --meadow-tint: #12301C; --river: #0052B5; --clue: #FFA35C; --clue-tint: #3A2410;
   --hairline: #38383A; --on-dusk: #FFFFFF; --on-dusk-muted: #DCE2F2; --on-river: #FFFFFF; --focus: #4DA3FF;
   --switch-off: #39393D; --card-shadow: none;
   color-scheme: dark }
@@ -166,7 +166,7 @@ td.num, th.num { text-align: right; }
 .gl-table tbody th { font-size: 16px; font-weight: 700; color: var(--ink); }
 @media (max-width: 600px) { .ll-start { display: none; } .gl-table { font-size: var(--fs-small); min-width: 0; } .gl-table th, .gl-table td, .gl-table tbody th { padding: 4px 5px; font-size: var(--fs-small); } .gl-table thead th { font-size: var(--fs-min); } }
 .ll-h { margin: 10px 0 0; color: var(--ink); font-size: 20px; text-align: center; }
-.gl-table tr.ll-sel th, .gl-table tr.ll-sel td { background: #FFF3C4; font-weight: 800; }
+.gl-table tr.ll-sel th, .gl-table tr.ll-sel td { background: #FFF3C4; color: #1E2A3B; font-weight: 800; }
 .it-panel { gap: 12px; }
 .it-card { width: 100%; }
 .panel .it-card .kbtn:not(.mic):not(.big):not(.go), .panel .pl-card .kbtn:not(.mic):not(.big):not(.go) { background: #FFFFFF; border: 2px solid #9AA6B8; color: #1C1C1E; }
@@ -205,7 +205,8 @@ td.num, th.num { text-align: right; }
 .it-badges { width: 100%; }
 .it-badges ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
 .it-badges li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 2px solid var(--hairline); border-radius: 12px; color: var(--ink); }
-.it-badges li.got { border-color: #B7791F; background: #FFF3C4; }
+.it-badges li.got { border-color: #B7791F; background: #FFF3C4; color: #1E2A3B; }
+.it-badges li.got .hint-text { color: #3C3C43; }
 .it-bico svg { width: 22px; height: 22px; }
 .bl-pic { width: 100%; max-width: 520px; margin: 6px auto 10px; background: #F4F8FF; border: 2px solid var(--hairline); border-radius: 16px; padding: 8px; box-sizing: border-box; }
 .bl-pic svg { display: block; width: 100%; height: auto; }
@@ -537,8 +538,11 @@ td.num, th.num { text-align: right; }
 .fcells i.on { background: var(--river); border-color: var(--river); }
 .fcells i.take { background: transparent; border: 2px dashed var(--clue); }
 .flabel { font-size: 22px; font-weight: 700; min-width: 48px; }
-.pvbig { font-size: 30px; } .pvbig th { font-size: var(--fs-min); white-space: normal; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; line-height: 1.15; vertical-align: bottom; }
-@media (max-width: 520px) { .pvbig { font-size: 26px; } .pvbig td, .pvbig th { padding: 2px 5px; } } .pvbig .comma { border-left: 2px dashed var(--hairline); }
+.pvbig { font-size: 30px; } .pvbig th { font-size: var(--fs-min); white-space: normal; line-height: 1.15; vertical-align: bottom; }
+.pvbig .pl-short { display: none; } .pvbig .pv-per { text-align: center; border-bottom: 2px solid var(--hairline); padding-bottom: 4px; }
+@media (max-width: 560px) { .pvbig { font-size: 28px; } .pvbig td, .pvbig th { padding: 2px 8px; }
+  .pvbig .pl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pvbig .pl-short { display: inline; font-size: 18px; } } .pvbig .comma { border-left: 2px dashed var(--hairline); }
 .pvdec { font-size: 34px; } .pvdec .pt { font-weight: 800; color: var(--clue); padding: 0 2px; } .pad0 { color: var(--muted); opacity: .6; }
 .area { display: flex; flex-direction: column; gap: 4px; width: min(520px, 100%); }
 .area-row { display: flex; gap: 4px; align-items: stretch; }
@@ -629,7 +633,7 @@ html.motion-full .kbtn.mic.on svg { animation: bob 1s ease-in-out infinite; }
 .journal .jlist li { display: flex; justify-content: space-between; gap: 10px; }
 .spark { max-width: 100%; height: auto; background: var(--surface); border-radius: 10px; }
 html.big-text #app { zoom: 1.18; }
-.eyebrow.understands { color: #17704A; }
+.eyebrow.understands { color: #0E5A39; }
 :root[data-theme="dark"] .eyebrow.understands { color: var(--meadow); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .eyebrow.understands { color: var(--meadow); } }
 .sample-flag { font-size: var(--fs-min); font-weight: 800; color: var(--clue); }
@@ -1233,7 +1237,7 @@ html:not(.motion-still) .w2-star svg, html:not(.motion-still) .w2-bstar svg { an
 .sc-bills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 300px; }
 .bill { position: relative; display: inline-block; width: 74px; height: 74px; }
 .bill img { width: 74px; height: 74px; display: block; }
-.bill b { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 0 8px; border-radius: 999px; background: #FFFFFF; color: #0B6B3A; border: 2px solid #1F8A4C; font-size: 16px; font-weight: 800; line-height: 1.4; }
+.bill b { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); padding: 0 8px; border-radius: 999px; background: #FFFFFF; color: #08592F; border: 2px solid #1F8A4C; font-size: 16px; font-weight: 800; line-height: 1.4; }
 .obj-hero { display: flex; justify-content: center; margin-bottom: 6px; }
 
 /* apple-design review (Nov 27, 2026): dark screens fill the window even when their content is short; captions sitting
@@ -1443,6 +1447,8 @@ html.motion-still .z-notes { opacity: 1; }
 /* dark mode: line drawings (shapes, rulers, protractors, graphs) use dark ink, so they sit on a light paper card */
 :root[data-theme="dark"] svg.mpic, :root[data-theme="dark"] .sl-card svg, :root[data-theme="dark"] .sl-step svg, :root[data-theme="dark"] .sl-mini svg, :root[data-theme="dark"] .sl-th svg { background: #EEF1F8; border-radius: 16px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) svg.mpic, :root:not([data-theme="light"]) .sl-card svg, :root:not([data-theme="light"]) .sl-step svg, :root:not([data-theme="light"]) .sl-mini svg, :root:not([data-theme="light"]) .sl-th svg { background: #EEF1F8; border-radius: 16px; } }
+textarea { font-size: var(--fs-min); }
+@media (max-width: 560px) { svg.mpic.prot { width: calc(100% + 24px); max-width: none; margin-inline: -12px; } }
 </style>
 
 <div id="app" aria-live="polite"></div>
@@ -2286,7 +2292,7 @@ html.motion-still .z-notes { opacity: 1; }
     if (id === 'bridge') {
       const x0 = 40, x1 = 280, w = (x1 - x0) / P.k, xs = Array.from({ length: P.k + 1 }, (_, i) => x0 + i * w), dy = 110, ty = 62;
       let g = '<path d="M0 110 H40 V160 H0 Z M280 110 H320 V160 H280 Z" fill="#7A5A3A"></path><path d="M40 122 Q100 114 160 122 T280 122 V160 H40 Z" fill="#5FA8E8"></path>';
-      if (n >= 1) g += `<g${nw(0)}>` + xs.slice(0, -1).map((x, i) => `<rect x="${x + 1}" y="104" width="${w - 2}" height="8" rx="2" fill="#C98A4A" stroke="#6B4520" stroke-width="1.5"></rect><text x="${x + w / 2}" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">${P.s} m</text>`).join('') + '</g>';
+      if (n >= 1) g += `<g${nw(0)}>` + xs.slice(0, -1).map((x, i) => `<rect x="${x + 1}" y="104" width="${w - 2}" height="8" rx="2" fill="#C98A4A" stroke="#6B4520" stroke-width="1.5"></rect><text x="${x + w / 2}" y="135" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">${P.s} m</text>`).join('') + '</g>';
       if (n >= 2) g += `<g${nw(1)}><path d="M${xs[0]} ${dy} L${xs[0] + w / 2} ${ty} L${xs[1]} ${dy} Z" fill="#FFD45E" fill-opacity="0.35" stroke="#E07A10" stroke-width="3" stroke-linejoin="round"></path></g>`;
       if (n >= 3) g += `<g${nw(2)}>` + xs.slice(0, -1).map((x) => `<path d="M${x} ${dy} L${x + w / 2} ${ty} L${x + w} ${dy}" fill="none" stroke="#2D6FD1" stroke-width="4" stroke-linejoin="round"></path>`).join('') + '</g>';
       if (n >= 4) g += `<g${nw(3)}><path d="M${x0} ${dy + 1} H${x1}" stroke="#1E2A3B" stroke-width="4"></path><path d="M${x0 + w / 2} ${ty} H${x1 - w / 2}" stroke="#1E2A3B" stroke-width="4" stroke-linecap="round"></path></g>`;
@@ -2303,7 +2309,7 @@ html.motion-still .z-notes { opacity: 1; }
       if (n >= 3) g += `<g${nw(2)}><text x="${X + 4}" y="${Y + Math.max(ha, hb) + 15}" font-size="12" font-weight="800" fill="#1E2A3B">${P.a * P.b + P.c * P.d} m²</text></g>`;
       if (n >= 4) g += `<g${nw(3)}><rect x="${X}" y="${gy}" width="${P.e * u}" height="${P.f * u}" fill="#BFE8C8" stroke="#2E7D4F" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"></rect></g>`;
       if (n >= 5) g += `<g${nw(4)}><rect x="${xb + 4}" y="${Y + 4}" width="${P.c * u - 8}" height="${hb - 8}" fill="#B5473A" fill-opacity="0.45"></rect></g>`;
-      if (n >= 6) g += `<g${nw(5)}><path d="M246 ${gy + 6} H300 V${gy + 30} H246 L238 ${gy + 18} Z" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path><circle cx="250" cy="${gy + 18}" r="3" fill="#8A5A12"></circle><text x="276" y="${gy + 23}" text-anchor="middle" font-size="13" font-weight="800" fill="#1E2A3B">$${P.left}</text></g>`;
+      if (n >= 6) g += `<g${nw(5)}><path d="M246 ${gy + 6} H300 V${gy + 30} H246 L238 ${gy + 18} Z" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path><circle cx="250" cy="${gy + 18}" r="3" fill="#8A5A12"></circle><text x="276" y="${gy + 23}" text-anchor="middle" font-size="15" font-weight="800" fill="#1E2A3B">$${P.left}</text></g>`;
       if (n >= 7) g += `<g${nw(6)}><path d="M${X + P.a * u / 2 - 10} ${Y + ha / 2} l7 7 l13 -14" fill="none" stroke="#1F8A5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g>`;
       return `<div class="bl-pic" aria-hidden="true"><svg viewBox="0 0 320 ${gy + P.f * u + 12}">${g}</svg></div>`;
     }
@@ -3073,9 +3079,9 @@ html.motion-still .z-notes { opacity: 1; }
     { id: 'first', name: 'First practice', how: 'Finish a practice session.', gift: { acc: 'bowtie' }, test: (ch) => ch.sessions.some((x) => x.mode !== 'placement' && x.mode !== 'line') },
     { id: 'persist', name: 'Never give up', how: 'Fix 5 answers after a clue.', gift: { acc: 'scarf' }, test: (ch) => ((ch.stats || {}).fixedAfterClue || 0) >= 5 },
     { id: 'detective', name: 'Detective', how: 'Fix 3 of Pip’s mistakes.', gift: { acc: 'glasses' }, test: (ch) => ((ch.stats || {}).mistakesFixed || 0) >= 3 },
-    { id: 'warmup', name: 'Warm-up friend', how: 'Finish 3 Lantern Line warm-ups.', gift: { acc: 'flower' }, test: (ch) => ch.sessions.filter((x) => x.mode === 'line').length >= 3 },
+    { id: 'warmup', name: 'Warm-up finisher', how: 'Finish 3 Lantern Line warm-ups.', gift: { acc: 'flower' }, test: (ch) => ch.sessions.filter((x) => x.mode === 'line').length >= 3 },
     { id: 'lantern1', name: 'First lantern', how: 'Light a lantern by practicing.', gift: { acc: 'crown' }, test: (ch) => practicedLit(ch) >= 1 },
-    { id: 'why', name: 'Why wizard', how: 'Explain why it worked 3 times.', gift: { face: 'wink' }, test: (ch) => ((ch.stats || {}).whyRight || 0) >= 3 },
+    { id: 'why', name: 'Why explainer', how: 'Explain why it worked 3 times.', gift: { face: 'wink' }, test: (ch) => ((ch.stats || {}).whyRight || 0) >= 3 },
     { id: 'lantern10', name: 'Lantern keeper', how: 'Light 10 lanterns by practicing.', gift: { face: 'stars' }, test: (ch) => practicedLit(ch) >= 10 },
     { id: 'market', name: 'Market maker', how: 'Finish 3 money adventures.', gift: { acc: 'cap' }, test: (ch) => Object.values(ch.adventures || {}).reduce((a, x) => a + x.length, 0) >= 3 }
   ];
@@ -3366,7 +3372,7 @@ html.motion-still .z-notes { opacity: 1; }
     let g = `<line x1="${pad}" y1="50" x2="${W - pad}" y2="50" stroke="var(--ink)" stroke-width="3"></line>`;
     for (let i = 0; i < m.marks; i++) { const x = X(m.from + i * m.step); g += `<line x1="${x}" y1="40" x2="${x}" y2="60" stroke="var(--ink)" stroke-width="2"></line>`; const l = labelFor(i); if (l !== '') g += `<text x="${x}" y="84" text-anchor="middle" font-size="16">${l}</text>`; }
     if (m.arrowAt !== null && m.arrowAt !== undefined) { const x = X(m.from + m.arrowAt * m.step); g += `<path d="M${x} 36 l-9 -16 h18 z" fill="var(--clue)"></path>`; }
-    if (m.hops) { let prev = item.skill === 'MU04' ? m.from : null; m.hops.forEach((v) => { if (prev !== null) { const x1 = X(prev), x2 = X(v); g += `<path d="M${x1} 46 Q ${(x1 + x2) / 2} ${item.skill === 'AS10' ? 6 : 14} ${x2} 46" fill="none" stroke="var(--river)" stroke-width="3"></path>`; } else if (item.skill === 'AS10') { g += `<circle cx="${X(v)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(v)}" y="30" text-anchor="middle" font-size="14">${v}</text>`; } prev = v; }); if (item.skill === 'AS10') { const b = m.hops[m.hops.length - 1]; g += `<circle cx="${X(b)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(b)}" y="30" text-anchor="middle" font-size="14">${b}</text>`; } }
+    if (m.hops) { let prev = item.skill === 'MU04' ? m.from : null; m.hops.forEach((v) => { if (prev !== null) { const x1 = X(prev), x2 = X(v); g += `<path d="M${x1} 46 Q ${(x1 + x2) / 2} ${item.skill === 'AS10' ? 6 : 14} ${x2} 46" fill="none" stroke="var(--river)" stroke-width="3"></path>`; } else if (item.skill === 'AS10') { g += `<circle cx="${X(v)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(v)}" y="30" text-anchor="middle" font-size="16" font-weight="700">${v}</text>`; } prev = v; }); if (item.skill === 'AS10') { const b = m.hops[m.hops.length - 1]; g += `<circle cx="${X(b)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(b)}" y="30" text-anchor="middle" font-size="14">${b}</text>`; } }
     return `<svg class="nl" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Number line from ${m.from}">${g}</svg>`;
   }
   function tenFrames(a, b, remove) {
@@ -3427,8 +3433,9 @@ html.motion-still .z-notes { opacity: 1; }
   const BIG_PLACES = ['HUNDRED THOUSANDS', 'TEN THOUSANDS', 'THOUSANDS', 'HUNDREDS', 'TENS', 'ONES'];
   function pvBigHtml(rows, hlPos) {
     const len = Math.max(...rows.map((n) => String(n).length));
-    const heads = BIG_PLACES.slice(6 - len);
-    return `<div class="table-wrap" tabindex="0" role="region" aria-label="Place value chart"><table class="pv pvbig"><tr>${heads.map((h, i) => `<th class="${i === len - 4 ? 'comma' : ''}">${h}</th>`).join('')}</tr>${rows.map((n) => { const s = String(n).padStart(len, ' '); return `<tr>${s.split('').map((c, i) => `<td class="${hlPos === i ? 'hl' : ''} ${i === len - 4 ? 'comma' : ''}">${c === ' ' ? '' : c}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
+    const heads = BIG_PLACES.slice(6 - len), shortOf = (h) => (/^HUNDRED/.test(h) ? 'H' : /^TEN/.test(h) ? 'T' : 'O');
+    const periods = len > 3 ? `<tr class="pv-periods"><th colspan="${len - 3}" class="pv-per">THOUSANDS</th><th colspan="3" class="pv-per comma">ONES</th></tr>` : '';
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="Place value chart"><table class="pv pvbig">${periods}<tr>${heads.map((h, i) => `<th class="${i === len - 4 ? 'comma' : ''}"><span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true">${shortOf(h)}</span></th>`).join('')}</tr>${rows.map((n) => { const s = String(n).padStart(len, ' '); return `<tr>${s.split('').map((c, i) => `<td class="${hlPos === i ? 'hl' : ''} ${i === len - 4 ? 'comma' : ''}">${c === ' ' ? '' : c}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
   }
   function pvDecHtml(strs, hlPos) {
     const heads = ['ONES', '', 'TENTHS', 'HUNDREDTHS', 'THOUSANDTHS'];
@@ -3551,11 +3558,11 @@ html.motion-still .z-notes { opacity: 1; }
     for (let d = 0; d <= 180; d += 5) { const big = d % 10 === 0, [x1, y1] = P(d, R), [x2, y2] = P(d, R - (big ? 18 : 9)); g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${INK}" stroke-width="${big ? 2 : 1}"></line>`; }
     // the sides first, then the numbers with a light outline, so a side never hides the number it points at
     [m.s, m.e].forEach((d, i) => { const [x, y] = P(d, R + 14); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i ? '#1F5FBF' : '#B3261E'}" stroke-width="5" stroke-linecap="round"></line>`; });
-    const halo = 'stroke="#FFF6D6" stroke-width="4" paint-order="stroke"';
-    for (let d = 0; d <= 180; d += 10) { const [ox, oy] = P(d, R - 32), [ix, iy] = P(d, R - 58); g += svgT(ox.toFixed(1), (oy + 5).toFixed(1), d, 15, halo) + `<text x="${ix.toFixed(1)}" y="${(iy + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="#5A6472" ${halo}>${180 - d}</text>`; }
+    const halo = 'stroke="#FFF6D6" stroke-width="3" paint-order="stroke"';
+    for (let d = 0; d <= 180; d += 10) { const [ox, oy] = P(d, R - 29), [ix, iy] = P(d, R - 62); g += svgT(ox.toFixed(1), (oy + 6).toFixed(1), d, 18, halo) + `<text x="${ix.toFixed(1)}" y="${(iy + 5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="#3C4654" ${halo}>${180 - d}</text>`; }
     g += `<circle cx="${cx}" cy="${cy}" r="6" fill="${INK}"></circle>`;
     const label = T('A protractor with an outer row and an inner row of numbers.') + dataSep() + (m.s === 0 ? T('One side lies on 0 of the outer row.') : T('One side points at ' + m.s + ' on the outer row.')) + dataSep() + T('The other side points at ' + m.e + ' on the outer row.');
-    return `<svg class="mpic" viewBox="0 0 460 250" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+    return `<svg class="mpic prot" viewBox="14 6 432 240" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
   }
   // ---------- Grade 1 measuring (Dec 1, 2026) ----------
   const RIB_COL = { red: '#C0392B', blue: '#1F5FBF', green: '#1F8A5B' };
@@ -4407,7 +4414,7 @@ html.motion-still .z-notes { opacity: 1; }
         <div class="brandbar"><div class="wordmark">${markSvg} Everything stored about ${esc(ch.nickname)}</div><button class="btn" data-act="go" data-to="dashboard">Back</button></div>
         <p class="lead">This is the complete record this device keeps for ${esc(ch.nickname)}. Nothing else is collected, and none of it leaves this device.</p>
         <div class="row"><button class="btn" data-act="copyData">Copy to clipboard</button><span class="hint-text" id="copy-status" aria-live="polite"></span></div>
-        <textarea id="data-json" readonly style="width:100%;min-height:360px;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--hairline);border-radius:8px;padding:12px;background:var(--surface);color:var(--ink)">${esc(json)}</textarea>
+        <textarea id="data-json" readonly style="width:100%;min-height:360px;font-family:ui-monospace,Menlo,monospace;font-size:15px;border:1px solid var(--hairline);border-radius:8px;padding:12px;background:var(--surface);color:var(--ink)">${esc(json)}</textarea>
       </main>`;
     },
     consent() {
