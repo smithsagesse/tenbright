@@ -140,7 +140,7 @@ These hold for every release. A change that breaks one is a P0 or P1 defect (sec
 - **Emotional safety:** mistakes are clues; a second miss shows how, kindly; no red X, buzzer, countdown or comparison with other
   children. Celebrations name the strategy, not the child's talent.
 - **Learning effectiveness indicators** (measured on the device, reported to parents, studied in the pilot): share of answers
-  given independently (hint level 0 or 1); first-try accuracy on spaced rechecks after 1, 7 and 30 days; transfer (story) and
+  given independently (hint level 0 or 1); first-try accuracy on the spaced rechecks 7, 30 and 90 days after a lantern lights (`CHECK_DAYS`); transfer (story) and
   reason evidence per skill; time from first try to mastery; clue recovery rate (right after a clue). Claims about learning
   outcomes need the pilot study (owner item 9) and an educator-reviewed assessment, never marketing language.
 

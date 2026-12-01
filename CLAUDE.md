@@ -149,6 +149,18 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   surface gets `prefers-reduced-transparency` and `prefers-contrast` fallbacks; `.stage` fills the window (100dvh);
   captions on the night sky use the light caption colour in both themes. Living Pip's animations are the owner's and stay.
 
+## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
+
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 51 suites,
+  logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
+- Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
+  privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
+  the night sky is one kept fixed layer `#sky` (classes `sky-on`, `sky-map` on `<html>`, set in `render()`), and while it
+  shows the page colour is the sky's dark blue so contrast checkers read it (TB-QA-004, 007). Never paint page-tall
+  gradients on the element a render replaces.
+- The child record's keys are checked against an allow-list in `qa_security_test.py`: a new stored field fails until it is
+  reviewed against the privacy notice.
+
 ## Readability standard (owner, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/design-system.md`)
 
 - Readability is a core requirement. Tokens in `:root` of `src/app.html` plus one final style layer ("Tenbright readability
@@ -207,7 +219,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 CLAUDE.md                 ← this file
 START_HERE.md             ← owner's step-by-step setup guide
 app/                      ← the latest BUILT app, refreshed from source/tenbright-mvp/dist/ after every source change
-  index.html              ← the whole app (about 4.2 MB on Dec 1, 2026: inline JS, CSS, embedded fonts, translations and the audio maps; build.js fails above 6 MB)
+  index.html              ← the whole app (5.26 MB on Dec 2, 2026, measured in bytes; the five translations are 3.2 MB of it; build.js fails above 6 MiB, 6,291,456 bytes)
   sw.js, manifest.webmanifest, icon-*.png, art/, audio/
 source/tenbright-mvp/     ← the full source (v22 plus the Tenbright 2.0 work) (build.js, src/, test/, narration/); dist/ is build output, not committed
 docs/                     ← planning and legal documents (Phases 1–3, compliance, accounts plan, art brief, release plan)
@@ -228,7 +240,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens), the QA suites (Dec 2, 2026) `node test/qa_content.test.js`, `node test/qa_reading.test.js`, `test/qa_scenarios_test.py`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`, `test/qa_perf_test.py` and `test/qa_visual_test.py` (baseline in `test/visual-baseline/`, `--update` after a reviewed design change), and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -505,7 +517,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   GE03; or blocks × repeats, MU06), whose first answer is story evidence. Nothing else is kept (decision 4). Tests:
   `test/path.test.js` (12,000 puzzles: each solvable within its limit, rocks block the straight route, repeat puzzles need the
   repeat) and `test/path_test.py`.
-- **Page size budget:** `build.js` fails if the release page passes 6 MB (it is about 4.2 MB).
+- **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.26 MB in bytes on Dec 2, 2026; the build printed characters, about 0.35 MB less, until then).
 - **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
   rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
