@@ -5944,4 +5944,5 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "stamps": "郵票",
   "stickers": "貼紙",
   "cards": "卡片",
+  "Check: add them in another order.": "檢查：換個順序再加一次。",
 });

@@ -5944,4 +5944,5 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
   "stamps": "cartes postales",
   "stickers": "images",
   "cards": "cartes",
+  "Check: add them in another order.": "Vérifie : additionne-les dans un autre ordre.",
 });

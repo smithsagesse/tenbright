@@ -5944,4 +5944,5 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "stamps": "tenm",
   "stickers": "etikèt",
   "cards": "kat",
+  "Check: add them in another order.": "Tcheke: adisyone yo nan yon lòt lòd.",
 });

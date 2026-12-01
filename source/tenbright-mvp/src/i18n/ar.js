@@ -5944,4 +5944,5 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "stamps": "طوابع",
   "stickers": "ملصقات",
   "cards": "بطاقات",
+  "Check: add them in another order.": "تحقّق: اجمعها بترتيب آخر.",
 });

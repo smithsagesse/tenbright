@@ -5944,4 +5944,5 @@ TBi18n.add("es", {"Count to {N}":"Contar hasta {N}",
   "stamps": "estampillas",
   "stickers": "calcomanías",
   "cards": "tarjetas",
+  "Check: add them in another order.": "Comprueba: súmalos en otro orden.",
 });
