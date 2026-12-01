@@ -202,7 +202,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island) and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -261,7 +261,7 @@ Current focus (Nov 25, 2026): developing the app. Do not raise launch items or p
 - **Pip's adaptive tutoring runs on the device.** No AI at run time and no child data off the device. Explanation variants
   are written ahead of time (AI may help draft them offline), verified against the engine, reviewed and recorded.
 - **Coins only as math objects** (a Money Market world), never a reward currency.
-- **Parent intake:** only two optional questions (enjoys math? how confident?), kept under privacy notice v1.3.
+- **Parent intake:** only two optional questions (enjoys math? how confident?), kept under privacy notice v1.3 (v1.4 since Dec 1, 2026 adds Maker Island).
   Any new kind of stored data needs a notice version bump and re-agreement (the parent page shows the update card).
 - **Build order:** 2 Discovery Adventure (done Nov 26) · 3 foundation lessons (done Nov 26: all 126 skills, Grades 1–5; the 23 money, time, measuring, shapes and money-math skills got plain words on Nov 26 too) (micro-step rewrite, Grades 1–2 first,
   keep math words with plain explanations, translations in the same pass) · 4 adaptive Pip + independence and mastery
@@ -410,6 +410,22 @@ scenario, a rainy year then a sunny year, umbrella and sunscreen shares; owning 
 same each year; the idea check says it "does not promise more money" (decision 5). Shared lab plumbing: `session.lab`
 (`growlab` or `loanlab`), `LAB_NAME`, `LAB_DONE`. Tests: `test/loanlab.test.js` and `test/loanlab_test.py`.
 Next: step 5 Garden Plot, Pip's Path, MS05 volume and the Builder badges.
+**Tenbright Maker Island (owner, Dec 1, 2026: "create something from scratch... way more superior" than the Minecraft idea;
+he chose: inside Tenbright, builds saved on the device, the name "Maker Island"):** destination `island` (Thinking and
+Discovery, `act: 'islandOpen'`), view `island`. A 10 × 10 island of 64 px tiles (the grid scrolls inside its frame on phones)
+built with taps or the keyboard (arrows move, Enter builds, Delete erases); 11 materials drawn in code (`TILE_ART`), wood,
+stone and glass stack to 5, the eraser takes one block. Crop opens with MU02, Fence with MS03 (open), Glass with F301 and
+Lantern with PV03 (lit), never with coins (`E.matOpen`). **The island checks what is built:** 7 challenges in engine.js
+(`E.ISLAND_QUESTS`, `E.islandQuest`, `E.islandCheck`, `E.islandFollow`): Lookout Tower (C101), Two-Wood Wall (C102), Crop Field
+(MU02, rows × plants, either way round), Town Hall Floor (MS04, any rectangle of 12 to 24 tiles; each new shape is kept in
+`ways` and "Can you find another?"), Fenced Garden (MS03, a fence tile next to every side: fence tiles = perimeter), Mirror
+Garden (MU01, flowers mirrored across a gold line) and Pattern Path (MU06). A near miss gets a kind clue; a match brings one
+question computed from the child's own build (first answer = story evidence), then "Where will I use this?". Maker badges
+(owner's decision 3, earned, never a rank): Young Explorer, Young Creator, Young Entrepreneur (the Lemonade Company), Young
+Innovator (2 rectangles for one floor), Future Builder (all 7). **Privacy notice v1.4 (Dec 1, 2026):** `ch.island` = { g (200
+characters), done, ways, quest } is kept on this device only once a parent agrees to v1.4; before that the island works in
+memory only and says "Your island is not saved yet."; the update card names Maker Island. Tests: `test/island.test.js`
+(15,000+ builds and near misses) and `test/island_test.py`.
 Step 1 (done Nov 28): **"Where will I use this?"** The last question of every lesson session (`learn` mode: the question at
 `cap - 1`, or the next one if time runs out after 2 or more) is `E.useIt(skill)`: the skill set in real life under a card
 (`.useit`) with the skill's line `E.USE_REAL[id]` (126 lines, 16 words or fewer, no outcome claims), which Pip or Zuri says

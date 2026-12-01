@@ -161,6 +161,38 @@ td.num, th.num { text-align: right; }
 @media (max-width: 600px) { .ll-start { display: none; } .gl-table { font-size: 14px; min-width: 0; } .gl-table th, .gl-table td, .gl-table tbody th { padding: 4px 5px; font-size: 14px; } .gl-table thead th { font-size: 12px; } }
 .ll-h { margin: 10px 0 0; color: var(--ink); font-size: 20px; text-align: center; }
 .gl-table tr.ll-sel th, .gl-table tr.ll-sel td { background: #FFF3C4; font-weight: 800; }
+.it-panel { gap: 12px; }
+.it-card { width: 100%; }
+.panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #FFFFFF; border: 2px solid #9AA6B8; color: #1C1C1E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; } }
+:root[data-theme="dark"] .panel .it-card .kbtn:not(.mic):not(.big):not(.go) { background: #2C2C2E; color: #F2F2F7; border-color: #6B7584; }
+@media (max-width: 600px) { .it-panel .pip-say { flex-direction: column; align-items: stretch; } .it-panel .pip-say .pip-fig { align-self: center; } }
+.it-h2 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+.it-goal, .it-ask { margin: 0 0 10px; font-size: 19px; line-height: 1.4; color: var(--ink); }
+.it-pal { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.it-mat { flex-direction: column; gap: 2px; min-width: 76px; padding: 6px 10px; font-size: 14px; color: var(--ink); background: var(--surface); border-color: var(--hairline); }
+.it-mat[aria-pressed="true"] { background: var(--lantern); border-color: #B7791F; box-shadow: inset 0 0 0 2px #B7791F; color: #1E2A3B; }
+.it-mat.locked { opacity: .45; }
+.it-sw svg { width: 34px; height: 34px; display: block; border-radius: 6px; }
+.it-lockhint { text-align: center; }
+.it-scroll { width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+.it-grid { position: relative; display: grid; grid-template-columns: repeat(10, 64px); grid-auto-rows: 64px; gap: 2px; width: max-content; margin: 0 auto; padding: 6px; background: #4FA3E3; border-radius: 14px; }
+.it-grid.mirror::after { content: ""; position: absolute; top: 4px; bottom: 4px; left: calc(50% - 2px); width: 4px; background: #FFD45E; border-radius: 2px; box-shadow: 0 0 0 1px #8A5A12; pointer-events: none; }
+.it-tile { position: relative; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; }
+.it-tile svg { width: 100%; height: 100%; display: block; }
+.it-tile.h2 { box-shadow: inset 0 -5px 0 rgba(0,0,0,.25); } .it-tile.h3 { box-shadow: inset 0 -8px 0 rgba(0,0,0,.28); } .it-tile.h4, .it-tile.h5 { box-shadow: inset 0 -11px 0 rgba(0,0,0,.32); }
+.it-tile:focus-visible { outline: 4px solid #FFD45E; outline-offset: -4px; z-index: 1; }
+.it-h { position: absolute; right: 4px; top: 4px; min-width: 22px; height: 22px; border-radius: 11px; background: #1E2A3B; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.it-quests { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.it-quests li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.it-qname { font-weight: 800; color: var(--ink); font-size: 18px; }
+.it-qdone { display: inline-flex; align-items: center; gap: 4px; color: #1F8A5B; font-weight: 700; }
+.it-qdone svg { width: 20px; height: 20px; }
+.it-badges { width: 100%; }
+.it-badges ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.it-badges li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 2px solid var(--hairline); border-radius: 12px; color: var(--ink); }
+.it-badges li.got { border-color: #B7791F; background: #FFF3C4; }
+.it-bico svg { width: 22px; height: 22px; }
 .bl-pic { width: 100%; max-width: 520px; margin: 6px auto 10px; background: #F4F8FF; border: 2px solid var(--hairline); border-radius: 16px; padding: 8px; box-sizing: border-box; }
 .bl-pic svg { display: block; width: 100%; height: auto; }
 .bl-co { display: flex; flex-direction: column; gap: 6px; align-items: center; }
@@ -1289,7 +1321,7 @@ html.motion-still .z-notes { opacity: 1; }
   const joinSteps = (arr) => arr.map((x) => (/[.?!]$/.test(String(x).trim()) ? String(x).trim() : String(x).trim() + '.')).join(' ');
   const plainSteps = (item) => { const src = item && item.format === 'stepfill' && item.base ? item.base : item; const x = X && X.explain(src); return x ? x.say : (src.steps || []); };
   const KEY = 'tenbright-mvp-v1';
-  const NOTICE_VERSION = 'Privacy notice v1.3, November 26, 2026';
+  const NOTICE_VERSION = 'Privacy notice v1.4, December 1, 2026';
   // Discovery Adventure (Tenbright 2.0): Pip's words for the starting walk
   const ADV = {
     intro: "Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. Welcome, Math Explorer! Let's go on a number adventure. I'll give you some puzzles. Some will be easy. Some may be tricky. That's okay! Every puzzle helps me learn how to help you.",
@@ -1428,11 +1460,12 @@ html.motion-still .z-notes { opacity: 1; }
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
     adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
+    island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island and take on building challenges with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
     lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a dream house and a lemonade company with your math!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
     games: { cat: 'think', subject: 'Logic and Mental Math', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'Judge how big a number is at a glance.', act: 'lineStart' }
   };
-  const DEST_NAME = { adventures: 'Money Adventures', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
+  const DEST_NAME = { adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;
   const destSay = (id) => destName(id) + '. ' + DEST[id].subject + '. ' + DEST[id].desc;
   // the money adventures by what they teach (investing stories show only when a grown-up turns them on)
@@ -1457,6 +1490,7 @@ html.motion-still .z-notes { opacity: 1; }
     market: oimg('piggy-bank', 64, 4, 24) + '<img class="da-img da-coin" src="art/coin-quarter.webp" alt="" width="40" height="40" style="left:56%;top:12%;width:40%" decoding="async" draggable="false">',
     adventures: oimg('lemonade', 52, 4, 30) + oimg('chart-up', 50, 46, 10),
     bridge: oimg('book', 60, 6, 26) + '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="78" y="44" text-anchor="middle" font-size="34" font-weight="800" fill="#FFD45E">?</text></svg>',
+    island: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="70" rx="44" ry="16" fill="#4FA3E3"></ellipse><path d="M14 66 Q50 44 86 66 Q50 80 14 66 Z" fill="#F6E7BF"></path><rect x="30" y="40" width="14" height="22" fill="#B9773A" stroke="#7A4A1E" stroke-width="2"></rect><rect x="46" y="48" width="12" height="14" fill="#A7B0BC" stroke="#6B7584" stroke-width="2"></rect><circle cx="68" cy="50" r="9" fill="#2E8B4E"></circle><rect x="66" y="56" width="4" height="8" fill="#7A4A1E"></rect><path d="M37 40 V24 L50 30 L37 34" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"></path></svg>',
     lab: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 72 H90" stroke="#9FD3FF" stroke-width="5" stroke-linecap="round"></path><path d="M14 62 H86 M14 62 L26 38 L38 62 L50 38 L62 62 L74 38 L86 62 M26 38 H74" fill="none" stroke="#FFD45E" stroke-width="4" stroke-linejoin="round"></path><path d="M60 14 L74 14 L74 30 L60 30 Z" fill="#7EE2A8" stroke="#0B3D25" stroke-width="2"></path><path d="M57 16 L67 7 L77 16" fill="none" stroke="#FF8A65" stroke-width="3" stroke-linejoin="round"></path></svg>',
     games: oimg('game', 72, 14, 14),
     line: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 62 H90 M10 54 V70 M90 54 V70 M50 57 V67" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path><text x="10" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">0</text><text x="90" y="86" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">100</text><path d="M66 20 L76 20 L74 44 L68 44 Z" fill="#FFD45E" stroke="#6B5A3A" stroke-width="2.5"></path><path d="M71 46 V58" stroke="#FFD45E" stroke-width="3"></path></svg>'
@@ -1484,6 +1518,7 @@ html.motion-still .z-notes { opacity: 1; }
       return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : fg === 3 ? 'Opens after the Grade 2 skills it needs' : 'Opens later on the map') };
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : 'Light more lanterns to open it.' }; }
+    if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
     if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : 'Light more lanterns to open it.' }; }
     // the games list is always worth a look: it shows what each game needs
     if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : 'Light more lanterns to open it.' }; }
@@ -1506,6 +1541,7 @@ html.motion-still .z-notes { opacity: 1; }
       const vis = new Set(advVisible());
       return ADV_GROUPS.map(([g, list]) => { const ids = list.filter((a) => vis.has(a)); return ids.length ? `<h4>${g}</h4><ul class="dest-topics">${ids.map((a) => `<li>${statusIco(advOpen(ch, a) ? 'open' : 'locked')}<span class="dt-name">${esc(E.ADVENTURES[a].name)}</span><span class="dt-grade">${esc(E.ADVENTURES[a].idea)}</span></li>`).join('')}</ul>` : ''; }).join('') + (investOn() ? '' : '<p class="hint-text">Investing stories: a grown-up can turn these on.</p>');
     }
+    if (id === 'island') { const I = islandData(ch); return `<ul class="dest-topics">${E.QUEST_ORDER.map((x) => `<li>${statusIco((I.done || {})[x] ? 'lit' : E.questOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.ISLAND_QUESTS[x].name)}</span><span class="dt-grade">${esc(E.SKILLS[E.ISLAND_QUESTS[x].open].name)}</span></li>`).join('')}</ul>`; }
     if (id === 'lab') return `<ul class="dest-topics">${Object.keys(E.PROJECTS).map((x) => `<li>${statusIco(E.projectOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.PROJECTS[x].name)}</span><span class="dt-grade">${esc(E.PROJECTS[x].idea)}</span></li>`).join('')}</ul>`;
     if (id === 'games') return `<ul class="dest-topics">${Object.keys(E.GAMES).map((g) => `<li>${statusIco(E.gameLevel(ch.skills, g) ? 'open' : 'locked')}<span class="dt-name">${esc(E.GAMES[g].name)}</span><span class="dt-grade">${esc(GAME_PURPOSE[g])}</span></li>`).join('')}</ul>`;
     return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Five numbers in about a minute.</span></li></ul>';
@@ -1580,6 +1616,7 @@ html.motion-still .z-notes { opacity: 1; }
     return `<section class="card"><span class="eyebrow">Math in real life</span>
       ${done.length ? `<ul class="why-list">${done.map((id) => { const A = E.ADVENTURES[id], x = ch.adventures[id][ch.adventures[id].length - 1]; return `<li><b>${esc(A.name)}</b><p><span>${esc(A.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(A.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(A.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No money adventures yet. They open on the map when the math they use is lit.</p>'}
       ${next.length ? `<p class="hint-text">${next.map((id) => `<b>${esc(E.ADVENTURES[id].name)}</b>: <span>Opens when this is lit:</span> ${names(E.ADVENTURES[id].needs)}`).join('<br>')}</p>` : ''}
+      ${(() => { const I = islandData(ch), n = Object.keys(I.done || {}).length, got = makerBadges(ch).filter((b) => b.got).map((b) => b.name); return `<h3>Maker Island</h3><p><span>${n} of ${E.QUEST_ORDER.length} building challenges finished.</span>${got.length ? ` <span>Maker badges:</span> ${got.map((x) => `<span>${esc(x)}</span>`).join(', ')}` : ''}</p>${consentCurrent() ? '' : '<p class="hint-text">The island is not saved until you agree to the updated privacy notice.</p>'}`; })()}
       ${(() => { const pd = Object.keys(E.PROJECTS).filter((id) => ((ch.projects || {})[id] || []).length); return `<h3>Build Lab projects</h3>${pd.length ? `<ul class="why-list">${pd.map((id) => { const P = E.PROJECTS[id], x = ch.projects[id][ch.projects[id].length - 1]; return `<li><b>${esc(P.name)}</b><p><span>${esc(P.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(P.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(P.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No Build Lab projects yet. They open on the map when the math they use is lit.</p>'}`; })()}
       <label class="check"><input type="checkbox" id="adv-on" ${advOn() ? 'checked' : ''}> Money adventures (pretend money, built on math your child has learned)</label>
       <label class="check"><input type="checkbox" id="invest-on" ${investOn() ? 'checked' : ''}> Investing stories: owning a share of a company and savings that grow</label>
@@ -1781,6 +1818,84 @@ html.motion-still .z-notes { opacity: 1; }
     const g = view.ll, q = E.loanQuiz(g.P, g.t, g.k);
     session = { mode: 'game', game: 'adventure', lab: 'loanlab', ll: g, intro: q.intro, rounds: q.steps, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now(), ideaRight: null };
     view = { name: 'game', ll: g }; react('hello'); sfx('start'); render(); speak(q.intro + ' ' + q.steps[0].prompt);
+  }
+  // ---------- Tenbright Maker Island (owner, Dec 1, 2026) ----------
+  // The island is kept on this device under privacy notice v1.4 (ch.island: the tiles, finished challenges and floor shapes
+  // found). Before a parent agrees to v1.4 the island works but lives in memory only.
+  const ISLAND_MEM = {};
+  const TILE_ART = {
+    grass: '<rect width="64" height="64" fill="#7CC86B"/><path d="M12 44 l3 -8 l3 8 M30 22 l3 -8 l3 8 M46 48 l3 -8 l3 8" stroke="#3F8A3A" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    path: '<rect width="64" height="64" fill="#E8CFA0"/><circle cx="16" cy="18" r="4" fill="#C9A66B"/><circle cx="44" cy="30" r="5" fill="#C9A66B"/><circle cx="24" cy="48" r="4" fill="#C9A66B"/>',
+    wood: '<rect width="64" height="64" fill="#B9773A"/><path d="M0 16 H64 M0 32 H64 M0 48 H64" stroke="#7A4A1E" stroke-width="2.5"/><path d="M20 0 V16 M44 16 V32 M14 32 V48 M40 48 V64" stroke="#7A4A1E" stroke-width="2.5"/>',
+    stone: '<rect width="64" height="64" fill="#A7B0BC"/><path d="M0 21 H64 M0 43 H64 M22 0 V21 M44 21 V43 M18 43 V64 M48 43 V64" stroke="#6B7584" stroke-width="3"/>',
+    flower: '<rect width="64" height="64" fill="#7CC86B"/><circle cx="32" cy="22" r="7" fill="#FF7AB6"/><circle cx="22" cy="32" r="7" fill="#FF7AB6"/><circle cx="42" cy="32" r="7" fill="#FF7AB6"/><circle cx="32" cy="42" r="7" fill="#FF7AB6"/><circle cx="32" cy="32" r="6" fill="#FFD45E"/>',
+    tree: '<rect width="64" height="64" fill="#7CC86B"/><circle cx="32" cy="30" r="22" fill="#2E8B4E"/><circle cx="24" cy="24" r="9" fill="#3FA862"/><circle cx="40" cy="34" r="8" fill="#26774A"/>',
+    water: '<rect width="64" height="64" fill="#4FA3E3"/><path d="M6 22 q8 -6 16 0 t16 0 t16 0 M10 44 q8 -6 16 0 t16 0 t16 0" stroke="#D6EEFF" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    crop: '<rect width="64" height="64" fill="#8B5A2B"/><path d="M0 21 H64 M0 43 H64" stroke="#6B421C" stroke-width="2"/><path d="M14 18 v-8 M14 12 l-4 -3 M14 12 l4 -3 M38 18 v-8 M38 12 l-4 -3 M38 12 l4 -3 M26 40 v-8 M26 34 l-4 -3 M26 34 l4 -3 M50 40 v-8 M50 34 l-4 -3 M50 34 l4 -3 M14 62 v-8 M14 56 l-4 -3 M14 56 l4 -3 M38 62 v-8 M38 56 l-4 -3 M38 56 l4 -3" stroke="#6FD15A" stroke-width="3" stroke-linecap="round"/>',
+    fence: '<rect width="64" height="64" fill="#7CC86B"/><path d="M6 26 H58 M6 42 H58" stroke="#8A5A2B" stroke-width="5"/><path d="M12 16 V52 M32 16 V52 M52 16 V52" stroke="#6B421C" stroke-width="6" stroke-linecap="round"/>',
+    glass: '<rect width="64" height="64" fill="#BFE6FF"/><path d="M10 50 L50 10 M24 54 L54 24" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="2" y="2" width="60" height="60" fill="none" stroke="#7FB8DA" stroke-width="4"/>',
+    lantern: '<rect width="64" height="64" fill="#233A5E"/><circle cx="32" cy="34" r="20" fill="#FFD45E" opacity=".35"/><rect x="24" y="22" width="16" height="22" rx="4" fill="#FFD45E" stroke="#8A5A12" stroke-width="2"/><path d="M28 18 H36" stroke="#8A5A12" stroke-width="3"/>'
+  };
+  const tileSvg = (m) => `<svg viewBox="0 0 64 64" aria-hidden="true">${m ? TILE_ART[m] : '<rect width="64" height="64" fill="#F6E7BF"/><circle cx="20" cy="20" r="2" fill="#E2CC94"/><circle cx="44" cy="40" r="2" fill="#E2CC94"/>'}</svg>`;
+  const islandOn = () => true;
+  function islandData(ch) {
+    if (consentCurrent() && ch.island) return ch.island;
+    return (ISLAND_MEM[ch.id] = ISLAND_MEM[ch.id] || (ch.island && consentCurrent() ? ch.island : { g: E.islandEncode(E.islandNew()), done: {}, ways: {}, quest: null }));
+  }
+  function islandSave(ch, I) { if (consentCurrent()) { ch.island = I; save(); } else ISLAND_MEM[ch.id] = I; }
+  function openIsland() {
+    const ch = child(), I = islandData(ch);
+    view = { name: 'island', isl: { grid: E.islandDecode(I.g), mat: 'grass', tool: 'place', cur: [0, 0], list: false, phase: I.quest ? 'build' : null, fb: null, entry: '', tries: 0, follow: null } };
+    session = null; render();
+    speak(I.quest ? questSay(I.quest) : ISLAND_HI);
+  }
+  const ISLAND_HI = 'Welcome to Maker Island! Pick a material and tap the island to build. Tap Challenges when you want a building challenge.';
+  const questSay = (q) => E.ISLAND_QUESTS[q.id].name + '. ' + q.goal;
+  function islandTap(r, c) {
+    const ch = child(), I = islandData(ch), v = view.isl;
+    if (v.tool === 'erase') E.islandRemove(v.grid, r, c); else E.islandPlace(v.grid, r, c, v.mat);
+    v.cur = [r, c]; v.fb = null;
+    I.g = E.islandEncode(v.grid); islandSave(ch, I);
+    sfx(v.tool === 'erase' ? 'hint' : 'tap');
+    render(); focusTile(r, c);
+  }
+  function focusTile(r, c) { const t = app.querySelector(`.it-tile[data-r="${r}"][data-c="${c}"]`); if (t) t.focus({ preventScroll: false }); }
+  function islandStart(id) {
+    const ch = child(), I = islandData(ch);
+    if (!E.questOpen(ch.skills, id)) return;
+    I.quest = E.islandQuest(id, rng); islandSave(ch, I);
+    Object.assign(view.isl, { list: false, phase: 'build', fb: null, entry: '', tries: 0, follow: null });
+    render(); speak(questSay(I.quest));
+  }
+  function islandCheckBuild() {
+    const ch = child(), I = islandData(ch), v = view.isl, res = E.islandCheck(I.quest, v.grid);
+    if (!res.ok) { v.fb = { ok: false, text: res.clue }; sfx('clue'); render(); speak(res.clue); return; }
+    if (I.quest.id === 'floor') { const k = String(res.found.n), w = res.found.a + 'x' + res.found.b; I.ways = I.ways || {}; I.ways[k] = I.ways[k] || []; if (!I.ways[k].includes(w)) I.ways[k].push(w); islandSave(ch, I); }
+    v.follow = E.islandFollow(I.quest, res.found); v.phase = 'ask'; v.fb = { ok: true, text: 'Your build matches the plan!' }; v.entry = ''; v.tries = 0;
+    sfx('correct'); react('cheer'); render(); speak(v.fb.text + ' ' + v.follow.prompt);
+  }
+  function islandAnswer() {
+    const ch = child(), I = islandData(ch), v = view.isl, f = v.follow, res = E.check({ answer: f.answer, predicted: {} }, v.entry);
+    if (v.tries === 0) { E.recordAttempt(ch.skills, f.skill, { format: 'number', kind: 'transfer' }, { correct: res.correct, misconception: null }, 0, now()); save(); }
+    if (res.correct || v.tries >= 1) {
+      const Q = E.ISLAND_QUESTS[I.quest.id];
+      I.done = I.done || {}; I.done[I.quest.id] = (I.done[I.quest.id] || 0) + 1;
+      const before = v.badges || [];
+      v.phase = 'done'; v.doneId = I.quest.id; v.fb = res.correct ? { ok: true, text: v.tries ? 'Right! You used the clue.' : 'Right!' } : { ok: false, final: true, text: 'Here is how. ' + f.how };
+      I.quest = null; islandSave(ch, I);
+      ch.sessions.push({ start: now() - 60000, end: now(), mode: 'island', items: 1, correct: res.correct && v.tries === 0 ? 1 : 0 }); if (ch.sessions.length > 200) ch.sessions.shift(); save();
+      if (res.correct) { sfx('correct'); setTimeout(() => sfx('berimbau'), 260); react('capo'); celebrate({ small: true, badges: [] }); }
+      render(); speak(v.fb.text + ' ' + USE_HEAD + ' ' + Q.real); return;
+    }
+    v.tries++; v.entry = ''; v.fb = { ok: false, text: 'A clue! Look at your build and count again. Try again.' }; sfx('clue'); react('tilt'); render(); speak(v.fb.text);
+  }
+  const makerBadges = (ch) => E.MAKER_BADGES.map((b) => ({ id: b.id, name: b.name, how: b.how, got: !!b.test(islandData(ch), ch) }));
+  function islandKey(e) {
+    const t = e.target.closest && e.target.closest('.it-tile'); if (!t || view.name !== 'island') return false;
+    const r = Number(t.dataset.r), c = Number(t.dataset.c), mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (mv) { e.preventDefault(); const rtl = document.documentElement.dir === 'rtl' && mv[1] ? -1 : 1; const nr = Math.max(0, Math.min(E.ISLAND_H - 1, r + mv[0])), nc = Math.max(0, Math.min(E.ISLAND_W - 1, c + mv[1] * rtl)); view.isl.cur = [nr, nc]; app.querySelectorAll('.it-tile').forEach((x) => x.setAttribute('tabindex', '-1')); const n = app.querySelector(`.it-tile[data-r="${nr}"][data-c="${nc}"]`); if (n) { n.setAttribute('tabindex', '0'); n.focus(); } return true; }
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); const keep = view.isl.tool; view.isl.tool = 'erase'; islandTap(r, c); view.isl.tool = keep; render(); focusTile(r, c); return true; }
+    return false;
   }
   // ---------- Build Lab: projects built from the child's own answers (Real-World Math plan, step 2) ----------
   function startProject(id) {
@@ -2385,6 +2500,7 @@ html.motion-still .z-notes { opacity: 1; }
     if (view.name === 'item' && session && session.item && session.item.format !== 'mistake' && zuriSkill(session.item.skill)) return 'zuri';
     if ((view.name === 'game' || view.name === 'gameEnd') && session && session.game === 'zrace') return 'zuri';
     if ((view.name === 'game' || view.name === 'gameEnd') && session && session.project && E.PROJECTS[session.project].guide === 'zuri') return 'zuri';
+    if (view.name === 'island') { const I = S.children && S.activeChild && child() ? islandData(child()) : null, id = (I && I.quest && I.quest.id) || (view.isl && view.isl.doneId); if (id && E.ISLAND_QUESTS[id].guide === 'zuri') return 'zuri'; }
     return 'pip';
   }
   const guideName = () => (guideId() === 'zuri' ? 'Zuri' : 'Pip');
@@ -2443,6 +2559,7 @@ html.motion-still .z-notes { opacity: 1; }
     lantern: [[1568, 0, 'sine', 0.4], [1318.5, 0.07, 'sine', 0.4], [1174.7, 0.14, 'sine', 0.4], [987.8, 0.21, 'sine', 0.4], [1318.5, 0.32, 'sine', 0.35], [1975.5, 0.4, 'sine', 0.3]],
     badge: [[784, 0], [987.8, 0.1], [1174.7, 0.2], [1568, 0.3], [2349, 0.42, 'sine', 0.3]],
     poke: 'boing',
+    tap: [[880, 0, 'sine', 0.22]],
     whoosh: 'whoosh', land: 'land',
     // berimbau "doing-ding" for a capoeira combo
     berimbau: [[196, 0, 'triangle', 0.55], [220, 0.16, 'triangle', 0.45], [196, 0.42, 'triangle', 0.5], [293.7, 0.58, 'triangle', 0.4]],
@@ -3660,6 +3777,8 @@ html.motion-still .z-notes { opacity: 1; }
           <p>Tenbright is a product of the Global Mathematics Intelligence Academy (GMIA). Contact: [operator legal name, mailing address, email and phone, to be added before public launch].</p>
           <h2 style="font-size:20px">What we collect from children, and how</h2>
           <p>With a parent's consent, the app keeps a child's nickname and birth year, and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip. If a parent turns on secret pictures, only a scrambled code of the child's pictures is kept, so that only that child opens the profile. If a parent chooses to answer them, two optional answers about how the child feels about math are kept, only to start the first puzzles more gently. Children type numbers and tap choices. The app has no chat, camera, photos, location or contacts, and asks for no real name.</p>
+          <h2 style="font-size:20px">Maker Island (added in v1.4)</h2>
+          <p>What your child builds on Maker Island is kept on this device so they can come back to it: the island's tiles, which building challenges they finished and which floor shapes they found. It is never sent anywhere, and it is erased with the rest of your child's data.</p>
           <h2 style="font-size:20px">Voice answers (off unless you turn them on)</h2>
           <p>If you switch on voice answers on the grown-ups page, your child can tap the Talk button and say a number or a short command such as "next". Speech is turned into text by your browser on this device; Tenbright uses it only if the browser can promise this happens on the device. The words are used once to read the answer and are then discarded. No audio and no transcript is recorded, kept or sent to us or anyone else. The microphone is used only after a tap on Talk, for one short answer. Pip never asks your child to say their name or anything about themselves. You can switch voice answers off at any time.</p>
           <h2 style="font-size:20px">Where it is kept</h2>
@@ -4107,6 +4226,41 @@ html.motion-still .z-notes { opacity: 1; }
         </div>
       </div></main>`;
     },
+    island() {
+      const ch = child(), I = islandData(ch), v = view.isl || (view.isl = { grid: E.islandDecode(I.g), mat: 'grass', tool: 'place', cur: [0, 0], list: false, phase: I.quest ? 'build' : null, fb: null, entry: '', tries: 0 });
+      const q = I.quest, Q = q ? E.ISLAND_QUESTS[q.id] : null, mirror = q && q.id === 'mirror';
+      const pal = E.ISLAND_MATS.map((M) => { const open = E.matOpen(ch.skills, M); return `<button class="kbtn it-mat ${open ? '' : 'locked'}" data-act="isMat" data-m="${M.id}" aria-pressed="${v.tool === 'place' && v.mat === M.id}" ${open ? '' : 'disabled'} title="${esc(M.name)}"><span class="it-sw">${tileSvg(M.id)}</span><span>${esc(M.name)}</span></button>`; }).join('')
+        + `<button class="kbtn it-mat" data-act="isErase" aria-pressed="${v.tool === 'erase'}"><span class="it-sw"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="44" height="22" rx="6" fill="#FF8FB3" stroke="#8A3A55" stroke-width="3" transform="rotate(-20 32 32)"/></svg></span><span>Eraser</span></button>`;
+      const lockedMats = E.ISLAND_MATS.filter((M) => !E.matOpen(ch.skills, M));
+      const tiles = v.grid.map((row, r) => row.map((t, c) => { const M = t.m && E.ISLAND_MATS.find((x) => x.id === t.m); return `<button class="it-tile h${t.h}" data-act="isTap" data-r="${r}" data-c="${c}" tabindex="${v.cur[0] === r && v.cur[1] === c ? 0 : -1}" aria-label="${esc('Row ' + (r + 1) + ', column ' + (c + 1) + ': ' + (M ? M.name + (t.h > 1 ? ', ' + t.h + ' high' : '') : 'empty sand'))}">${tileSvg(t.m)}${t.h > 1 ? `<span class="it-h num" aria-hidden="true">${t.h}</span>` : ''}</button>`; }).join('')).join('');
+      const pad = `<div class="entry num" aria-label="Your answer">${v.entry ? esc(v.entry) : '?'}</div><div class="pad">${['1','2','3','4','5','6','7','8','9'].map((d) => `<button data-act="isDigit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="isDel" aria-label="Delete">⌫</button><button data-act="isDigit" data-d="0" aria-label="0">0</button></div><button class="checkbtn" data-act="isAnswer" ${v.entry ? '' : 'disabled'}>Check</button>`;
+      const fbHtml = v.fb ? `<div class="feedback ${v.fb.ok ? 'ok' : 'clue'} pop">${v.fb.ok ? icoCheck : icoClue}<div>${escM(v.fb.text)}</div></div>` : '';
+      let card;
+      if (v.list) {
+        card = `<h2 class="it-h2">Building challenges</h2><ul class="it-quests">${E.QUEST_ORDER.map((id) => { const X = E.ISLAND_QUESTS[id], open = E.questOpen(ch.skills, id), n = (I.done || {})[id] || 0; return `<li><span class="it-qname">${esc(X.name)}</span>${n ? `<span class="it-qdone">${icoCheck}<span>Done</span></span>` : ''}${open ? `<button class="kbtn" data-act="isStart" data-q="${id}">${n ? 'Build again' : 'Start'}</button>` : `<span class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS[X.open].name)}</span></span>`}</li>`; }).join('')}</ul><button class="kbtn" data-act="isList">Back to building</button>`;
+      } else if (q && v.phase === 'ask') {
+        card = `<h2 class="it-h2">${esc(Q.name)}</h2>${fbHtml}<p class="it-ask">${escM(v.follow.prompt)}</p>${pad}`;
+      } else if (v.phase === 'done' && v.doneId) {
+        const D = E.ISLAND_QUESTS[v.doneId], floorWays = v.doneId === 'floor' ? Object.entries(I.ways || {}).map(([n, w]) => ({ n, w, all: E.rectWays(Number(n)).length })).find((x) => x.w.length) : null;
+        card = `<h2 class="it-h2">${esc(D.name)}</h2>${fbHtml}<div class="useit"><p class="useit-h">${icoStar} ${USE_HEAD}</p><p class="useit-p">${esc(D.real)}</p></div>${floorWays && floorWays.w.length < floorWays.all ? `<p class="speech">You found ${floorWays.w.length} of ${floorWays.all} rectangles for ${floorWays.n} tiles. Can you find another?</p>` : ''}<div class="row"><button class="kbtn big" data-act="isList">Next challenge</button><button class="kbtn" data-act="isFree">Free building</button></div>`;
+      } else if (q) {
+        card = `<h2 class="it-h2">${esc(Q.name)}</h2><p class="it-goal">${esc(q.goal)}</p>${fbHtml}<div class="row"><button class="kbtn big" data-act="isCheck">Check my build</button><button class="kbtn" data-act="isStop">Stop challenge</button></div>`;
+      } else {
+        card = `<p class="it-goal">${esc(ISLAND_HI)}</p><button class="kbtn big" data-act="isList">Challenges</button>`;
+      }
+      const badges = makerBadges(ch);
+      return `<main class="stage"><div class="game-stage">
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Maker Island</h1><button class="kbtn" data-act="say" data-text="${esc(q ? questSay(q) : ISLAND_HI)}">${icoSpeaker} Listen</button></div>
+        <div class="panel game-panel it-panel" style="width:100%">
+          <div class="pip-say"><div class="pip-fig pose-point">${guideId() === 'zuri' ? zuriChar(90, 'point') : pipPose(90, 'point', { react: reactNow() })}</div><div class="bubble it-card">${card}</div></div>
+          <div class="it-pal" role="group" aria-label="Materials">${pal}</div>
+          ${lockedMats.length ? `<p class="hint-text it-lockhint">${lockedMats.map((M) => `<span>${esc(M.name)}</span> <span>opens with</span> <span>${esc(E.SKILLS[M.open || M.lit].name)}</span>`).join(' · ')}</p>` : ''}
+          <div class="it-scroll"><div class="it-grid${mirror ? ' mirror' : ''}" role="group" aria-label="Island, 10 rows of 10 tiles. Use the arrow keys to move and Enter to build.">${tiles}</div></div>
+          ${consentCurrent() ? '<p class="hint-text">Your island is saved on this device.</p>' : '<p class="hint-text">Your island is not saved yet. A grown-up can turn on saving on the grown-ups page.</p>'}
+          <section class="it-badges" aria-label="Maker badges"><h2 class="it-h2">Maker badges</h2><ul>${badges.map((b) => `<li class="${b.got ? 'got' : ''}"><span class="it-bico" aria-hidden="true">${b.got ? icoStar : ''}</span><b>${esc(b.name)}</b><span class="hint-text">${b.got ? 'Earned' : esc(b.how)}</span></li>`).join('')}</ul></section>
+        </div>
+      </div></main>`;
+    },
     buildlab() {
       const ch = child();
       return `<main class="stage"><div class="game-stage">
@@ -4243,7 +4397,7 @@ html.motion-still .z-notes { opacity: 1; }
           <div class="stat-row"><div class="stat"><b class="num">${weekSessions.length}</b><span>sessions</span></div><div class="stat"><b class="num">${minutes} min</b><span>learning</span></div><div class="stat"><b class="num">${masteredWeek}</b><span>skills mastered</span></div><div class="stat"><b class="num">${strong.length} of ${E.SKILL_ORDER.length}</b><span>lanterns lit</span></div></div>
         </section>
         ${trendsHtml(ch, t)}
-        ${S.parent && S.parent.notice && !S.parent.sampleOnly && !consentCurrent() ? `<section class="card"><span class="eyebrow">Privacy notice updated</span><p>The privacy notice changed on November 26, 2026. Tenbright can now keep two optional answers about how your child feels about math. Nothing else changed, and nothing leaves this device.</p><div class="row"><button class="btn" data-act="doc" data-to="privacy">Read the privacy notice</button><button class="btn primary" data-act="reconsent">I agree</button></div></section>` : ''}
+        ${S.parent && S.parent.notice && !S.parent.sampleOnly && !consentCurrent() ? `<section class="card"><span class="eyebrow">Privacy notice updated</span><p>The privacy notice changed on December 1, 2026. Tenbright can now keep what your child builds on Maker Island, so they can come back to it.${/v1\.[0-2]\b/.test(S.parent.notice || '') ? ' Since November 26, 2026 it can also keep two optional answers about how your child feels about math.' : ''} Nothing else changed, and nothing leaves this device.</p><div class="row"><button class="btn" data-act="doc" data-to="privacy">Read the privacy notice</button><button class="btn primary" data-act="reconsent">I agree</button></div></section>` : ''}
         ${(() => {
           const d = ch.discovery; if (!d) return '';
           const nm = (id) => esc(E.SKILLS[id].name);
@@ -4739,6 +4893,18 @@ html.motion-still .z-notes { opacity: 1; }
       case 'achoose': if (session.fb && (session.fb.ok || session.fb.final)) break; session.picked = b.dataset.v; session.fb = null; render(); break;
       case 'advStart': startAdventure(b.dataset.id); break;
       case 'projStart': startProject(b.dataset.id); break;
+      case 'isTap': islandTap(Number(b.dataset.r), Number(b.dataset.c)); break;
+      case 'isMat': view.isl.mat = b.dataset.m; view.isl.tool = 'place'; render(); break;
+      case 'isErase': view.isl.tool = 'erase'; render(); break;
+      case 'isList': view.isl.list = !view.isl.list; view.isl.phase = islandData(child()).quest ? 'build' : null; view.isl.fb = null; render(); break;
+      case 'isStart': islandStart(b.dataset.q); break;
+      case 'isStop': { const ch = child(), I = islandData(ch); I.quest = null; islandSave(ch, I); Object.assign(view.isl, { phase: null, fb: null }); render(); break; }
+      case 'isFree': Object.assign(view.isl, { phase: null, fb: null, doneId: null }); render(); break;
+      case 'isCheck': islandCheckBuild(); break;
+      case 'isDigit': if (view.isl.entry.length < 4) view.isl.entry += b.dataset.d; render(); break;
+      case 'isDel': view.isl.entry = view.isl.entry.slice(0, -1); render(); break;
+      case 'isAnswer': islandAnswer(); break;
+      case 'islandOpen': openIsland(); break;
       case 'glOpen': openGrowthLab(); break;
       case 'glSet': glSet(b.dataset.k, b.dataset.v); break;
       case 'glQuiz': startGrowQuiz(); break;
@@ -4875,6 +5041,7 @@ html.motion-still .z-notes { opacity: 1; }
   });
   // keyboard: number keys work on item screens
   document.addEventListener('keydown', (e) => {
+    if (islandKey(e)) return;
     if (e.key === 'Escape' && view.name === 'map' && view.dest) { const c = app.querySelector('.dest-card [data-act="destClose"]'); if (c) c.click(); return; }
     if (view.name === 'learn' && session && session.frames && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       const b = app.querySelector(`[data-act="${e.key === 'ArrowRight' ? 'frameNext' : 'framePrev'}"]:not([disabled])`); if (b) b.click(); return;
@@ -5027,6 +5194,10 @@ html.motion-still .z-notes { opacity: 1; }
       // Build Lab: intros, steps, "here is how", the end lines (Pip's and Zuri's projects in their own voices)
       Object.keys(E.PROJECTS).forEach((id) => { if ((E.PROJECTS[id].guide === 'zuri') !== ZU) return; F(PROJ_DONE[id]); for (let k = 0; k < 60; k++) { const a = E.project(id, rng); D(a.intro + ' ' + a.steps[0].prompt); a.steps.forEach((st) => { D(st.prompt); D('Here is how. ' + st.how); }); } });
       if (ZU) { F('Right!'); F('Right! You used the clue.'); F(GAME_CLUE.adventure); }
+      // Maker Island: the welcome, every challenge's goal, clue, question and real-life line, in its guide's voice
+      { const IZ = (id) => (E.ISLAND_QUESTS[id].guide === 'zuri') === ZU; if (!ZU) F(ISLAND_HI); F('Your build matches the plan!'); F('A clue! Look at your build and count again. Try again.'); F('Right!'); F('Right! You used the clue.');
+        E.QUEST_ORDER.forEach((id) => { if (!IZ(id)) return; F(USE_HEAD + ' ' + E.ISLAND_QUESTS[id].real); for (let k = 0; k < 40; k++) { const q = E.islandQuest(id, rng); D(questSay(q)); const g = E.islandNew(); const c = E.islandCheck(q, g); if (c.clue) D(c.clue); } });
+        E.QUEST_ORDER.forEach((id) => { if (!IZ(id)) return; for (let k = 0; k < 40; k++) { const q = E.islandQuest(id, rng); const fake = { n: q.p.n || 12, a: 3, b: 4, pairs: 3, len: q.p.len }; if (id === 'floor') { const w = E.rectWays(q.p.n); w.forEach(([a, b]) => { const f = E.islandFollow(q, { n: q.p.n, a, b }); D('Your build matches the plan! ' + f.prompt); D(f.prompt); D('Here is how. ' + f.how); }); continue; } if (id === 'mirror') { [4, 6, 8, 10, 12].forEach((n) => { const f = E.islandFollow(q, { n, pairs: n / 2 }); D('Your build matches the plan! ' + f.prompt); D('Here is how. ' + f.how); }); continue; } const f = E.islandFollow(q, fake); D('Your build matches the plan! ' + f.prompt); D(f.prompt); D('Here is how. ' + f.how); } }); }
       // Loan Lab: Pip's explanation, every summary and the questions for every setting
       if (!ZU) { F(LL_SAY); F(LL_NOTE); F(LAB_DONE.loanlab); F('A smaller payment takes more years and costs more interest.'); E.LOAN_AMOUNTS.forEach((P) => E.LOAN_TENTHS.forEach((t) => E.LOAN_PAYS.forEach((_, k) => { [0, 1].forEach((x) => { const sim = E.loanSim(P, t, k, x); D(LL_SAY + ' ' + llSummary(sim)); D(llSummary(sim)); }); const q = E.loanQuiz(P, t, k); D(q.intro + ' ' + q.steps[0].prompt); q.steps.forEach((x) => { D(x.prompt); D('Here is how. ' + x.how); }); }))); }
       // Growth Lab: Pip's explanations, every summary the chart can give, and the questions for every setting
@@ -5073,6 +5244,9 @@ html.motion-still .z-notes { opacity: 1; }
       view = { name: 'item' }; render(); return true;
     };
     // open a game at a level for a test (unlocking the skill that opens it)
+    window.__tbIsland = () => { openIsland(); return view.name === 'island'; };
+    window.__tbIslandSet = (id, params) => { const ch = child(), I = islandData(ch), q = E.islandQuest(id, rng); Object.assign(q.p, params || {}); q.goal = E.questGoal(id, q.p); I.quest = q; islandSave(ch, I); Object.assign(view.isl, { list: false, phase: 'build', fb: null, entry: '', tries: 0, follow: null }); render(); return q; };
+    window.__tbIslandState = () => ({ data: islandData(child()), v: view.isl ? { mat: view.isl.mat, tool: view.isl.tool, phase: view.isl.phase, follow: view.isl.follow, fb: view.isl.fb } : null, consent: consentCurrent() });
     window.__tbLoanLab = (ll) => { if (ll) view.ll = ll; openLoanLab(); return view.name === 'loanlab'; };
     window.__tbGrowthLab = (gl) => { if (gl) view.gl = gl; openGrowthLab(); return view.name === 'growlab'; };
     window.__tbProject = (id) => { startProject(id); return session && session.project === id ? session.rounds.length : 0; };

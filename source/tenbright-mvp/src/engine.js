@@ -2226,6 +2226,165 @@
     steps.push(idea('Is a smaller payment each year cheaper in all?', 'No, it costs more interest', ['No, it costs more interest', 'Yes, it is always cheaper'], 'A smaller payment takes more years, and you pay interest every year.', [['Loan', DC(P)]]));
     return { intro: 'A loan is money you get now and pay back later, with interest. The money is pretend.', steps };
   }
+  // ---------- Tenbright Maker Island (owner, Dec 1, 2026: "something way more superior" than a block game) ----------
+  // A 10 × 10 island the child builds on with taps. The island itself checks what is built: building is the answer.
+  // Challenges are open-ended where the math allows (a floor of 12 tiles can be 2 × 6 or 3 × 4), every follow-up question
+  // is computed from the child's own build, and new materials open as skills open or are lit, never with coins.
+  const ISLAND_W = 10, ISLAND_H = 10, ISLAND_MAX_H = 5;
+  const ISLAND_MATS = [
+    { id: 'grass', code: 'g', name: 'Grass', stack: false },
+    { id: 'path', code: 'p', name: 'Path', stack: false },
+    { id: 'wood', code: 'w', name: 'Wood', stack: true },
+    { id: 'stone', code: 's', name: 'Stone', stack: true },
+    { id: 'flower', code: 'f', name: 'Flower', stack: false },
+    { id: 'tree', code: 't', name: 'Tree', stack: false },
+    { id: 'water', code: 'a', name: 'Water', stack: false },
+    { id: 'crop', code: 'c', name: 'Crop', stack: false, open: 'MU02' },
+    { id: 'fence', code: 'n', name: 'Fence', stack: false, open: 'MS03' },
+    { id: 'glass', code: 'l', name: 'Glass', stack: true, lit: 'F301' },
+    { id: 'lantern', code: 'x', name: 'Lantern', stack: false, lit: 'PV03' }
+  ];
+  const MAT_BY_ID = {}, MAT_BY_CODE = {};
+  ISLAND_MATS.forEach((m) => { MAT_BY_ID[m.id] = m; MAT_BY_CODE[m.code] = m; });
+  // a grid is rows of { m: material id or null, h: height }; saved as one string, two characters a tile
+  function islandNew() { return Array.from({ length: ISLAND_H }, () => Array.from({ length: ISLAND_W }, () => ({ m: null, h: 0 }))); }
+  function islandEncode(g) { return g.map((row) => row.map((t) => (t.m ? MAT_BY_ID[t.m].code + t.h : '.0')).join('')).join(''); }
+  function islandDecode(s) {
+    const g = islandNew();
+    if (typeof s !== 'string' || s.length !== ISLAND_W * ISLAND_H * 2) return g;
+    for (let i = 0; i < ISLAND_W * ISLAND_H; i++) {
+      const m = MAT_BY_CODE[s[2 * i]], h = Number(s[2 * i + 1]);
+      if (m && h >= 1 && h <= ISLAND_MAX_H) g[Math.floor(i / ISLAND_W)][i % ISLAND_W] = { m: m.id, h: m.stack ? h : 1 };
+    }
+    return g;
+  }
+  // tap a tile with a material: empty → 1 block; the same stackable material → one higher (up to 5); else → replaced
+  function islandPlace(g, r, c, mat) {
+    const t = g[r][c], M = MAT_BY_ID[mat];
+    if (!M) return g;
+    if (t.m === mat && M.stack) t.h = Math.min(ISLAND_MAX_H, t.h + 1); else { t.m = mat; t.h = 1; }
+    return g;
+  }
+  function islandRemove(g, r, c) { const t = g[r][c]; if (t.m) { t.h -= 1; if (t.h <= 0) { t.m = null; t.h = 0; } } return g; }
+  const matOpen = (skills, M) => (M.open ? !!skills[M.open] && skills[M.open].status !== 'locked' : true) && (M.lit ? !!skills[M.lit] && litStatus(skills[M.lit]) : true);
+  // 4-connected groups of tiles with one of the given materials
+  function components(g, mats) {
+    const seen = new Set(), out = [];
+    for (let r = 0; r < ISLAND_H; r++) for (let c = 0; c < ISLAND_W; c++) {
+      if (seen.has(r * ISLAND_W + c) || !mats.includes(g[r][c].m)) continue;
+      const cells = [], stack = [[r, c]]; seen.add(r * ISLAND_W + c);
+      while (stack.length) {
+        const [y, x] = stack.pop(); cells.push([y, x]);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dy, dx]) => { const ny = y + dy, nx = x + dx; if (ny >= 0 && ny < ISLAND_H && nx >= 0 && nx < ISLAND_W && !seen.has(ny * ISLAND_W + nx) && mats.includes(g[ny][nx].m)) { seen.add(ny * ISLAND_W + nx); stack.push([ny, nx]); } });
+      }
+      const ys = cells.map((p) => p[0]), xs = cells.map((p) => p[1]), r0 = Math.min(...ys), r1 = Math.max(...ys), c0 = Math.min(...xs), c1 = Math.max(...xs);
+      out.push({ cells, r0, r1, c0, c1, rows: r1 - r0 + 1, cols: c1 - c0 + 1, rect: cells.length === (r1 - r0 + 1) * (c1 - c0 + 1) });
+    }
+    return out;
+  }
+  // straight runs (left to right, top to bottom) of tiles whose material is in mats
+  function runs(g, mats) {
+    const out = [];
+    for (let r = 0; r < ISLAND_H; r++) { let cur = []; for (let c = 0; c <= ISLAND_W; c++) { const ok = c < ISLAND_W && mats.includes(g[r][c].m); if (ok) cur.push(g[r][c].m); if (!ok && cur.length) { out.push(cur); cur = []; } } }
+    for (let c = 0; c < ISLAND_W; c++) { let cur = []; for (let r = 0; r <= ISLAND_H; r++) { const ok = r < ISLAND_H && mats.includes(g[r][c].m); if (ok) cur.push(g[r][c].m); if (!ok && cur.length) { out.push(cur); cur = []; } } }
+    return out;
+  }
+  const FLOOR_SIZES = [12, 16, 18, 20, 24];
+  // every rectangle that fits on the island, as [rows, cols] with rows <= cols
+  const rectWays = (n) => { const w = []; for (let a = 1; a * a <= n; a++) if (n % a === 0 && n / a <= ISLAND_W) w.push([a, n / a]); return w; };
+  const ISLAND_QUESTS = {
+    tower: { name: 'Lookout Tower', guide: 'zuri', open: 'C101', real: 'Builders count the floors of a building as they stack them.', make: (r) => ({ n: r.int(3, 5), m: 0 }) },
+    row: { name: 'Two-Wood Wall', guide: 'zuri', open: 'C102', real: 'Builders add up the blocks of each kind to know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
+    field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows so they can count a field fast: rows times plants in each row.', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
+    floor: { name: 'Town Hall Floor', guide: 'zuri', open: 'MS04', real: 'Builders choose the shape of a floor. Many shapes can have the same area.', make: (r) => ({ n: r.pick(FLOOR_SIZES) }) },
+    pen: { name: 'Fenced Garden', guide: 'zuri', open: 'MS03', real: 'Fence goes around the edge of a garden, so you need its perimeter.', make: (r) => ({ a: r.int(2, 4), b: r.int(3, 5) }) },
+    mirror: { name: 'Mirror Garden', guide: 'zuri', open: 'MU01', real: 'Artists and architects use symmetry: the same on both sides of a line.', make: () => ({}) },
+    pattern: { name: 'Pattern Path', guide: 'pip', open: 'MU06', real: 'Patterns let you know what comes next without counting every tile.', make: (r) => ({ len: r.pick([6, 8]), far: r.pick([12, 16, 20]) }) }
+  };
+  const QUEST_ORDER = ['tower', 'row', 'field', 'floor', 'pen', 'mirror', 'pattern'];
+  const questOpen = (skills, id) => { const s = skills[ISLAND_QUESTS[id].open]; return !!s && s.status !== 'locked'; };
+  function islandQuest(id, r) { const Q = ISLAND_QUESTS[id]; const p = Q.make(r); if (id === 'tower') p.m = p.n + r.int(2, 4); return { id, p, goal: questGoal(id, p) }; }
+  function questGoal(id, p) {
+    if (id === 'tower') return 'Build a tower ' + p.n + ' blocks tall. Tap the same wood or stone tile ' + p.n + ' times.';
+    if (id === 'row') return 'Build a straight wall of ' + p.a + ' wood blocks and ' + p.b + ' stone blocks, all in one line.';
+    if (id === 'field') return 'Plant a crop field with ' + p.rows + ' rows and ' + p.cols + ' plants in each row.';
+    if (id === 'floor') return 'Make a rectangle floor of exactly ' + p.n + ' stone tiles. Any rectangle works.';
+    if (id === 'pen') return 'Make a grass garden ' + p.a + ' tiles by ' + p.b + ' tiles. Put a fence tile next to every side of it.';
+    if (id === 'mirror') return 'Plant flowers so both sides of the gold line match, like a mirror. Use at least 4 flowers.';
+    return 'Make a path of ' + p.len + ' tiles in a line: wood, stone, wood, stone, and so on.';
+  }
+  // does the build meet the goal? { ok, clue, found } — clue is a kind next step, never a "wrong"
+  function islandCheck(q, g) {
+    const p = q.p, id = q.id;
+    if (id === 'tower') {
+      const hs = []; g.forEach((row) => row.forEach((t) => { if (t.m === 'wood' || t.m === 'stone') hs.push(t.h); }));
+      if (hs.includes(p.n)) return { ok: true, found: { n: p.n } };
+      const best = hs.length ? Math.max(...hs) : 0;
+      return { ok: false, clue: best > p.n ? 'Your tallest tower is ' + best + ' blocks. Tap it with the eraser to take some off.' : best ? 'Your tallest tower is ' + best + ' blocks. Keep tapping the same tile.' : 'Pick wood or stone, then tap one tile again and again.' };
+    }
+    if (id === 'row') {
+      const rs = runs(g, ['wood', 'stone']);
+      const hit = rs.find((x) => x.filter((m) => m === 'wood').length === p.a && x.filter((m) => m === 'stone').length === p.b);
+      if (hit) return { ok: true, found: { a: p.a, b: p.b } };
+      const big = rs.sort((x, y) => y.length - x.length)[0];
+      return { ok: false, clue: big ? 'Your longest wall has ' + big.filter((m) => m === 'wood').length + ' wood and ' + big.filter((m) => m === 'stone').length + ' stone. Keep the blocks touching in one straight line.' : 'Put wood and stone blocks next to each other in one straight line.' };
+    }
+    if (id === 'field') {
+      const cs = components(g, ['crop']);
+      const hit = cs.find((x) => x.rect && ((x.rows === p.rows && x.cols === p.cols) || (x.rows === p.cols && x.cols === p.rows)));
+      if (hit) return { ok: true, found: { rows: p.rows, cols: p.cols } };
+      const big = cs.sort((x, y) => y.cells.length - x.cells.length)[0];
+      return { ok: false, clue: big ? (big.rect ? 'Your field has ' + big.rows + ' rows of ' + big.cols + '. It needs ' + p.rows + ' rows of ' + p.cols + '.' : 'Fill every gap so your field is a full rectangle.') : 'Pick Crop, then plant your rows.' };
+    }
+    if (id === 'floor') {
+      const cs = components(g, ['stone']).filter((x) => x.rect && x.cells.length === p.n);
+      if (cs.length) { const x = cs[0], a = Math.min(x.rows, x.cols), b = Math.max(x.rows, x.cols); return { ok: true, found: { n: p.n, a, b } }; }
+      const any = components(g, ['stone']).sort((x, y) => y.cells.length - x.cells.length)[0];
+      return { ok: false, clue: any ? (any.rect ? 'Your floor has ' + any.cells.length + ' tiles. It needs ' + p.n + '.' : 'Fill every gap so your floor is a full rectangle.') : 'Pick Stone and make a rectangle.' };
+    }
+    if (id === 'pen') {
+      const cs = components(g, ['grass']).filter((x) => x.rect && ((x.rows === p.a && x.cols === p.b) || (x.rows === p.b && x.cols === p.a)));
+      for (const x of cs) {
+        const sides = [];
+        for (let c = x.c0; c <= x.c1; c++) sides.push([x.r0 - 1, c], [x.r1 + 1, c]);
+        for (let r = x.r0; r <= x.r1; r++) sides.push([r, x.c0 - 1], [r, x.c1 + 1]);
+        const missing = sides.filter(([y, z]) => y < 0 || z < 0 || y >= ISLAND_H || z >= ISLAND_W || g[y][z].m !== 'fence').length;
+        if (!missing) return { ok: true, found: { a: p.a, b: p.b, fence: sides.length } };
+        return { ok: false, clue: 'Your garden is ready. ' + missing + ' sides still need a fence tile. Leave room for the fence at the edge of the island.' };
+      }
+      return { ok: false, clue: 'First make a grass garden ' + p.a + ' tiles by ' + p.b + ' tiles.' };
+    }
+    if (id === 'mirror') {
+      let n = 0, odd = 0;
+      for (let r = 0; r < ISLAND_H; r++) for (let c = 0; c < ISLAND_W; c++) if (g[r][c].m === 'flower') { n++; if (g[r][ISLAND_W - 1 - c].m !== 'flower') odd++; }
+      if (n >= 4 && !odd) return { ok: true, found: { n, pairs: n / 2 } };
+      return { ok: false, clue: n < 4 ? 'Plant at least 4 flowers.' : odd + ' flowers have no partner on the other side of the line.' };
+    }
+    const rs = runs(g, ['wood', 'stone']);
+    // the longest stretch where no two tiles next to each other are the same
+    const best = Math.max(0, ...rs.map((x) => { let run = 1, top = 1; for (let i = 1; i < x.length; i++) { run = x[i] !== x[i - 1] ? run + 1 : 1; top = Math.max(top, run); } return top; }));
+    if (best >= p.len) return { ok: true, found: { len: p.len } };
+    return { ok: false, clue: 'Make a line of ' + p.len + ' tiles that goes wood, stone, wood, stone, with no two the same next to each other.' };
+  }
+  // one question about the child's own build (engine math, plain "how")
+  function islandFollow(q, f) {
+    const p = q.p, id = q.id, ask = (skill, prompt, answer, how) => ({ skill, prompt, answer: String(answer), how, predicted: {} });
+    if (id === 'tower') return ask('C107', 'Your tower is ' + p.n + ' blocks tall. How many more blocks would make it ' + p.m + ' tall?', p.m - p.n, p.m + ' − ' + p.n + ' = ' + (p.m - p.n));
+    if (id === 'row') return ask('C102', 'Your wall has ' + p.a + ' wood and ' + p.b + ' stone blocks. How many blocks long is it?', p.a + p.b, p.a + ' + ' + p.b + ' = ' + (p.a + p.b));
+    if (id === 'field') return ask('MU02', 'Your field has ' + p.rows + ' rows with ' + p.cols + ' plants in each row. How many plants did you grow?', p.rows * p.cols, p.rows + ' × ' + p.cols + ' = ' + p.rows * p.cols);
+    if (id === 'floor') return ask('MS04', 'Your floor is ' + f.a + ' tiles by ' + f.b + ' tiles. What is its area in tiles?', f.a * f.b, f.a + ' × ' + f.b + ' = ' + f.a * f.b);
+    if (id === 'pen') return ask('MS03', 'Each side of a grass tile is 1 meter. How many meters of fence go around your garden?', 2 * (p.a + p.b), p.a + ' + ' + p.b + ' + ' + p.a + ' + ' + p.b + ' = ' + 2 * (p.a + p.b));
+    if (id === 'mirror') return ask('MU01', 'Your design has ' + f.n + ' flowers in matching pairs. How many pairs?', f.pairs, f.n + ' ÷ 2 = ' + f.pairs);
+    return ask('MU06', 'Your path goes wood, stone, wood, stone. If it kept going to ' + p.far + ' tiles, how many would be wood?', p.far / 2, p.far + ' ÷ 2 = ' + p.far / 2);
+  }
+  // Maker badges (owner's decision 3, Nov 28): earned, never a rank. Computed from what is already kept.
+  const MAKER_BADGES = [
+    { id: 'explorer', name: 'Young Explorer', how: 'Finish 1 island challenge.', test: (I) => Object.keys(I.done || {}).length >= 1 },
+    { id: 'creator', name: 'Young Creator', how: 'Finish 3 different island challenges.', test: (I) => Object.keys(I.done || {}).length >= 3 },
+    { id: 'entrepreneur', name: 'Young Entrepreneur', how: 'Grow the Lemonade Company in the Build Lab.', test: (I, ch) => !!((ch.projects || {}).company || []).length },
+    { id: 'innovator', name: 'Young Innovator', how: 'Find 2 different rectangles for the same floor.', test: (I) => Object.values(I.ways || {}).some((w) => w.length >= 2) },
+    { id: 'builder', name: 'Future Builder', how: 'Finish all 7 island challenges.', test: (I) => QUEST_ORDER.every((q) => (I.done || {})[q]) }
+  ];
   function project(id, r) { const b = PROJ_BUILD[id]; return b ? Object.assign({ id }, b(r)) : null; }
   function projectOpen(skills, id) { return PROJECTS[id].needs.every((s) => skills[s] && litStatus(skills[s])); }
   function adventure(id, r) {
@@ -2694,7 +2853,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
