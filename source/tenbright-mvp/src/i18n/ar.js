@@ -6542,4 +6542,5 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
   "Zuri labels the shapes in her art book.": "تكتب Zuri أسماء الأشكال في كتاب الرسم.",
   "parallelogram": "متوازي أضلاع",
   "parallelogram.": "متوازي أضلاع.",
+  "Check: count the marks up from the bottom.": "تحقّق: عُدّ العلامات من الأسفل إلى الأعلى.",
 });

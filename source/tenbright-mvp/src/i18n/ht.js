@@ -6542,4 +6542,5 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
   "Zuri labels the shapes in her art book.": "Zuri mete non sou fòm yo nan liv atizay li.",
   "parallelogram": "paralelogram",
   "parallelogram.": "paralelogram.",
+  "Check: count the marks up from the bottom.": "Tcheke: konte mak yo depi anba.",
 });

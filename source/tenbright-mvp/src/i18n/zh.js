@@ -6542,4 +6542,5 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
   "Zuri labels the shapes in her art book.": "Zuri替她美術本裡的圖形標上名稱。",
   "parallelogram": "平行四邊形",
   "parallelogram.": "平行四邊形。",
+  "Check: count the marks up from the bottom.": "檢查：從下面往上數刻度。",
 });

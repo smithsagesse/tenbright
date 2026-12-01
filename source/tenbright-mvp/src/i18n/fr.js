@@ -6542,4 +6542,5 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
   "Zuri labels the shapes in her art book.": "Zuri nomme les figures de son carnet de dessin.",
   "parallelogram": "parallélogramme",
   "parallelogram.": "parallélogramme.",
+  "Check: count the marks up from the bottom.": "Vérifie : compte les marques en partant du bas.",
 });
