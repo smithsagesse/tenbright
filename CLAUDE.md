@@ -151,7 +151,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 50 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 52 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -240,7 +240,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 CLAUDE.md                 ← this file
 START_HERE.md             ← owner's step-by-step setup guide
 app/                      ← the latest BUILT app, refreshed from source/tenbright-mvp/dist/ after every source change
-  index.html              ← the whole app (5.26 MB on Dec 2, 2026, measured in bytes; the five translations are 3.2 MB of it; build.js fails above 6 MiB, 6,291,456 bytes)
+  index.html              ← the whole app (5.29 MB on Dec 2, 2026 after the narration work, measured in bytes; the five translations are 3.2 MB of it; build.js fails above 6 MiB, 6,291,456 bytes)
   sw.js, manifest.webmanifest, icon-*.png, art/, audio/
 source/tenbright-mvp/     ← the full source (v22 plus the Tenbright 2.0 work) (build.js, src/, test/, narration/); dist/ is build output, not committed
 docs/                     ← planning and legal documents (Phases 1–3, compliance, accounts plan, art brief, release plan)
@@ -538,7 +538,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   GE03; or blocks × repeats, MU06), whose first answer is story evidence. Nothing else is kept (decision 4). Tests:
   `test/path.test.js` (12,000 puzzles: each solvable within its limit, rocks block the straight route, repeat puzzles need the
   repeat) and `test/path_test.py`.
-- **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.26 MB in bytes on Dec 2, 2026; the build printed characters, about 0.35 MB less, until then).
+- **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.29 MB in bytes on Dec 2, 2026; the build printed characters, about 0.35 MB less, until then).
 - **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
   rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),

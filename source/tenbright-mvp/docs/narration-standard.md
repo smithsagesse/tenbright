@@ -36,6 +36,8 @@ streaks or speed talk.
   other studies. So Tenbright slows the default moderately and offers a slower option rather than forcing a very slow pace.
 - Standard pace: recordings at Kokoro speed 0.8 (was 0.95), 0.2 s pause at commas, colons and semicolons, 0.5 s between
   sentences and 0.22 s at a comma between clips in the app. The test caps the median at 205 words a minute.
+- Measured after re-recording (Dec 2, 2026): median 176 words a minute (Pip, 9,204 clips) and 170 (Zuri, 3,304 clips);
+  speech level -20.4 and -20.5 dBFS; no clip over 0.9 peak. A line lasts 1.32 times as long at Slower as at Standard.
 - Slower pace (grown-ups page, "Speaking pace for Pip and Zuri"): every clip is stretched to 1/0.85 of its length with the
   pitch kept (WSOLA, `TBSpeech.stretch`), and pauses grow (0.38 s at commas, 0.85 s between sentences). Measured on
   recordings: length × 1.17, pitch within 2%, average spectrum correlation at least 0.98; consonants lose a little of their
