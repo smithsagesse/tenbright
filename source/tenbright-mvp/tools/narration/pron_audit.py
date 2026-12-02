@@ -15,6 +15,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'narration'))
 REVIEW = ROOT / 'narration' / 'pron_reviewed.json'
 V = 'aeiouæɑɐɒəɚɛɜɪʊʌɔᵻɝ'
+# Plurals of number words ("count by 15s" -> "fifteens"): a closed set made by pluralWord() in src/speech.js and checked by
+# test/speech.test.js. Reviewed Dec 2, 2026: the model stresses the first syllable (FIF-teens, EIGH-teens), the normal
+# stress of these words when they stand alone or end a phrase; correct.
+NUMPLURAL = re.compile(r'^((twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(-(one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|hundred|thousand)s$|^(sixes|twelves|ones)$', re.I)
 NUMWORD = re.compile(r'^(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine|first|second|third|fourths?|fifths?|sixths?|sevenths?|eighths?|ninths?|seconds)$', re.I)
 
 
@@ -49,7 +53,7 @@ def main():
     flagged, new = [], []
     for w, n in cnt.most_common():
         lw = w.lower()
-        if not lw or NUMWORD.match(lw):
+        if not lw or NUMWORD.match(lw) or NUMPLURAL.match(lw):
             continue
         ph = v.phonemes(w) or v.k.tokenizer.phonemize(w, 'en-us')
         st = stresses_ipa(ph)

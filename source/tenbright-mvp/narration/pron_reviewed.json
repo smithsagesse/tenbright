@@ -94,6 +94,12 @@
   "note": "math word or compound not in CMUdict; heard as fˈɪftifˈɔːɹ",
   "heard": "fˈɪftifˈɔːɹ"
  },
+ "fortieths": {
+  "verdict": "ok",
+  "heard": "fˈɔːɹɾiəθs",
+  "why": "not in CMUdict",
+  "note": "ordinal plural, FOR-tee-uths, regular (American flapped t); reviewed Dec 2, 2026"
+ },
  "forty-one": {
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as fˈɔːɹɾiwˌʌn",
@@ -113,6 +119,12 @@
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as fˈɔːɹtiːnθs",
   "heard": "fˈɔːɹtiːnθs"
+ },
+ "greater-than": {
+  "verdict": "ok",
+  "heard": "ɡɹˈeɪɾɚðɐn",
+  "why": "not in CMUdict",
+  "note": "\"the greater-than sign\", two words as spoken; reviewed Dec 2, 2026"
  },
  "hana's": {
   "verdict": "name",
@@ -153,6 +165,12 @@
   "verdict": "ok",
   "note": "lem-uh-NADE, correct",
   "heard": "lˌɛmənˈeɪd"
+ },
+ "less-than": {
+  "verdict": "ok",
+  "heard": "lˈɛsðɐn",
+  "why": "not in CMUdict",
+  "note": "\"the less-than sign\", two words as spoken; reviewed Dec 2, 2026"
  },
  "mateo's": {
   "verdict": "name",
@@ -469,6 +487,12 @@
   "note": "math word or compound not in CMUdict; heard as twˈɛlfθs",
   "heard": "twˈɛlfθs"
  },
+ "twelves": {
+  "verdict": "ok",
+  "heard": "twˈɛlvz",
+  "why": "not in CMUdict",
+  "note": "plural of twelve (\"count by 12s\"), regular; reviewed Dec 2, 2026"
+ },
  "twentieths": {
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as twˈɛntiəθs",
@@ -483,6 +507,12 @@
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as twˈɛntifˈɔːɹθs",
   "heard": "twˈɛntifˈɔːɹθs"
+ },
+ "twenty-ones": {
+  "verdict": "ok",
+  "heard": "twˈɛntiwˌʌnz",
+  "why": "not in CMUdict",
+  "note": "\"twenty-ones\", stress on twen, regular; reviewed Dec 2, 2026"
  },
  "twenty-seven": {
   "verdict": "ok",
