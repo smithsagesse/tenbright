@@ -11,6 +11,7 @@ const hears = (input, want) => { n++; assert.strictEqual(heard(input), want, inp
 
 // operators and equations (unchanged rules)
 eq('38 + 27 = ?', '38 plus 27 equals what?');
+eq('So 8 + 8 = ?. Try it.', 'So 8 plus 8 equals what? Try it.');
 eq('9 − 4 = 5', '9 minus 4 equals 5');
 eq('6 × 7 = 42', '6 times 7 equals 42');
 eq('42 ÷ 6 = 7', '42 divided by 6 equals 7');

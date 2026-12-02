@@ -78,7 +78,7 @@
       .replace(/(\d)\s*[−-]\s*(\d)/g, '$1 minus $2')
       .replace(/(\d)\s*×\s*(\d)/g, '$1 times $2')
       .replace(/(\d)\s*÷\s*(\d)/g, '$1 divided by $2')
-      .replace(/=\s*\?/g, ' equals what?')
+      .replace(/=\s*\?\.?/g, ' equals what?')
       // a missing number that is not after "=": "so ? = 4" -> "so the missing number equals 4"; "9 plus ?" -> "9 plus what"
       .replace(/(^|[\s,:(])\?\s*=/g, '$1the missing number =')
       .replace(/(\d), \?\s*$/g, '$1, what comes next?')

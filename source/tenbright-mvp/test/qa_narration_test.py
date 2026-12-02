@@ -65,7 +65,7 @@ try:
             assert r['wpm'] <= 205, (who, 'speaking rate above the standard', r['wpm'])
         assert abs(lv['pip'] - lv['zuri']) <= 1.5, ('Pip and Zuri play at different loudness', lv)
         # 3. playback: pauses, pace, no overlap, device-voice respellings
-        line = 'Count by 5s: 110, 115, 120, 125. Then check your answer.'
+        line = 'Count by 5s: 110, 115, 120, 125.'  # every clip of this line is recorded
         plan = pg.evaluate("(t) => window.__tbSpeakPlan(t)", line)
         assert plan and sum(x.count(',') for x in plan) >= 3, ('commas are not pauses between clips', plan)
         def length(pace):
@@ -74,10 +74,16 @@ try:
         assert std != 'timeout' and slow != 'timeout', (std, slow)
         report.append('the same line lasts %.2f s at Standard and %.2f s at Slower (x%.2f)' % (std['length'], slow['length'], slow['length'] / std['length']))
         assert slow['length'] >= std['length'] * 1.15, (std, slow)
-        overlap = pg.evaluate("""async () => { window.__tbSetPace('standard'); window.__tbSay('Here is a long line about the tens and the ones, so it keeps going for a while.'); await new Promise((r) => setTimeout(r, 400));
-          const before = window.__tbAudioState().active; window.__tbSay('Got it!'); await new Promise((r) => setTimeout(r, 400)); return [before, window.__tbAudioState().active]; }""")
+        overlap = pg.evaluate("""async ([line]) => { window.__tbSetPace('standard');
+          const until = async (f) => { for (let i = 0; i < 150 && !f(); i++) await new Promise((r) => setTimeout(r, 100)); };
+          // the counting line plays as 9 clips; then a one-clip line Pip really says interrupts it
+          const ks = Object.keys(window.__tbAudioMap('pip').clips).filter((k) => k.startsWith('P:') && /^[a-z ]{8,}$/.test(k.slice(2)));
+          const short = ks.map((k) => k.slice(2) + '.').find((t) => { const pl = window.__tbSpeakPlan(t, 'pip'); return pl && pl.length === 1 && pl[0].length === 1; });
+          window.__tbSay(line); await until(() => window.__tbAudioState().active > 0);
+          const before = window.__tbAudioState().active; window.__tbSay(short); await until(() => window.__tbAudioState().active > 0);
+          return [before, window.__tbAudioState().active]; }""", [line])
         report.append('voices playing: %d during the first line, %d after a second line starts' % tuple(overlap))
-        assert overlap[1] <= 2 and overlap[1] < overlap[0], ('a new line did not stop the one before it', overlap)
+        assert overlap[0] >= 5 and overlap[1] == 1, ('a new line did not stop the one before it', overlap)
         dev = pg.evaluate("() => window.TBSpeech.sentences('Zuri says fractions live on the number line.').map(window.TBSpeech.deviceText)")
         assert dev == ['Zoori says fractions liv on the number line.'], dev
         # 4. replay: a speaker button on each kind of screen
