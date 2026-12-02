@@ -173,7 +173,7 @@ def cache_dir(cfg):
     """Each recorded clip is also kept as a file outside the repository, named by a hash of the voice settings, the lexicon
     and the text, so a recording run that stops (time limit, crash) resumes where it stopped instead of starting again."""
     import hashlib
-    h = hashlib.sha1(json.dumps([cfg, load_lexicon()], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    h = hashlib.sha1(json.dumps([cfg, load_lexicon()], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
     d = pathlib.Path(os.environ.get('TENBRIGHT_NARR_CACHE', os.path.expanduser('~/.cache/tenbright-narration'))) / h
     d.mkdir(parents=True, exist_ok=True)
     return d
