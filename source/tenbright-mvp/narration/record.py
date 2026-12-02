@@ -166,14 +166,35 @@ def level(a):
 _V = None
 
 
-def _init(cfg):
-    global _V
-    _V = Voice(cfg)
+_CACHE = None
+
+
+def cache_dir(cfg):
+    """Each recorded clip is also kept as a file outside the repository, named by a hash of the voice settings, the lexicon
+    and the text, so a recording run that stops (time limit, crash) resumes where it stopped instead of starting again."""
+    import hashlib
+    h = hashlib.sha1(json.dumps([cfg, load_lexicon()], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    d = pathlib.Path(os.environ.get('TENBRIGHT_NARR_CACHE', os.path.expanduser('~/.cache/tenbright-narration'))) / h
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def cache_file(d, text):
+    import hashlib
+    return d / (hashlib.sha1(text.encode()).hexdigest() + '.npy')
+
+
+def _init(cfg, cdir=None):
+    global _V, _CACHE
+    _V, _CACHE = Voice(cfg), cdir
 
 
 def _say(item):
     key, text = item
-    return key, _V.say(text)
+    a = _V.say(text)
+    if _CACHE is not None:
+        np.save(cache_file(_CACHE, text), a)
+    return key, a
 
 
 def trim(a, thresh=0.01, keep=0.04):
@@ -248,26 +269,38 @@ def main():
     if args.all:
         todo, fallback = all_clips(parts, m['clips'])
         print(len(todo), 'clips to re-record;', len(fallback), 'recorded from their key text (not found in this corpus sample)')
-        for f in pathlib.Path(AUDIO).glob(SPEAKERS[SPEAKER][2] + '-*.mp3'):
-            f.unlink()
-        m['clips'], m['sprites'], first = {}, [], 0
+        first = 0
     else:
         todo = needed_clips(parts, m['clips'])
         print(len(todo), 'new clips needed')
         first = len(m['sprites'])
-    recorded, t0 = [], time.time()
-    if args.jobs > 1:
+    cdir, done = cache_dir(cfg), {}
+    for key, text in todo.items():
+        f = cache_file(cdir, text)
+        if f.exists():
+            done[key] = np.load(f)
+    rest = [(k, t) for k, t in todo.items() if k not in done]
+    print('%d clips already recorded in %s; %d to record' % (len(done), cdir, len(rest)), flush=True)
+    t0 = time.time()
+    if args.jobs > 1 and rest:
         import multiprocessing as mp
-        with mp.get_context('spawn').Pool(args.jobs, initializer=_init, initargs=(cfg,)) as pool:
-            for i, kv in enumerate(pool.imap(_say, list(todo.items()), chunksize=8), 1):
-                recorded.append(kv)
-                if i % 200 == 0 or i == len(todo):
-                    print('  %d/%d recorded (%.0f s)' % (i, len(todo), time.time() - t0), flush=True)
+        with mp.get_context('spawn').Pool(args.jobs, initializer=_init, initargs=(cfg, cdir)) as pool:
+            for i, (k, a) in enumerate(pool.imap(_say, rest, chunksize=8), 1):
+                done[k] = a
+                if i % 200 == 0 or i == len(rest):
+                    print('  %d/%d recorded (%.0f s)' % (i, len(rest), time.time() - t0), flush=True)
     else:
-        for i, (key, text) in enumerate(todo.items(), 1):
-            recorded.append((key, voice.say(text)))
-            if i % 100 == 0 or i == len(todo):
-                print('  %d/%d recorded (%.0f s)' % (i, len(todo), time.time() - t0), flush=True)
+        _init(cfg, cdir)
+        for i, item in enumerate(rest, 1):
+            k, a = _say(item)
+            done[k] = a
+            if i % 100 == 0 or i == len(rest):
+                print('  %d/%d recorded (%.0f s)' % (i, len(rest), time.time() - t0), flush=True)
+    recorded = [(k, done[k]) for k in todo]
+    if args.all:  # only now, with every clip in hand, are the old sprites replaced
+        for f in pathlib.Path(AUDIO).glob(SPEAKERS[SPEAKER][2] + '-*.mp3'):
+            f.unlink()
+        m['clips'], m['sprites'] = {}, []
     entries, sprites = write_sprites(recorded, first)
     m['clips'].update(entries)
     m['sprites'] += sprites
