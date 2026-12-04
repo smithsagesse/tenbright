@@ -1529,6 +1529,60 @@ html.tb-paused #app *, html.tb-paused #app *::before, html.tb-paused #app *::aft
 .can-do .can-list svg { width: 26px; height: 26px; flex: none; }
 .ways-name { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--ink); }
 .ways .choices button { min-height: var(--t-child); }
+/* ---------- Off-screen workbook (Dec 4, 2026): the sheet on screen, and US Letter in black and white when printed ---------- */
+.wb-panel { max-width: 8.5in; margin: 0 auto 16px; width: 100%; }
+.wb-lead { font-size: 19px; font-weight: 700; margin: 0; }
+.wb-levels .kbtn[aria-pressed="true"] { border: 3px solid var(--river); font-weight: 800; }
+.wb-sheets { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-bottom: 32px; width: 100%; }
+/* the paper: black on white in both themes, sized in print units so the screen shows what prints */
+.ws-page { background: #fff; color: #000; width: 100%; max-width: 8.5in; box-sizing: border-box; padding: 0.5in; border-radius: 8px;
+  font: 12pt/1.4 var(--font-body, system-ui, sans-serif); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
+.ws-page * { color: #000; }
+.ws-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 6px; gap: 12px; flex-wrap: wrap; }
+.ws-brand b { font-size: 16pt; letter-spacing: 0; }
+.ws-brand span, .ws-meta { font-size: 12pt; font-weight: 700; }
+.ws-name { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 4px; font-size: 12pt; flex-wrap: wrap; }
+.ws-title { font-size: 18pt; margin: 10px 0 2px; line-height: 1.2; }
+.ws-goal, .ws-instr { margin: 2px 0; font-size: 12pt; }
+.ws-cc { font-weight: 400; }
+.ws-sec { margin-top: 12px; }
+.ws-sec h3 { break-after: avoid; page-break-after: avoid; }
+.ws-sec h3 { font-size: 13pt; margin: 0 0 6px; padding: 2px 0; border-bottom: 1px solid #555; }
+.ws-example { border: 1.5px solid #000; border-radius: 6px; padding: 8px 12px; }
+.ws-example h3 { border-bottom: 0; }
+.ws-list { margin: 0; padding-left: 1.6em; display: grid; gap: 10px; }
+.ws-q { break-inside: avoid; page-break-inside: avoid; }
+.ws-prompt { font-size: 14pt; font-weight: 700; margin: 0 0 4px; }
+.ws-hint, .ws-note { font-size: 11pt; margin: 2px 0; }
+.ws-steps { margin: 4px 0 0; padding-left: 1.6em; font-size: 12pt; }
+.ws-pip { font-size: 14pt; font-weight: 700; margin: 4px 0; }
+.ws-choices { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 4px 0 0; font-size: 14pt; font-weight: 700; }
+.ws-choices span { border: 1.5px solid #000; border-radius: 999px; padding: 2px 14px; }
+.ws-box { border: 1.5px solid #555; border-radius: 6px; height: 0.65in; margin-top: 4px; }
+.ws-box.tall { height: 1.1in; }
+.ws-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-left: 1.6em; }
+.ws-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.ws-pic { margin: 4px 0; max-width: 100%; overflow: hidden; }
+.ws-pic svg, .ws-pic img { max-width: 100%; max-height: 1.45in; width: auto; height: auto; }
+.ws-pic .model, .ws-pic .model > * { max-height: 1.6in; }
+.ws-pic .model { background: #fff; }
+.ws-home { border-left: 4px solid #000; padding-left: 10px; }
+.ws-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #555; font-size: 10pt; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ws-keylist { padding-left: 1.6em; display: grid; gap: 6px; font-size: 12pt; }
+.ws-k-steps { font-size: 11pt; }
+@media (max-width: 600px) { .ws-page { padding: 16px; font-size: 15px; } .ws-two, .ws-grid { grid-template-columns: minmax(0, 1fr); } }
+@page { size: letter; margin: 0.5in; }
+@media print {
+  #sky, #pause-layer, .wb-controls, .topbar, .buddy, .fx-layer, .sparkles, .pip-fly { display: none !important; }
+  html, body, html.sky-on, html.sky-on body, .stage { background: #fff !important; color: #000 !important; }
+  .stage { min-height: 0 !important; padding: 0 !important; }
+  #app > main:not(.wb-main) { display: none !important; }
+  .wb-sheets { display: block; padding: 0; gap: 0; }
+  .ws-page { box-shadow: none; border-radius: 0; padding: 0; max-width: none; width: auto; font-size: 12pt; break-after: page; page-break-after: always; }
+  .ws-page:last-child { break-after: auto; page-break-after: auto; }
+  .ws-pic, .ws-pic * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+}
+.ws-box, .ws-sec > .ws-q { break-inside: avoid; page-break-inside: avoid; }
 /* ---------- Tenbright readability standard (Dec 2, 2026) ----------
    One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
    instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
@@ -4267,6 +4321,58 @@ textarea { font-size: var(--fs-min); }
     return { correct: right, missed: it.truths.filter((e) => !set.has(e)), extra: picked.filter((e) => !it.truths.includes(e)) };
   }
 
+  // ---------- Off-screen workbook (owner's specification, Dec 4, 2026) ----------
+  // A printable worksheet for any skill at three levels, built entirely from the engine's own questions, answers and steps,
+  // so every number and every answer-key entry is the engine's. Nothing about the child is printed or stored.
+  //   foundation: a worked example, questions with a hint, a few on your own, draw it, a story, a hands-on activity
+  //   practice:   a worked example, more on your own, draw it, stories, one reasoning question
+  //   challenge:  a few on your own, then error analysis (Fix Pip's mistake), a missing step, stories and, on the
+  //               Math Tricks skills, "solve it two ways" and "many names" (open answers with examples in the key)
+  const WB_LEVELS = ['foundation', 'practice', 'challenge'];
+  const WB_SIZE = { foundation: { guided: 3, own: 4, real: 1 }, practice: { guided: 0, own: 8, real: 2 }, challenge: { guided: 0, own: 4, real: 2 } };
+  function wbItem(skill, r, seen) {
+    for (let tries = 0; tries < 60; tries++) {
+      const it = GEN[skill](r);
+      if (it.format === 'build' || !it.prompt) continue;
+      const key = it.prompt + '|' + it.answer;
+      if (seen.has(key)) continue;
+      seen.add(key); return it;
+    }
+    return null;
+  }
+  // the level a worksheet should start at, from what the child has shown (never from the grade alone)
+  function workbookLevel(st) {
+    if (!st) return 'foundation';
+    if (['mastered', 'certified', 'placed'].includes(st.status)) return 'challenge';
+    const u = understanding(st);
+    if (u === 'understands') return 'challenge';
+    if (u === 'partly' || u === 'cantExplainYet') return 'practice';
+    return 'foundation';
+  }
+  function worksheetPlan(skill, level, seed) {
+    if (!SKILLS[skill] || !WB_LEVELS.includes(level)) return null;
+    const r = makeRng(seed >>> 0 || 1), seen = new Set(), size = WB_SIZE[level];
+    const take = (n) => { const out = []; for (let i = 0; i < n; i++) { const it = wbItem(skill, r, seen); if (it) out.push(it); } return out; };
+    const example = take(1)[0];
+    const guided = take(size.guided), own = take(size.own);
+    const real = [];
+    for (let i = 0; i < 12 && real.length < size.real; i++) {
+      const it = makeTransfer(skill, r) || (i === 0 ? useIt(skill, r) : null);
+      if (it && !seen.has(it.prompt + '|' + it.answer)) { seen.add(it.prompt + '|' + it.answer); real.push(it); }
+    }
+    const think = [];
+    if (level !== 'foundation') {
+      const m = makeMistake(skill, r); if (m) think.push({ kind: 'mistake', it: m });
+      if (level === 'challenge') { const f = makeStepFill(skill, r); if (f) think.push({ kind: 'stepfill', it: f }); }
+    }
+    if (level === 'challenge' && WAYS_PILOT.includes(skill)) {
+      for (let i = 0; i < 20; i++) { const it = GEN[skill](r), w = ways(it); if (w) { think.push({ kind: 'twoways', it, ways: [w.taught].concat(w.others) }); break; } }
+      const nm = makeNames(skill, r, {}); if (nm) think.push({ kind: 'names', it: nm });
+    }
+    return { skill, level, seed: seed >>> 0, grade: gradeOf(skill), name: SKILLS[skill].name, ccss: SKILLS[skill].ccss, region: SKILLS[skill].region,
+      example, guided, own, real, think, draw: take(1)[0] || example };
+  }
+
   // ---------- Tenbright 2.0 Phase 5: games ----------
   // Three short games on skills the child has already lit, each with a real math purpose. Every number comes from here.
   // A game opens when its first skill is lit; harder levels open with later skills. No timers unless the child chooses
@@ -5514,7 +5620,7 @@ textarea { font-size: var(--fs-min); }
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck };
+  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -15380,6 +15486,79 @@ TBi18n.add("es", {
 "These answers do not change when a lantern is lit.": "Estas respuestas no cambian cuándo se enciende un farol.",
 "Which way your child finds easier is not saved.": "No se guarda qué forma le parece más fácil a su hijo."
 });
+/* Off-screen workbook (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("es", {
+"Foundation": "Base",
+"Challenge": "Desafío",
+"Foundation: a worked example, questions with a hint, then a few on your own.": "Base: un ejemplo resuelto, preguntas con una pista y luego algunas por tu cuenta.",
+"Practice: a worked example, then questions on your own and a story.": "Práctica: un ejemplo resuelto, luego preguntas por tu cuenta y un problema de la vida real.",
+"Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.": "Desafío: menos preguntas sencillas y más para pensar: encuentra un error, un paso que falta, un problema nuevo.",
+"Which problem was easiest?": "¿Qué problema fue el más fácil?",
+"Draw or write how you did it.": "Dibuja o escribe cómo lo hiciste.",
+"Pick one problem.": "Elige un problema.",
+"How do you know your answer is right?": "¿Cómo sabes que tu respuesta es correcta?",
+"Which problem made you think the most?": "¿Qué problema te hizo pensar más?",
+"What helped you?": "¿Qué te ayudó?",
+"Draw a ten-frame to show it.": "Dibuja un marco de diez para mostrarlo.",
+"Draw a number line.": "Dibuja una recta numérica.",
+"Show your jumps.": "Muestra tus saltos.",
+"Draw a bar model for it.": "Dibuja un modelo de barras.",
+"Draw an array to show it.": "Dibuja una matriz para mostrarlo.",
+"Draw equal groups to show it.": "Dibuja grupos iguales para mostrarlo.",
+"Draw the rectangle and its rows.": "Dibuja el rectángulo y sus filas.",
+"Draw a picture of the fraction.": "Dibuja la fracción.",
+"Draw a number line with the fraction on it.": "Dibuja una recta numérica con la fracción.",
+"Draw a clock that shows the time.": "Dibuja un reloj que muestre la hora.",
+"Draw the coins.": "Dibuja las monedas.",
+"Look at an example": "Mira un ejemplo",
+"Try it with a hint": "Inténtalo con una pista",
+"On your own": "Por tu cuenta",
+"Use it in real life": "Úsalo en la vida real",
+"Think deeper": "Piensa más",
+"Try it with things at home": "Inténtalo con cosas de casa",
+"Think about it": "Piénsalo",
+"Draw it": "Dibújalo",
+"Draw a picture that shows how you solved it.": "Haz un dibujo que muestre cómo lo resolviste.",
+"Print this sheet, or choose Save as PDF in the print window.": "Imprima esta hoja o elija Guardar como PDF en la ventana de impresión.",
+"Ask a grown-up to print this page.": "Pide a un adulto que imprima esta página.",
+"Then do it on paper, away from the screen.": "Luego hazla en papel, lejos de la pantalla.",
+"Circle one.": "Encierra una.",
+"Pip worked this out but made a mistake.": "Pip resolvió esto pero cometió un error.",
+"What is the right answer?": "¿Cuál es la respuesta correcta?",
+"Fill in the missing number in Pip’s steps.": "Completa el número que falta en los pasos de Pip.",
+"Solve it two different ways.": "Resuélvelo de dos formas distintas.",
+"Show both.": "Muestra las dos.",
+"Workbook": "Cuaderno",
+"Name": "Nombre",
+"Date": "Fecha",
+"Show your thinking.": "Muestra tu forma de pensar.",
+"Use words, numbers or pictures.": "Usa palabras, números o dibujos.",
+"Any two ways.": "Cualquier par de formas.",
+"Answer key for grown-ups": "Respuestas para adultos",
+"Look at how your child worked, not only the answer.": "Fíjese en cómo trabajó su hijo, no solo en la respuesta.",
+"If an answer is off, ask them to explain one step.": "Si una respuesta no es correcta, pídale que explique un paso.",
+"A mistake is a clue to what to practice next.": "Un error es una pista de qué practicar después.",
+"Answer key": "Respuestas",
+"Paper practice": "Práctica en papel",
+"✓ is the suggested level, from your child’s answers so far.": "✓ es el nivel sugerido, según las respuestas de su hijo hasta ahora.",
+"Print or save as PDF": "Imprimir o guardar como PDF",
+"A new sheet": "Una hoja nueva",
+"Practice in the app": "Practicar en la app",
+"This sheet could not be made.": "No se pudo crear esta hoja.",
+"Suggested level": "Nivel sugerido",
+"Open the sheet": "Abrir la hoja",
+"Paper workbook": "Cuaderno en papel",
+"Printable practice for any skill, Grades 1 to 5, at three levels.": "Práctica para imprimir de cualquier habilidad, de 1.º a 5.º grado, en tres niveles.",
+"Every question and answer comes from the same math engine as the app.": "Cada pregunta y respuesta sale del mismo motor matemático de la app.",
+"The sheet prints nothing about your child.": "La hoja no imprime nada sobre su hijo.",
+"Suggested sheets appear here once your child is working on a skill.": "Las hojas sugeridas aparecen aquí cuando su hijo esté trabajando en una habilidad.",
+"All worksheets": "Todas las hojas",
+"Any {N} that make {N}.": "Cualesquiera {N} que formen {N}.",
+"Draw a clock that shows {N}:{N}.": "Dibuja un reloj que marque las {N}:{N}.",
+"Draw coins that make {N}¢.": "Dibuja monedas que sumen {N}¢.",
+"Write {N} different ways to make {N}.": "Escribe {N} formas distintas de formar {N}.",
+"Add the answer key for grown-ups (a separate page)": "Agregar las respuestas para adultos (una página aparte)"
+});
 
 /* Tenbright French (international) — machine-drafted, pending native-speaker review */
 TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
@@ -22956,6 +23135,79 @@ TBi18n.add("fr", {
 "A pilot.": "C’est un pilote.",
 "These answers do not change when a lantern is lit.": "Ces réponses ne changent pas le moment où une lanterne s’allume.",
 "Which way your child finds easier is not saved.": "La façon que votre enfant trouve la plus facile n’est pas enregistrée."
+});
+/* Off-screen workbook (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("fr", {
+"Foundation": "Bases",
+"Challenge": "Défi",
+"Foundation: a worked example, questions with a hint, then a few on your own.": "Bases : un exemple résolu, des questions avec un indice, puis quelques-unes seul.",
+"Practice: a worked example, then questions on your own and a story.": "Entraînement : un exemple résolu, puis des questions seul et un problème de la vie réelle.",
+"Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.": "Défi : moins de questions simples, plus de réflexion : trouver une erreur, une étape manquante, un nouveau problème.",
+"Which problem was easiest?": "Quel problème était le plus facile ?",
+"Draw or write how you did it.": "Dessine ou écris comment tu as fait.",
+"Pick one problem.": "Choisis un problème.",
+"How do you know your answer is right?": "Comment sais-tu que ta réponse est juste ?",
+"Which problem made you think the most?": "Quel problème t’a le plus fait réfléchir ?",
+"What helped you?": "Qu’est-ce qui t’a aidé ?",
+"Draw a ten-frame to show it.": "Dessine un cadre de dix pour le montrer.",
+"Draw a number line.": "Dessine une droite numérique.",
+"Show your jumps.": "Montre tes sauts.",
+"Draw a bar model for it.": "Dessine un modèle en barres.",
+"Draw an array to show it.": "Dessine un tableau en rangées pour le montrer.",
+"Draw equal groups to show it.": "Dessine des groupes égaux pour le montrer.",
+"Draw the rectangle and its rows.": "Dessine le rectangle et ses rangées.",
+"Draw a picture of the fraction.": "Dessine la fraction.",
+"Draw a number line with the fraction on it.": "Dessine une droite numérique avec la fraction.",
+"Draw a clock that shows the time.": "Dessine une horloge qui montre l’heure.",
+"Draw the coins.": "Dessine les pièces.",
+"Look at an example": "Regarde un exemple",
+"Try it with a hint": "Essaie avec un indice",
+"On your own": "Tout seul",
+"Use it in real life": "Utilise-le dans la vie réelle",
+"Think deeper": "Réfléchis plus loin",
+"Try it with things at home": "Essaie avec des objets de la maison",
+"Think about it": "Réfléchis",
+"Draw it": "Dessine-le",
+"Draw a picture that shows how you solved it.": "Fais un dessin qui montre comment tu as résolu.",
+"Print this sheet, or choose Save as PDF in the print window.": "Imprimez cette fiche, ou choisissez Enregistrer au format PDF dans la fenêtre d’impression.",
+"Ask a grown-up to print this page.": "Demande à un adulte d’imprimer cette page.",
+"Then do it on paper, away from the screen.": "Ensuite, fais-la sur papier, loin de l’écran.",
+"Circle one.": "Entoure-en une.",
+"Pip worked this out but made a mistake.": "Pip a résolu ceci mais a fait une erreur.",
+"What is the right answer?": "Quelle est la bonne réponse ?",
+"Fill in the missing number in Pip’s steps.": "Complète le nombre qui manque dans les étapes de Pip.",
+"Solve it two different ways.": "Résous-le de deux façons différentes.",
+"Show both.": "Montre les deux.",
+"Workbook": "Cahier",
+"Name": "Nom",
+"Date": "Date",
+"Show your thinking.": "Montre ta façon de penser.",
+"Use words, numbers or pictures.": "Utilise des mots, des nombres ou des dessins.",
+"Any two ways.": "Deux façons au choix.",
+"Answer key for grown-ups": "Corrigé pour les adultes",
+"Look at how your child worked, not only the answer.": "Regardez comment votre enfant a travaillé, pas seulement la réponse.",
+"If an answer is off, ask them to explain one step.": "Si une réponse est fausse, demandez-lui d’expliquer une étape.",
+"A mistake is a clue to what to practice next.": "Une erreur est un indice de ce qu’il faut travailler ensuite.",
+"Answer key": "Corrigé",
+"Paper practice": "Exercices sur papier",
+"✓ is the suggested level, from your child’s answers so far.": "✓ est le niveau suggéré, d’après les réponses de votre enfant jusqu’ici.",
+"Print or save as PDF": "Imprimer ou enregistrer en PDF",
+"A new sheet": "Une nouvelle fiche",
+"Practice in the app": "S’entraîner dans l’app",
+"This sheet could not be made.": "Cette fiche n’a pas pu être créée.",
+"Suggested level": "Niveau suggéré",
+"Open the sheet": "Ouvrir la fiche",
+"Paper workbook": "Cahier papier",
+"Printable practice for any skill, Grades 1 to 5, at three levels.": "Des exercices à imprimer pour chaque compétence, de la 1re à la 5e année, à trois niveaux.",
+"Every question and answer comes from the same math engine as the app.": "Chaque question et chaque réponse viennent du même moteur mathématique que l’app.",
+"The sheet prints nothing about your child.": "La fiche n’imprime rien sur votre enfant.",
+"Suggested sheets appear here once your child is working on a skill.": "Les fiches suggérées apparaissent ici quand votre enfant travaille une compétence.",
+"All worksheets": "Toutes les fiches",
+"Any {N} that make {N}.": "N’importe quels {N} qui font {N}.",
+"Draw a clock that shows {N}:{N}.": "Dessine une horloge qui montre {N}:{N}.",
+"Draw coins that make {N}¢.": "Dessine des pièces qui font {N}¢.",
+"Write {N} different ways to make {N}.": "Écris {N} façons différentes de faire {N}.",
+"Add the answer key for grown-ups (a separate page)": "Ajouter le corrigé pour les adultes (une page à part)"
 });
 
 /* Tenbright Haitian Creole (standard spelling) — machine-drafted, pending native-speaker review */
@@ -30534,6 +30786,79 @@ TBi18n.add("ht", {
 "These answers do not change when a lantern is lit.": "Repons sa yo pa chanje lè yon lantèn limen.",
 "Which way your child finds easier is not saved.": "Nou pa sere ki fason pitit ou a jwenn pi fasil."
 });
+/* Off-screen workbook (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ht", {
+"Foundation": "Baz",
+"Challenge": "Defi",
+"Foundation: a worked example, questions with a hint, then a few on your own.": "Baz: yon egzanp ki rezoud, kesyon ak yon endis, apre kèk pou kont ou.",
+"Practice: a worked example, then questions on your own and a story.": "Pratik: yon egzanp ki rezoud, apre kesyon pou kont ou ak yon pwoblèm lavi reyèl.",
+"Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.": "Defi: mwens kesyon senp, plis reflechi: jwenn yon erè, yon etap ki manke, yon nouvo pwoblèm.",
+"Which problem was easiest?": "Ki pwoblèm ki te pi fasil?",
+"Draw or write how you did it.": "Desine oswa ekri kijan ou te fè l.",
+"Pick one problem.": "Chwazi yon pwoblèm.",
+"How do you know your answer is right?": "Kijan ou konnen repons ou bon?",
+"Which problem made you think the most?": "Ki pwoblèm ki te fè ou reflechi plis?",
+"What helped you?": "Kisa ki te ede ou?",
+"Draw a ten-frame to show it.": "Desine yon ankadreman dis pou montre l.",
+"Draw a number line.": "Desine yon liy nonb.",
+"Show your jumps.": "Montre sote ou yo.",
+"Draw a bar model for it.": "Desine yon modèl ba.",
+"Draw an array to show it.": "Desine yon tablo ranje pou montre l.",
+"Draw equal groups to show it.": "Desine gwoup egal pou montre l.",
+"Draw the rectangle and its rows.": "Desine rektang lan ak ranje li yo.",
+"Draw a picture of the fraction.": "Desine fraksyon an.",
+"Draw a number line with the fraction on it.": "Desine yon liy nonb ak fraksyon an sou li.",
+"Draw a clock that shows the time.": "Desine yon revèy ki montre lè a.",
+"Draw the coins.": "Desine pyès lajan yo.",
+"Look at an example": "Gade yon egzanp",
+"Try it with a hint": "Eseye ak yon endis",
+"On your own": "Pou kont ou",
+"Use it in real life": "Sèvi ak li nan lavi reyèl",
+"Think deeper": "Reflechi pi fon",
+"Try it with things at home": "Eseye ak bagay lakay",
+"Think about it": "Reflechi sou li",
+"Draw it": "Desine l",
+"Draw a picture that shows how you solved it.": "Fè yon desen ki montre kijan ou te rezoud li.",
+"Print this sheet, or choose Save as PDF in the print window.": "Enprime fèy sa a, oswa chwazi Sove kòm PDF nan fenèt enpresyon an.",
+"Ask a grown-up to print this page.": "Mande yon granmoun pou enprime paj sa a.",
+"Then do it on paper, away from the screen.": "Apre sa, fè l sou papye, lwen ekran an.",
+"Circle one.": "Fè yon sèk sou youn.",
+"Pip worked this out but made a mistake.": "Pip te rezoud sa a men li te fè yon erè.",
+"What is the right answer?": "Ki repons ki bon an?",
+"Fill in the missing number in Pip’s steps.": "Ranpli nonb ki manke nan etap Pip yo.",
+"Solve it two different ways.": "Rezoud li nan de fason diferan.",
+"Show both.": "Montre toude.",
+"Workbook": "Kaye",
+"Name": "Non",
+"Date": "Dat",
+"Show your thinking.": "Montre jan ou panse.",
+"Use words, numbers or pictures.": "Sèvi ak mo, nonb oswa desen.",
+"Any two ways.": "Nenpòt de fason.",
+"Answer key for grown-ups": "Repons pou granmoun",
+"Look at how your child worked, not only the answer.": "Gade kijan pitit ou a travay, pa sèlman repons lan.",
+"If an answer is off, ask them to explain one step.": "Si yon repons pa bon, mande l eksplike yon etap.",
+"A mistake is a clue to what to practice next.": "Yon erè se yon endis sou sa pou pratike apre.",
+"Answer key": "Repons",
+"Paper practice": "Pratik sou papye",
+"✓ is the suggested level, from your child’s answers so far.": "✓ se nivo yo sijere a, dapre repons pitit ou a jiskaprezan.",
+"Print or save as PDF": "Enprime oswa sove kòm PDF",
+"A new sheet": "Yon nouvo fèy",
+"Practice in the app": "Pratike nan app la",
+"This sheet could not be made.": "Nou pa t kapab fè fèy sa a.",
+"Suggested level": "Nivo yo sijere",
+"Open the sheet": "Louvri fèy la",
+"Paper workbook": "Kaye papye",
+"Printable practice for any skill, Grades 1 to 5, at three levels.": "Pratik pou enprime pou nenpòt konpetans, 1ye rive 5yèm ane, nan twa nivo.",
+"Every question and answer comes from the same math engine as the app.": "Chak kesyon ak chak repons soti nan menm motè matematik app la.",
+"The sheet prints nothing about your child.": "Fèy la pa enprime anyen sou pitit ou.",
+"Suggested sheets appear here once your child is working on a skill.": "Fèy yo sijere parèt isit la lè pitit ou ap travay sou yon konpetans.",
+"All worksheets": "Tout fèy yo",
+"Any {N} that make {N}.": "Nenpòt {N} ki fè {N}.",
+"Draw a clock that shows {N}:{N}.": "Desine yon revèy ki montre {N}:{N}.",
+"Draw coins that make {N}¢.": "Desine pyès lajan ki fè {N}¢.",
+"Write {N} different ways to make {N}.": "Ekri {N} fason diferan pou fè {N}.",
+"Add the answer key for grown-ups (a separate page)": "Ajoute repons pou granmoun yo (yon lòt paj)"
+});
 
 /* Tenbright Traditional Chinese (Taiwan) — machine-drafted, pending native-speaker review */
 TBi18n.add("zh", {"Count to {N}":"數到{N}",
@@ -38110,6 +38435,79 @@ TBi18n.add("zh", {
 "A pilot.": "這是試行。",
 "These answers do not change when a lantern is lit.": "這些答案不會改變燈籠何時點亮。",
 "Which way your child finds easier is not saved.": "孩子覺得哪種方法比較容易不會被保存。"
+});
+/* Off-screen workbook (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("zh", {
+"Foundation": "基礎",
+"Challenge": "挑戰",
+"Foundation: a worked example, questions with a hint, then a few on your own.": "基礎：一個解好的例題、有提示的題目，再自己做幾題。",
+"Practice: a worked example, then questions on your own and a story.": "練習：一個解好的例題，然後自己做題和一個生活中的問題。",
+"Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.": "挑戰：簡單題目較少，思考較多：找出錯誤、缺少的步驟、新的問題。",
+"Which problem was easiest?": "哪一題最容易？",
+"Draw or write how you did it.": "畫出或寫出你是怎麼做的。",
+"Pick one problem.": "選一題。",
+"How do you know your answer is right?": "你怎麼知道你的答案是對的？",
+"Which problem made you think the most?": "哪一題讓你想得最多？",
+"What helped you?": "什麼幫助了你？",
+"Draw a ten-frame to show it.": "畫一個十格框來表示。",
+"Draw a number line.": "畫一條數線。",
+"Show your jumps.": "畫出你的跳躍。",
+"Draw a bar model for it.": "畫一個長條圖模型。",
+"Draw an array to show it.": "畫一個陣列來表示。",
+"Draw equal groups to show it.": "畫出相等的組來表示。",
+"Draw the rectangle and its rows.": "畫出長方形和它的每一列。",
+"Draw a picture of the fraction.": "畫出這個分數。",
+"Draw a number line with the fraction on it.": "畫一條數線，標出這個分數。",
+"Draw a clock that shows the time.": "畫一個顯示這個時間的時鐘。",
+"Draw the coins.": "畫出這些硬幣。",
+"Look at an example": "看一個例題",
+"Try it with a hint": "有提示試試看",
+"On your own": "自己做",
+"Use it in real life": "在生活中用用看",
+"Think deeper": "想得更深",
+"Try it with things at home": "用家裡的東西試試看",
+"Think about it": "想一想",
+"Draw it": "畫出來",
+"Draw a picture that shows how you solved it.": "畫一張圖，表示你是怎麼解的。",
+"Print this sheet, or choose Save as PDF in the print window.": "列印這張練習單，或在列印視窗中選擇「另存為 PDF」。",
+"Ask a grown-up to print this page.": "請大人幫你列印這一頁。",
+"Then do it on paper, away from the screen.": "然後在紙上做，離開螢幕。",
+"Circle one.": "圈出一個。",
+"Pip worked this out but made a mistake.": "Pip 解了這題，但是犯了一個錯。",
+"What is the right answer?": "正確答案是什麼？",
+"Fill in the missing number in Pip’s steps.": "填上 Pip 步驟中缺少的數。",
+"Solve it two different ways.": "用兩種不同的方法解。",
+"Show both.": "兩種都寫出來。",
+"Workbook": "練習本",
+"Name": "姓名",
+"Date": "日期",
+"Show your thinking.": "寫出你的想法。",
+"Use words, numbers or pictures.": "用文字、數字或圖畫。",
+"Any two ways.": "任意兩種方法。",
+"Answer key for grown-ups": "給大人的答案",
+"Look at how your child worked, not only the answer.": "看看孩子是怎麼做的，不只看答案。",
+"If an answer is off, ask them to explain one step.": "如果答案不對，請孩子說明一個步驟。",
+"A mistake is a clue to what to practice next.": "錯誤是告訴我們下一步要練習什麼的線索。",
+"Answer key": "答案",
+"Paper practice": "紙上練習",
+"✓ is the suggested level, from your child’s answers so far.": "✓ 是根據孩子目前的答案建議的程度。",
+"Print or save as PDF": "列印或存成 PDF",
+"A new sheet": "換一張新的",
+"Practice in the app": "在 app 裡練習",
+"This sheet could not be made.": "無法產生這張練習單。",
+"Suggested level": "建議程度",
+"Open the sheet": "打開練習單",
+"Paper workbook": "紙本練習本",
+"Printable practice for any skill, Grades 1 to 5, at three levels.": "可列印的練習，涵蓋一到五年級每項技能，分三個程度。",
+"Every question and answer comes from the same math engine as the app.": "每一題和每個答案都來自和 app 相同的數學引擎。",
+"The sheet prints nothing about your child.": "練習單不會印出任何孩子的資料。",
+"Suggested sheets appear here once your child is working on a skill.": "當孩子開始學某項技能時，建議的練習單會出現在這裡。",
+"All worksheets": "所有練習單",
+"Any {N} that make {N}.": "任意 {N} 個湊成 {N} 的算式。",
+"Draw a clock that shows {N}:{N}.": "畫一個顯示 {N}:{N} 的時鐘。",
+"Draw coins that make {N}¢.": "畫出合起來是 {N}¢ 的硬幣。",
+"Write {N} different ways to make {N}.": "寫出 {N} 種湊成 {N} 的不同方法。",
+"Add the answer key for grown-ups (a separate page)": "加上給大人的答案（另一頁）"
 });
 
 /* Tenbright Modern Standard Arabic — machine-drafted, pending native-speaker review */
@@ -45688,6 +46086,79 @@ TBi18n.add("ar", {
 "These answers do not change when a lantern is lit.": "هذه الإجابات لا تغيّر متى يضيء الفانوس.",
 "Which way your child finds easier is not saved.": "لا يتم حفظ الطريقة التي يجدها طفلك أسهل."
 });
+/* Off-screen workbook (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ar", {
+"Foundation": "الأساس",
+"Challenge": "التحدي",
+"Foundation: a worked example, questions with a hint, then a few on your own.": "الأساس: مثال محلول، وأسئلة مع تلميح، ثم بعض الأسئلة وحدك.",
+"Practice: a worked example, then questions on your own and a story.": "التدريب: مثال محلول، ثم أسئلة وحدك ومسألة من الحياة الواقعية.",
+"Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.": "التحدي: أسئلة بسيطة أقل وتفكير أكثر: اكتشف خطأً، خطوة ناقصة، مسألة جديدة.",
+"Which problem was easiest?": "أي مسألة كانت الأسهل؟",
+"Draw or write how you did it.": "ارسم أو اكتب كيف حللتها.",
+"Pick one problem.": "اختر مسألة واحدة.",
+"How do you know your answer is right?": "كيف تعرف أن إجابتك صحيحة؟",
+"Which problem made you think the most?": "أي مسألة جعلتك تفكر أكثر؟",
+"What helped you?": "ما الذي ساعدك؟",
+"Draw a ten-frame to show it.": "ارسم إطار العشرة لتوضيح ذلك.",
+"Draw a number line.": "ارسم خط أعداد.",
+"Show your jumps.": "وضّح قفزاتك.",
+"Draw a bar model for it.": "ارسم نموذج الأعمدة.",
+"Draw an array to show it.": "ارسم مصفوفة لتوضيح ذلك.",
+"Draw equal groups to show it.": "ارسم مجموعات متساوية لتوضيح ذلك.",
+"Draw the rectangle and its rows.": "ارسم المستطيل وصفوفه.",
+"Draw a picture of the fraction.": "ارسم الكسر.",
+"Draw a number line with the fraction on it.": "ارسم خط أعداد عليه الكسر.",
+"Draw a clock that shows the time.": "ارسم ساعة تُظهر الوقت.",
+"Draw the coins.": "ارسم القطع النقدية.",
+"Look at an example": "انظر إلى مثال",
+"Try it with a hint": "جرّب مع تلميح",
+"On your own": "وحدك",
+"Use it in real life": "استخدمه في الحياة الواقعية",
+"Think deeper": "فكّر أعمق",
+"Try it with things at home": "جرّب بأشياء من البيت",
+"Think about it": "فكّر في الأمر",
+"Draw it": "ارسمه",
+"Draw a picture that shows how you solved it.": "ارسم صورة توضح كيف حللتها.",
+"Print this sheet, or choose Save as PDF in the print window.": "اطبع هذه الورقة، أو اختر الحفظ بصيغة PDF في نافذة الطباعة.",
+"Ask a grown-up to print this page.": "اطلب من شخص بالغ أن يطبع هذه الصفحة.",
+"Then do it on paper, away from the screen.": "ثم حلّها على الورق بعيدًا عن الشاشة.",
+"Circle one.": "ضع دائرة حول إجابة واحدة.",
+"Pip worked this out but made a mistake.": "حلّ بيب هذه المسألة لكنه أخطأ.",
+"What is the right answer?": "ما الإجابة الصحيحة؟",
+"Fill in the missing number in Pip’s steps.": "أكمل العدد الناقص في خطوات بيب.",
+"Solve it two different ways.": "حلّها بطريقتين مختلفتين.",
+"Show both.": "وضّح الطريقتين.",
+"Workbook": "كراسة",
+"Name": "الاسم",
+"Date": "التاريخ",
+"Show your thinking.": "وضّح طريقة تفكيرك.",
+"Use words, numbers or pictures.": "استخدم الكلمات أو الأعداد أو الرسوم.",
+"Any two ways.": "أي طريقتين.",
+"Answer key for grown-ups": "مفتاح الإجابات للكبار",
+"Look at how your child worked, not only the answer.": "انظر كيف عمل طفلك، لا إلى الإجابة فقط.",
+"If an answer is off, ask them to explain one step.": "إذا كانت الإجابة غير صحيحة، اطلب منه شرح خطوة واحدة.",
+"A mistake is a clue to what to practice next.": "الخطأ دليل على ما يجب التدرب عليه بعد ذلك.",
+"Answer key": "مفتاح الإجابات",
+"Paper practice": "تدريب على الورق",
+"✓ is the suggested level, from your child’s answers so far.": "✓ هو المستوى المقترح بناءً على إجابات طفلك حتى الآن.",
+"Print or save as PDF": "اطبع أو احفظ بصيغة PDF",
+"A new sheet": "ورقة جديدة",
+"Practice in the app": "تدرّب في التطبيق",
+"This sheet could not be made.": "تعذّر إنشاء هذه الورقة.",
+"Suggested level": "المستوى المقترح",
+"Open the sheet": "افتح الورقة",
+"Paper workbook": "كراسة ورقية",
+"Printable practice for any skill, Grades 1 to 5, at three levels.": "تدريبات قابلة للطباعة لكل مهارة، من الصف الأول إلى الخامس، بثلاثة مستويات.",
+"Every question and answer comes from the same math engine as the app.": "كل سؤال وكل إجابة تأتي من محرك الرياضيات نفسه في التطبيق.",
+"The sheet prints nothing about your child.": "لا تطبع الورقة أي شيء عن طفلك.",
+"Suggested sheets appear here once your child is working on a skill.": "تظهر الأوراق المقترحة هنا عندما يعمل طفلك على مهارة.",
+"All worksheets": "كل الأوراق",
+"Any {N} that make {N}.": "أي {N} تكوّن {N}.",
+"Draw a clock that shows {N}:{N}.": "ارسم ساعة تُظهر {N}:{N}.",
+"Draw coins that make {N}¢.": "ارسم قطعًا نقدية مجموعها {N}¢.",
+"Write {N} different ways to make {N}.": "اكتب {N} طرق مختلفة لتكوين {N}.",
+"Add the answer key for grown-ups (a separate page)": "أضف مفتاح الإجابات للكبار (صفحة منفصلة)"
+});
 
 </script>
 <script>
@@ -49239,7 +49710,7 @@ TBi18n.add("ar", {
         ${badgeNews(r.badges)}
         ${r.invite ? `<section class="panel invite-card"><p class="speech"><span>You lit ${esc(E.SKILLS[r.invite.skill].name)}!</span> <span>Want to use it in ${esc(E.ADVENTURES[r.invite.adv].name)}?</span></p><div class="row" style="justify-content:center"><button class="kbtn big" data-act="advStart" data-id="${r.invite.adv}">Let\u2019s go</button><button class="kbtn" data-act="invLater">Later</button></div></section>` : ''}
         ${(() => { const monthAgo = now() - 30 * E.DAY; const then = E.SKILL_ORDER.filter((id) => ch.skills[id].masteredAt && ch.skills[id].masteredAt <= monthAgo && ['mastered', 'certified', 'placed'].includes(ch.skills[id].status)).length; const gained = litCount(ch) - then; return !r.placement && gained > 0 && ch.created < monthAgo ? `<p class="speech">A month ago you had ${then} lanterns. Now you have ${litCount(ch)}. Look how you've grown!</p>` : ''; })()}
-        <div class="row" style="justify-content:center"><button class="kbtn big" data-act="go" data-to="map" data-autofocus>Back to the map</button><button class="kbtn" data-act="go" data-to="journal">My journal</button><button class="kbtn" data-act="go" data-to="who">See you tomorrow</button></div>
+        <div class="row" style="justify-content:center"><button class="kbtn big" data-act="go" data-to="map" data-autofocus>Back to the map</button><button class="kbtn" data-act="go" data-to="journal">My journal</button>${!r.placement && session.skill && E.SKILLS[session.skill] ? `<button class="kbtn" data-act="wbOpen" data-skill="${session.skill}">Paper practice</button>` : ''}<button class="kbtn" data-act="go" data-to="who">See you tomorrow</button></div>
       </div></main>`;
     },
     line() {
@@ -49730,7 +50201,7 @@ TBi18n.add("ar", {
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
         </div>
         ${workingOnHtml(ch, working)}
-        ${flexHtml(ch)}${mathRealLifeHtml(ch)}
+        ${workbookCardHtml(ch)}${flexHtml(ch)}${mathRealLifeHtml(ch)}
         <section class="card"><span class="eyebrow">Why it may be hard</span><p>${why ? `${why.n > 1 ? `${why.n} times recently` : 'Recently'}, an answer matched a common pattern in <b>${esc(E.SKILLS[whySkill].name.toLowerCase())}</b>: ${esc(E.MISCONCEPTIONS[why.mis].parent)} This is a normal step on the way, and Tenbright is practicing it with the model.` : 'No repeated mistake patterns in the last 10 answers per skill.'}</p></section>
         <section class="card home-activity"><span class="eyebrow">Next home activity · about 10 minutes</span><p style="font-size:17px;font-weight:700">${esc(C[focus].home)}</p></section>
         <section class="card"><span class="eyebrow">How we'll know</span><p>A skill counts as mastered after at least 10 answers without big hints, 9 of the last 10 right, in two kinds of question, and a mastery estimate of 95%. It is certified only after it is still right 7 and 30 days later, and checked again at 90 days.</p><p class="hint-text">Next on the map: ${esc(E.SKILLS[na.skill].name)}. ${esc(na.reason)}</p></section>
@@ -50188,6 +50659,144 @@ TBi18n.add("ar", {
       ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>After a few practice sessions in adding and taking away (Grades 1 and 2), this shows how your child does when shown another way to solve a problem, when teaching Pip, and when finding many ways to make a number.</p>'}
       <p class="hint-text">A pilot. These answers do not change when a lantern is lit. Which way your child finds easier is not saved.</p></section>`;
   }
+  // ---------- Off-screen workbook (owner's specification, Dec 4, 2026; plan in docs/WORKBOOK_PLAN.md) ----------
+  // A paper worksheet for any skill, Grades 1-5, at three levels (E.worksheetPlan): every question, picture and answer-key entry
+  // comes from the engine. Printed with the browser's own print dialog ("Save as PDF" makes the PDF), on US Letter, black on
+  // white. Nothing about the child is printed (Name and Date are blank lines) and nothing about the sheet is stored.
+  // Reached from the end of a lesson or practice ("Paper practice"), from the grown-ups page (suggested sheets for the skills in
+  // progress, and every sheet by grade and place). Children see the sheet and "Ask a grown-up to print it"; the answer key is
+  // offered only on the grown-ups route.
+  const WB_LEVEL_NAME = { foundation: 'Foundation', practice: 'Practice', challenge: 'Challenge' };
+  const WB_LEVEL_WHY = {
+    foundation: 'Foundation: a worked example, questions with a hint, then a few on your own.',
+    practice: 'Practice: a worked example, then questions on your own and a story.',
+    challenge: 'Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.'
+  };
+  const WB_REFLECT = {
+    foundation: 'Which problem was easiest? Draw or write how you did it.',
+    practice: 'Pick one problem. How do you know your answer is right?',
+    challenge: 'Which problem made you think the most? What helped you?'
+  };
+  // pictures that carry the facts of a question (a clock, coins, a graph...) are printed; pictures that only support the
+  // working (ten-frames, columns, bar models) become a "draw it" task instead
+  const WB_PIC = new Set(['coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose']);
+  // these pictures repeat what the question already says in numbers, so they print only when the question itself has fewer
+  // than two numbers (the facts are in the picture: "What fraction is shaded?", "What number do the blocks show?")
+  const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'fracline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);
+  const WB_DRAW = {
+    tenframe: 'Draw a ten-frame to show it.', numberline: 'Draw a number line. Show your jumps.', bar: 'Draw a bar model for it.', compareBar: 'Draw a bar model for it.',
+    array: 'Draw an array to show it.', groups: 'Draw equal groups to show it.', timesbar: 'Draw equal groups to show it.', area: 'Draw the rectangle and its rows.',
+    blocks: 'Draw tens and ones (sticks and dots) to show it.', add: 'Draw tens and ones (sticks and dots) to show it.', sub: 'Draw tens and ones (sticks and dots) to show it.', addlist: 'Draw tens and ones (sticks and dots) to show it.',
+    fracbar: 'Draw a picture of the fraction.', fracarea: 'Draw a picture of the fraction.', fracline: 'Draw a number line with the fraction on it.', clock: 'Draw a clock that shows the time.', coins: 'Draw the coins.'
+  };
+  const wbNeedsPic = (it) => !!(it && it.model && (WB_PIC.has(it.model.type) || (WB_PIC_IF_NEEDED.has(it.model.type) && (String(it.prompt).match(/\d+/g) || []).length < 2)));
+  // a story question carries its facts in words, so it prints a picture only when that picture is essential and the words lack the numbers
+  const wbPic = (it, story) => ((story ? !!(it && it.model && WB_PIC.has(it.model.type)) && (String(it.prompt).match(/\d+/g) || []).length < 2 : wbNeedsPic(it)) ? `<div class="ws-pic" aria-hidden="true">${modelHtml(it, 0)}</div>` : '');
+  const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
+  function wbQuestion(it, n, opts) {
+    const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
+    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${opts && opts.hint ? `<p class="ws-hint"><b>Hint:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+  }
+  function worksheetHtml(p, withKey) {
+    const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
+    let n = 0;
+    const qs = (list, opts) => list.map((it) => wbQuestion(it, ++n, opts)).join('');
+    const sec = (title, body, cls) => `<section class="ws-sec ${cls || ''}"><h3>${title}</h3>${body}</section>`;
+    const think = p.think.map((x) => {
+      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${escM((x.it.lines || [x.it.prompt]).join('  '))}</p><p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
+      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p><p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${escM(k === b.step ? s.slice(0, b.at) + '____' + s.slice(b.at + b.len) : s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
+      if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(x.it.prompt)}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
+      if (x.kind === 'names') return `<li class="ws-q"><p class="ws-prompt">${esc('Write 3 different ways to make ' + x.it.n + '.')}</p>${wbBox()}</li>`;
+      return '';
+    }).join('');
+    const page = `<article class="ws-page" aria-label="Worksheet">
+      <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Workbook</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
+      <div class="ws-name"><span><span>Name</span> <span data-notr>______________________</span></span><span><span>Date</span> <span data-notr>______________</span></span></div>
+      <h2 class="ws-title">${esc(p.name)}</h2>
+      <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
+      <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
+      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
+      ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
+      ${wbDrawHtml(p, sec)}
+      ${p.real.length ? sec('Use it in real life', `<ol class="ws-list" start="${n + 1}">${qs(p.real, { tall: true, story: true })}</ol>`) : ''}
+      ${think ? sec(p.level === 'challenge' ? 'Think deeper' : 'Challenge (optional)', `<ol class="ws-list" start="${n + 1}">${think}</ol>`) : ''}
+      ${sec('Try it with things at home', `<p>${esc(c.home)}</p>`, 'ws-home')}
+      ${sec('Think about it', `<div class="ws-q"><p>${esc(WB_REFLECT[p.level])}</p>${wbBox()}</div>`)}
+      <footer class="ws-foot"><span>Tenbright · Grade ${p.grade} · ${WB_LEVEL_NAME[p.level]}</span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
+    </article>`;
+    return page + (withKey ? worksheetKeyHtml(p) : '');
+  }
+  // the answer key for grown-ups: every answer and the engine's steps, numbered like the sheet
+  function worksheetKeyHtml(p) {
+    let n = 0;
+    const row = (it) => `<li><b class="num">${escM(String(it.answer))}</b> <span class="ws-k-steps">${escM((it.steps || []).join(', '))}</span></li>`;
+    const think = p.think.map((x) => {
+      if (x.kind === 'mistake') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>${esc(PIP_DID_TEXT(x.it.mis))}</span></li>`;
+      if (x.kind === 'stepfill') return `<li><b class="num">${escM(String(x.it.answer))}</b></li>`;
+      if (x.kind === 'twoways') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>Any two ways.</span> <span>Examples:</span> ${x.ways.slice(0, 3).map((w) => `<span>${esc(w.name)}:</span> <span class="num">${escM(w.steps.join(', '))}</span>`).join(' · ')}</li>`;
+      if (x.kind === 'names') return `<li><span>${esc('Any 3 that make ' + x.it.n + '.')}</span> <span>Examples:</span> <span class="num">${escM(x.it.truths.join(', '))}</span></li>`;
+      return '';
+    }).join('');
+    const list = [].concat(p.guided, p.own, p.real);
+    return `<article class="ws-page ws-key" aria-label="Answer key">
+      <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Answer key for grown-ups</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
+      <h2 class="ws-title">${esc(p.name)}</h2>
+      <ol class="ws-keylist">${list.map(row).join('')}${think}</ol>
+      <p class="ws-note">Look at how your child worked, not only the answer. If an answer is off, ask them to explain one step. A mistake is a clue to what to practice next.</p>
+      <footer class="ws-foot"><span><span data-notr>Tenbright</span> · <span>Answer key</span></span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
+    </article>`;
+  }
+  const PIP_DID_TEXT = (k) => (E.PIP_DID[k] || '');
+  // "Draw it": a problem to draw. When a question is about a picture (a clock, coins), the task is to draw that picture for
+  // the answer; other picture questions (graphs, shapes) have no drawing task, so nothing asks to copy a printed picture.
+  function wbDrawHtml(p, sec) {
+    const d = p.draw, t = d.model && d.model.type;
+    if ((t === 'clock' || t === 'clock2') && /^\d{1,2}:\d{2}$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw a clock that shows ' + d.answer + '.')}</p>${wbBox(true)}</div>`);
+    if (t === 'coins' && /^\d+$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw coins that make ' + d.answer + '¢.')}</p>${wbBox(true)}</div>`);
+    if (wbNeedsPic(d)) return '';
+    return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbBox(true)}</div>`);
+  }
+  const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
+  function wbOpen(skill, adult, level) {
+    const ch = child(), st = ch && ch.skills[skill];
+    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: (Math.random() * 4294967295) >>> 0, key: false, from: view.name } };
+    render();
+  }
+  VIEWS.workbook = function () {
+    const w = view.wb, p = E.worksheetPlan(w.skill, w.level, w.seed), sug = E.workbookLevel(child() && child().skills[w.skill]);
+    const lv = E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbLevel" data-l="${l}" aria-pressed="${w.level === l}">${WB_LEVEL_NAME[l]}${l === sug ? ' ✓' : ''}</button>`).join('');
+    return `<main class="stage wb-main">
+      <div class="topbar wb-controls"><button class="kbtn" data-act="wbBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Paper practice</h1><span style="width:64px"></span></div>
+      <section class="panel wb-controls wb-panel">
+        <p class="wb-lead">${w.adult ? 'Print this sheet, or choose Save as PDF in the print window.' : 'Ask a grown-up to print this page. Then do it on paper, away from the screen.'}</p>
+        <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
+        <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
+        ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}
+        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button><button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+      </section>
+      <div class="wb-sheets">${p ? worksheetHtml(p, w.adult && w.key) : '<p>This sheet could not be made.</p>'}</div>
+    </main>`;
+  };
+  // grown-ups page: suggested sheets for the skills in progress, and every sheet by grade
+  function workbookCardHtml(ch) {
+    const working = E.SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(ch.skills[id].status)).sort((a, b) => ch.skills[a].p - ch.skills[b].p).slice(0, 3);
+    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}">Open the sheet</button></li>`).join('');
+    return `<section class="card"><span class="eyebrow">Paper workbook</span>
+      <p>Printable practice for any skill, Grades 1 to 5, at three levels. Every question and answer comes from the same math engine as the app. The sheet prints nothing about your child.</p>
+      ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>Suggested sheets appear here once your child is working on a skill.</p>'}
+      <button class="kbtn" data-act="go" data-to="workbookLib">All worksheets</button></section>`;
+  }
+  VIEWS.workbookLib = function () {
+    const g = view.wbGrade || (child() && Number(child().grade)) || 1, ch = child();
+    const ids = E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g);
+    const byRegion = {};
+    ids.forEach((id) => { (byRegion[E.SKILLS[id].region] = byRegion[E.SKILLS[id].region] || []).push(id); });
+    return `<main class="stage parent"><div class="topbar"><button class="kbtn" data-act="go" data-to="dashboard">${icoBack} Grown-ups</button><h1 style="font-size:22px;margin:0">All worksheets</h1><span style="width:64px"></span></div>
+      <section class="card"><div class="row" role="group" aria-label="Grade">${[1, 2, 3, 4, 5].map((x) => `<button class="kbtn" data-act="wbGrade" data-g="${x}" aria-pressed="${x === g}">Grade ${x}</button>`).join('')}</div></section>
+      ${Object.keys(byRegion).map((rg) => `<section class="card"><h3>${esc(regionInfo(rg).name || rg)}</h3><ul class="why-list">${byRegion[rg].map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b> <span class="hint-text" data-notr>${esc(E.SKILLS[id].ccss)}</span><div class="row">${E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-l="${l}">${WB_LEVEL_NAME[l]}${ch && E.workbookLevel(ch.skills[id]) === l ? ' ✓' : ''}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
+    </main>`;
+  };
   // ---------- events ----------
   // iOS Safari only shows :active press feedback when a touch listener exists; this one does nothing else
   try { document.addEventListener('touchstart', () => {}, { passive: true }); } catch (e) {}
@@ -50407,6 +51016,14 @@ TBi18n.add("ar", {
         ch.stats = ch.stats || {}; if (okk) ch.stats.mistakesSpotted = (ch.stats.mistakesSpotted || 0) + 1; E.recordWhy(ch.skills, it2.skill, okk); save();
         session.mstage = 'fix'; react(okk ? 'capo' : 'tilt'); sfx(okk ? 'correct' : 'clue'); render(); speak(session.mnote.text + ' What should the answer be?'); break;
       }
+      case 'wbOpen': wbOpen(b.dataset.skill, false); break;
+      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l); break;
+      case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
+      case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
+      case 'wbPrint': try { window.print(); } catch (err) { /* printing is not available here */ } break;
+      case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
+      case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
+      case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;
       case 'wFewer': {
         const s = session.ways, best = s.w.taught.n < s.other.n ? 'taught' : 'other', okk = b.dataset.k === best;
         s.fewer = okk ? 'right' : 'look'; recordExtra(session.item.skill, okk, 'ways');
@@ -50462,6 +51079,7 @@ TBi18n.add("ar", {
     if (e.target.id === 'music-vol') { S.settings.musicVol = +e.target.value / 100; save(); musicUpdate(); return; }
     if (e.target.id === 'sfx-vol') { S.settings.sfxVol = +e.target.value / 100; save(); sfx('correct'); }
     if (e.target.id === 'anim-level') { S.settings.anim = e.target.value; save(); render(); const el = document.getElementById('anim-level'); if (el) el.focus(); }
+    if (e.target.id === 'wb-key' && view.wb) { view.wb.key = !!e.target.checked; render(); const el = document.getElementById('wb-key'); if (el) el.focus(); return; }
     if (['adv-on', 'invest-on', 'invite-on', 'loan-on'].includes(e.target.id)) { const k = { 'adv-on': 'adventures', 'invest-on': 'investing', 'invite-on': 'invites', 'loan-on': 'loans' }[e.target.id], id = e.target.id; S.settings[k] = !!e.target.checked; save(); render(); const el = document.getElementById(id); if (el) el.focus(); }
     if (e.target.id === 'trial-on') { S.settings.trials = !!e.target.checked; save(); render(); const el = document.getElementById('trial-on'); if (el) el.focus(); }
     if (e.target.id === 'voice-on') { S.settings.voice = !!e.target.checked && VOICE.status === 'available'; S.settings.voiceAt = S.settings.voice ? Date.now() : null; save(); render(); }
