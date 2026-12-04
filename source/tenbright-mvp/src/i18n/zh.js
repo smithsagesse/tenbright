@@ -7495,4 +7495,8 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
 "Background music: off (turn it on below or from the Music button on the map).":"背景音樂：關閉（可在下方或用地圖上的「音樂」按鈕開啟）。",
 "Background music: ready.":"背景音樂：已就緒。",
 "Background music: could not load.":"背景音樂：無法載入。",
+/* Child limit (Dec 4, 2026) */
+"This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.":"這台裝置最多可保存 6 位孩子，確保他們的學習進度都能存得下。若要新增孩子，請先在家長頁面移除一位。",
+"This device holds up to 6 children, so their saved progress always fits.":"這台裝置最多可保存 6 位孩子，確保他們的學習進度都能存得下。",
+"To add another child, remove one on the grown-ups page first.":"若要新增孩子，請先在家長頁面移除一位。",
 });

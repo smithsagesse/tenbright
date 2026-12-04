@@ -7495,4 +7495,8 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
 "Background music: off (turn it on below or from the Music button on the map).":"Musique de fond : coupée (allumez-la ci-dessous ou avec le bouton Musique sur la carte).",
 "Background music: ready.":"Musique de fond : prête.",
 "Background music: could not load.":"Musique de fond : n'a pas pu se charger.",
+/* Child limit (Dec 4, 2026) */
+"This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.":"Cet appareil accepte jusqu'à 6 enfants, pour que leur progression enregistrée tienne toujours. Pour ajouter un autre enfant, retirez-en d'abord un sur la page des adultes.",
+"This device holds up to 6 children, so their saved progress always fits.":"Cet appareil accepte jusqu'à 6 enfants, pour que leur progression enregistrée tienne toujours.",
+"To add another child, remove one on the grown-ups page first.":"Pour ajouter un autre enfant, retirez-en d'abord un sur la page des adultes.",
 });

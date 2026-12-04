@@ -7495,4 +7495,8 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
 "Background music: off (turn it on below or from the Music button on the map).":"موسيقى الخلفية: متوقفة (شغّلها أدناه أو من زر الموسيقى على الخريطة).",
 "Background music: ready.":"موسيقى الخلفية: جاهزة.",
 "Background music: could not load.":"موسيقى الخلفية: تعذّر تحميلها.",
+/* Child limit (Dec 4, 2026) */
+"This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.":"يتسع هذا الجهاز لما يصل إلى 6 أطفال، حتى يتسع تقدّمهم المحفوظ دائمًا. لإضافة طفل آخر، احذف طفلًا أولًا من صفحة الكبار.",
+"This device holds up to 6 children, so their saved progress always fits.":"يتسع هذا الجهاز لما يصل إلى 6 أطفال، حتى يتسع تقدّمهم المحفوظ دائمًا.",
+"To add another child, remove one on the grown-ups page first.":"لإضافة طفل آخر، احذف طفلًا أولًا من صفحة الكبار.",
 });

@@ -7495,4 +7495,8 @@ TBi18n.add("ht", {"Count to {N}":"Konte jiska {N}",
 "Background music: off (turn it on below or from the Music button on the map).":"Mizik dèyè: fèmen (limen l anba a oswa ak bouton Mizik sou kat la).",
 "Background music: ready.":"Mizik dèyè: pare.",
 "Background music: could not load.":"Mizik dèyè: pa t ka chaje.",
+/* Child limit (Dec 4, 2026) */
+"This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.":"Aparèy sa a ka kenbe jiska 6 timoun, pou pwogrè yo anrejistre toujou anfòm. Pou ajoute yon lòt timoun, retire youn sou paj granmoun yo anvan.",
+"This device holds up to 6 children, so their saved progress always fits.":"Aparèy sa a ka kenbe jiska 6 timoun, pou pwogrè yo anrejistre toujou anfòm.",
+"To add another child, remove one on the grown-ups page first.":"Pou ajoute yon lòt timoun, retire youn sou paj granmoun yo anvan.",
 });
