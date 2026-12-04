@@ -54,6 +54,8 @@ def answer(pg, right=True):
         for d in digits:
             sel = '.pad button[data-d="%s"]' % d
             if pg.locator(sel).count(): pg.locator(sel).first.click()
+    if not pg.locator('.checkbtn').count():  # say which screen had no Check button, instead of a bare time-out
+        raise AssertionError(('no Check button', it, pg.evaluate("() => { const s = window.__tbSession(); return { mode: s && s.mode, fb: s && s.feedback, mstage: s && s.mstage, guide: !!(s && s.guide) }; }"), pg.locator('main').inner_text()[:400]))
     pg.locator('.checkbtn').click()
     return it
 
