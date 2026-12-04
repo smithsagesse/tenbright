@@ -34,8 +34,8 @@ None of the music uses an existing composition, sample or recording.
 
 | File(s) | What it is | How it was made | Rights | Notes |
 | --- | --- | --- | --- | --- |
-| `audio/pip-*.mp3` (43 files) | Pip's recorded lines | Kokoro-82M text-to-speech, voice `am_eric`, recorded on the build machine by `narration/record.py` | Model: Apache-2.0 (hexgrad), which permits commercial use; the audio output is machine-generated | See `docs/THIRD_PARTY_REGISTER.md`, Kokoro row. Open question for the attorney: the model card says its training data included synthetic audio from closed TTS providers |
-| `audio/zuri-*.mp3` (18 files) | Zuri's recorded lines | Same, voice `af_heart`, `record.py --speaker zuri` | Same | Same |
+| `audio/pip-c*.mp3` (162 packs of standalone clips, since Dec 4, 2026) | Pip's recorded lines | Kokoro-82M text-to-speech, voice `am_eric`, recorded on the build machine by `narration/record.py` | Model: Apache-2.0 (hexgrad), which permits commercial use; the audio output is machine-generated | See `docs/THIRD_PARTY_REGISTER.md`, Kokoro row. Open question for the attorney: the model card says its training data included synthetic audio from closed TTS providers |
+| `audio/zuri-c*.mp3` (65 packs) | Zuri's recorded lines | Same, voice `af_heart`, `record.py --speaker zuri` | Same | Same |
 
 ## Not used
 

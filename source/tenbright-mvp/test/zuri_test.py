@@ -71,10 +71,10 @@ try:
         assert all('/zuri-' in u for u in cov['sprites']) and cov['sprites'], cov['sprites']
         q = pg.evaluate("""async () => {
           const m = window.__tbAudioMap('zuri'), ctx = new AudioContext(), bufs = [], out = { clips: 0, quiet: 0 };
-          for (const url of m.sprites) { const r = await fetch(url); bufs.push(await ctx.decodeAudioData(await r.arrayBuffer())); }
-          for (const [k, [si, start, dur]] of Object.entries(m.clips)) {
-            const d = bufs[si].getChannelData(0), sr = bufs[si].sampleRate; let s = 0, n = 0;
-            for (let i = Math.round(start * sr); i < Math.round((start + dur) * sr); i++) { s += d[i] * d[i]; n++; }
+          for (const url of m.sprites) { const r = await fetch(url); bufs.push(await r.arrayBuffer()); }
+          for (const [k, [pi, off, len, start, dur]] of Object.entries(m.clips)) {
+            const cb = await ctx.decodeAudioData(bufs[pi].slice(off, off + len)), d = cb.getChannelData(0), sr = cb.sampleRate; let s = 0, n = 0;
+            for (let i = Math.round(start * sr); i < Math.min(d.length, Math.round((start + dur) * sr)); i++) { s += d[i] * d[i]; n++; }
             out.clips++; if (Math.sqrt(s / n) < 0.01) out.quiet++;
           }
           return out;

@@ -113,7 +113,11 @@ in explanations.
 
 - Engine: Kokoro-82M via kokoro-onnx on the build machine; phonemes by eSpeak NG (GPL-3.0, build machine only, not shipped).
 - Every clip is levelled: speech at -20 dBFS (median over the frames that hold speech), peak at most 0.84 (about -1.5 dBFS),
-  so no clip clips and Pip and Zuri play at the same loudness. MP3 32 kbit/s mono 24 kHz in sprites of about 10 minutes.
+  so no clip clips and Pip and Zuri play at the same loudness. MP3 32 kbit/s mono 24 kHz. Since Dec 4, 2026 (TB-QA-020/021) every clip is its own standalone MP3 (0.1 s of silence before the
+  speech, 0.12 s after) and clips are packed back to back in files of about 0.6 MB (`pip-c*.mp3`, `zuri-c*.mp3`); the map gives
+  each clip [pack, byte offset, byte length, lead, duration]. The app fetches a pack, keeps at most 24 packs, and decodes only the
+  clips it is about to say, at most 40 MB of decoded speech, oldest first out. Before, whole 10-minute sprites were decoded (about
+  115 MB each) and all of Pip's were preloaded on choosing a child (+4.8 GB of browser memory). Test: `test/audio_memory_test.py`.
 - Before the audit Zuri had 3 clips that clipped (peak 1.0) and played 1.6 dB quieter than Pip.
 - `qa_narration_test.py` fails on a clip over 0.9 peak, a voice more than 1.5 dB from -20 dBFS, voices more than 1.5 dB
   apart, more than 1% of clips 2 dB off, or a median rate above 205 words a minute. `audio_test.py` and `zuri_test.py`

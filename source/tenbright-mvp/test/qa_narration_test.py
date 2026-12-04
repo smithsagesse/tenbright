@@ -41,10 +41,11 @@ try:
         for who in ['pip', 'zuri']:
             r = pg.evaluate("""async ([who]) => {
               const m = window.__tbAudioMap(who), ctx = new AudioContext(), bufs = [];
-              for (const url of m.sprites) { const r = await fetch(url); bufs.push(await ctx.decodeAudioData(await r.arrayBuffer())); }
+              for (const url of m.sprites) { const r = await fetch(url); bufs.push(await r.arrayBuffer()); }
               const out = { n: 0, peaks: [], levels: [], hot: [], off: [], wpm: [], short: [] };
-              for (const [k, [si, st, du]] of Object.entries(m.clips)) {
-                const d = bufs[si].getChannelData(0), sr = bufs[si].sampleRate, a = Math.round(st * sr), z = Math.round((st + du) * sr);
+              for (const [k, [pi, off, len, st, du]] of Object.entries(m.clips)) {
+                const cb = await ctx.decodeAudioData(bufs[pi].slice(off, off + len));
+                const d = cb.getChannelData(0), sr = cb.sampleRate, a = Math.round(st * sr), z = Math.min(d.length, Math.round((st + du) * sr));
                 let pk = 0, e = 0, n = 0;
                 for (let f = a; f + 240 <= z; f += 240) { let s = 0; for (let i = f; i < f + 240; i++) { s += d[i] * d[i]; pk = Math.max(pk, Math.abs(d[i])); } s /= 240; if (s > 1e-4) { e += s; n++; } }
                 const db = n ? 10 * Math.log10(e / n) : -99;

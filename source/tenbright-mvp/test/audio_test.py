@@ -28,18 +28,20 @@ try:
         # 2. every clip window holds speech and the silence around it is quiet
         res = pg.evaluate("""async () => {
           const m = window.__tbAudioMap(), ctx = new AudioContext(), out = { clips: 0, quiet: [], loud: [] };
-          const bufs = [];
-          for (const url of m.sprites) { const r = await fetch(url); bufs.push(await ctx.decodeAudioData(await r.arrayBuffer())); }
+          // packs of standalone clips (TB-QA-020): every clip decoded on its own from its byte range
+          const packs = []; for (const url of m.sprites) { const r = await fetch(url); packs.push(await r.arrayBuffer()); }
           const rms = (d, a, b) => { let s = 0, n = 0; for (let i = Math.max(0, a); i < Math.min(d.length, b); i++) { s += d[i] * d[i]; n++; } return n ? Math.sqrt(s / n) : 0; };
-          for (const [k, [si, start, dur]] of Object.entries(m.clips)) {
-            const b = bufs[si], d = b.getChannelData(0), sr = b.sampleRate;
-            const inside = rms(d, Math.round(start * sr), Math.round((start + dur) * sr));
-            const before = rms(d, Math.round((start - 0.25) * sr), Math.round((start - 0.05) * sr));
+          let seconds = 0;
+          for (const [k, [pi, off, len, lead, dur]] of Object.entries(m.clips)) {
+            const b = await ctx.decodeAudioData(packs[pi].slice(off, off + len)), d = b.getChannelData(0), sr = b.sampleRate;
+            seconds += dur;
+            const inside = rms(d, Math.round(lead * sr), Math.round((lead + dur) * sr));
+            const before = rms(d, 0, Math.round((lead - 0.03) * sr));
             out.clips++;
             if (inside < 0.01) out.quiet.push(k);
             if (before > 0.01) out.loud.push(k);
           }
-          out.sprites = m.sprites.length; out.seconds = bufs.reduce((a, b) => a + b.duration, 0);
+          out.sprites = m.sprites.length; out.seconds = seconds;
           return out;
         }""")
         print('clips checked:', res['clips'], 'in', res['sprites'], 'audio files,', round(res['seconds'] / 60, 1), 'minutes; silent clips:', len(res['quiet']), '; clips with sound in the gap before:', len(res['loud']))

@@ -32,8 +32,6 @@ SPEAKER = 'pip'
 AUDIO = NARR / 'audio'
 MAP = AUDIO / 'map.json'
 SR = 24000
-LEAD = 0.3          # silence before each clip in a sprite (the audio test checks this gap is quiet)
-SPRITE_SECONDS = 600  # start a new sprite file after about ten minutes of audio
 CORPUS_PER_SKILL = 60  # random items per skill when listing what Pip can say
 
 
@@ -208,30 +206,41 @@ def trim(a, thresh=0.01, keep=0.04):
     return a[s:e]
 
 
+CLIP_LEAD, CLIP_TRAIL = 0.1, 0.12  # silence kept before and after each clip inside its own small MP3
+PACK_BYTES = 600_000                # a pack file holds about 2.5 minutes of speech
+
+
+def encode_clip(a):
+    """One clip as a complete, standalone MP3 (its own header, no bit reservoir shared with a neighbour), so the app can
+    cut its bytes out of a pack and decode just that clip."""
+    audio = np.concatenate([np.zeros(int(CLIP_LEAD * SR), np.float32), a, np.zeros(int(CLIP_TRAIL * SR), np.float32)])
+    pcm = (np.clip(audio, -1, 1) * 32767).astype('<i2').tobytes()
+    return subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0', '-ac', '1',
+                           '-ar', str(SR), '-codec:a', 'libmp3lame', '-b:a', '32k', '-f', 'mp3', 'pipe:1'],
+                          input=pcm, capture_output=True, check=True).stdout
+
+
 def write_sprites(clips, first_index):
-    """Pack clips into MP3 sprites. Returns ({key: [sprite, start, dur]}, [sprite paths])."""
-    entries, sprites, buf, t, idx = {}, [], [], LEAD, first_index
+    """Pack clips into small files (TB-QA-020/021, Dec 4, 2026). Each clip is its own standalone MP3; a pack is those MP3s
+    back to back, about 0.6 MB. The map gives each clip [pack, byte offset, byte length, lead, duration] so the app fetches a
+    small pack and decodes only the clips it is about to say, never ten minutes of audio. Returns (entries, pack paths)."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(2, os.cpu_count() or 2)) as ex:
+        encoded = list(ex.map(lambda kv: (kv[0], encode_clip(kv[1]), len(kv[1]) / SR), clips))
+    entries, sprites, buf, idx = {}, [], bytearray(), first_index
     def flush():
-        nonlocal buf, t, idx
+        nonlocal buf, idx
         if not buf:
             return
-        audio = np.concatenate(buf + [np.zeros(int(LEAD * SR), np.float32)])
-        name = '%s-%d.mp3' % (SPEAKERS[SPEAKER][2], idx)
-        with tempfile.NamedTemporaryFile(suffix='.wav') as w:
-            import soundfile as sf
-            sf.write(w.name, audio, SR, subtype='PCM_16')
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', w.name, '-ac', '1', '-ar', str(SR),
-                            '-codec:a', 'libmp3lame', '-b:a', '32k', str(AUDIO / name)], check=True)
+        name = '%s-c%d.mp3' % (SPEAKERS[SPEAKER][2], idx)
+        (AUDIO / name).write_bytes(bytes(buf))
         sprites.append('audio/' + name)
-        buf, t, idx = [], LEAD, idx + 1
-    for key, a in clips:
-        if not buf:
-            buf.append(np.zeros(int(LEAD * SR), np.float32))
-        entries[key] = [idx, round(t, 3), round(len(a) / SR, 3)]
-        buf.append(a); buf.append(np.zeros(int(LEAD * SR), np.float32))
-        t += len(a) / SR + LEAD
-        if t > SPRITE_SECONDS:
+        buf, idx = bytearray(), idx + 1
+    for key, mp3, dur in encoded:
+        if len(buf) + len(mp3) > PACK_BYTES:
             flush()
+        entries[key] = [idx, len(buf), len(mp3), CLIP_LEAD, round(dur, 3)]
+        buf += mp3
     flush()
     return entries, sprites
 
@@ -305,6 +314,7 @@ def main():
     m['clips'].update(entries)
     m['sprites'] += sprites
     m['voice'] = 'Kokoro-82M %s (Apache-2.0)' % cfg['kokoro_voice']
+    m['format'] = 2  # [pack, byte offset, byte length, lead, duration]
     MAP.write_text(json.dumps(m, ensure_ascii=False, separators=(',', ':')))
     print('map.json: %d clips in %d sprite files; added %d, dropped %d' % (len(m['clips']), len(m['sprites']), len(entries), len(args.drop)))
     for key, a in recorded[:20]:
