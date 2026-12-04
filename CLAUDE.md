@@ -66,7 +66,7 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
 
 ## Current state (Tenbright 2.0, Nov 26, 2026; started from v22 of Nov 10)
 
-The working MVP is a single-page HTML/JS app plus assets. The live private link (updated Dec 4, 2026 at the owner's request: version 30 adds background music, the same build as `main` 71e8d6a and preview version 37; version 29 earlier that day carried Pause and Zuri on the right; version 28 of Dec 2) is
+The working MVP is a single-page HTML/JS app plus assets. The live private link (updated Dec 4, 2026 at the owner's request: version 33 carries the voice memory fix, the same build as `main` fc6c73c and preview version 40; uploaded in three steps so the voice packs were in place before the new page; version 30 earlier that day added background music) is
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
