@@ -17,6 +17,8 @@ readability standard), `source/tenbright-mvp/docs/animation-system.md`, `docs/` 
    conflict, the rule that wins, and the option that keeps the rule. Owner decisions in `CLAUDE.md` outrank older notes.
 2. Find the feature's place in the curriculum and the map (section 5). Nothing ships as an island.
 3. Check section 4 for what the change must be tested with, and plan the tests before the code.
+4. Score it (section 12): write the Feature Decision Record against `docs/COMPETITIVE_SCORECARD.md` (safety gate, criteria
+   moved, criteria at risk, preservation plan, effort). A gate failure stops the work.
 
 **After building**
 
@@ -26,6 +28,8 @@ readability standard), `source/tenbright-mvp/docs/animation-system.md`, `docs/` 
 3. Record clips for changed English lines (`python3 narration/record.py`, then `--speaker zuri`) and add translations for
    every new English key in all five languages.
 4. Refresh `app/` from `dist/` (never `test.html`), merge on green, update `CLAUDE.md` with what changed and why.
+5. Preservation (section 12): add the feature to `test/FEATURES.json` with its suites and scorecard categories, then
+   `python3 test/preservation_test.py --update`. Add the line to `docs/SCORECARD_LOG.md`.
 
 **Definition of done** (every item, every change)
 
@@ -36,6 +40,9 @@ readability standard), `source/tenbright-mvp/docs/animation-system.md`, `docs/` 
 - [ ] Phone (375 px), tablet (820 px) and desktop (1280 px) checked by screenshot, not only by tests.
 - [ ] No new kind of stored data without a privacy-notice version bump (section 8).
 - [ ] Translations (5 languages) and recordings (both voices) complete; `i18n_test` and `audio_test` pass.
+- [ ] Feature preservation: the new feature has its own regression suite(s) in `test/FEATURES.json`; no existing suite
+      lost checks (`test/preservation_test.py`); the suites of the features it touches were run and pass.
+- [ ] Scorecard: FDR written; expected and measured criterion changes in `docs/SCORECARD_LOG.md`.
 - [ ] Full suite green; build passes; `app/` refreshed; `CLAUDE.md` updated.
 
 ---
@@ -251,3 +258,22 @@ A release needs, with evidence in the QA report:
 - [ ] Owner's written approval.
 
 Never report a test as passed unless it ran and passed; mark tests not run and tests blocked by missing infrastructure as such.
+
+---
+
+## 12. Feature preservation and the competitive scorecard (owner, Dec 4, 2026)
+
+**Feature preservation requirement.** Every enhancement must show, with tests, that everything that already worked still works.
+
+- Every shipped feature is listed in `source/tenbright-mvp/test/FEATURES.json` with the suites that prove it works and the
+  scorecard categories it serves. A new feature is not done until it has its own suite(s) there.
+- `test/preservation_test.py` (in the gate) fails when: a feature loses its suites; a suite is not claimed by a feature; a
+  feature disappears from the registry; a suite is deleted; or a suite has fewer check lines than its recorded baseline
+  (`test/preservation-baseline.json`, which `--update` only raises). Weakening a test to make a change pass is a P1 defect.
+- Lowering a suite's checks on purpose (a check moved or merged) is recorded with its reason
+  (`--update --allow-drop SUITE "reason"`). Retiring a feature needs the owner's written approval, recorded under "retired".
+- The full gate (`tools/qa/run_all.sh`, 0 failed) runs every existing suite on every change, so regressions anywhere block the merge.
+
+**Competitive scorecard.** `docs/COMPETITIVE_SCORECARD.md` defines the categories, weights, 0–4 anchors, evidence grades and
+the safety gate. Every feature and development decision is evaluated against it before work starts (Feature Decision
+Record) and after (measured result), logged in `docs/SCORECARD_LOG.md`. Re-score Tenbright and competitors every quarter.

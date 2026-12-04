@@ -202,7 +202,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 56 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 58 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -211,6 +211,25 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   gradients on the element a render replaces.
 - The child record's keys are checked against an allow-list in `qa_security_test.py`: a new stored field fails until it is
   reviewed against the privacy notice.
+
+## Feature preservation and the competitive scorecard (owner, Dec 4, 2026; standards section 12)
+
+- **Feature preservation requirement:** "Every new enhancement should have regression tests demonstrating that existing
+  functionality still works." Every shipped feature is in `source/tenbright-mvp/test/FEATURES.json` (44 on Dec 4, 2026) with
+  its suites and scorecard categories. `test/preservation_test.py` (in the gate) fails if a feature loses its suites, a suite
+  is unclaimed, a feature is removed without the owner's recorded approval, a suite is deleted, or any suite has fewer check
+  lines than `test/preservation-baseline.json` (1,554 on Dec 4). After adding a feature: add its entry and suites, then
+  `python3 test/preservation_test.py --update` (only raises the baseline). Never weaken a test to make a change pass.
+- **Competitive scorecard:** `docs/COMPETITIVE_SCORECARD.md`, used for **every feature and development decision**. Owner
+  proposed EE 25, child experience 20, personalization and AI 15, UX and accessibility 15, parent and educator 10, technical
+  10, differentiation 5. Recommended (awaiting the owner's choice): EE 25, CX 15 (healthy engagement, not time-on-app),
+  **SP safety, privacy and ethical design 15 plus a pass/fail gate**, PA personalization and adaptivity 10 (outcomes, not "AI"),
+  UX 15, PV 10, TQ 10, differentiation shown as the gap to the best competitor (not scored twice). Criteria are 0–4 with written
+  anchors and evidence grades (A independent, B ours, C vendor/secondary, U unknown, never guessed). Before building: a
+  Feature Decision Record (gate, criteria moved, criteria at risk, preservation, effort) in the summary to the owner and
+  `docs/SCORECARD_LOG.md`; after: the measured result. Baseline (Dec 4, public sources): Tenbright leads on safety, cost,
+  offline and languages; its biggest gap is EE1 independent efficacy (DreamBox, Zearn, IXL are Evidence for ESSA "Strong"),
+  closed only by the pilot and a study. Re-score quarterly.
 
 ## Narration standard (owner's narration directive, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/narration-standard.md`)
 
