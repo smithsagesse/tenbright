@@ -34,6 +34,17 @@ def answer(pg, right=True):
         pg.locator('[data-act="mwhy"]').first.click()
     it = pg.evaluate("() => { const s = window.__tbSession(); return s && s.item ? { a: String(s.item.answer), f: s.item.format, ch: (s.item.choices || []).map(String) } : null; }")
     if not it: return None
+    # Math Tricks & Treats pilot (Dec 4, 2026): Teach Pip (tap Pip's steps in order) and Many names (tap every one that makes n)
+    if it['f'] in ('teach', 'names'):
+        x = pg.evaluate("() => { const i = window.__tbSession().item; return { cards: i.cards || [], steps: (i.way || {}).steps || [], bad: i.bad, truths: i.truths || [], choices: i.choices || [] }; }")
+        if it['f'] == 'teach':
+            seq = x['steps'] if right else [x['bad']] + x['steps'][1:]
+            for s in seq: pg.locator('[data-act="tCard"][data-i="%d"]' % x['cards'].index(s)).click()
+        else:
+            pick = x['truths'] if right else [c for c in x['choices'] if c not in x['truths']][:1]
+            for c in pick: pg.locator('[data-act="nToggle"][data-v="%s"]' % c).click()
+        pg.locator('.checkbtn').click()
+        return it
     if pg.locator('.choices button[data-act="choose"]').count():
         vals = pg.evaluate("() => [...document.querySelectorAll('.choices button[data-act=\"choose\"]')].map((b) => b.dataset.v)")
         pick = it['a'] if right and it['a'] in vals else next((v for v in vals if v != it['a']), vals[0])
