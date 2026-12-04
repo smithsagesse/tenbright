@@ -1,0 +1,145 @@
+/* ---------- Pip's life: rig, moods, reactions (see docs/animation-system.md) ----------
+   html.motion-full: everything moves. html.motion-gentle: blinks, expressions, talking and fades only.
+   html.motion-still (or a device asking for reduced motion): no movement; expressions still change. */
+.pip { overflow: visible; }
+.pip g, .pip path, .pip circle { transform-box: view-box; }
+.pip .p-body { transform-origin: 100px 160px; }
+.pip .p-pose { transform-origin: 100px 150px; }
+.pip .p-glow { transform-origin: 100px 112px; }
+.pip .p-wl { transform-origin: 84px 100px; }
+.pip .p-wr { transform-origin: 116px 100px; }
+.pip .p-al { transform-origin: 90px 70px; }
+.pip .p-ar { transform-origin: 110px 70px; }
+.pip .p-eye, .pip .p-mouth, .pip .p-extra > *, .pip .p-sp { transform-box: fill-box; transform-origin: center; }
+.pip .p-mouth { transform-origin: 50% 25%; }
+.pip.mood-encourage .p-pose { transform: rotate(-7deg); }
+.pip.mood-curious .p-pose { transform: rotate(5deg); }
+.pip.mood-think .p-pose { transform: rotate(4deg); }
+.pip.mood-proud .p-pose { transform: scale(1.05); }
+/* idle life */
+html.motion-full .pip .p-float { animation: pFloat 3.4s ease-in-out var(--ph, 0s) infinite alternate; }
+html:not(.motion-still) .pip .p-eye { animation: pBlink 4.8s linear var(--bk, 0s) infinite; }
+html.motion-full .pip .p-wl { animation: pFlapL 2.3s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip .p-wr { animation: pFlapR 2.3s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip.mood-wave .p-wr { animation: pWave .5s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip.mood-cheer .p-wl, html.motion-full .pip.mood-dance .p-wl { animation-duration: .45s; }
+html.motion-full .pip.mood-cheer .p-wr, html.motion-full .pip.mood-dance .p-wr { animation-duration: .45s; }
+html.motion-full .pip .p-al { animation: pSwayL 2.8s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip .p-ar { animation: pSwayR 3.1s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip .p-look { transform: translate(calc(var(--lx, 0) * 3px), calc(var(--ly, 0) * 2px)); transition: transform .3s ease-out; }
+html:not(.motion-still) .pip .p-glow { animation: pGlow 3.4s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip .p-sp { animation: pTwinkle 1.4s ease-in-out var(--ph, 0s) infinite alternate; }
+html.motion-full .pip .p-bub circle { animation: pTwinkle 1.6s ease-in-out infinite alternate; }
+html.motion-full .pip .p-bub circle:nth-child(2) { animation-delay: .25s; }
+html.motion-full .pip .p-bub circle:nth-child(3) { animation-delay: .5s; }
+html.motion-full .pip .p-heart { animation: pBeat 1.3s ease-in-out infinite; }
+html.motion-full .pip .p-notes { animation: pNotes 1.2s ease-in-out infinite alternate; }
+html.motion-full .pip .p-rays { animation: pRays 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+html.motion-full .pip .p-q { animation: pHop .9s ease-in-out infinite alternate; }
+html.motion-full .pip.mood-dance .p-float { animation: pDance 1s ease-in-out var(--ph, 0s) 5; }
+html:not(.motion-still).pip-talking .pip .p-mouth { animation: pTalk .24s ease-in-out infinite alternate; }
+@keyframes pFloat { from { transform: translateY(3px); } to { transform: translateY(-6px); } }
+@keyframes pBlink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes pFlapL { from { transform: rotate(5deg); } to { transform: rotate(-7deg); } }
+@keyframes pFlapR { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes pWave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes pSwayL { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes pSwayR { from { transform: rotate(6deg); } to { transform: rotate(-5deg); } }
+@keyframes pGlow { from { opacity: .65; transform: scale(.96); } to { opacity: 1; transform: scale(1.05); } }
+@keyframes pTwinkle { from { opacity: .45; transform: scale(.8); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes pBeat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } 50% { transform: scale(.98); } }
+@keyframes pNotes { from { transform: translateY(2px) rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
+@keyframes pRays { from { opacity: .5; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes pHop { from { transform: translateY(2px); } to { transform: translateY(-5px); } }
+@keyframes pDance { 0% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-8deg) translateY(-10px); } 50% { transform: rotate(0) translateY(0); } 75% { transform: rotate(8deg) translateY(-10px); } 100% { transform: rotate(0) translateY(0); } }
+@keyframes pTalk { from { transform: scaleY(.6); } to { transform: scaleY(1.12); } }
+/* one-shot reactions: played once when the moment happens */
+html.motion-full .pip.r-hello .p-body { animation: rHello 1s ease-out both; }
+html.motion-full .pip.r-hop .p-body { animation: rHop .6s ease-out both; }
+html.motion-full .pip.r-cheer .p-body { animation: rHop .5s ease-out 2 both; }
+html.motion-full .pip.r-proud .p-body { animation: rProud 1.1s ease-out both; }
+html.motion-full .pip.r-tilt .p-body { animation: rTilt 1.1s ease-out both; }
+html.motion-full .pip.r-think .p-body { animation: rThink 1s ease-out both; }
+html.motion-full .pip.r-wiggle .p-body { animation: rWiggle .8s ease-in-out both; }
+html.motion-full .pip.r-twirl .p-body { animation: rTwirl .9s ease-in-out both; transform-origin: 100px 112px; }
+html.motion-full .pip.r-dance .p-body { animation: rHop .55s ease-out 2 both; }
+html.motion-gentle .pip[class*=" r-"] .p-body { animation: rNod .6s ease-out both; }
+@keyframes rHello { 0% { transform: none; } 18% { transform: translateY(3px) scale(1.07, .93); } 45% { transform: translateY(-18px) scale(.96, 1.05); } 70% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; } }
+@keyframes rHop { 0% { transform: none; } 25% { transform: translateY(2px) scale(1.05, .95); } 55% { transform: translateY(-16px) scale(.97, 1.03); } 100% { transform: none; } }
+@keyframes rProud { 0% { transform: none; } 35% { transform: scale(1.12) translateY(-6px); } 70% { transform: scale(1.03); } 100% { transform: none; } }
+@keyframes rTilt { 0% { transform: none; } 40% { transform: rotate(-8deg) translateY(2px); } 70% { transform: rotate(-3deg); } 100% { transform: none; } }
+@keyframes rThink { 0% { transform: none; } 45% { transform: rotate(7deg) translateY(-3px); } 100% { transform: none; } }
+@keyframes rWiggle { 0%, 100% { transform: none; } 20% { transform: rotate(-11deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 80% { transform: rotate(5deg); } }
+@keyframes rTwirl { 0% { transform: none; } 50% { transform: scaleX(-1) translateY(-10px); } 100% { transform: none; } }
+@keyframes rNod { 0% { transform: none; } 45% { transform: translateY(-4px); } 100% { transform: none; } }
+.pip-poke { background: none; border: 0; padding: 4px; border-radius: 50%; line-height: 0; color: inherit; min-width: 64px; min-height: 64px; }
+.pip-poke:hover .pip { filter: drop-shadow(0 0 10px rgba(255, 210, 122, .55)); }
+.buddy { display: flex; justify-content: center; margin: -6px 0 2px; }
+.buddy .pip { width: 124px; height: 124px; display: block; }
+@media (max-width: 520px) { .buddy .pip { width: 96px; height: 96px; } }
+/* screens arrive instead of snapping in */
+html.motion-full main.view-in { animation: viewIn .34s cubic-bezier(.2, .8, .2, 1); }
+html.motion-gentle main.view-in { animation: fadeIn .25s ease-out; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* math pictures: only what changed moves, so the motion shows the math */
+.step-visual .enter, .step-visual .changed, .work .model .enter, .work .model .changed { transform-box: fill-box; transform-origin: center; }
+html.motion-full .step-visual.build-in :is(.blocks .bgroup > *, .tf b, .grp i, .fcells i, .pairs i) { animation: mPop .42s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+html.motion-full :is(.step-visual, .work .model) .enter { animation: mPop .45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(min(var(--i, 0), 24) * 45ms); }
+html.motion-full :is(.step-visual, .work .model) .changed { animation: mBounce .5s ease-out both; animation-delay: calc(min(var(--i, 0), 24) * 45ms); }
+html.motion-full :is(.step-visual, .work .model) :is(.grp, .groups) .enter { animation-name: mDeal; }
+html.motion-full :is(.step-visual, .work .model) .tf b.x:is(.enter, .changed) { animation: mAway .7s ease-out both; }
+html.motion-full :is(.step-visual, .work .model) .fcells i:is(.enter, .changed) { animation: mFill .45s ease-out both; animation-delay: calc(min(var(--i, 0), 24) * 60ms); transform-origin: left center; }
+html.motion-full :is(.step-visual, .work .model) path.draw { stroke-dasharray: 1; animation: mDraw .7s ease-out both; animation-delay: calc(min(var(--i, 0), 12) * 120ms); }
+html.motion-full :is(.step-visual, .work .model) :is(.found, .gone-part):is(.enter, .changed) { animation: mGlow 1.2s ease-out both; }
+html.motion-gentle :is(.step-visual, .work .model) :is(.enter, .changed) { animation: fadeIn .35s ease-out both; }
+@keyframes mPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes mBounce { 0% { transform: none; } 35% { transform: translateY(-7px) scale(1.12); } 100% { transform: none; } }
+@keyframes mDeal { from { opacity: 0; transform: translate(-26px, -22px) scale(.5) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes mAway { 0% { opacity: 1; transform: none; } 45% { opacity: .8; transform: translate(6px, -9px) rotate(-14deg); } 100% { opacity: .5; transform: none; } }
+@keyframes mFill { from { opacity: .2; transform: scaleX(.2); } to { opacity: 1; transform: none; } }
+@keyframes mDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mGlow { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 122, 0); } 40% { box-shadow: 0 0 0 6px rgba(255, 210, 122, .7); } 100% { box-shadow: 0 0 0 0 rgba(255, 210, 122, 0); } }
+/* celebrations */
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+.end .lanterns-lit.lit-new { border-radius: 24px; padding: 6px 16px; box-shadow: 0 0 12px 3px rgba(255, 210, 122, .35); }
+html.motion-full .end .lanterns-lit.lit-new, html.motion-gentle .end .lanterns-lit.lit-new { animation: lGlow 2.4s ease-out .5s both; }
+html.motion-full .end .lanterns-lit.lit-new .lantern-ico { animation: lLight 1.4s ease-out .7s both; }
+@keyframes lGlow { 0% { box-shadow: 0 0 0 0 rgba(255, 210, 122, 0); } 45% { box-shadow: 0 0 30px 10px rgba(255, 210, 122, .6); } 100% { box-shadow: 0 0 12px 3px rgba(255, 210, 122, .35); } }
+@keyframes lLight { 0% { transform: scale(.6); filter: brightness(.6); } 50% { transform: scale(1.3); } 100% { transform: none; filter: none; } }
+.badges-new { display: flex; flex-direction: column; gap: 10px; width: min(520px, 100%); }
+.badge-new { display: flex; gap: 14px; align-items: center; text-align: left; background: var(--dusk-2); border: 2px solid var(--lantern); border-radius: var(--r-md); padding: 10px 16px; }
+.badge-new b { display: block; font-size: 19px; }
+.badge-new .nb-tag { display: block; color: var(--lantern-soft); font-weight: 800; font-size: var(--fs-min); text-transform: uppercase; letter-spacing: .06em; }
+.badge-new span { color: var(--on-dusk-muted); font-size: 15px; }
+.badge-new .medal { flex: none; transform-origin: 50% 0; }
+html.motion-full .badge-new .medal { animation: mDrop .8s cubic-bezier(.3, 1.5, .5, 1) both, mSwing 2.2s ease-in-out .8s 2; }
+html.motion-full .badge-new:nth-child(2) .medal { animation-delay: .3s, 1.1s; }
+html.motion-gentle .badge-new .medal { animation: fadeIn .5s ease-out both; }
+@keyframes mDrop { from { opacity: 0; transform: translateY(-40px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes mSwing { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(8deg); } 70% { transform: rotate(-6deg); } }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge-cell { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px; border-radius: var(--r-md); }
+.badge-cell b { font-size: 15px; }
+.badge-cell span { font-size: var(--fs-min); color: var(--muted); }
+.badge-cell.locked b { color: var(--muted); }
+.look { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.look-preview .pip { width: 120px; height: 120px; display: block; }
+.look-opts { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 200px; }
+.look-opts button { min-height: var(--t-child); min-width: var(--t-child); padding: 0 16px; border-radius: 32px; border: 2px solid var(--hairline); background: var(--raised); color: var(--ink); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; }
+.look-opts button[aria-pressed="true"] { background: var(--lantern); border-color: var(--lantern); color: #1E2A3B; }
+.look-opts button:disabled { opacity: .55; cursor: default; }
+.look-opts .lbl { width: 100%; font-size: var(--fs-small); font-weight: 800; color: var(--muted); margin-top: 4px; }
+.range-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.range-row input[type=range] { flex: 1; min-width: 120px; accent-color: var(--river); }
+/* secret pictures */
+.pic-dots { display: flex; gap: 12px; justify-content: center; margin: 4px 0 6px; }
+.pic-dots span { width: 48px; height: 48px; border-radius: 14px; border: 2px dashed var(--dusk-line); display: grid; place-items: center; background: var(--dusk-2); }
+.pic-dots span.on { border-style: solid; border-color: var(--lantern); background: #FFF9EF; }
+.pic-dots span.dot.on { background: radial-gradient(circle, #FFE3A3 0 30%, var(--lantern) 31% 45%, #FFF9EF 46%); } /* unlock shows progress, never which pictures */
+.pic-pad { display: grid; grid-template-columns: repeat(3, 84px); gap: 12px; justify-content: center; direction: ltr; }
+.pic-pad button { width: 84px; height: 84px; border-radius: 20px; border: 2px solid var(--dusk-line); background: #FFF9EF; display: grid; place-items: center; padding: 0; }
+.pic-pad button:hover { border-color: var(--lantern); }
+html.motion-full .pic-pad button:active { transform: scale(.94); }
+.kid-lock { display: inline-flex; gap: 1px; margin-inline-start: 8px; vertical-align: middle; opacity: .9; }
+.flabel { font-weight: 800; }

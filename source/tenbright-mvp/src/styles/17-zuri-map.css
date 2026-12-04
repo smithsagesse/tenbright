@@ -1,0 +1,21 @@
+/* ---------- Zuri on the map, and her violin ---------- */
+.zuri-poke { position: relative; border: 0; background: transparent; padding: 0 6px; min-width: var(--t-child); min-height: var(--t-child); display: flex; align-items: flex-end; justify-content: center; cursor: pointer; }
+.zuri-poke .zuri { margin: 0; }
+.zuri-cap { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-size: var(--fs-small); font-weight: 800; color: #FFFFFF; background: rgba(16,26,78,.85); padding: 2px 10px; border-radius: 999px; }
+.zuri .zv-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.z-notes { opacity: 0; }
+html:not(.motion-still) .zv-art .z-bow { animation: zBow .58s ease-in-out infinite alternate; transform-box: view-box; }
+html:not(.motion-still) .zv-art .z-notes { animation: zNotes 1.6s ease-out infinite; }
+html.motion-still .z-notes { opacity: 1; }
+@keyframes zBow { from { transform: translate(-22px, 45px); } to { transform: translate(22px, -45px); } }
+@keyframes zNotes { 0% { opacity: 0; transform: translateY(30px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-80px); } }
+@media (prefers-reduced-motion: reduce) { .zv-art .z-bow, .zv-art .z-notes { animation: none !important; } .z-notes { opacity: 1; } }
+
+.sound-check { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.sound-check h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.sound-report { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.sound-report li { display: flex; gap: 8px; align-items: baseline; }
+.sound-report li.ok span { color: #1A7F37; font-weight: 800; }
+.sound-report li.warn span { color: var(--danger); font-weight: 800; }
+.sound-report li.tip { color: var(--muted); }
+

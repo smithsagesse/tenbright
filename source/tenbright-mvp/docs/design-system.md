@@ -54,7 +54,7 @@ Safe areas (notches, home indicator) are respected on every edge.
 
 ## Readability standard (Dec 2, 2026)
 
-One standard for every screen. The tokens live in `:root` in `src/app.html`; a final style layer ("Tenbright readability
+One standard for every screen. The tokens live in `:root` in `src/styles/01-base.css`; a final style layer ("Tenbright readability
 standard") applies them, so a new screen inherits them without extra work. `test/readability_test.py` checks it.
 
 **Type scale (tokens)**

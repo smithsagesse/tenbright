@@ -1,0 +1,27 @@
+/* ---------- the races ---------- */
+.race-q { width: 100%; }
+.race-track { position: relative; width: 100%; height: 128px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #1B2A66 0%, #23347A 60%, #2C3F8C 100%); }
+.rt-z { background: linear-gradient(180deg, #2A2266 0%, #3A2C7E 60%, #46348F 100%); }
+.rt-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: #3B2F23; }
+.rt-z .rt-ground { background: #1E1648; }
+.rt-lane { position: absolute; left: 9%; right: 7%; top: 0; bottom: 0; }
+.rt-stop { position: absolute; bottom: 22px; width: 30px; transform: translateX(-50%); }
+.rt-stop svg { display: block; width: 100%; height: auto; }
+.rt-lantern .lt-glass { fill: #4A4F63; }
+.rt-lantern.on .lt-glass { fill: #FFD45E; }
+.rt-lantern.on svg { filter: drop-shadow(0 0 6px rgba(255,201,60,.9)); }
+.rt-shape { bottom: 14px; width: 34px; }
+.rt-shape svg { fill: none; stroke: rgba(155,231,255,.45); stroke-width: 6; stroke-dasharray: 10 8; stroke-linejoin: round; }
+.rt-shape.on svg { fill: rgba(95,208,255,.25); stroke: #9BE7FF; stroke-dasharray: none; filter: drop-shadow(0 0 3px #4FC3FF) drop-shadow(0 0 8px rgba(79,195,255,.7)); }
+.rt-flag { position: absolute; right: -6%; bottom: 24px; width: 26px; }
+.rt-flag svg { display: block; width: 100%; height: auto; }
+.rt-run { position: absolute; inset: 0; transform: translateX(var(--to)); pointer-events: none; }
+.rt-fig { position: absolute; left: 0; bottom: 22px; transform: translateX(-50%); }
+.rt-fig .pip { width: 72px; height: 72px; display: block; }
+.rt-fig .zuri { margin: 0; }
+.rt-fig .zuri .zs { display: none; }
+html:not(.motion-still) .rt-run.dash { animation: rtDash .75s cubic-bezier(.25,.8,.3,1) backwards; }
+@keyframes rtDash { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+@media (prefers-reduced-motion: reduce) { .rt-run.dash { animation: none !important; } }
+.race-model { width: 100%; display: flex; justify-content: center; }
+

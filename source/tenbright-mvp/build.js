@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const R = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
-const tpl = R('src/app.html');
+const tpl = require('./src/assemble.js').appSource();
 const shapes = R('src/shapes.js');
 const engine = R('src/engine.js');
 const content = R('src/content.js');

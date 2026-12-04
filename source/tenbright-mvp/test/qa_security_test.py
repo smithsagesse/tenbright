@@ -8,7 +8,7 @@ compliance (COPPA, FERPA, state law) needs the attorney's review and is never cl
 5  Retention: answers older than 13 months are removed when the app opens; Erase everything removes every Tenbright key.
 6  Consent: the release page (no hooks) cannot reach a child profile without the adult gate and consent.
 Run after build: python3 test/qa_security_test.py"""
-import pathlib, re, json, time
+import pathlib, re, json, time, subprocess
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEST = (ROOT / 'dist' / 'test.html').as_uri() + '#selftest'
@@ -25,7 +25,7 @@ csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"',
 for need in ["default-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'"]:
     assert need in csp, ('CSP missing', need)
 assert 'http' not in csp, 'CSP allows an outside host'
-src = '\n'.join((ROOT / 'src' / f).read_text() for f in ['app.html', 'engine.js', 'shapes.js', 'explain.js', 'speech.js', 'i18n.js', 'content.js', 'strategies.js'])
+src = subprocess.run(['node', str(ROOT / 'src' / 'assemble.js')], capture_output=True, text=True, check=True).stdout + '\n' + '\n'.join((ROOT / 'src' / f).read_text() for f in ['engine.js', 'shapes.js', 'explain.js', 'speech.js', 'i18n.js', 'content.js', 'strategies.js'])
 assert not re.search(r'\beval\(|new Function\(|document\.write\(', src), 'eval, new Function or document.write in the source'
 assert 'type="file"' not in src and "type='file'" not in src, 'a file upload exists'
 findings.append('release page: no hooks, no outside URL, CSP self-only, no eval, no uploads')

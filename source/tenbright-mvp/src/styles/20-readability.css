@@ -1,0 +1,25 @@
+/* ---------- Tenbright readability standard (Dec 2, 2026) ----------
+   One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
+   instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
+   controls stay readable (they are marked by a dashed outline, not by fading the words away); secondary text uses
+   --muted, which keeps at least 9:1 contrast. Cursive (.cursive) is only for the map's place names and headings. */
+.prompt { font-weight: var(--fw-strong); letter-spacing: 0; }
+.prompt.words { font-size: var(--fs-question); font-weight: var(--fw-strong); line-height: var(--lh-question); letter-spacing: 0; }
+.choices button { font-weight: var(--fw-strong); color: var(--ink); }
+.choices.text button { font-size: var(--fs-choice); font-weight: var(--fw-strong); line-height: var(--lh-question); letter-spacing: 0; }
+.choices button[aria-pressed="true"] { border-width: 3px; border-color: var(--river); font-weight: var(--fw-heading); }
+.speech, .bubble, .feedback { letter-spacing: 0; font-weight: var(--fw-strong); }
+.feedback { font-size: var(--fs-lead); line-height: var(--lh-question); }
+.bubble .learn-steps { font-size: 19px; line-height: var(--lh-question); }
+.hint-text { font-size: 17px; line-height: var(--lh-text); letter-spacing: 0; font-weight: var(--fw-text); }
+.eyebrow { font-size: var(--fs-min); letter-spacing: .04em; }
+.dest-tile .sub, .region .sub, .twin, .gcount { opacity: 1; }
+.game-card.locked { opacity: 1; border-style: dashed; }
+.kbtn:disabled, .btn:disabled, .walk-nav .kbtn:disabled, .look-opts button:disabled, .it-mat.locked, .jp-stone:disabled { opacity: .7; border-style: dashed; }
+.kbtn.big:disabled, .checkbtn:disabled { opacity: .7; outline: 2px dashed currentColor; outline-offset: -6px; }
+.kbtn svg, .btn svg, .checkbtn svg { flex: none; }
+/* dark mode: line drawings (shapes, rulers, protractors, graphs) use dark ink, so they sit on a light paper card */
+:root[data-theme="dark"] svg.mpic, :root[data-theme="dark"] .sl-card svg, :root[data-theme="dark"] .sl-step svg, :root[data-theme="dark"] .sl-mini svg, :root[data-theme="dark"] .sl-th svg { background: #EEF1F8; border-radius: 16px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) svg.mpic, :root:not([data-theme="light"]) .sl-card svg, :root:not([data-theme="light"]) .sl-step svg, :root:not([data-theme="light"]) .sl-mini svg, :root:not([data-theme="light"]) .sl-th svg { background: #EEF1F8; border-radius: 16px; } }
+textarea { font-size: var(--fs-min); }
+@media (max-width: 560px) { svg.mpic.prot { width: calc(100% + 24px); max-width: none; margin-inline: -12px; } }

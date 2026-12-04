@@ -2,7 +2,7 @@
 // Fixed lines play whole; questions and steps are assembled from phrase pieces, names, objects and numbers.
 const fs = require('fs'), path = require('path');
 const E = require('../src/engine.js'), C = require('../src/content.js');
-const app = fs.readFileSync(path.join(__dirname, '../src/app.html'), 'utf8');
+const app = require('../src/assemble.js').appSource();
 const clips = new Map();
 const add = (kind, text) => { text = String(text).trim(); if (!text) return; const id = kind + '_' + require('crypto').createHash('sha1').update(text).digest('hex').slice(0, 10); if (!clips.has(id)) clips.set(id, { id, kind, text }); };
 // 1. lesson content

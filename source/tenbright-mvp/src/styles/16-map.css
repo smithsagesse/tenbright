@@ -1,0 +1,124 @@
+/* ---------- The Tenbright Discovery Universe: the map ---------- */
+.map-universe { background:
+  radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.8) 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, rgba(255,255,255,.7) 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 32%, rgba(255,255,255,.6) 50%, transparent 51%), radial-gradient(1px 1px at 34% 41%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 58% 64%, rgba(255,255,255,.55) 50%, transparent 51%), radial-gradient(1px 1px at 8% 77%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.4px 1.4px at 93% 86%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(60% 30% at 15% 0%, rgba(124,92,255,.28), transparent 70%), radial-gradient(50% 30% at 100% 40%, rgba(47,140,255,.2), transparent 70%),
+  radial-gradient(140% 70% at 50% -8%, #2A3A73 0%, #1A2450 42%, #10173A 78%, #0C1230 100%); background-attachment: scroll; }
+.map-body { display: flex; flex-direction: column; gap: 18px; }
+.universe-head { display: flex; align-items: center; gap: 14px; padding: 4px 2px; }
+.universe-head h1 { margin: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.08; letter-spacing: -.022em; font-weight: 800; color: #FFFFFF; }
+.universe-head p { margin: 4px 0 0; font-size: 17px; color: var(--text-on-sky); }
+.uh-star { flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFF6C9 0 18%, #FFD45E 40%, #F4A425 70%, rgba(244,164,37,0) 72%); box-shadow: 0 0 22px rgba(255,201,60,.7); }
+.dest-cat { display: flex; flex-direction: column; gap: 10px; }
+.dest-cat > h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.012em; color: #FFFFFF; display: flex; align-items: center; gap: 10px; }
+.dest-cat > h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--cat, #FFD45E); box-shadow: 0 0 12px var(--cat, #FFD45E); }
+.dc-math { --cat: #7EE2A8; } .dc-money { --cat: #FFD45E; } .dc-think { --cat: #9BE7FF; }
+.dest-cat .dc-sub { margin: -6px 0 2px 22px; font-size: 16px; color: var(--text-on-sky); }
+.dest-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.dest-tile { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; column-gap: 14px; min-height: 140px; padding: 16px 16px 16px 14px; border-radius: 26px; text-align: start; border: none; color: #FFFFFF; cursor: pointer;
+  background-image: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,0) 55%); box-shadow: 0 10px 28px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2); }
+.dest-tile.adventures { background-color: #7A4E0E; } .dest-tile.games { background-color: #3B3F9A; } .dest-tile.line { background-color: #24507E; }
+.dest-tile.locked { background-color: rgba(255,255,255,.04); background-image: none; border: 1.5px dashed rgba(255,255,255,.28); box-shadow: none; color: var(--text-on-sky); }
+.dest-tile.sel { outline: 3px solid #FFD45E; outline-offset: 3px; }
+.dest-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.dest-tile h3 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -.018em; line-height: 1.1; }
+.dest-subject { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: rgba(0,0,0,.28); font-size: var(--fs-small); font-weight: 800; letter-spacing: .01em; }
+.dest-desc { font-size: 16px; line-height: 1.3; }
+.dest-tile .sub { font-size: var(--fs-small); font-weight: 700; opacity: .95; }
+.dest-tile .lantern-row { display: flex; gap: 5px; flex-wrap: wrap; }
+.dest-art { position: relative; width: 96px; height: 96px; border-radius: 50%; flex: none; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.4), rgba(255,255,255,.08) 55%, rgba(0,0,0,.25)); box-shadow: inset 0 -6px 14px rgba(0,0,0,.3), 0 0 0 3px rgba(255,255,255,.18), 0 6px 16px rgba(0,0,0,.3); }
+.dest-art svg { position: absolute; inset: 6%; width: 88%; height: 88%; overflow: visible; }
+.dest-art .da-img { position: absolute; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.dest-art .da-coin { border-radius: 50%; }
+.locked .dest-art { filter: saturate(.35); opacity: .75; }
+.dest-guide { position: absolute; top: 10px; inset-inline-end: 10px; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid #FFD45E; background: #2A2266; }
+.guide-face { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dest-guide.big { position: static; width: 64px; height: 64px; flex: none; }
+/* ---------- Map refresh (Dec 2, 2026): vivid places, cursive names, calm progress ---------- */
+.map-universe { background:
+  radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.85) 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, rgba(255,255,255,.75) 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 32%, rgba(255,255,255,.65) 50%, transparent 51%), radial-gradient(1px 1px at 34% 41%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 58% 64%, rgba(255,255,255,.55) 50%, transparent 51%), radial-gradient(1px 1px at 8% 77%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.4px 1.4px at 93% 86%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(55% 28% at 12% 0%, rgba(255,120,200,.30), transparent 70%), radial-gradient(50% 30% at 100% 28%, rgba(64,200,255,.26), transparent 70%),
+  radial-gradient(60% 30% at 0% 62%, rgba(120,90,255,.26), transparent 70%), radial-gradient(50% 26% at 100% 88%, rgba(255,190,60,.18), transparent 70%),
+  radial-gradient(140% 70% at 50% -8%, #33408A 0%, #1F2A5E 42%, #141C46 78%, #0F1638 100%); }
+.cursive { font-family: "Tenbright Script", "Nunito", system-ui, sans-serif; font-weight: 400; letter-spacing: .01em; word-spacing: .08em; -webkit-text-stroke: .032em currentColor; paint-order: stroke fill; }
+.twin { display: block; font-size: var(--fs-small); font-weight: 700; letter-spacing: .02em; opacity: .9; }
+/* The night sky is one fixed layer the size of the window, kept across screens (QA TB-QA-004, Dec 2, 2026). Painted on
+   the page-tall <main>, which every render replaces, it was drawn again on each map visit: 600 to 1,000 ms on a computer
+   without graphics acceleration. The layer is drawn once, does not move and does not scroll with the page. */
+#sky { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict; transform: translateZ(0); background-color: #141C46; }
+html.sky-on #sky { display: block; background-image: radial-gradient(140% 70% at 50% -8%, #2A3A73 0%, #1A2450 42%, #10173A 78%, #0C1230 100%); }
+html.sky-map #sky { background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.85) 50%, transparent 51%), radial-gradient(1px 1px at 72% 9%, rgba(255,255,255,.75) 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 88% 32%, rgba(255,255,255,.65) 50%, transparent 51%), radial-gradient(1px 1px at 34% 41%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.2px 1.2px at 58% 64%, rgba(255,255,255,.55) 50%, transparent 51%), radial-gradient(1px 1px at 8% 77%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(1.4px 1.4px at 93% 86%, rgba(255,255,255,.6) 50%, transparent 51%),
+  radial-gradient(55% 28% at 12% 0%, rgba(255,120,200,.30), transparent 70%), radial-gradient(50% 30% at 100% 28%, rgba(64,200,255,.26), transparent 70%),
+  radial-gradient(60% 30% at 0% 62%, rgba(120,90,255,.26), transparent 70%), radial-gradient(50% 26% at 100% 88%, rgba(255,190,60,.18), transparent 70%),
+  radial-gradient(140% 70% at 50% -8%, #33408A 0%, #1F2A5E 42%, #141C46 78%, #0F1638 100%); }
+html.sky-on .stage:not(.w2), html.sky-on .map-universe { background: transparent; }
+/* the page itself is the sky's darkest colour too: overscroll, forced colours and contrast checkers see a dark page */
+html.sky-on body { background-color: #141C46; }
+html[lang^="zh"] .cursive, html[lang^="ar"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
+html[lang^="zh"] .twin, html[lang^="ar"] .twin { display: none; }
+.universe-head h1.cursive { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }
+.universe-head .twin { margin-top: 2px; color: var(--text-on-sky); }
+.dest-cat > h2 { align-items: baseline; flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+.dest-cat > h2::before { align-self: center; }
+.dest-cat > h2 .cursive { font-size: 32px; line-height: 1.25; }
+.dest-cat > h2 .twin { font-size: var(--fs-small); color: var(--text-on-sky); }
+.dest-tile { --tc: #2A3A73; --ta: #FFD45E; background-color: var(--tc); border-top: 6px solid var(--ta); background-image: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,0) 45%); }
+.dest-tile h3.cursive { font-size: 25px; line-height: 1.28; overflow-wrap: anywhere; }
+.dest-tile:has(.dest-guide) h3.cursive { padding-inline-end: 38px; }
+.dest-tile .twin { margin-top: -4px; }
+.dest-tile .dest-art { box-shadow: inset 0 -6px 14px rgba(0,0,0,.3), 0 0 0 4px var(--ta), 0 6px 16px rgba(0,0,0,.3); }
+.dest-tile.locked { border-top: 1.5px dashed rgba(255,255,255,.28); }
+.dest-tile.locked .dest-art { box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
+.dest-tile.meadows { --tc: #14633F; --ta: #5BE38F; } .dest-tile.river { --tc: #1A54AD; --ta: #6BB2FF; } .dest-tile.orchard { --tc: #6A35A6; --ta: #D29BFF; }
+.dest-tile.falls { --tc: #0D615D; --ta: #4FE0CC; } .dest-tile.docks { --tc: #0B5486; --ta: #5CCBFF; } .dest-tile.shapes { --tc: #982E56; --ta: #FF8CC6; }
+.dest-tile.shapelab { --tc: #7A2C8E; --ta: #F29BFF; } .dest-tile.workshop { --tc: #16624D; --ta: #58E3B0; } .dest-tile.clock { --tc: #8F3410; --ta: #FFA25C; }
+.dest-tile.village { --tc: #3A2FA0; --ta: #9AA4FF; } .dest-tile.market { --tc: #784D0A; --ta: #FFCB3D; } .dest-tile.adventures { --tc: #724A0C; --ta: #FFB01F; }
+.dest-tile.bridge { --tc: #8E3F0F; --ta: #FFB37A; } .dest-tile.island { --tc: #0A5E79; --ta: #7EEAFF; } .dest-tile.lab { --tc: #92213F; --ta: #FF8AA0; }
+.dest-tile.games { --tc: #353A96; --ta: #AFBBFF; } .dest-tile.line { --tc: #21497A; --ta: #FFE45C; }
+.dest-tile:not(.locked) { background-color: var(--tc); }
+.dest-meter { display: block; height: 12px; border-radius: 6px; background: rgba(0,0,0,.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); overflow: hidden; }
+.dest-meter > span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #FFE38A, #FFC23D); min-width: 0; }
+.dest-card h2.cursive { font-size: 34px; line-height: 1.25; }
+.dest-card .twin { color: var(--muted); }
+@media (max-width: 420px) { .dest-tile h3.cursive { font-size: 24px; } .dest-cat > h2 .cursive { font-size: 28px; } }
+@media (max-width: 520px) { .grade-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .grade-pick .gchip { padding: 4px 6px; font-size: 16px; justify-content: center; flex-direction: column; line-height: 1.15; gap: 2px; } }
+@media (prefers-contrast: more) { .cursive { -webkit-text-stroke: .06em currentColor; } .dest-meter { background: #000000; } }
+/* the discovery card */
+.dest-scrim { position: fixed; inset: 0; z-index: 40; border: 0; padding: 0; background: rgba(5,10,30,.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); cursor: default; }
+.dest-card { position: fixed; z-index: 41; left: 50%; bottom: 0; transform: translateX(-50%); width: min(620px, 100%); max-height: 88vh; max-height: 88dvh; overflow: auto; overscroll-behavior: contain;
+  background: var(--raised); color: var(--ink); border-radius: 28px 28px 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 40px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 700px) { .dest-card { bottom: auto; top: 50%; transform: translate(-50%, -50%); border-radius: 28px; } }
+html:not(.motion-still) .dest-card { animation: destUp .38s cubic-bezier(.2,.9,.25,1) backwards; }
+@keyframes destUp { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .dest-card { animation: none !important; } }
+.dest-card-head { display: flex; align-items: center; gap: 14px; }
+.dest-card-head > div { flex: 1; min-width: 0; }
+.dest-card .dest-art { width: 104px; height: 104px; background-color: #1F2C66; }
+.dest-card h2 { margin: 2px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.dest-card .dest-subject { margin: 4px 0 0; background: var(--fill, #EEF1F8); color: var(--ink); }
+.dest-cat-chip { display: inline-block; font-size: var(--fs-min); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dest-card .dest-desc { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.dest-real { margin: 0; font-size: 17px; }
+.dest-card h3 { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+.dest-card h4 { margin: 6px 0 0; font-size: 16px; font-weight: 800; }
+.dest-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dest-topics li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 17px; padding: 8px 10px; border-radius: 14px; background: var(--fill, #EEF1F8); }
+.dest-topics .dt-grade { margin-inline-start: auto; font-size: var(--fs-small); color: var(--muted); }
+.dest-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 4px -20px calc(-20px - env(safe-area-inset-bottom, 0px)); padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); background: var(--raised); border-top: 1px solid var(--hairline); }
+.dest-card .dest-go { min-height: var(--t-primary); }
+.dest-card .kbtn:not(.dest-go) { background: var(--fill, #EEF1F8); color: var(--ink); border-color: var(--hairline); }
+.dest-card .speech { margin: 0; background: var(--fill, #EEF1F8); color: var(--ink); border-color: var(--hairline); }
+@media (max-width: 420px) { .dest-tile { grid-template-columns: 76px minmax(0, 1fr); } .dest-tile .dest-art { width: 76px; height: 76px; } .dest-tile h3 { font-size: 21px; } }
+@media (prefers-reduced-transparency: reduce) { .dest-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,10,30,.85); } }
+@media (prefers-contrast: more) { .dest-tile { outline: 2px solid #FFFFFF; } .dest-subject { background: #000000; } }
+

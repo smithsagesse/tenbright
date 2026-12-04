@@ -1,6 +1,6 @@
 # Tenbright: the Living Mathematics Universe
 
-This document covers the audit, the character system, the reaction map and the technical rules behind Pip's animation, sound and celebrations. The code lives in `src/app.html`, in the "Pip's life" section.
+This document covers the audit, the character system, the reaction map and the technical rules behind Pip's animation, sound and celebrations. The code lives in `src/app/18-pip-life.js` (the "Pip's life" section; styles in `src/styles/05-pip-life.css` and `06-pip-hero.css`).
 
 ## 1. Audit (before this work)
 

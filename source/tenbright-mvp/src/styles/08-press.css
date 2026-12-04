@@ -1,0 +1,14 @@
+/* ---------- press feedback: on pointer-down, instant, the same everywhere ---------- */
+.btn, .kbtn, .checkbtn, .pad button, .pinpad button, .choices button, .kid, .region:not(.locked), .gchip, .pic-pad button, .look-opts button, .pip-poke, .w2-start, .w2-add {
+  transition: transform .14s var(--ease-out), filter .14s var(--ease-out), background-color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.btn:not(:disabled):active, .kbtn:not(:disabled):active, .checkbtn:active, .choices button:active, .gchip:active, .look-opts button:not(:disabled):active { transform: scale(.97); transition-duration: .06s; }
+.pad button:active, .pinpad button:active, .pic-pad button:active { transform: scale(.94); transition-duration: .06s; }
+.kid:active, .region:not(.locked):active { transform: scale(.98); transition-duration: .06s; }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { filter: brightness(.97); }
+  .btn.primary:not(:disabled):hover, .checkbtn:hover, .kbtn.go:hover { filter: brightness(1.07); }
+  .kbtn.big:hover { filter: brightness(1.04); }
+  .region:not(.locked):hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.2); }
+  .kid:hover { background: rgba(255,255,255,.14); }
+}
+

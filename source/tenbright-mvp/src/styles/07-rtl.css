@@ -1,0 +1,33 @@
+/* ---------- right-to-left (Arabic) ----------
+   The layout mirrors; math stays left to right: number pads, place-value columns, number lines, blocks and every
+   run of math inside a sentence (span.mrun, made by isolateMath). */
+.mrun { unicode-bidi: isolate; direction: ltr; display: inline; }
+html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
+html[dir="rtl"] .region, html[dir="rtl"] .choices.text button, html[dir="rtl"] .badge-new { text-align: right; }
+html[dir="rtl"] .steps, html[dir="rtl"] .bubble .learn-steps, html[dir="rtl"] .journal .jlist { padding-left: 0; padding-right: 22px; }
+html[dir="rtl"] .bubble::before { left: auto; right: -12px; border-left: none; border-bottom: none; border-right: 2px solid var(--hairline); border-top: 2px solid var(--hairline); }
+html[dir="rtl"] .paper-sheet { padding: 12px 46px 12px 16px; border-left: none; border-right: 3px solid #F0A3A3; }
+html[dir="rtl"] .paper-tag { right: auto; left: 12px; }
+html[dir="rtl"] .arr-count { margin-left: 0; margin-right: 8px; }
+html[dir="rtl"] .ico-back { transform: scaleX(-1); }
+@media (min-width: 721px) { html[dir="rtl"] .hero-media { right: auto; left: 0; -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 16%), linear-gradient(180deg, transparent 0, #000 7%, #000 86%, transparent 100%); mask-image: linear-gradient(270deg, transparent 0, #000 16%), linear-gradient(180deg, transparent 0, #000 7%, #000 86%, transparent 100%); } } /* the picture is never mirrored: it has numbers and words */
+html[dir="rtl"] .hero-copy h1 { letter-spacing: 0; line-height: 1.3; }
+html[dir="rtl"] :is(.pad, .pinpad, .entry, .pin-dots, .model, .step-visual, .soroban, .nl, .line-svg, .spark, .pv, .fbars, .line-range) { direction: ltr; }
+html[dir="rtl"] :is(.model, .step-visual) :is(.cap, p, .eyebrow) { direction: rtl; }
+html[dir="rtl"] .paper-sheet li { direction: rtl; }
+html[dir="rtl"] body { font-family: "Cairo", var(--font-display); }
+html[dir="rtl"] .eyebrow, html[dir="rtl"] .badge-new .nb-tag { letter-spacing: 0; }
+
+/* ====================================================================================================
+   Design system 2 — components. Written last so it refines the base rules above.
+   Principles (apple-design skill): instant press feedback on pointer-down, one consistent hierarchy from
+   weight + size + leading, size-specific tracking, translucent chrome over content, grouped lists,
+   generous touch targets, layouts that adapt from phone to tablet to computer, and quiet motion.
+   ==================================================================================================== */
+body { font-size: 17px; line-height: 1.47; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; }
+h1 { font-size: clamp(28px, 2.2vw + 18px, 34px); line-height: 1.12; font-weight: 700; letter-spacing: -.022em; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.017em; }
+h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--river) 28%, transparent); }
+

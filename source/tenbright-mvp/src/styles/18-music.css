@@ -1,0 +1,18 @@
+/* ---------- Music card (owner, Dec 4, 2026) ---------- */
+.music-card h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 28px; font-weight: 800; }
+.music-onoff, .music-vol { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.music-onoff .kbtn { flex: 1 1 140px; }
+.music-card .music-onoff .kbtn[aria-pressed="true"] { background: var(--river); border: 3px solid var(--river); color: #FFFFFF; font-weight: 800; }
+.music-envs { display: grid; gap: 8px; }
+.music-env { display: flex; align-items: center; gap: 12px; min-height: var(--t-child); padding: 8px 14px; border-radius: 18px; border: 2px solid var(--hairline); background: var(--surface); color: var(--ink); text-align: start; font: inherit; cursor: pointer; }
+.music-env svg { flex-shrink: 0; background: #FFFFFF; border-radius: 12px; padding: 2px; }
+.music-env > span { display: flex; flex-direction: column; gap: 2px; }
+.music-env b { font-size: 20px; font-weight: 800; }
+.music-env > span > span { font-size: 17px; font-weight: 600; color: var(--muted); }
+.music-env[aria-pressed="true"] { border: 3px solid var(--river); background: var(--fill, #EEF1F8); }
+.music-env[aria-pressed="true"] b { font-weight: 900; }
+.music-env:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.music-dots { display: inline-flex; gap: 6px; align-items: center; }
+.music-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+.music-dots i.on { background: var(--ink); }
+@media (prefers-contrast: more) { .music-env { border-color: var(--ink); } }

@@ -1,0 +1,48 @@
+/* ---------- fitting phones, tablets and computers ---------- */
+/* tablets in portrait keep the question and the keypad side by side; phones stack them */
+@media (max-width: 820px) { .work { grid-template-columns: minmax(0, 1fr) 290px; } }
+@media (max-width: 700px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .stage { gap: 14px; padding-block: 10px 22px; }
+  .panel { padding: 16px; border-radius: 24px; }
+  .kbtn { min-height: var(--t-child); padding: 0 18px; font-size: 17px; }
+  .kbtn.big { min-height: var(--t-primary); font-size: 20px; padding: 0 26px; }
+  .speech { font-size: 18px; padding: 12px 16px; }
+  .pad { gap: 8px; }
+  .pad button { height: 64px; font-size: 26px; border-radius: 16px; }
+  .entry { height: 64px; font-size: 38px; }
+  .checkbtn { height: var(--t-primary); font-size: 22px; }
+  .buddy { margin: 0; }
+  .buddy .pip { width: 72px; height: 72px; }
+  .buddy .zuri { --zs: 66px; margin-left: 18px; }
+  /* Pip sits beside the answer box, so the keypad and Check stay on screen */
+  .work > .panel:has(> .buddy + .entry) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
+  .work > .panel:has(> .buddy + .entry) > * { grid-column: 1 / -1; }
+  .work > .panel:has(> .buddy + .entry) > .buddy { grid-column: 1; }
+  .work > .panel:has(> .buddy + .entry) > .buddy + .entry { grid-column: 2; }
+  .topbar { flex-wrap: nowrap; gap: 8px; min-height: 52px; }
+  .topbar > * { min-width: 0; }
+  .topbar .lanterns-lit { font-size: 16px; line-height: 1.2; }
+  .progress { gap: 4px; flex-wrap: wrap; justify-content: center; }
+  .progress i { width: 9px; height: 9px; }
+  .model { padding: 12px; }
+  .region { min-height: 132px; padding: 18px; border-radius: 22px; }
+  .region h2 { font-size: 23px; }
+  .kids { grid-template-columns: repeat(auto-fit, minmax(140px, 175px)); gap: 12px; }
+  .kid { min-height: 160px; font-size: 21px; }
+  .paper { gap: 14px; }
+  .card { padding: 16px; }
+  .paper-after-hero { margin-top: 0; }
+  .hero-copy h1 { font-size: 32px; }
+  .pinpad { grid-template-columns: repeat(3, 72px); gap: 14px 20px; }
+  .pinpad button { height: 72px; }
+}
+@media (min-width: 821px) and (max-width: 1099px) {
+  .work { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+/* phones held sideways and short windows: keep the keypad and Check in view */
+@media (max-height: 560px) and (min-width: 600px) {
+  /* child touch targets stay at least 64 px (hard rule 8) */
+  .pad button { height: var(--t-child); } .entry { height: 56px; font-size: 34px; } .checkbtn { height: var(--t-primary); } .buddy { display: none; }
+}
+

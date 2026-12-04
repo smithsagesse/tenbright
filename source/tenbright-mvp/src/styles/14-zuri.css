@@ -1,0 +1,23 @@
+/* ---------- Zuri: her figure and her Shape Spark (glowing shapes drawn in code) ---------- */
+.zuri { position: relative; display: block; height: calc(var(--zs, 124px) * 1.15); aspect-ratio: 620 / 1100; flex: none; }
+.z-img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)); }
+.zuri .zs { position: absolute; width: 30%; height: auto; aspect-ratio: 1; overflow: visible; fill: rgba(95,208,255,.16); stroke: #9BE7FF; stroke-width: 7; stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #4FC3FF) drop-shadow(0 0 9px rgba(79,195,255,.75)); opacity: 0; pointer-events: none; }
+/* around her raised fingertip (about 21% across, 25% down the picture) */
+.zuri .zs0 { left: -4%; top: 0; }
+.zuri .zs1 { left: -30%; top: 12%; width: 26%; }
+.zuri .zs2 { left: -12%; top: 27%; width: 28%; }
+.z-point .zs1, .z-wave .zs, .z-spark .zs { opacity: 1; }
+html:not(.motion-still) .z-spark .zs { animation: zBurst .8s cubic-bezier(.2,.8,.2,1) backwards; }
+html:not(.motion-still) .z-spark .zs1 { animation-delay: .08s; }
+html:not(.motion-still) .z-spark .zs2 { animation-delay: .16s; }
+html:not(.motion-still) .z-spark .z-img { animation: zHop .55s cubic-bezier(.3,1.4,.5,1) 1; }
+html:not(.motion-still) .z-wave .zs { animation: zBurst .7s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes zBurst { from { opacity: 0; transform: translate(60%, 40%) scale(.2) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes zHop { 0% { transform: none; } 40% { transform: translateY(-9%); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .zuri .zs, .zuri .z-img { animation: none !important; } }
+.buddy .zuri { --zs: 108px; margin-left: 12%; }
+.pip-fig .zuri { height: calc(clamp(96px, 20vw, 150px) * 1.4); margin-left: 9%; }
+.zuri-hi { margin: 0 0 6px; }
+@media (max-width: 520px) { .buddy .zuri { --zs: 84px; } }
+

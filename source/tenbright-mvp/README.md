@@ -45,7 +45,7 @@ GMIA's math app for Grades 1–5 (Tenbright 2.0): 126 skills, from counting to 1
 - `src/engine.js` — the math engine (items, answers, worked steps, misconception predictions, BKT, mastery, scheduling, placement).
 - `src/content.js` — lesson text, hints and home activities.
 - `src/explain.js` — plain-words worked examples: what the numbers mean, each step in words with the engine's number sentence, and a check (all 126 skills, Grades 1–5, including subtracting across zeros; Fix Pip's mistake questions keep the engine's steps).
-- `src/app.html` — the app shell and UI.
+- `src/app.html` — the page template: head, Content-Security-Policy and the `<script>` slots, with one `/*@include …*/` line per part. Since Dec 4, 2026 the styles are in `src/styles/*.css` (in order; the readability layer `20-readability.css` stays last) and the app code is in `src/app/*.js`, pieces of the one app closure in order, which share its variables (a part may use what an earlier part defined). `src/assemble.js` joins them; `build.js`, the tests and the tools read the page through it. A part file must be listed in the template, or the build fails (`test/assemble.test.js`).
 - `src/i18n.js` — translation engine: sentences become patterns with number, name and object slots, filled back in each language's style; also spoken-math wording and spoken-number parsing per language.
 - `src/i18n/es.js`, `fr.js`, `ht.js`, `zh.js`, `ar.js` — about 2,220 translated patterns per language.
 - `build.js` — inlines the engine and content into `dist/index.html`.

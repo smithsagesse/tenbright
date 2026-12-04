@@ -28,7 +28,7 @@ None of the music uses an existing composition, sample or recording.
 | `sounds/music/relax-b.mp3` "Brookside" | Relax: synthesized stream, soft chimes, pad, 64 s loop | Same; the stream is shaped noise, not a recording | AI-composed | Same | Same | None |
 | `sounds/music/music.json` | Loop points and titles (data) | Written by `tools/art/bgmusic.py` | — | — | — | — |
 | `sounds/zuri-violin.mp3`, `sounds/pip-piano.mp3` | Zuri's and Pip's 10-second tunes (Nov 28, 2026) | Composed and synthesized by AI (Claude) in code, `tools/art/music.py`; no samples | AI-composed | No human author; GMIA uses it | Same | None |
-| Sound effects (no files) | Chimes for answers, clues, badges, lanterns, the berimbau | Synthesized in the page at run time (`SFX_NOTES` in `src/app.html`) | AI-written code | No human author | Same | None |
+| Sound effects (no files) | Chimes for answers, clues, badges, lanterns, the berimbau | Synthesized in the page at run time (`SFX_NOTES` in `src/app/20-sound.js`) | AI-written code | No human author | Same | None |
 
 ## Voices
 

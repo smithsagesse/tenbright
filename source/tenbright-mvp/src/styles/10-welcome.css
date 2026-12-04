@@ -1,0 +1,11 @@
+/* ---------- welcome ---------- */
+.hero-copy h1 { font-size: clamp(34px, 3.4vw + 8px, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -.03em; }
+.hero-copy p { font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.45; letter-spacing: -.012em; }
+.hero-bar .wordmark { font-size: 20px; }
+.hero-bar .lang-pick { gap: 8px; }
+.hero-bar .lang-pick .btn { min-height: 40px; padding: 0 15px; border-radius: 20px; font-size: 15px; font-weight: 600; }
+.hero-bar .lang-pick .btn:not(.primary) { background: var(--glass); color: #FFFFFF; border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+.hero-bar .lang-pick .btn.primary { background: #FFFFFF; color: #1C1C1E; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.paper-after-hero { margin-top: -64px; }
+.paper-after-hero .card { box-shadow: 0 12px 40px rgba(10,16,40,.14), 0 1px 3px rgba(10,16,40,.08); }
+

@@ -155,7 +155,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   quietest moment) and `music.json` (loop points, injected by build.js at `/*MUSICMAP*/`). A Bach arrangement was replaced by an
   AI-composed etude for this rule. Every audio file is in `docs/AUDIO_ASSET_REGISTER.md` (AI-generated material has no human
   author under US Copyright Office guidance, so no one can claim it, and GMIA cannot stop copies). Behaviour (`MUSIC` in
-  app.html): **off by default** (owner's decision, Dec 4, 2026: keep music off by default); "Match what I am doing" plays Focus in
+  `src/app/21-music.js`): **off by default** (owner's decision, Dec 4, 2026: keep music off by default); "Match what I am doing" plays Focus in
   lessons and questions, Explore in games, labs, island, Shape Lab and Lantern Line, Relax on the map, journal, end and rest
   screens, nothing on grown-up screens (`MUSIC_AUTO`); one track at a time with a 1.2 s crossfade; ducks to 0.12 (about -18 dB)
   within 0.25 s whenever Pip or Zuri speaks (`setTalking` -> `musicDuck`), back over 1.2 s; gives way to Pip's and Zuri's
@@ -171,7 +171,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Pictures of what is being learned** (owner's rule, Nov 27, 2026: "show an image of a dime using the correct currency... the same
   rule should apply to everything else"): coin questions show real US coins (`art/coin-*.webp`, from public-domain US Mint images,
   `tools/art/coins.py`, sizes in proportion); money and story questions get a `{ type: 'paper', scene: [...] }` model or `obj` on
-  their model in engine.js (`OBJ`, `coinsFor`, `billsFor`), drawn by `sceneHtml`/`objHero`/`grpHtml` in app.html: coins, cartoon
+  their model in engine.js (`OBJ`, `coinsFor`, `billsFor`), drawn by `sceneHtml`/`objHero`/`grpHtml` in `src/app/24-pictures.js`: coins, cartoon
   bills (no realistic banknote images: 18 U.S.C. 504), price tags, the story's own things in groups, share circles. Pictures are
   decorative (aria-hidden): the question text carries the facts, and a tag only repeats a number from the question.
   Object art `src/art/obj/*.svg`: Microsoft Fluent Emoji (MIT, credit on the Terms page and `art/obj/LICENSE.txt`) plus 7 drawn to
@@ -188,7 +188,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   added the doctype and viewport, so the app ran in quirks mode at 980 px on phones anywhere else. `build.js` fails without them.
 - No regex lookbehind (`(?<=`, `(?<!`) anywhere in the app: Safari before 16.4 cannot parse it and the whole app goes blank
   (iPhone 6s/7, iPad Air 2, iPad mini 4). `build.js` fails if one appears; `i18n.js` has `splitAfter` for "split after a mark".
-- Data safety (`DATA` in app.html): unreadable saved data is copied to `tenbright-mvp-v1-unreadable-<time>` and never
+- Data safety (`DATA` in `src/app/02-storage-language.js`): unreadable saved data is copied to `tenbright-mvp-v1-unreadable-<time>` and never
   overwritten; once another tab saves or erases, this tab stops saving and shows a Reload card; a failed save shows a warning on
   the grown-ups page; `navigator.storage.persist()` is asked on grown-up screens; iPhone/iPad Safari (not installed) shows a
   Home Screen tip because Safari can clear site data after 7 days without use.
@@ -235,7 +235,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Readability standard (owner, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/design-system.md`)
 
-- Readability is a core requirement. Tokens in `:root` of `src/app.html` plus one final style layer ("Tenbright readability
+- Readability is a core requirement. Tokens in `:root` of `src/styles/01-base.css` plus one final style layer ("Tenbright readability
   standard") apply to every screen; new screens inherit them. Fix root causes in the tokens, never screen by screen.
 - All text at least 7:1 contrast (WCAG AAA; large text 4.5:1). `--muted` is `#3C3C43` light / `#D1D1D6` dark (no mid
   grays); text on the night sky is solid (`--text-on-sky`); text is never faded with opacity. Accent blue `--river` is
@@ -308,7 +308,16 @@ The **real project** is `source/tenbright-mvp/` (from `tenbright-mvp.zip`, the l
 The owner uploaded it without the art and audio; `src/art/*.webp` and `narration/audio/*.mp3` were restored from `app/`.
 On Nov 21, 2026 `node build.js` reproduced the live v22 page byte for byte (apart from the claude.ai hosting wrapper),
 with identical sw.js, manifest, icons, art and audio. It contains:
-- `src/app.html`: the main source. Also `src/i18n/*.js` (es, fr, ht, zh, ar), `src/art/`, `narration/audio/map.json`.
+- `src/app.html`: the page template (head, Content-Security-Policy, script slots). **Split into parts on Dec 4, 2026** (owner: "Split the
+  main source file into smaller modules to make future changes safer"): styles in `src/styles/01-base.css` … `20-readability.css`
+  (the readability layer stays last) and app code in `src/app/01-core.js` … `31-input-selftest.js`, one `/*@include …*/` line
+  each, in file-name order. The JS parts are pieces of the one app closure, not separate modules: they share its variables,
+  so a part may use what an earlier part defined (and helpers that `load()` calls early stay function declarations).
+  `src/assemble.js` (`appSource()`) joins them; `build.js`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`,
+  `test/buildlab.test.js`, `narration/build-manifest.js` and `tools/translation-review/extract.js` read the page through it.
+  A new part must be listed in the template or the build fails (`test/assemble.test.js`). The split changed no byte of the
+  built page (`dist/index.html` and `dist/test.html` sha256 identical before and after). Search the code with
+  `grep -rn X src/app src/styles` (or `node src/assemble.js | grep -n X`). Also `src/i18n/*.js` (es, fr, ht, zh, ar), `src/art/`, `narration/audio/map.json`.
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,

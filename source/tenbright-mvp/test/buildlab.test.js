@@ -65,7 +65,7 @@ for (const id of Object.keys(E.PROJECTS)) {
   }
 }
 // a project result keeps no new kind of data (privacy notice v1.3): when, first-try count, steps, idea check
-const src = require('fs').readFileSync(require('path').join(__dirname, '../src/app.html'), 'utf8');
+const src = require('../src/assemble.js').appSource();
 if (!/ch\.projects\[session\.project\] = \(ch\.projects\[session\.project\] \|\| \[\]\)\.concat\(\[\{ at: now\(\), first: [^}]+, steps: maths, idea: !!session\.ideaRight \}\]\)/.test(src)) fail('a project result must keep only when, first-try count, steps and the idea check');
 console.log(fails ? fails + ' failures' : 'All Build Lab checks passed', '(' + n + ' projects)');
 process.exit(fails ? 1 : 0);

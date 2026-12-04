@@ -9,7 +9,7 @@ Automated checks do not replace human listening: see "Human review" at the end.
 
 All speech passes through one function, `speakable()` in `src/speech.js`, used by:
 - the recordings (`narration/record.py` records exactly the words the app will play),
-- the app's clip player (`speak()` → `TBSpeech.plan()` → `playPlan()` in `src/app.html`),
+- the app's clip player (`speak()` → `TBSpeech.plan()` → `playPlan()` in `src/app/14-voice.js`),
 - the device voice fallback (`deviceSpeak()`), which also applies the lexicon respellings (`TBSpeech.deviceText`).
 
 No lesson, game or screen converts math to words on its own. A new symbol or notation gets a rule in `speakable()` and a

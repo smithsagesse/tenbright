@@ -78,7 +78,8 @@ These hold for every release. A change that breaks one is a P0 or P1 defect (sec
 
 ## 3. Architecture facts that shape testing
 
-- One HTML page (`source/tenbright-mvp/src/app.html`) plus `engine.js` (math), `shapes.js` (shape catalog and drawing),
+- One HTML page (template `source/tenbright-mvp/src/app.html`, whose styles are `src/styles/*.css` and app code `src/app/*.js`,
+  joined by `src/assemble.js`) plus `engine.js` (math), `shapes.js` (shape catalog and drawing),
   `explain.js` (plain words), `content.js`, `speech.js`, `strategies.js`, `i18n.js` and five language files. `build.js` inlines
   them into `dist/index.html`. Installable and offline (`sw.js`).
 - **No backend, database, API, server accounts or cross-device sync** by design: everything is stored in `localStorage` on one

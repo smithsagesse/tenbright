@@ -52,7 +52,7 @@ Object.keys(E.ADVENTURES || {}).forEach((id) => { const A = E.ADVENTURES[id]; fe
   if (A.explainer) for (let i = 0; i < 40; i++) E.adventureExplainer(id, R).forEach((f) => { feed(f.say, 'money adventure'); (f.pic.bars || []).forEach((b) => feed(b[0], 'money adventure')); }); });
 try { const ST = require(process.cwd() + '/src/strategies.js'); ST.LIST.forEach((x) => { feed(x.name, 'strategy library'); }); } catch (e) { process.stderr.write('strategies: ' + e.message + '\n'); }
 // 4. the app's own words (interface, parent pages, screen-reader labels, privacy notice)
-const app = fs.readFileSync('src/app.html', 'utf8');
+const app = require(process.cwd() + '/src/assemble.js').appSource();
 const lits = [];
 app.replace(/'((?:[^'\\\n]|\\.){2,400})'/g, (m, a) => { lits.push(a.replace(/\\'/g, "'")); return m; });
 app.replace(/`((?:[^`\\]|\\.){2,4000})`/g, (m, a) => { a.split(/\$\{[^}]*\}|<[^>]*>/).forEach((x) => lits.push(x)); return m; });

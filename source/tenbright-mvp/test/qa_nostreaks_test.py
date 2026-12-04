@@ -7,7 +7,7 @@ Three layers, so a disguised mechanism cannot slip through:
 3  What the code does: badges are earned for things done (never days in a row or attendance); nothing is taken away for a
    break; no timer runs on practice; no comparison with other children exists.
 Run after build: python3 test/qa_nostreaks_test.py"""
-import pathlib, re, json
+import pathlib, re, json, subprocess
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist' / 'test.html').as_uri() + '#selftest'
@@ -52,7 +52,7 @@ with sync_playwright() as p:
     assert not bad_keys, ('engagement counters in saved data', bad_keys)
     b.close()
 # 3. the code: badges earned for things done, nothing lost for breaks, no comparison between children
-src = (ROOT / 'src' / 'app.html').read_text() + (ROOT / 'src' / 'engine.js').read_text()
+src = subprocess.run(['node', str(ROOT / 'src' / 'assemble.js')], capture_output=True, text=True, check=True).stdout + (ROOT / 'src' / 'engine.js').read_text()
 badges = src[src.index('const BADGES = ['):src.index('];', src.index('const BADGES = ['))]
 assert not re.search(r'Date\.now|getDay|toDateString|consecutive|DAY\b|\bday\b', badges), 'a badge depends on days or dates'
 code = re.sub(r'/\*.*?\*/', '', re.sub(r'(?<![:"\'])//[^\n]*', '', src), flags=re.S).replace('There are no timers, points or streaks', '')  # comments and the grown-ups rule statement are not logic
