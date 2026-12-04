@@ -55,3 +55,5 @@ in its own words and pictures, and never implies endorsement by any organization
 | Mastery learning | Supported (with fidelity) | Mastery gate with evidence | Keep |
 | Timed fluency practice | WWC 2021 includes timed activities for fact fluency | Removed by the owner's no-streaks, no-timers rule (Dec 2, 2026) | Owner's rule stands; noted as a deliberate difference from the guide |
 | Game-based and project-based learning | Mixed evidence; works when tied to the math goal | Games, Build Lab, Maker Island never change mastery | Keep |
+
+Audio: every audio file in the app (voices, tunes, background music, effects) is listed with its source, ownership and permitted uses in `source/tenbright-mvp/docs/AUDIO_ASSET_REGISTER.md` (Dec 4, 2026). All music is AI-composed and synthesized in code: no third-party music, samples or recordings.

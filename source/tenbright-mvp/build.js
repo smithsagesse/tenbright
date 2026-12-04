@@ -22,7 +22,10 @@ const fonts = '/* Nunito, Atkinson Hyperlegible, Cairo (Arabic) and Playwrite US
   face('Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-400-normal.woff2', 400), face('Atkinson Hyperlegible', 'atkinson-hyperlegible-latin-700-normal.woff2', 700),
   face('Cairo', 'cairo-arabic-400-normal.woff2', 400), face('Cairo', 'cairo-arabic-600-normal.woff2', 600), face('Cairo', 'cairo-arabic-700-normal.woff2', 700), face('Cairo', 'cairo-arabic-800-normal.woff2', 800)
 ].join('\n');
-const full = tpl.replace('/*FONTS*/', () => fonts).replace('/*SHAPES*/', () => shapes).replace('/*ENGINE*/', () => engine).replace('/*CONTENT*/', () => content).replace('/*SPEECH*/', () => speech).replace('/*EXPLAIN*/', () => explain).replace('/*STRATEGIES*/', () => strategies).replace('/*I18N*/', () => i18n).replace('/*AUDIOMAP*/null', () => audioMap).replace('/*AUDIOMAP_ZURI*/null', () => zuriMap);
+// background music (tools/art/bgmusic.py): only the loop points go into the page; the files stay in sounds/music/
+const musicFile = path.join(__dirname, 'src/sounds/music/music.json');
+const musicMap = fs.existsSync(musicFile) ? JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(musicFile, 'utf8'))).map(([k, v]) => [k, { env: v.env, loop: v.loop, pad: v.pad }]))) : '{}';
+const full = tpl.replace('/*FONTS*/', () => fonts).replace('/*SHAPES*/', () => shapes).replace('/*ENGINE*/', () => engine).replace('/*CONTENT*/', () => content).replace('/*SPEECH*/', () => speech).replace('/*EXPLAIN*/', () => explain).replace('/*STRATEGIES*/', () => strategies).replace('/*I18N*/', () => i18n).replace('/*AUDIOMAP*/null', () => audioMap).replace('/*MUSICMAP*/{}', () => musicMap).replace('/*AUDIOMAP_ZURI*/null', () => zuriMap);
 const release = full.replace(/\/\*SELFTEST-START\*\/[\s\S]*?\/\*SELFTEST-END\*\//, '');
 if (/https?:\/\/(?!www\.w3\.org)/.test(release.replace(/<!--[\s\S]*?-->/g, ''))) {
   const m = release.match(/https?:\/\/(?!www\.w3\.org)[^\s"'<)]+/g); throw new Error('external URL in release build: ' + m.slice(0, 5).join(', '));

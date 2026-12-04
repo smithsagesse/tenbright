@@ -1,0 +1,62 @@
+{
+ "focus-a": {
+  "loop": 58.181818,
+  "pad": 1.0,
+  "peak": 0.203,
+  "rms_db": -27.0,
+  "env": "focus",
+  "title": "Quiet Steps",
+  "source": "AI-composed, soft piano",
+  "file": "sounds/music/focus-a.mp3"
+ },
+ "focus-b": {
+  "loop": 40.0,
+  "pad": 1.0,
+  "peak": 0.186,
+  "rms_db": -27.0,
+  "env": "focus",
+  "title": "Morning Etude",
+  "source": "AI-composed classical-style piano study in broken chords",
+  "file": "sounds/music/focus-b.mp3"
+ },
+ "explore-a": {
+  "loop": 41.73913,
+  "pad": 1.0,
+  "peak": 0.209,
+  "rms_db": -27.0,
+  "env": "explore",
+  "title": "Garden Path",
+  "source": "AI-composed, marimba, kalimba and shaker",
+  "file": "sounds/music/explore-a.mp3"
+ },
+ "explore-b": {
+  "loop": 40.0,
+  "pad": 1.0,
+  "peak": 0.25,
+  "rms_db": -27.0,
+  "env": "explore",
+  "title": "Bright Trail",
+  "source": "AI-composed, nylon guitar, soft synthesizer arpeggio and pad",
+  "file": "sounds/music/explore-b.mp3"
+ },
+ "relax-a": {
+  "loop": 51.428571,
+  "pad": 1.0,
+  "peak": 0.208,
+  "rms_db": -27.0,
+  "env": "relax",
+  "title": "Rain Window",
+  "source": "AI-composed, peaceful piano with synthesized light rain",
+  "file": "sounds/music/relax-a.mp3"
+ },
+ "relax-b": {
+  "loop": 64.0,
+  "pad": 1.0,
+  "peak": 0.293,
+  "rms_db": -27.0,
+  "env": "relax",
+  "title": "Brookside",
+  "source": "AI-composed, synthesized stream, soft chimes and pad",
+  "file": "sounds/music/relax-b.mp3"
+ }
+}

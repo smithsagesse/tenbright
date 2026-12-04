@@ -1451,6 +1451,24 @@ html.motion-still .z-notes { opacity: 1; }
 .sound-report li.warn span { color: var(--danger); font-weight: 800; }
 .sound-report li.tip { color: var(--muted); }
 
+/* ---------- Music card (owner, Dec 4, 2026) ---------- */
+.music-card h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 28px; font-weight: 800; }
+.music-onoff, .music-vol { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.music-onoff .kbtn { flex: 1 1 140px; }
+.music-card .music-onoff .kbtn[aria-pressed="true"] { background: var(--river); border: 3px solid var(--river); color: #FFFFFF; font-weight: 800; }
+.music-envs { display: grid; gap: 8px; }
+.music-env { display: flex; align-items: center; gap: 12px; min-height: var(--t-child); padding: 8px 14px; border-radius: 18px; border: 2px solid var(--hairline); background: var(--surface); color: var(--ink); text-align: start; font: inherit; cursor: pointer; }
+.music-env svg { flex-shrink: 0; background: #FFFFFF; border-radius: 12px; padding: 2px; }
+.music-env > span { display: flex; flex-direction: column; gap: 2px; }
+.music-env b { font-size: 20px; font-weight: 800; }
+.music-env > span > span { font-size: 17px; font-weight: 600; color: var(--muted); }
+.music-env[aria-pressed="true"] { border: 3px solid var(--river); background: var(--fill, #EEF1F8); }
+.music-env[aria-pressed="true"] b { font-weight: 900; }
+.music-env:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.music-dots { display: inline-flex; gap: 6px; align-items: center; }
+.music-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; }
+.music-dots i.on { background: var(--ink); }
+@media (prefers-contrast: more) { .music-env { border-color: var(--ink); } }
 /* ---------- Pause and take a break (owner, Dec 4, 2026) ---------- */
 .top-end { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .kbtn.pause-btn { gap: 8px; }
@@ -2813,6 +2831,7 @@ textarea { font-size: var(--fs-min); }
     // the microphone stops listening (nothing it heard is used)
     if (VOICE.listening) { VOICE.listening = false; try { VOICE.rec && VOICE.rec.abort(); } catch (e) {} }
     stopTune();
+    musicUpdate(); // the music fades out and keeps its place
     document.querySelectorAll('.confetti, .pip-flyby').forEach((el) => el.remove());
     document.documentElement.classList.add('tb-paused');
     app.inert = true;
@@ -2829,6 +2848,7 @@ textarea { font-size: var(--fs-min); }
     const el = document.getElementById('pause-layer'); if (el) el.remove();
     document.documentElement.classList.remove('tb-paused');
     app.inert = false;
+    musicUpdate(); // the music comes back from where it stopped
     // the guide carries on from the exact word (recorded clips) or the same sentence (device voice)
     const c = PAUSE.clip; PAUSE.clip = null;
     if (c && c.token === speakToken && c.rest.length) {
@@ -3159,7 +3179,7 @@ textarea { font-size: var(--fs-min); }
     if (rm) return 'still';
     const a = setting('anim', 'full'); return a === 'gentle' || a === 'still' ? a : 'full';
   }
-  function setTalking(on) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} }
+  function setTalking(on) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} musicDuck(on); }
 
   // ---------- sound: two channels, each with its own volume ----------
   const SND = { voice: null, fx: null };
@@ -3171,7 +3191,7 @@ textarea { font-size: var(--fs-min); }
   // Effects are synthesized here (soft bells on a pentatonic scale), so nothing is downloaded. Short, quiet, never a buzzer.
   const SFX_NOTES = {
     correct: [[659.3, 0], [987.8, 0.09]],
-    clue: [[392, 0, 'sine', 0.5], [329.6, 0.13, 'sine', 0.5]],
+    clue: [[329.6, 0, 'sine', 0.38], [392, 0.14, 'sine', 0.34]], // soft and rising: "let's look again", never a buzzer
     hint: [[1318.5, 0, 'sine', 0.35], [1568, 0.07, 'sine', 0.3]],
     start: [[523.3, 0], [659.3, 0.08], [784, 0.16]],
     complete: [[523.3, 0], [659.3, 0.11], [784, 0.22], [1046.5, 0.33], [784, 0.5, 'sine', 0.5], [1046.5, 0.5, 'sine', 0.5]],
@@ -3211,6 +3231,7 @@ textarea { font-size: var(--fs-min); }
     return li(r.browser, r.browser ? 'Sound in this browser: on.' : 'Sound in this browser: blocked. Click anywhere on this page, then press Test the sound again.')
       + li(r.clips, r.clips ? 'Pip’s recorded voice: ready.' : r.file ? 'Pip’s recorded voice: not available when the app is opened as a file. Pip uses the computer’s own voice.' : 'Pip’s recorded voice: could not load. Pip uses the computer’s own voice.')
       + li(r.music, r.music ? 'Music for Pip and Zuri: ready.' : 'Music for Pip and Zuri: could not load.')
+      + li(r.bg !== false, r.bg === 'off' ? 'Background music: off (turn it on below or from the Music button on the map).' : r.bg ? 'Background music: ready.' : 'Background music: could not load.')
       + li(r.voiceVol > 0, `Pip’s voice volume: ${r.voiceVol}%.`)
       + li(r.sfxVol > 0, r.sfxVol > 0 ? `Sound effects and music volume: ${r.sfxVol}%.` : 'Sound effects and music: off.')
       + '<li class="tip">Everything says ready but you heard nothing? Then the sound is stopped outside the app. Check that the computer’s volume is up and not muted, that sound goes to the right speakers or headphones, and that this browser tab is not muted (in Chrome, right-click the tab and choose Unmute site).</li>';
@@ -3233,6 +3254,8 @@ textarea { font-size: var(--fs-min); }
     if (!r.file && AUDIO.map && ctx) { try { await loadSprite(0, 'pip'); r.clips = true; } catch (e) {} }
     r.music = false;
     if (!r.file && ctx) { try { await loadTune('pip-piano'); r.music = true; } catch (e) {} }
+    r.bg = 'off';
+    if (musicOn()) { r.bg = false; if (!r.file && ctx) { try { const id = Object.keys(MUSIC_TRACKS)[0]; const resp = await fetch('sounds/music/' + id + '.mp3'); if (resp.ok) { const ab = await resp.arrayBuffer(); await new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)); r.bg = true; } } catch (e) {} } }
     SOUNDCHECK = r; render();
     setTimeout(() => speak(SOUND_LINE, null, true), 500);
   }
@@ -3240,6 +3263,7 @@ textarea { font-size: var(--fs-min); }
     const v = sfxVol(); if (!v) return;
     stopTune(true);
     const token = (FX.tuneToken = (FX.tuneToken || 0) + 1);
+    FX.tuneUntil = Date.now() + TUNE_MS; musicUpdate(); // the background music gives way to Pip's and Zuri's tunes
     const ctx = audioCtx();
     const viaElement = () => { try { const a = new Audio('sounds/' + name + '.mp3'); a.volume = Math.min(1, v * 0.9); FX.violinAudio = a; FX.tuneName = name; const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* no audio */ } };
     if (!ctx || location.protocol === 'file:') { viaElement(); return; }
@@ -3247,7 +3271,8 @@ textarea { font-size: var(--fs-min); }
       if (token !== FX.tuneToken) return;
       const src = ctx.createBufferSource(), g = ctx.createGain();
       g.gain.value = Math.min(1, v * 0.9); src.buffer = buf; src.connect(g); g.connect(ctx.destination); src.start();
-      FX.tuneSrc = src; FX.tuneName = name; FX.tunePlays = (FX.tunePlays || 0) + 1;
+      FX.tuneSrc = src; FX.tuneName = name; FX.tunePlays = (FX.tunePlays || 0) + 1; FX.tuneUntil = Date.now() + TUNE_MS;
+      src.onended = () => { if (FX.tuneSrc === src) { FX.tuneSrc = null; FX.tuneUntil = 0; musicUpdate(); } };
     }, viaElement);
   }
   // stop the music; unless keepActs, also put the violin away and end Pip's piano act
@@ -3255,14 +3280,145 @@ textarea { font-size: var(--fs-min); }
     FX.tuneToken = (FX.tuneToken || 0) + 1;
     try { if (FX.violinAudio) FX.violinAudio.pause(); } catch (e) {}
     try { if (FX.tuneSrc) FX.tuneSrc.stop(); } catch (e) {}
-    FX.tuneSrc = null;
+    FX.tuneSrc = null; FX.tuneUntil = 0;
     clearTimeout(FX.tuneT);
     if (keepActs) return;
     if (FX.zviolin) { FX.zviolin = false; clearTimeout(FX.zviolinT); }
     if (FX.poke === 'piano') { FX.poke = null; clearTimeout(FX.pokeT); }
   }
+
+  // ---------- Background music (owner, Dec 4, 2026): Focus, Explore and Relax ----------
+  // Evidence (docs/background-music-evidence.md): background music helps some children and distracts others, harms reading and
+  // memory more than easy tasks, and children need speech much louder than background sound to hear it. So: off until
+  // someone turns it on; instrumental only; quiet; it fades far down whenever Pip or Zuri speaks and gives way to their
+  // tunes; one track at a time; it pauses with a paused lesson and while the app is hidden. The tracks were composed and
+  // synthesized by AI (tools/art/bgmusic.py, docs/AUDIO_ASSET_REGISTER.md). Preferences live in the device settings
+  // (S.settings.music, musicEnv, musicVol), like the other volumes; nothing about the child is stored.
+  const MUSIC_TRACKS = /*MUSICMAP*/{};
+  const MUSIC_ENVS = ['focus', 'explore', 'relax'];
+  // what "Match what I'm doing" plays on each child screen (grown-up screens stay silent)
+  const MUSIC_AUTO = { learn: 'focus', item: 'focus', explain: 'focus', trialLesson: 'focus',
+    game: 'explore', gameEnd: 'explore', games: 'explore', adventures: 'explore', island: 'explore', buildlab: 'explore', pathlab: 'explore',
+    shapelab: 'explore', shapeact: 'explore', growlab: 'explore', loanlab: 'explore', line: 'explore', lineEnd: 'explore', journeypath: 'explore',
+    map: 'relax', journal: 'relax', end: 'relax', rest: 'relax', who: 'relax', intro: 'relax' };
+  const MUSIC = { cur: null, failed: {}, pos: {}, rot: {}, status: 'idle', duckT: 0, ducked: false, timer: 0 };
+  const musicOn = () => !!setting('music', false);
+  const musicEnvSetting = () => (MUSIC_ENVS.includes(setting('musicEnv', 'auto')) ? setting('musicEnv', 'auto') : 'auto');
+  const musicVol = () => Math.max(0, Math.min(1, +setting('musicVol', 0.4)));
+  const MUSIC_LEVEL = 0.5; // the loudest the music can be, under Pip's and Zuri's voices
+  const MUSIC_DUCK = 0.12; // while Pip or Zuri speaks: about 18 dB lower
+  function musicEnvNow() {
+    if (!musicOn() || !S.activeChild) return null;
+    const auto = MUSIC_AUTO[view.name]; if (!auto) return null; // grown-up screens and setup stay quiet
+    return musicEnvSetting() === 'auto' ? auto : musicEnvSetting();
+  }
+  function musicWanted() {
+    const env = musicEnvNow();
+    if (!env || PAUSE.on || document.hidden || location.protocol === 'file:') return null;
+    if (FX.tuneSrc || (FX.violinAudio && !FX.violinAudio.paused) || Date.now() < (FX.tuneUntil || 0)) return null; // Pip's and Zuri's own tunes come first
+    const ids = Object.keys(MUSIC_TRACKS).filter((k) => MUSIC_TRACKS[k].env === env && !MUSIC.failed[k]);
+    if (!ids.length) return null;
+    if (MUSIC.cur && ids.includes(MUSIC.cur.id)) return MUSIC.cur.id;
+    // a different track of the environment on each visit, so it does not repeat the same piece every time
+    const i = MUSIC.rot[env] || 0; return ids[i % ids.length];
+  }
+  function musicBus(ctx) {
+    if (!MUSIC.bus || MUSIC.bus.context !== ctx) { MUSIC.bus = ctx.createGain(); MUSIC.duck = ctx.createGain(); MUSIC.bus.connect(MUSIC.duck); MUSIC.duck.connect(ctx.destination); MUSIC.duck.gain.value = MUSIC.ducked ? MUSIC_DUCK : 1; }
+    MUSIC.bus.gain.value = musicVol() * MUSIC_LEVEL;
+    return MUSIC.bus;
+  }
+  function musicLoad(id) {
+    const ctx = audioCtx(); if (!ctx) return Promise.reject(new Error('no web audio'));
+    if (MUSIC.loading && MUSIC.loading.id === id) return MUSIC.loading.p;
+    const p = fetch('sounds/music/' + id + '.mp3').then((r) => { if (!r.ok) throw new Error('music ' + r.status); return r.arrayBuffer(); })
+      .then((buf) => new Promise((res, rej) => ctx.decodeAudioData(buf, res, rej)));
+    MUSIC.loading = { id, p };
+    return p;
+  }
+  // fade the playing track out and let it go (only one track is ever kept in memory, plus the one fading out)
+  function musicFadeOut(secs) {
+    const c = MUSIC.cur; if (!c) return; MUSIC.cur = null;
+    try {
+      const ctx = c.src.context, t = ctx.currentTime;
+      const T = MUSIC_TRACKS[c.id], played = (t - c.t0) % T.loop;
+      MUSIC.pos[c.id] = (c.off + played) % T.loop; // the next visit carries on from here
+      c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0.0001, t + secs);
+      c.src.stop(t + secs + 0.05); c.src.addEventListener('ended', () => { try { c.src.disconnect(); c.g.disconnect(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function musicStart(id, buf) {
+    const ctx = audioCtx(); if (!ctx) return;
+    const T = MUSIC_TRACKS[id], src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+    src.buffer = buf; src.loop = true; src.loopStart = T.pad; src.loopEnd = T.pad + T.loop;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 1.6);
+    src.connect(g); g.connect(musicBus(ctx));
+    const off = MUSIC.pos[id] || 0;
+    src.start(t, T.pad + off);
+    MUSIC.cur = { id, src, g, t0: t, off }; MUSIC.status = 'playing'; MUSIC.plays = (MUSIC.plays || 0) + 1;
+    MUSIC.live = (MUSIC.live || 0) + 1; src.addEventListener('ended', () => { MUSIC.live--; });
+  }
+  // called after every screen and setting change: play what this moment wants, crossfading if it changed
+  function musicUpdate() {
+    try {
+      clearTimeout(MUSIC.timer);
+      const want = musicWanted();
+      if (Date.now() < (FX.tuneUntil || 0)) MUSIC.timer = setTimeout(musicUpdate, Math.max(200, FX.tuneUntil - Date.now() + 50));
+      if (MUSIC.cur && MUSIC.cur.id === want) { musicBus(MUSIC.cur.src.context); return; }
+      // a new kind of music next time this one comes back; a pause, a hidden app or a tune keeps the same track
+      if (MUSIC.cur) { const env = MUSIC_TRACKS[MUSIC.cur.id].env; musicFadeOut(want ? 1.2 : (PAUSE.on ? 0.35 : 0.8)); if (want && MUSIC_TRACKS[want].env !== env) MUSIC.rot[env] = (MUSIC.rot[env] || 0) + 1; }
+      if (!want) { if (MUSIC.status === 'playing') MUSIC.status = 'idle'; return; }
+      MUSIC.status = 'loading'; MUSIC.want = want;
+      musicLoad(want).then((buf) => {
+        MUSIC.loading = null;
+        if (musicWanted() !== want || (MUSIC.cur && MUSIC.cur.id === want)) return;
+        musicStart(want, buf);
+      }, () => {
+        // a file that cannot load is skipped for this visit; the environment's other track is tried instead
+        MUSIC.loading = null; MUSIC.failed[want] = true; MUSIC.status = Object.keys(MUSIC_TRACKS).every((k) => MUSIC.failed[k]) ? 'failed' : 'idle';
+        if (MUSIC.status !== 'failed') musicUpdate(); else if (view.name === 'map' && view.music) render();
+      });
+    } catch (e) { MUSIC.status = 'failed'; }
+  }
+  // Pip or Zuri speaking: the music dips at once and comes back gently after the line
+  function musicDuck(on) {
+    MUSIC.ducked = !!on; clearTimeout(MUSIC.duckT);
+    const apply = () => { try { if (!MUSIC.duck) return; const t = MUSIC.duck.context.currentTime, g = MUSIC.duck.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(MUSIC.ducked ? MUSIC_DUCK : 1, t + (MUSIC.ducked ? 0.25 : 1.2)); } catch (e) {} };
+    if (on) apply(); else MUSIC.duckT = setTimeout(apply, 600);
+  }
+  document.addEventListener('visibilitychange', () => musicUpdate());
+
+  // ---------- the music controls a child can reach: the Music button on the map and its card ----------
+  const MUSIC_VOLS = [0.15, 0.25, 0.4, 0.6, 0.8];
+  const MUSIC_SAY = 'Choose music for while you learn, or turn it off.';
+  const icoNote = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>';
+  const MUSIC_ICON = {
+    auto: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L23.5 15 L35 16 L26 23 L29 35 L20 28 L11 35 L14 23 L5 16 L16.5 15 Z" fill="#F4A425" stroke="#7E3A0E" stroke-width="1.5" stroke-linejoin="round"></path></svg>',
+    focus: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="18" rx="3" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="2"></rect><path d="M11 12 V24 M17 12 V24 M23 12 V24 M29 12 V24" stroke="#1C1C1E" stroke-width="2"></path><rect x="9" y="12" width="4" height="8" fill="#1C1C1E"></rect><rect x="21" y="12" width="4" height="8" fill="#1C1C1E"></rect></svg>',
+    explore: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#FFFFFF" stroke="#0052B5" stroke-width="2.5"></circle><path d="M20 8 L24 20 L20 32 L16 20 Z" fill="#0052B5"></path><path d="M20 8 L24 20 L16 20 Z" fill="#E5484D"></path></svg>',
+    relax: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M27 6 A14 14 0 1 0 34 27 A11 11 0 1 1 27 6 Z" fill="#F4C542" stroke="#7E3A0E" stroke-width="1.5"></path><circle cx="12" cy="10" r="1.6" fill="#0052B5"></circle><circle cx="8" cy="22" r="1.3" fill="#0052B5"></circle></svg>'
+  };
+  const MUSIC_CHOICES = [['auto', 'Match what I am doing', 'Thinking music in lessons, playful music in games, calm music on the map.'], ['focus', 'Focus', 'Soft piano for thinking.'], ['explore', 'Explore', 'Gentle rhythms for games.'], ['relax', 'Relax', 'Calm piano, rain and a stream.']];
+  const musicBtn = () => `<button class="kbtn music-btn" data-act="musicOpen" aria-haspopup="dialog">${icoNote} ${musicOn() ? 'Music: on' : 'Music: off'}</button>`;
+  function musicVolIndex() { const v = musicVol(); let best = 0; MUSIC_VOLS.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(MUSIC_VOLS[best] - v)) best = i; }); return best; }
+  function musicCard() {
+    const on = musicOn(), env = musicEnvSetting(), vi = musicVolIndex();
+    const blocked = location.protocol === 'file:' || MUSIC.status === 'failed';
+    return `<button class="dest-scrim" data-act="musicClose" tabindex="-1" aria-label="Close"></button>
+      <section class="dest-card music-card" role="dialog" aria-modal="true" aria-labelledby="music-title">
+        <h2 id="music-title">${icoNote} Music</h2>
+        <p class="speech">${MUSIC_SAY}</p>
+        <div class="music-onoff" role="group" aria-label="Music"><button class="kbtn" data-act="musicSet" data-on="1" aria-pressed="${on}" ${on ? '' : 'data-autofocus'}>Music on</button><button class="kbtn" data-act="musicSet" data-on="0" aria-pressed="${!on}" ${on ? 'data-autofocus' : ''}>Music off</button></div>
+        <div class="music-envs" role="group" aria-label="Kind of music">${MUSIC_CHOICES.map(([k, name, desc]) => `<button class="music-env" data-act="musicEnv" data-env="${k}" aria-pressed="${on && env === k}">${MUSIC_ICON[k]}<span><b>${name}</b><span>${desc}</span></span></button>`).join('')}</div>
+        <div class="music-vol" role="group" aria-label="Music volume"><button class="kbtn" data-act="musicVol" data-d="-1" ${vi === 0 ? 'disabled' : ''}>Quieter</button><span class="music-dots" aria-label="Volume ${vi + 1} of ${MUSIC_VOLS.length}">${MUSIC_VOLS.map((_, i) => `<i class="${i <= vi ? 'on' : ''}"></i>`).join('')}</span><button class="kbtn" data-act="musicVol" data-d="1" ${vi === MUSIC_VOLS.length - 1 ? 'disabled' : ''}>Louder</button></div>
+        ${blocked ? `<p class="hint-text">${location.protocol === 'file:' ? 'Music plays when Tenbright runs as a web app, not from a saved file.' : 'Music could not load on this device.'}</p>` : ''}
+        <div class="dest-actions"><button class="kbtn" data-act="say" data-text="${esc(MUSIC_SAY)}">${icoSpeaker} Listen</button><button class="kbtn" data-act="musicClose">Close</button></div>
+      </section>`;
+  }
   function sfx(name) {
     const v = sfxVol(); if (!v || !SFX_NOTES[name] || PAUSE.on) return;
+    // the same effect twice within a third of a second plays once (no rapid repeats)
+    const nowMs = Date.now(); SND.last = SND.last || {}; if (nowMs - (SND.last[name] || 0) < 330) return; SND.last[name] = nowMs; SND.played = (SND.played || 0) + 1;
     const ctx = audioCtx(); if (!ctx) return;
     try {
       if (!SND.fx || SND.fx.context !== ctx) { SND.fx = ctx.createGain(); SND.fx.connect(ctx.destination); }
@@ -4519,6 +4675,7 @@ textarea { font-size: var(--fs-min); }
     if (lang() !== 'en') translateScreen(app); else polishEnglish(app);
     try { mount3D(app); } catch (e) { /* flat pictures */ }
     try { afterRender(); } catch (e) { /* motion is optional */ }
+    musicUpdate();
     if (newScreen) { try { window.scrollTo(0, 0); } catch (e) { /* not available */ } }
     const focus = app.querySelector('[data-autofocus]');
     if (focus) focus.focus({ preventScroll: !newScreen });
@@ -4770,8 +4927,8 @@ textarea { font-size: var(--fs-min); }
       const na = E.nextActivity(ch.skills, now(), fg);
       const idea = { learn: 'Learn something new', practice: 'Keep practicing', check: 'Relight a lantern', remediate: 'Look closer at a clue', review: 'Mix it up' }[na.kind];
       return `<main class="stage map-universe">
-        ${view.dest && DEST[view.dest] ? destCard(view.dest, ch, fg) : ''}
-        <div class="map-body" ${view.dest ? 'inert' : ''}>
+        ${view.dest && DEST[view.dest] ? destCard(view.dest, ch, fg) : ''}${view.music ? musicCard() : ''}
+        <div class="map-body" ${view.dest || view.music ? 'inert' : ''}>
         <div class="topbar">
           <button class="kbtn" data-act="go" data-to="who">${icoBack} ${esc(ch.nickname)}</button>
           <div class="lanterns-lit"><span class="lantern-ico"></span> <span class="num">${litCount(ch)}</span> of ${E.SKILL_ORDER.length} lanterns lit</div>
@@ -4779,7 +4936,7 @@ textarea { font-size: var(--fs-min); }
         </div>
         <header class="universe-head"><span class="uh-star" aria-hidden="true"></span><div><h1 class="cursive">Tenbright Discovery Universe</h1><span class="twin" aria-hidden="true">Tenbright Discovery Universe</span><p>Tap a place to see what you will learn.</p></div></header>
         <div class="pip-row"><button class="pip-poke" data-act="pipPoke" aria-label="Say hi to Pip">${pipSvg(96, FX.poke || 'idle', { react: reactNow(), hidden: true })}</button><button class="kbtn big" data-act="pipIdea" ${view.dest ? '' : 'data-autofocus'}>Pip's idea: ${idea}<span class="sr-only">, ${esc(E.SKILLS[na.skill].name)}</span></button><button class="zuri-poke" data-act="zuriPoke" aria-label="Zuri plays the violin" aria-pressed="${!!FX.zviolin}">${zuriChar(88, FX.zviolin ? 'violin' : 'calm')}${FX.zviolin ? '<span class="zuri-cap">Zuri plays the violin.</span>' : ''}</button></div>
-        <div class="row" style="justify-content:center"><button class="kbtn" data-act="go" data-to="journeypath"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"></circle><circle cx="12" cy="11" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><path d="M7 16.5 L10 13 M14 9.5 L17 6.5"></path></svg> Tenbright Journey</button>${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button></div>
+        <div class="row" style="justify-content:center"><button class="kbtn" data-act="go" data-to="journeypath"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"></circle><circle cx="12" cy="11" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><path d="M7 16.5 L10 13 M14 9.5 L17 6.5"></path></svg> Tenbright Journey</button>${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button>${musicBtn()}</div>
         <div class="grade-pick" role="group" aria-label="Grade level">${[['all', 'All levels'], [1, 'Grade 1'], [2, 'Grade 2'], [3, 'Grade 3'], [4, 'Grade 4'], [5, 'Grade 5']].map(([v, l]) => `<button class="gchip" data-act="focus" data-g="${v}" aria-pressed="${fg === v}">${l}${v !== 'all' ? ` <span class="gcount num">${E.gradeProgress(ch.skills).find((x) => x.grade === v).lit}/${E.gradeProgress(ch.skills).find((x) => x.grade === v).total}</span>` : ''}</button>`).join('')}</div>
         ${DEST_CATS.map((c) => { const ids = Object.keys(DEST).filter((id) => DEST[id].cat === c.id && destShown(id)); return ids.length ? `<section class="dest-cat dc-${c.id}" aria-labelledby="dc-${c.id}"><h2 id="dc-${c.id}"><span class="cursive">${c.name}</span><span class="twin" aria-hidden="true">${c.name}</span></h2><p class="dc-sub">${c.sub}</p><div class="map dest-grid">${ids.map((id) => destTile(id, ch, fg)).join('')}</div></section>` : ''; }).join('')}
         </div>
@@ -5403,6 +5560,12 @@ textarea { font-size: var(--fs-min); }
             <span class="hint-text">Slower can help children who are new to English or who need more time to listen. Every speaker button repeats what was said.</span></div>
             <label class="check"><input type="checkbox" id="sfx-on" ${setting('sfx', true) ? 'checked' : ''}> Sound effects: soft chimes for answers and celebrations</label>
             <div class="range-row"><label for="sfx-vol">Sound effects volume</label><input type="range" id="sfx-vol" min="0" max="100" step="5" value="${Math.round(+setting('sfxVol', 0.6) * 100)}" ${setting('sfx', true) ? '' : 'disabled'}><button class="btn" type="button" data-act="testSound" style="min-height:40px;padding:0 14px">Play a sample</button></div>
+            <fieldset class="field music-set" style="border:none;padding:0;margin:0;gap:8px"><legend>Background music</legend>
+              <label class="check"><input type="checkbox" id="music-on" ${musicOn() ? 'checked' : ''}> Play quiet background music (off until you or your child turn it on)</label>
+              <div class="field"><label for="music-env">Kind of music</label><select id="music-env">${MUSIC_CHOICES.map(([k, name, desc]) => `<option value="${k}" ${musicEnvSetting() === k ? 'selected' : ''}>${name}: ${desc}</option>`).join('')}</select></div>
+              <div class="range-row"><label for="music-vol">Music volume</label><input type="range" id="music-vol" min="5" max="80" step="5" value="${Math.round(musicVol() * 100)}"></div>
+              <span class="hint-text">The music is instrumental and quiet. It fades far down whenever Pip or Zuri speaks, stops when a lesson is paused and gives way to their tunes. Research on background music and learning is mixed: calm music helps some children and distracts others, and background sound makes speech harder for children to hear. Watch how your child works with it, and turn it off if it distracts. Your child can also change it from the Music button on the map.</span>
+            </fieldset>
             <div class="field"><label for="anim-level">Animation</label><select id="anim-level">${[['full', 'Full: Pip moves, dances and celebrates'], ['gentle', 'Gentle: Pip blinks and changes expression, nothing bounces'], ['still', 'Still: nothing moves']].map(([v, l]) => `<option value="${v}" ${setting('anim', 'full') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
             <span class="hint-text">${reduceMotion() ? 'This device asks for reduced motion, so Tenbright stays still whatever is chosen here.' : 'Nothing in Tenbright flashes. Celebrations are short and never block the next step.'}</span></div>
             <div class="sound-check"><h3>Sound check</h3><p class="hint-text">Can’t hear Pip? Press the button. You should hear a short chime, then Pip says: This is Pip. Can you hear me?</p>
@@ -5707,6 +5870,11 @@ textarea { font-size: var(--fs-min); }
     switch (act) {
       case 'go': view = { name: b.dataset.to }; confirmDelete = null; render(); break;
       case 'pauseLesson': pauseLesson(); break;
+      case 'musicOpen': view = { name: 'map', music: true }; render(); speak(MUSIC_SAY); break;
+      case 'musicClose': view = { name: 'map' }; stopSpeaking(); render(); { const t = app.querySelector('[data-act="musicOpen"]'); if (t) t.focus(); } break;
+      case 'musicSet': S.settings.music = b.dataset.on === '1'; save(); render(); { const f = app.querySelector(`[data-act="musicSet"][data-on="${b.dataset.on}"]`); if (f) f.focus(); } break;
+      case 'musicEnv': S.settings.music = true; S.settings.musicEnv = b.dataset.env; save(); render(); { const f = app.querySelector(`[data-act="musicEnv"][data-env="${b.dataset.env}"]`); if (f) f.focus(); } break;
+      case 'musicVol': { const i = Math.max(0, Math.min(MUSIC_VOLS.length - 1, musicVolIndex() + (+b.dataset.d))); S.settings.musicVol = MUSIC_VOLS[i]; save(); render(); const f = app.querySelector(`[data-act="musicVol"][data-d="${b.dataset.d}"]:not([disabled])`) || app.querySelector('[data-act="musicVol"]:not([disabled])'); if (f) f.focus(); break; }
       case 'soundCheck': soundCheck(); break;
       case 'zuriPoke': {
         // Zuri plays her violin piece (7 seconds, sounds/zuri-violin.mp3, on the sound-effects volume); a second tap waits
@@ -5940,7 +6108,10 @@ textarea { font-size: var(--fs-min); }
     if (e.target.id === 'narr-on') { S.settings.narrate = !!e.target.checked; save(); }
     if (e.target.id === 'speech-pace') { S.settings.pace = PACE[e.target.value] ? e.target.value : 'standard'; save(); speak('This is how I sound at this pace.', null, true); }
     if (e.target.id === 'voice-vol') { S.settings.voiceVol = +e.target.value / 100; save(); if (SND.voice) SND.voice.gain.value = voiceVol(); }
+    if (e.target.id === 'music-on') { S.settings.music = !!e.target.checked; save(); render(); const el = document.getElementById('music-on'); if (el) el.focus(); return; }
+    if (e.target.id === 'music-env') { S.settings.musicEnv = e.target.value; save(); render(); const el = document.getElementById('music-env'); if (el) el.focus(); return; }
     if (e.target.id === 'sfx-on') { S.settings.sfx = !!e.target.checked; save(); render(); const el = document.getElementById('sfx-on'); if (el) el.focus(); }
+    if (e.target.id === 'music-vol') { S.settings.musicVol = +e.target.value / 100; save(); musicUpdate(); return; }
     if (e.target.id === 'sfx-vol') { S.settings.sfxVol = +e.target.value / 100; save(); sfx('correct'); }
     if (e.target.id === 'anim-level') { S.settings.anim = e.target.value; save(); render(); const el = document.getElementById('anim-level'); if (el) el.focus(); }
     if (['adv-on', 'invest-on', 'invite-on', 'loan-on'].includes(e.target.id)) { const k = { 'adv-on': 'adventures', 'invest-on': 'investing', 'invite-on': 'invites', 'loan-on': 'loans' }[e.target.id], id = e.target.id; S.settings[k] = !!e.target.checked; save(); render(); const el = document.getElementById(id); if (el) el.focus(); }
@@ -6008,6 +6179,7 @@ textarea { font-size: var(--fs-min); }
     // while a lesson is paused only the break screen answers keys: Escape resumes (or steps back from "leave?")
     if (PAUSE.on) { if (e.key === 'Escape') { e.preventDefault(); if (PAUSE.confirm) { PAUSE.confirm = false; showPauseLayer(); } else resumeLesson(); } return; }
     if (islandKey(e)) return;
+    if (e.key === 'Escape' && view.name === 'map' && view.music) { const c = app.querySelector('.music-card [data-act="musicClose"]'); if (c) c.click(); return; }
     if (e.key === 'Escape' && view.name === 'map' && view.dest) { const c = app.querySelector('.dest-card [data-act="destClose"]'); if (c) c.click(); return; }
     if (view.name === 'learn' && session && session.frames && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
       const b = app.querySelector(`[data-act="${e.key === 'ArrowRight' ? 'frameNext' : 'framePrev'}"]:not([disabled])`); if (b) b.click(); return;
@@ -6140,7 +6312,7 @@ textarea { font-size: var(--fs-min); }
       // data and graphs: every pair of things, so each question sentence has Zuri's clip
       if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); ['longest', 'shortest'].forEach((w) => F('Which ribbon is the ' + w + '?')); F('How many degrees is this angle?'); ['a quarter turn', 'a half turn', 'a full turn'].forEach((t) => F('How many degrees are in ' + t + '?')); ['pencil', 'crayon', 'ribbon'].forEach((t) => F('How many paper clips long is the ' + t + '?')); F('What is the best name for this quadrilateral?'); F('Is the dashed line a line of symmetry?'); ['Is every square a rectangle?', 'Is every rectangle a square?', 'Is every square a rhombus?', 'Is a trapezoid a quadrilateral?', 'Is every quadrilateral a rectangle?'].forEach(F); ['square', 'rectangle', 'rhombus', 'trapezoid'].forEach((q) => { F('How many right angles does this ' + q + ' have?'); F('How many pairs of parallel sides does this ' + q + ' have?'); }); ['square', 'rectangle', 'triangle', 'hexagon', 'parallelogram', 'pentagon'].forEach((q) => F('How many lines of symmetry does this ' + q + ' have?')); ['square', 'rectangle', 'rhombus', 'parallelogram'].forEach((q) => F('How many of these names fit every ' + q + ': quadrilateral, parallelogram, rectangle, rhombus?')); ['Is every square a parallelogram?', 'Is every rectangle a parallelogram?', 'Is every rhombus a parallelogram?', 'Is every rhombus a square?', 'Is every parallelogram a rectangle?', 'Is every parallelogram a quadrilateral?', 'Is every rectangle a rhombus?'].forEach(F); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
-      F(PAUSE_SAY); F(PAUSE_LEAVE); F(PAUSE_MSG); PAUSE_IDEAS.forEach((x) => F(x[1]));
+      F(MUSIC_SAY); F(PAUSE_SAY); F(PAUSE_LEAVE); F(PAUSE_MSG); PAUSE_IDEAS.forEach((x) => F(x[1]));
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F('This is how I sound at this pace.'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });
@@ -6259,6 +6431,11 @@ textarea { font-size: var(--fs-min); }
     window.__tbSay = (t, cb) => speak(t, cb);
     window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '', active: AUDIO.sources.length, plan: AUDIO.lastPlan || null });
     window.__tbSetPace = (v) => { S.settings.pace = v; };
+    window.__tbMusic = () => { const c = MUSIC.cur; return { status: MUSIC.status, id: c ? c.id : null, env: c ? MUSIC_TRACKS[c.id].env : null, live: MUSIC.live || 0, plays: MUSIC.plays || 0,
+      loop: c ? [c.src.loop, c.src.loopStart, c.src.loopEnd] : null, off: c ? c.off : null, pos: Object.assign({}, MUSIC.pos), failed: Object.keys(MUSIC.failed),
+      bus: MUSIC.bus ? MUSIC.bus.gain.value : null, duck: MUSIC.duck ? MUSIC.duck.gain.value : null, fade: c ? c.g.gain.value : null, ctx: AUDIO.ctx ? AUDIO.ctx.state : null, tracks: MUSIC_TRACKS }; };
+    window.__tbSfx = (n) => { sfx(n); return SND.played || 0; };
+    window.__tbTune = (n) => playTune(n);
     window.__tbPause = () => ({ on: PAUSE.on, confirm: PAUSE.confirm, held: PAUSE.held.length, clip: PAUSE.clip ? { n: PAUSE.clip.rest.length, end: PAUSE.clip.end, first: PAUSE.clip.rest.length ? PAUSE.clip.rest[0].off : null } : null, dev: !!PAUSE.dev,
       playing: AUDIO.play && AUDIO.ctx ? { left: AUDIO.play.end - AUDIO.ctx.currentTime, n: AUDIO.play.sched.length, lesson: AUDIO.play.token === speakToken } : null, start: session ? session.start : null, inert: app.inert });
     window.__tbPauseLines = () => ({ say: PAUSE_SAY, msg: PAUSE_MSG, leave: PAUSE_LEAVE, ideas: PAUSE_IDEAS.map((x) => x[1]) });

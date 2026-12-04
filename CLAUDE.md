@@ -131,6 +131,23 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   come back to it any time." (Keep learning resumes; Escape steps back), then clicks the screen's own back button, so saving
   is exactly what Map/Games already did. Nothing is stored. The Play all toggle now says "■ Stop" (two "Pause" buttons would
   confuse). Owner confirmed the wording on Dec 4, 2026: "■ Stop", "Resume lesson", "Exit lesson" (sentence case) stay as is. Test: `test/pause_test.py`.
+- **Background music (owner, Dec 4, 2026; evidence and evaluation plan in `source/tenbright-mvp/docs/background-music-evidence.md`):**
+  Focus, Explore and Relax, two loops each, **all composed and synthesized by AI (owner's rule, Dec 4, 2026: "all music are
+  created by AI and no one can claim themselves as being the author")**: `tools/art/bgmusic.py` writes
+  `src/sounds/music/*.mp3` (mono, 80 kb/s, 3.1 MB in all, loops padded so a decoder delay cannot open a gap, seams at the
+  quietest moment) and `music.json` (loop points, injected by build.js at `/*MUSICMAP*/`). A Bach arrangement was replaced by an
+  AI-composed etude for this rule. Every audio file is in `docs/AUDIO_ASSET_REGISTER.md` (AI-generated material has no human
+  author under US Copyright Office guidance, so no one can claim it, and GMIA cannot stop copies). Behaviour (`MUSIC` in
+  app.html): **off by default** (owner decision still open: off or on by default); "Match what I am doing" plays Focus in
+  lessons and questions, Explore in games, labs, island, Shape Lab and Lantern Line, Relax on the map, journal, end and rest
+  screens, nothing on grown-up screens (`MUSIC_AUTO`); one track at a time with a 1.2 s crossfade; ducks to 0.12 (about -18 dB)
+  within 0.25 s whenever Pip or Zuri speaks (`setTalking` -> `musicDuck`), back over 1.2 s; gives way to Pip's and Zuri's
+  tunes (`FX.tuneUntil`); fades out with a paused lesson and keeps its place (`MUSIC.pos`), resumes from there; silent while
+  the app is hidden; a file that fails is skipped. Controls: the map's **Music** button opens a card (on/off, four kinds,
+  Quieter/Louder in 5 steps) and the grown-ups page has the same settings. Preferences are device settings
+  (`S.settings.music`, `musicEnv`, `musicVol`), nothing in the child record, so the notice is unchanged. Logging which music
+  was on per session for the pilot would need notice v1.5 (owner decision). The clue sound is now a soft rising pair; one effect
+  never repeats within 330 ms. Test: `test/music_test.py`.
 - **Badges:** 9 badges that unlock Pip accessories (the 9th, Market maker, for 3 money adventures, gives a sun cap). Rewards are earned only and never sold.
 - **Child separation:** each child can have "secret pictures" (tap 3 of 9) to open their profile. Pictures are salted and hashed,
   and the lock is on by default from the second child.
@@ -168,7 +185,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 53 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 54 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -278,7 +295,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens), the QA suites (Dec 2, 2026) `node test/qa_content.test.js`, `node test/qa_reading.test.js`, `test/qa_scenarios_test.py`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`, `test/qa_perf_test.py` and `test/qa_visual_test.py` (baseline in `test/visual-baseline/`, `--update` after a reviewed design change), and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run), `test/pause_test.py` (Pause and the map row, Dec 4, 2026).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens), the QA suites (Dec 2, 2026) `node test/qa_content.test.js`, `node test/qa_reading.test.js`, `test/qa_scenarios_test.py`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`, `test/qa_perf_test.py` and `test/qa_visual_test.py` (baseline in `test/visual-baseline/`, `--update` after a reviewed design change), and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run), `test/pause_test.py` (Pause and the map row, Dec 4, 2026), `test/music_test.py` (background music, Dec 4, 2026).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
