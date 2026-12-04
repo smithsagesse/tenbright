@@ -29,7 +29,7 @@ promise of better attention, intelligence or scores.
 1. **Off by default.**
    - Why: the overall effect is near zero or slightly negative (Kämpfe 2011; Vasilev 2018), and children differ (Pelham 2011).
    - How it is turned on: a grown-up on the grown-ups page, or a child from the Music button on the map.
-   - **Owner decision (open):** keep it off by default, or turn it on by default.
+   - **Owner decision (Dec 4, 2026): music stays off by default.**
 2. **Instrumental, calm, consonant, steady.**
    - No words or voices (Vasilev 2018), calm arousal (Hallam 2002).
    - Tempos: Focus 63–66 BPM, Explore 92–96 BPM, Relax 56 BPM or no beat.

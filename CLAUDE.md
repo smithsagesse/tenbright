@@ -138,7 +138,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   quietest moment) and `music.json` (loop points, injected by build.js at `/*MUSICMAP*/`). A Bach arrangement was replaced by an
   AI-composed etude for this rule. Every audio file is in `docs/AUDIO_ASSET_REGISTER.md` (AI-generated material has no human
   author under US Copyright Office guidance, so no one can claim it, and GMIA cannot stop copies). Behaviour (`MUSIC` in
-  app.html): **off by default** (owner decision still open: off or on by default); "Match what I am doing" plays Focus in
+  app.html): **off by default** (owner's decision, Dec 4, 2026: keep music off by default); "Match what I am doing" plays Focus in
   lessons and questions, Explore in games, labs, island, Shape Lab and Lantern Line, Relax on the map, journal, end and rest
   screens, nothing on grown-up screens (`MUSIC_AUTO`); one track at a time with a 1.2 s crossfade; ducks to 0.12 (about -18 dB)
   within 0.25 s whenever Pip or Zuri speaks (`setTalking` -> `musicDuck`), back over 1.2 s; gives way to Pip's and Zuri's
