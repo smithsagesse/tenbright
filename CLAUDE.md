@@ -34,7 +34,7 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   voice prefers a non-male voice. Like Pip she is a computer-made helper and never claims to be a friend (hard rule 6).
   The art-rights decision applies to her picture as to Pip's.
   **Her violin and Pip's piano** (owner, Nov 28, 2026: 10 seconds each since Nov 28 (15 seconds briefly before), "some hip-hop flavor", "make certain the kids are
-  having fun while learning"): Zuri stands beside Pip on the map; a tap (`zuriPoke`) puts a violin and bow over her picture
+  having fun while learning"): Zuri stands on the map row with Pip (since Dec 4, 2026 on the right: Pip, the idea button, Zuri; see Pause below); a tap (`zuriPoke`) puts a violin and bow over her picture
   (`VIOLIN`, drawn in code; the bow moves and notes float up only with motion on). Pip's piano act (second tap on Pip, or once
   when the map sits idle) now plays his own track. Both are original 10-second instrumentals at 96 BPM, 4 bars of 4/4: a
   boom-bap beat (kick, snare, swung hi-hats), a sub bass, electric-piano chords, and the lead (Zuri: violin in D major over
@@ -114,6 +114,23 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **"Living Pip"** animation: one character rig with moods, capoeira on correct answers (aú, meia-lua, bananeira
   plus a berimbau sound), flyovers, a galaxy dive (about 1 in 3 correct answers, at most once per 20 s) and piano when idle.
   Settings are Full, Gentle or Still, and the app respects OS reduced-motion.
+- **Map row and Pause (owner, Dec 4, 2026: "Move Zuri to the right... keep Pip exactly where he is"; "Pause Lesson" with
+  "Great job! Take a little break. Your lesson is waiting for you!"):** the map row is Pip, the idea button, Zuri. The three
+  keep the row's width, so Pip stands exactly where he did (checked to 0.6 px at 375, 820 and 1280 px); on phones (< 600 px)
+  Pip keeps his old spot on the first line, Zuri goes to its right edge, the idea button is the line below; her violin caption
+  is two short lines so it covers neither the button nor the screen edge. **Pause** (`pauseBtn()`, icon and the word; on
+  phones icon over word, with Listen the same, and the title on its own line) is in the top bar of the lesson walkthrough,
+  every question (all modes, Discovery Adventure included), games, adventures, Build Lab projects, labs, the Lantern Line and
+  Shape Lab activities (`PAUSE_VIEWS`). It stops the guide's recorded line and keeps the rest from that moment
+  (`AUDIO.play`, `clipsPlaying`), so Resume continues the same word, not the line; a device voice re-reads only the sentence it
+  was in (`deviceFrom`, generation-guarded against late cancel events); speak()'s end, sprite loading, Play all, the voice-answer
+  timer and sound effects wait (`whenLive`, `PAUSE.held`); CSS animations hold (`html.tb-paused`); the mic stops; the lesson
+  clock (`session.start`) skips the break. The break screen (`#pause-layer`, outside `#app`, which is inert) shows Pip and
+  Zuri at map size, the owner's message, three break ideas (stretch, a slow deep breath, a drink of water), Resume, Listen,
+  Exit; the guide on screen reads it (`breakSay`, its own token, never `speakToken`). Exit asks "Leave this lesson now? You can
+  come back to it any time." (Keep learning resumes; Escape steps back), then clicks the screen's own back button, so saving
+  is exactly what Map/Games already did. Nothing is stored. The Play all toggle now says "■ Stop" (two "Pause" buttons would
+  confuse). Test: `test/pause_test.py`.
 - **Badges:** 9 badges that unlock Pip accessories (the 9th, Market maker, for 3 money adventures, gives a sun cap). Rewards are earned only and never sold.
 - **Child separation:** each child can have "secret pictures" (tap 3 of 9) to open their profile. Pictures are salted and hashed,
   and the lock is on by default from the second child.
@@ -151,7 +168,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 52 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 53 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -240,7 +257,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 CLAUDE.md                 ← this file
 START_HERE.md             ← owner's step-by-step setup guide
 app/                      ← the latest BUILT app, refreshed from source/tenbright-mvp/dist/ after every source change
-  index.html              ← the whole app (5.29 MB on Dec 2, 2026 after the narration work, measured in bytes; the five translations are 3.2 MB of it; build.js fails above 6 MiB, 6,291,456 bytes)
+  index.html              ← the whole app (5.32 MB on Dec 4, 2026 after Pause, measured in bytes; the five translations are 3.2 MB of it; build.js fails above 6 MiB, 6,291,456 bytes)
   sw.js, manifest.webmanifest, icon-*.png, art/, audio/
 source/tenbright-mvp/     ← the full source (v22 plus the Tenbright 2.0 work) (build.js, src/, test/, narration/); dist/ is build output, not committed
 docs/                     ← planning and legal documents (Phases 1–3, compliance, accounts plan, art brief, release plan)
@@ -261,7 +278,7 @@ with identical sw.js, manifest, icons, art and audio. It contains:
 - `build.js`: run `node build.js` to produce `dist/index.html` (and `dist/test.html` with test hooks).
 - Tests: `node test/engine.test.js` (math engine, millions of generated checks); `node test/explain.test.js` (plain-words lessons); `node test/strategies.test.js` (strategy library); Playwright suites
   `test/e2e.py`, `test/features_test.py`, `test/audio_test.py`, `test/living_test.py`,
-  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens), the QA suites (Dec 2, 2026) `node test/qa_content.test.js`, `node test/qa_reading.test.js`, `test/qa_scenarios_test.py`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`, `test/qa_perf_test.py` and `test/qa_visual_test.py` (baseline in `test/visual-baseline/`, `--update` after a reviewed design change), and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run).
+  `test/separation_test.py`, `test/discovery_test.py`, `test/adaptive_test.py`, `test/games_test.py`, `test/strategies_test.py`, `test/money_time_test.py`, `test/measure_shape_test.py`, `test/dashboard2_test.py`, `test/adventure_test.py`, `test/data_safety_test.py` (unreadable data, two tabs, failed saves, standards mode and phone viewport), `test/keyboard_test.py` (keyboard-only journey, focus rings), `test/who_test.py` (the "Who is playing?" screen), `test/pictures_test.py` (pictures of what is being learned), `test/zuri_test.py` (Zuri: where she guides, her hello, her voice), `test/race_test.py` (Pip's and Zuri's races), `test/map_test.py` (the Discovery Universe map and its cards), `test/language_test.py` (English wording rules over every spoken sentence, lesson and question), `test/useit_test.py` and `node test/useit.test.js` ("Where will I use this?"), `test/buildlab_test.py` and `node test/buildlab.test.js` (Build Lab), `test/growthlab_test.py` and `node test/growthlab.test.js` (Growth Lab, Prices Then and Now), `test/loanlab_test.py` and `node test/loanlab.test.js` (Loan Lab, Two Shops), `test/island_test.py` and `node test/island.test.js` (Maker Island), `test/journey_test.py` (My Journey), `test/data_graphs_test.py` (data and graphs), `node test/shapes.test.js` (shape engine), `node test/shapelab.test.js` and `test/shapelab_test.py` (shape skills, Shape Lab, Journey path), `test/readability_test.py` (contrast, type sizes, clipping, tokens), the QA suites (Dec 2, 2026) `node test/qa_content.test.js`, `node test/qa_reading.test.js`, `test/qa_scenarios_test.py`, `test/qa_security_test.py`, `test/qa_nostreaks_test.py`, `test/qa_perf_test.py` and `test/qa_visual_test.py` (baseline in `test/visual-baseline/`, `--update` after a reviewed design change), and `test/i18n_test.py` (axe-core accessibility in light and dark, all languages; `LANGS=en,ar` limits the run), `test/pause_test.py` (Pause and the map row, Dec 4, 2026).
 - `docs/animation-system.md` and `README.md`.
 
 Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
@@ -538,7 +555,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   GE03; or blocks × repeats, MU06), whose first answer is story evidence. Nothing else is kept (decision 4). Tests:
   `test/path.test.js` (12,000 puzzles: each solvable within its limit, rocks block the straight route, repeat puzzles need the
   repeat) and `test/path_test.py`.
-- **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.29 MB in bytes on Dec 2, 2026; the build printed characters, about 0.35 MB less, until then).
+- **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.32 MB in bytes on Dec 4, 2026; the build printed characters, about 0.35 MB less, until then).
 - **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
   rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),

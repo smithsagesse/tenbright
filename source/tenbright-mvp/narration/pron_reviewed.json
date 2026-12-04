@@ -402,6 +402,11 @@
   "note": "SOR-oh-bahn, close to Japanese soroban",
   "heard": "sˈɔːɹɑːbən"
  },
+ "superhero": {
+  "verdict": "ok",
+  "note": "SOO-per-heer-oh, correct: primary stress on the first syllable, secondary on \"hero\" (CMUdict S UW1 P ER0 HH IH2 R OW0); the flag is the syllable count of the \"ear\" vowel",
+  "heard": "sˈuːpɚhˌiəɹoʊ"
+ },
  "ten-frame": {
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as tˈɛnfɹˈeɪm",

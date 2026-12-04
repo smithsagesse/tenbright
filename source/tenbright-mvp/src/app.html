@@ -321,6 +321,17 @@ td.num, th.num { text-align: right; }
 .region .lantern-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .region .sub { font-size: 16px; font-weight: 700; }
 .pip-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+/* Pip on the left, the idea button, Zuri on the right (owner, Dec 4, 2026). The order of the three keeps the row's width,
+   so Pip stays exactly where he was. A long idea wraps inside its button instead of pushing Zuri to a new line. */
+@media (min-width: 600px) { .pip-row { flex-wrap: nowrap; } .pip-row > [data-act="pipIdea"] { flex: 0 1 auto; min-width: 0; text-align: center; line-height: 1.2; padding-block: 8px; } .pip-row > button { flex-shrink: 0; } .pip-row > [data-act="pipIdea"] { flex-shrink: 1; } }
+/* phones: Pip keeps his place on the first line (where the pair used to be centred), Zuri moves to the right edge, the idea
+   button is the full-width line below, as before. 189 px = Pip's button 104 + gap 16 + Zuri's button 69 */
+@media (max-width: 599.98px) { .pip-row { justify-content: flex-start; row-gap: 0; } .pip-row > .pip-poke { margin-inline-start: max(0px, calc((100% - 189px) / 2)); }
+  .pip-row > .zuri-poke { margin-inline-start: auto; } .pip-row > [data-act="pipIdea"] { order: 2; margin: 16px auto 0; }
+  .pip-row::after { content: ''; order: 1; flex-basis: 100%; height: 0; }
+  .pip-row .zuri-cap { left: auto; right: 0; transform: none; } }
+/* Zuri's violin caption: two short lines under her, so it covers neither the idea button nor the screen edge */
+.pip-row .zuri-cap { white-space: normal; width: max-content; max-width: 96px; text-align: center; line-height: 1.2; padding: 3px 8px; border-radius: 12px; }
 .speech { background: var(--dusk-2); border: 2px solid var(--dusk-line); border-radius: 24px; padding: 14px 18px; font-size: 20px; font-weight: 700; max-width: 560px; }
 .panel { background: var(--raised); color: var(--ink); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .prompt { font-family: var(--font-num); font-size: clamp(32px, 6vw, 52px); font-weight: 700; line-height: 1.1; }
@@ -1440,6 +1451,38 @@ html.motion-still .z-notes { opacity: 1; }
 .sound-report li.warn span { color: var(--danger); font-weight: 800; }
 .sound-report li.tip { color: var(--muted); }
 
+/* ---------- Pause and take a break (owner, Dec 4, 2026) ---------- */
+.top-end { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.kbtn.pause-btn { gap: 8px; }
+.kbtn.pause-btn .ico-pause { flex-shrink: 0; }
+/* phones: the icon sits over the word, so the top bar keeps room for the title and still says "Pause" */
+/* phones: where the bar also has Listen, the title takes its own line under the three buttons */
+@media (max-width: 600px) { .topbar:has(.top-end > [data-act="say"]) { flex-wrap: wrap; row-gap: 6px; }
+  .topbar:has(.top-end > [data-act="say"]) > :nth-child(2) { order: 3; flex-basis: 100%; text-align: center; } }
+@media (max-width: 600px) { .kbtn.pause-btn, .top-end > .kbtn[data-act="say"] { flex-direction: column; gap: 0; padding: 4px 6px; min-width: var(--t-child); font-size: 15px; line-height: 1.1; border-radius: 20px; }
+  .kbtn.pause-btn .ico-pause, .top-end > .kbtn[data-act="say"] svg { width: 22px; height: 22px; } .top-end { flex-wrap: nowrap; } }
+/* while paused everything on the lesson screen holds still, exactly where it is */
+html.tb-paused #app *, html.tb-paused #app *::before, html.tb-paused #app *::after { animation-play-state: paused !important; }
+.pause-layer { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(5,10,30,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); overflow: auto; overscroll-behavior: contain; }
+.pause-card { width: min(620px, 100%); max-height: 100%; overflow: auto; background: var(--raised); color: var(--ink); border-radius: 28px; padding: 22px 22px 24px; box-shadow: 0 16px 48px rgba(0,0,0,.45);
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin: auto; }
+.pause-chars { display: flex; align-items: flex-end; justify-content: center; gap: 28px; } /* the same sizes as on the map */
+.pause-chars .pip, .pause-chars .zuri { margin: 0; }
+.pause-title { margin: 0; font-size: clamp(24px, 2vw + 16px, 30px); font-weight: 800; line-height: 1.25; color: var(--ink); }
+.pause-more { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.pause-ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.pause-ideas li { display: flex; align-items: center; gap: 14px; text-align: start; font-size: 21px; font-weight: 700; line-height: 1.25; padding: 8px 14px; border-radius: 18px; background: var(--surface); color: var(--ink); }
+.pause-ideas svg { flex-shrink: 0; background: #FFFFFF; border-radius: 14px; padding: 3px; box-sizing: content-box; }
+.pause-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.pause-sub { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pause-actions .kbtn:not(.big) { background: var(--surface); color: var(--ink); border: 2px solid var(--hairline); }
+.pause-actions .kbtn.big { min-width: min(100%, 280px); }
+.pause-actions .kbtn.big svg { margin-inline-end: 2px; }
+.pause-layer .kbtn:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 600px) { .pause-card { padding: 16px 14px 18px; gap: 12px; } .pause-ideas li { font-size: 19px; padding: 6px 10px; } .pause-actions .kbtn.big { width: 100%; } }
+@media (prefers-reduced-transparency: reduce) { .pause-layer { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,10,30,.92); } }
+@media (prefers-contrast: more) { .pause-layer { background: #000000; } .pause-card { border: 3px solid var(--ink); } .pause-ideas li { border: 2px solid var(--ink); } }
 /* ---------- Tenbright readability standard (Dec 2, 2026) ----------
    One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
    instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
@@ -2560,6 +2603,7 @@ textarea { font-size: var(--fs-min); }
   // ---------- Pip's recorded voice ----------
   // Clips are pre-recorded (Kokoro, voice "Heart", Apache-2.0 model) into a few audio files that ship with the app.
   // Nothing is fetched from anywhere else; if a sentence has no clip, the device voice reads it instead.
+  const PAUSE = { on: false, held: [], at: 0, confirm: false, clip: null, dev: null }; // Pause and take a break (below)
   const AUDIO = { map: /*AUDIOMAP*/null, zmap: /*AUDIOMAP_ZURI*/null, ctx: null, buffers: {}, loading: {}, sources: [], misses: [] };
   // Zuri has her own recordings (audio/zuri-*.mp3, narration/audio-zuri); Pip's are audio/pip-*.mp3
   const voiceMap = (who) => (who === 'zuri' ? AUDIO.zmap : AUDIO.map);
@@ -2609,7 +2653,7 @@ textarea { font-size: var(--fs-min); }
   }
   function playPlan(planned, token, done, who) {
     AUDIO.lastWho = who || 'pip';
-    const ctx = audioCtx(), PAD = 0.03, P = pace();
+    const ctx = audioCtx(), PAD = 0.03, P = pace(), sched = [];
     let t = ctx.currentTime + 0.06;
     planned.forEach((sentence) => {
       sentence.forEach((k) => {
@@ -2620,9 +2664,10 @@ textarea { font-size: var(--fs-min); }
           try { src.buffer = stretchedClip(ctx, who, k, P.rate); } catch (e) { src.buffer = null; }
         }
         src.connect(voiceOut(ctx));
-        if (src.buffer) { src.start(t); t += src.buffer.duration + P.gap; } else {
+        if (src.buffer) { src.start(t); sched.push({ buf: src.buffer, when: t, off: 0, dur: src.buffer.duration }); t += src.buffer.duration + P.gap; } else {
           src.buffer = AUDIO.buffers[bufKey(who, si)];
           src.start(t, Math.max(0, start - PAD), dur + 2 * PAD);
+          sched.push({ buf: src.buffer, when: t, off: Math.max(0, start - PAD), dur: dur + 2 * PAD });
           t += dur + P.gap;
         }
         AUDIO.sources.push(src);
@@ -2631,13 +2676,18 @@ textarea { font-size: var(--fs-min); }
       t += P.sent;
     });
     AUDIO.lastPlan = { length: t - ctx.currentTime, pace: S.settings && S.settings.pace || 'standard' };
-    setTimeout(() => { if (token === speakToken) { AUDIO.sources = []; done(); } }, Math.max(0, (t - ctx.currentTime) * 1000));
+    clipsPlaying(ctx, { token, done, who, sched, end: t });
+  }
+  // the clips now playing and the moment they end; a pause keeps the rest (pauseNarration) and resumes it exactly
+  function clipsPlaying(ctx, play) {
+    AUDIO.play = play; clearTimeout(AUDIO.finT);
+    AUDIO.finT = setTimeout(() => { if (AUDIO.play === play) AUDIO.play = null; if (play.token === speakToken) { AUDIO.sources = []; play.done(); } }, Math.max(0, (play.end - ctx.currentTime) * 1000));
   }
   // speak(text, onDone): onDone runs after Pip finishes (or after a reading-time pause when no voice is available)
   let speakToken = 0;
   function speak(text, onDone, force) {
     const token = ++speakToken;
-    const done = () => { if (token === speakToken) { setTalking(false); if (onDone) onDone(); } };
+    const done = () => { if (token !== speakToken) return; if (PAUSE.on) { PAUSE.held.push(done); return; } setTalking(false); if (onDone) onDone(); };
     stopClips();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
     if (!text) { setTimeout(done, 0); return; }
@@ -2652,7 +2702,8 @@ textarea { font-size: var(--fs-min); }
     if (vm && !planned && AUDIO.misses.length < 200) AUDIO.misses.push(String(text));
     if (planned && location.protocol !== 'file:' && audioCtx()) {
       const need = new Set(); planned.forEach((sen) => sen.forEach((k) => { if (k !== TBSpeech.PAUSE) need.add(vm.clips[k][0]); }));
-      Promise.all([...need].map((i) => loadSprite(i, who))).then(() => { if (token === speakToken) playPlan(planned, token, done, who); }, () => { if (token === speakToken) deviceSpeak(text, done); });
+      const go = (fn) => { if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
+      Promise.all([...need].map((i) => loadSprite(i, who))).then(() => go(() => playPlan(planned, token, done, who)), () => go(() => deviceSpeak(text, done)));
       return;
     }
     deviceSpeak(text, done);
@@ -2668,15 +2719,148 @@ textarea { font-size: var(--fs-min); }
       // One utterance per sentence gives natural pauses between sentences (decimal points are not sentence ends).
       // English goes through the narration engine (math words, then the lexicon's respellings for device voices)
       const parts = ready ? (String(text).match(/[^.!?。！？]*(?:[.!?。！？]+|$)\s*/g) || []).map((x) => x.replace(/\s+$/, '')).filter((x) => x.trim()) : TBSpeech.sentences(text).map(TBSpeech.deviceText);
-      parts.forEach((p, i) => {
-        const u = new SpeechSynthesisUtterance(p);
-        u.voice = dv; u.lang = dv.lang; u.rate = 0.9 * pace().rate; u.pitch = guideId() === 'zuri' ? 1.15 : 1.05; u.volume = voiceVol();
-        if (i === parts.length - 1) { u.onend = done; u.onerror = done; }
-        window.speechSynthesis.speak(u);
-      });
+      const st = { parts, i: 0, done, token: speakToken, rate: 0.9 * pace().rate, pitch: guideId() === 'zuri' ? 1.15 : 1.05, dv };
+      AUDIO.dev = st; deviceFrom(st, 0);
     } catch (e) { fallback(); }
   }
+  function deviceFrom(st, from) {
+    // each reading has its own number: events from sentences cancelled by a pause arrive late and are ignored
+    const gen = st.gen = (st.gen || 0) + 1;
+    st.parts.forEach((p, i) => {
+      if (i < from) return;
+      const u = new SpeechSynthesisUtterance(p);
+      u.voice = st.dv; u.lang = st.dv.lang; u.rate = st.rate; u.pitch = st.pitch; u.volume = voiceVol();
+      u.onstart = () => { if (gen === st.gen) st.i = i; };
+      if (i === st.parts.length - 1) { const end = () => { if (gen !== st.gen || PAUSE.dev === st) return; st.over = true; st.done(); }; u.onend = end; u.onerror = end; }
+      window.speechSynthesis.speak(u);
+    });
+  }
   const stopSpeaking = () => { speakToken++; setTalking(false); stopClips(); try { window.speechSynthesis.cancel(); } catch (e) {} };
+
+  // ---------- Pause and take a break (owner, Dec 4, 2026) ----------
+  // The Pause button on lesson, practice, game and activity screens stops everything that moves the lesson along:
+  // the guide's voice stops mid-line and later continues from that exact spot (recorded clips), or re-reads only the
+  // sentence it was in (a device voice); the callbacks and timers that would move to the next step wait; animations
+  // freeze; the lesson clock (session.start) skips the break. Nothing is stored: the pause lives in memory only.
+  // Resume returns to the same screen, answer, hint and spoken word; Exit asks first, then does what the screen's own
+  // back button does, so saved answers and lit lanterns are kept exactly as before.
+  const PAUSE_VIEWS = { learn: 1, item: 1, game: 1, line: 1, shapeact: 1 };
+  const PAUSE_MSG = 'Great job! Take a little break. Your lesson is waiting for you!';
+  const PAUSE_IDEAS = [['stretch', 'Stretch up high like a superhero.'], ['breathe', 'Take a slow, deep breath.'], ['water', 'Get a drink of water.']];
+  const PAUSE_LEAVE = 'Leave this lesson now? You can come back to it any time.';
+  const PAUSE_SAY = PAUSE_MSG + ' ' + PAUSE_IDEAS.map((x) => x[1]).join(' ');
+  // a function that waits for the end of a pause before it runs (timers that move a lesson on)
+  const whenLive = (fn) => (...a) => { if (PAUSE.on) PAUSE.held.push(() => fn(...a)); else fn(...a); };
+  const icoPause = '<svg class="ico-pause" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"></rect><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"></rect></svg>';
+  const pauseBtn = () => `<button class="kbtn pause-btn" data-act="pauseLesson">${icoPause}<span>Pause</span></button>`;
+  const BREAK_ART = {
+    stretch: '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="11" r="6" fill="#F4A425"></circle><path d="M28 18 V36 M28 36 L20 50 M28 36 L36 50 M28 22 L16 6 M28 22 L40 6" stroke="#0052B5" stroke-width="5" stroke-linecap="round" fill="none"></path></svg>',
+    breathe: '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#DCEBFF" stroke="#0052B5" stroke-width="3"></circle><path d="M14 24 q7 -6 14 0 t14 0 M14 33 q7 -6 14 0 t14 0" stroke="#0052B5" stroke-width="3.5" stroke-linecap="round" fill="none"></path></svg>',
+    water: '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M16 8 H40 L36 50 H20 Z" fill="#FFFFFF" stroke="#0052B5" stroke-width="3" stroke-linejoin="round"></path><path d="M18.4 24 H37.6 L35.6 48 H20.4 Z" fill="#7CC4FF"></path></svg>'
+  };
+  function pauseLayerHtml() {
+    const who = guideId();
+    const chars = `<div class="pause-chars" aria-hidden="true">${pipSvg(96, 'idle', { hidden: true })}${zuriChar(88, 'calm')}</div>`;
+    if (PAUSE.confirm) {
+      const [q, more] = PAUSE_LEAVE.split('? ');
+      return `<section class="pause-card" role="alertdialog" aria-modal="true" aria-labelledby="pause-title" aria-describedby="pause-more">${chars}
+        <h2 id="pause-title" class="pause-title">${q}?</h2><p id="pause-more" class="pause-more">${more}</p>
+        <div class="pause-actions"><button class="kbtn big" data-pact="stay" data-autofocus>Keep learning</button><button class="kbtn pause-leave" data-pact="leave">Yes, leave</button></div></section>`;
+    }
+    return `<section class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title" data-guide="${who}">${chars}
+      <h2 id="pause-title" class="pause-title">${PAUSE_MSG}</h2>
+      <ul class="pause-ideas">${PAUSE_IDEAS.map(([k, t]) => `<li>${BREAK_ART[k]}<span>${t}</span></li>`).join('')}</ul>
+      <div class="pause-actions"><button class="kbtn big" data-pact="resume" data-autofocus><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"></path></svg>Resume lesson</button><div class="pause-sub"><button class="kbtn" data-pact="say">${icoSpeaker} Listen</button><button class="kbtn" data-pact="exit">Exit lesson</button></div></div></section>`;
+  }
+  function showPauseLayer() {
+    let el = document.getElementById('pause-layer');
+    if (!el) { el = document.createElement('div'); el.id = 'pause-layer'; el.className = 'pause-layer'; document.body.appendChild(el); el.addEventListener('click', pauseClick); }
+    el.innerHTML = pauseLayerHtml();
+    if (lang() !== 'en') translateScreen(el); else polishEnglish(el);
+    const f = el.querySelector('[data-autofocus]'); if (f) f.focus();
+  }
+  // the guide reads the break screen without touching the paused line (its own token, never speakToken)
+  function breakSay(text) {
+    stopClips(); try { window.speechSynthesis.cancel(); } catch (e) {}
+    if (voiceVol() === 0) return;
+    const who = guideId(), vm = voiceMap(who), nop = () => {};
+    if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), nop, true); return; }
+    text = I.grammarEn(text);
+    const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
+    if (planned && location.protocol !== 'file:' && audioCtx()) {
+      const need = new Set(); planned.forEach((sen) => sen.forEach((k) => { if (k !== TBSpeech.PAUSE) need.add(vm.clips[k][0]); }));
+      PAUSE.sayTok = {};
+      const tok = PAUSE.sayTok;
+      Promise.all([...need].map((i) => loadSprite(i, who))).then(() => { if (PAUSE.on && PAUSE.sayTok === tok) playPlan(planned, tok, nop, who); }, nop);
+      return;
+    }
+    deviceSpeak(text, nop);
+  }
+  function pauseLesson() {
+    if (PAUSE.on || !PAUSE_VIEWS[view.name]) return;
+    PAUSE.on = true; PAUSE.at = Date.now(); PAUSE.confirm = false; PAUSE.held = []; PAUSE.clip = null; PAUSE.dev = null;
+    // the guide's recorded line: keep what has not been heard yet, from this very moment
+    const pl = AUDIO.play;
+    if (pl && pl.token === speakToken && AUDIO.ctx) {
+      const now = AUDIO.ctx.currentTime;
+      clearTimeout(AUDIO.finT); AUDIO.play = null;
+      PAUSE.clip = { token: pl.token, done: pl.done, who: pl.who, end: Math.max(0, pl.end - now),
+        rest: pl.sched.filter((c) => c.when + c.dur > now).map((c) => { const into = Math.max(0, now - c.when); return { buf: c.buf, rel: Math.max(0, c.when - now), off: c.off + into, dur: c.dur - into }; }) };
+    }
+    stopClips();
+    // a device voice: remember the sentence it was reading
+    try { const d = AUDIO.dev; if (d && d.token === speakToken && !d.over && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) { PAUSE.dev = d; d.gen++; } window.speechSynthesis.cancel(); } catch (e) {}
+    // the microphone stops listening (nothing it heard is used)
+    if (VOICE.listening) { VOICE.listening = false; try { VOICE.rec && VOICE.rec.abort(); } catch (e) {} }
+    stopTune();
+    document.querySelectorAll('.confetti, .pip-flyby').forEach((el) => el.remove());
+    document.documentElement.classList.add('tb-paused');
+    app.inert = true;
+    PAUSE.ret = view.name;
+    showPauseLayer();
+    breakSay(PAUSE_SAY);
+  }
+  function resumeLesson() {
+    if (!PAUSE.on) return;
+    PAUSE.sayTok = null; stopClips(); try { window.speechSynthesis.cancel(); } catch (e) {}
+    const away = Date.now() - PAUSE.at;
+    if (session && session.start) session.start += away; // the break does not count as lesson time
+    PAUSE.on = false; PAUSE.confirm = false;
+    const el = document.getElementById('pause-layer'); if (el) el.remove();
+    document.documentElement.classList.remove('tb-paused');
+    app.inert = false;
+    // the guide carries on from the exact word (recorded clips) or the same sentence (device voice)
+    const c = PAUSE.clip; PAUSE.clip = null;
+    if (c && c.token === speakToken && c.rest.length) {
+      const ctx = audioCtx(), base = ctx.currentTime + 0.06, sched = [];
+      c.rest.forEach((r) => { const src = ctx.createBufferSource(); src.buffer = r.buf; src.connect(voiceOut(ctx)); src.start(base + r.rel, r.off, r.dur); AUDIO.sources.push(src); sched.push({ buf: r.buf, when: base + r.rel, off: r.off, dur: r.dur }); });
+      setTalking(true);
+      clipsPlaying(ctx, { token: c.token, done: c.done, who: c.who, sched, end: base + c.end });
+    } else if (c && c.token === speakToken) c.done();
+    const d = PAUSE.dev; PAUSE.dev = null;
+    if (d && d.token === speakToken) { setTalking(true); try { deviceFrom(d, d.i); } catch (e) { d.done(); } }
+    const held = PAUSE.held; PAUSE.held = [];
+    held.forEach((fn) => { try { fn(); } catch (e) { /* the screen moved on */ } });
+    const pb = app.querySelector('[data-act="pauseLesson"]'); if (pb) pb.focus();
+  }
+  function exitPausedLesson() {
+    // drop the paused line and the waiting steps, then leave the way the screen's own back button does
+    PAUSE.clip = null; PAUSE.dev = null; PAUSE.held = []; stopSpeaking();
+    PAUSE.on = false; PAUSE.confirm = false; PAUSE.sayTok = null;
+    const el = document.getElementById('pause-layer'); if (el) el.remove();
+    document.documentElement.classList.remove('tb-paused');
+    app.inert = false;
+    const back = app.querySelector('.topbar > button.kbtn:first-child');
+    if (back) back.click(); else { view = { name: 'map' }; render(); }
+  }
+  function pauseClick(e) {
+    const b = e.target.closest('[data-pact]'); if (!b) return;
+    const a = b.dataset.pact;
+    if (a === 'resume' || a === 'stay') resumeLesson();
+    else if (a === 'say') breakSay(PAUSE_SAY);
+    else if (a === 'exit') { PAUSE.confirm = true; showPauseLayer(); breakSay(PAUSE_LEAVE); }
+    else if (a === 'leave') exitPausedLesson();
+  }
 
   // ---------- voice answers: on-device speech recognition only ----------
   // The browser turns speech into text on this device (processLocally). If it cannot promise that, voice stays off.
@@ -2739,10 +2923,10 @@ textarea { font-size: var(--fs-min); }
       stopSpeaking();
       const rec = new (SRClass())();
       rec.lang = I.SPEECH_LANG[lang()]; rec.processLocally = true; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
-      rec.onresult = (ev) => { const res = ev.results[0], alts = []; for (let i = 0; i < res.length; i++) alts.push(res[i].transcript); VOICE.listening = false; handleVoice(alts); };
+      rec.onresult = (ev) => { if (PAUSE.on) return; const res = ev.results[0], alts = []; for (let i = 0; i < res.length; i++) alts.push(res[i].transcript); VOICE.listening = false; handleVoice(alts); };
       rec.onerror = () => { VOICE.listening = false; VOICE.heard = ''; render(); };
       rec.onend = () => { if (VOICE.listening) { VOICE.listening = false; render(); } };
-      VOICE.listening = true; VOICE.heard = '';
+      VOICE.listening = true; VOICE.heard = ''; VOICE.rec = rec;
       rec.start();
       render();
     } catch (e) { VOICE.listening = false; render(); }
@@ -2837,8 +3021,8 @@ textarea { font-size: var(--fs-min); }
       render(); return;
     }
     if (fb && (fb.ok || fb.final || session.mode === 'placement')) { if (r.kind === 'command' && (r.value === 'next' || r.value === 'check')) { const b = app.querySelector('[data-act="next"]'); if (b) b.click(); return; } if (r.kind === 'command' && r.value === 'repeat') { speak(fb.text); } render(); return; }
-    if (r.kind === 'number' && (it.format === 'number' || it.format === 'stepfill' || (it.format === 'mistake' && session.mstage === 'fix'))) { session.entry = r.value; session.feedback = null; render(); setTimeout(() => { if (session && session.item === it && session.entry === r.value) doCheck(); }, 700); return; }
-    if (r.kind === 'choice' && it.format === 'choice') { session.entry = r.value; session.feedback = null; render(); setTimeout(() => { if (session && session.item === it && session.entry === r.value) doCheck(); }, 700); return; }
+    if (r.kind === 'number' && (it.format === 'number' || it.format === 'stepfill' || (it.format === 'mistake' && session.mstage === 'fix'))) { session.entry = r.value; session.feedback = null; render(); setTimeout(whenLive(() => { if (session && session.item === it && session.entry === r.value) doCheck(); }), 700); return; }
+    if (r.kind === 'choice' && it.format === 'choice') { session.entry = r.value; session.feedback = null; render(); setTimeout(whenLive(() => { if (session && session.item === it && session.entry === r.value) doCheck(); }), 700); return; }
     if (r.kind === 'command') {
       if (r.value === 'repeat') speak(it.prompt);
       else if (r.value === 'help' && session.mode !== 'placement') { const b = app.querySelector('[data-act="hint"]:not([disabled])'); if (b) { b.click(); return; } }
@@ -3078,7 +3262,7 @@ textarea { font-size: var(--fs-min); }
     if (FX.poke === 'piano') { FX.poke = null; clearTimeout(FX.pokeT); }
   }
   function sfx(name) {
-    const v = sfxVol(); if (!v || !SFX_NOTES[name]) return;
+    const v = sfxVol(); if (!v || !SFX_NOTES[name] || PAUSE.on) return;
     const ctx = audioCtx(); if (!ctx) return;
     try {
       if (!SND.fx || SND.fx.context !== ctx) { SND.fx = ctx.createGain(); SND.fx.connect(ctx.destination); }
@@ -3209,7 +3393,7 @@ textarea { font-size: var(--fs-min); }
     }
     animateVisuals(lvl);
     if (FX.dive && guideId() === 'zuri') FX.dive = false;
-    if (FX.dive) { FX.dive = false; const q = app.querySelector('.work > .panel'); if (q) setTimeout(() => galaxyDive(q), 120); }
+    if (FX.dive) { FX.dive = false; const q = app.querySelector('.work > .panel'); if (q) setTimeout(() => { if (!PAUSE.on) galaxyDive(q); }, 120); }
   }
   // Compares each math picture with the previous one of the same lesson or question; only new or changed parts animate,
   // so adding pops pieces in, taking away drifts them off, groups deal out, fractions fill and hops draw.
@@ -3292,7 +3476,7 @@ textarea { font-size: var(--fs-min); }
   }
   setInterval(() => {
     try {
-      if (document.hidden || animLevel() !== 'full' || !FLY_VIEWS[view.name]) return;
+      if (document.hidden || PAUSE.on || animLevel() !== 'full' || !FLY_VIEWS[view.name]) return;
       const now = Date.now();
       if (FX.nextFly && now >= FX.nextFly && guideId() !== 'zuri') { flyby(); FX.nextFly = now + 22000 + Math.random() * 23000; }
       if (view.name === 'map' && !FX.idlePlayed && !FX.poke && now - (FX.lastInput || now) > 20000) {
@@ -4594,7 +4778,7 @@ textarea { font-size: var(--fs-min); }
           <button class="kbtn icon" data-act="pin" data-target="dashboard" aria-label="Grown-ups: enter PIN">${icoLock}</button>
         </div>
         <header class="universe-head"><span class="uh-star" aria-hidden="true"></span><div><h1 class="cursive">Tenbright Discovery Universe</h1><span class="twin" aria-hidden="true">Tenbright Discovery Universe</span><p>Tap a place to see what you will learn.</p></div></header>
-        <div class="pip-row"><button class="pip-poke" data-act="pipPoke" aria-label="Say hi to Pip">${pipSvg(96, FX.poke || 'idle', { react: reactNow(), hidden: true })}</button><button class="zuri-poke" data-act="zuriPoke" aria-label="Zuri plays the violin" aria-pressed="${!!FX.zviolin}">${zuriChar(88, FX.zviolin ? 'violin' : 'calm')}${FX.zviolin ? '<span class="zuri-cap">Zuri plays the violin.</span>' : ''}</button><button class="kbtn big" data-act="pipIdea" ${view.dest ? '' : 'data-autofocus'}>Pip's idea: ${idea}<span class="sr-only">, ${esc(E.SKILLS[na.skill].name)}</span></button></div>
+        <div class="pip-row"><button class="pip-poke" data-act="pipPoke" aria-label="Say hi to Pip">${pipSvg(96, FX.poke || 'idle', { react: reactNow(), hidden: true })}</button><button class="kbtn big" data-act="pipIdea" ${view.dest ? '' : 'data-autofocus'}>Pip's idea: ${idea}<span class="sr-only">, ${esc(E.SKILLS[na.skill].name)}</span></button><button class="zuri-poke" data-act="zuriPoke" aria-label="Zuri plays the violin" aria-pressed="${!!FX.zviolin}">${zuriChar(88, FX.zviolin ? 'violin' : 'calm')}${FX.zviolin ? '<span class="zuri-cap">Zuri plays the violin.</span>' : ''}</button></div>
         <div class="row" style="justify-content:center"><button class="kbtn" data-act="go" data-to="journeypath"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"></circle><circle cx="12" cy="11" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><path d="M7 16.5 L10 13 M14 9.5 L17 6.5"></path></svg> Tenbright Journey</button>${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button></div>
         <div class="grade-pick" role="group" aria-label="Grade level">${[['all', 'All levels'], [1, 'Grade 1'], [2, 'Grade 2'], [3, 'Grade 3'], [4, 'Grade 4'], [5, 'Grade 5']].map(([v, l]) => `<button class="gchip" data-act="focus" data-g="${v}" aria-pressed="${fg === v}">${l}${v !== 'all' ? ` <span class="gcount num">${E.gradeProgress(ch.skills).find((x) => x.grade === v).lit}/${E.gradeProgress(ch.skills).find((x) => x.grade === v).total}</span>` : ''}</button>`).join('')}</div>
         ${DEST_CATS.map((c) => { const ids = Object.keys(DEST).filter((id) => DEST[id].cat === c.id && destShown(id)); return ids.length ? `<section class="dest-cat dc-${c.id}" aria-labelledby="dc-${c.id}"><h2 id="dc-${c.id}"><span class="cursive">${c.name}</span><span class="twin" aria-hidden="true">${c.name}</span></h2><p class="dc-sub">${c.sub}</p><div class="map dest-grid">${ids.map((id) => destTile(id, ch, fg)).join('')}</div></section>` : ''; }).join('')}
@@ -4607,7 +4791,7 @@ textarea { font-size: var(--fs-min); }
       const i = Math.min(session.frame || 0, frames.length - 1), f = frames[i], lastFrame = i === frames.length - 1;
       const sayText = f.text + (f.idea ? ' ' + f.idea.join(' ') : '');
       return `<main class="stage">
-        <div class="topbar"><button class="kbtn" data-act="exitSession">${icoBack} Map</button><span style="font-weight:800;font-size:18px">${esc(E.SKILLS[id].name)}</span><button class="kbtn" data-act="say" data-text="${esc(sayText)}">${icoSpeaker} Listen</button></div>
+        <div class="topbar"><button class="kbtn" data-act="exitSession">${icoBack} Map</button><span style="font-weight:800;font-size:18px">${esc(E.SKILLS[id].name)}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc(sayText)}">${icoSpeaker} Listen</button></div></div>
         <div class="panel walk">
           <div class="walk-top"><span class="eyebrow">Picture ${i + 1} of ${frames.length}</span><div class="progress" aria-hidden="true">${frames.map((_, j) => `<i class="${j <= i ? 'done' : ''}"></i>`).join('')}</div></div>
           <div class="pip-say pop" data-frame="${i}">
@@ -4619,7 +4803,7 @@ textarea { font-size: var(--fs-min); }
           ${heardLine()}
           <div class="walk-nav">
             <button class="kbtn" data-act="framePrev" ${i === 0 ? 'disabled' : ''} aria-label="Back one picture">${icoBack} Back</button>
-            <button class="kbtn" data-act="autoplay" aria-pressed="${!!session.autoplay}">${session.autoplay ? '❚❚ Pause' : '▶ Play all'}</button>
+            <button class="kbtn" data-act="autoplay" aria-pressed="${!!session.autoplay}">${session.autoplay ? '■ Stop' : '▶ Play all'}</button>
             ${micBtn(`Talk to ${guideName()}: say next, back or again`)}
             ${lastFrame ? `<button class="kbtn big" data-act="beginPractice" data-autofocus>Try it with ${guideName()}</button>` : '<button class="kbtn big" data-act="frameNext" data-autofocus>Next</button>'}
           </div>
@@ -4674,7 +4858,7 @@ textarea { font-size: var(--fs-min); }
         <div class="topbar">
           <button class="kbtn" data-act="exitSession">${icoBack} Map</button>
           <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${modeLabel}</span>${session.mode === 'placement' ? `<span style="font-size:15px;color:var(--on-dusk-muted)">Question ${done + 1}</span>` : `<span class="progress" aria-label="${done} of ${cap} done">${Array.from({ length: cap }, (_, i) => `<i class="${i < done ? 'done' : ''}"></i>`).join('')}</span>`}</div>
-          ${session.mode === 'placement' ? '<span style="width:64px"></span>' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue} Hint</button>`}
+          <div class="top-end">${pauseBtn()}${session.mode === 'placement' ? '' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue} Hint</button>`}</div>
         </div>
         <div class="work">
           <div class="panel">
@@ -4716,7 +4900,7 @@ textarea { font-size: var(--fs-min); }
       const step = (li.hi - li.lo) / 100;
       return `<main class="stage">
         <h1 class="sr-only">Lantern Line warm-up</h1>
-        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Lantern Line · ${L.i + 1} of ${L.items.length}</span><button class="kbtn" data-act="say" data-text="${esc('Where does ' + li.label + ' go on the line from ' + li.lo + ' to ' + li.hiLabel + '?')}">${icoSpeaker} Listen</button></div>
+        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Lantern Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('Where does ' + li.label + ' go on the line from ' + li.lo + ' to ' + li.hiLabel + '?')}">${icoSpeaker} Listen</button></div></div>
         <div class="panel line-panel">
           <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `Where does <span class="num big-target">${fracHtml(esc(li.label))}</span> go? Tap the line.`}</p></div></div>
           <svg class="nl line-svg" viewBox="0 0 ${W} 160" width="${W}" role="img" aria-label="Number line from ${li.lo} to ${li.hiLabel}${placed !== null ? ', marker at ' + (Math.round(placed / step) * step).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''}" data-act="linePlace" data-lo="${li.lo}" data-hi="${li.hi}" data-pad="${pad}" data-w="${W}">${g}</svg>
@@ -4822,7 +5006,7 @@ textarea { font-size: var(--fs-min); }
       const fbHtml = fb ? `<div class="feedback ${fb.ok ? 'ok' : 'clue'} pop">${fb.ok ? icoCheck : icoClue}<div>${escM(fb.text)}</div></div>` : '';
       const next = done ? `<button class="checkbtn" data-act="gameNext" data-autofocus>${session.i + 1 >= session.rounds.length ? 'Finish' : 'Next'}</button>` : '';
       return `<main class="stage"><div class="game-stage">
-        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : session.project ? 'buildlab' : session.lab ? session.lab : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : session.project ? 'Build Lab' : session.lab ? LAB_NAME[session.lab] : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? (session.project ? E.PROJECTS[session.project].name : session.lab ? LAB_NAME[session.lab] : E.ADVENTURES[session.adv].name) : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span></div><button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div>
+        <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="${g === 'trial' ? 'trials' : session.project ? 'buildlab' : session.lab ? session.lab : g === 'adventure' ? 'adventures' : 'games'}">${icoBack} ${g === 'trial' ? 'Extra ways' : session.project ? 'Build Lab' : session.lab ? LAB_NAME[session.lab] : g === 'adventure' ? 'Adventures' : 'Games'}</button><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${g === 'trial' ? esc(ST.byId[session.trial].name) : g === 'adventure' ? (session.project ? E.PROJECTS[session.project].name : session.lab ? LAB_NAME[session.lab] : E.ADVENTURES[session.adv].name) : E.GAMES[g].name}</span><span class="progress" aria-label="${session.i} of ${session.rounds.length} done">${session.rounds.map((_, k) => `<i class="${k < session.i ? 'done' : ''}"></i>`).join('')}</span></div><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc(rd.prompt)}">${icoSpeaker} Listen</button></div></div>
         <div class="panel game-panel" style="width:100%;align-items:center">
         ${g === 'race' || g === 'zrace' ? `<div class="bubble race-q"><p>${escM(rd.prompt)}</p></div>` : `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'point'}">${guideId() === 'zuri' ? zuriChar(100, fb && fb.ok ? 'spark' : fb ? 'calm' : 'point') : pipPose(100, fb && fb.ok ? 'cheer' : fb ? 'encourage' : 'point', { react: reactNow() })}</div><div class="bubble"><p>${escM(rd.prompt)}</p></div></div>`}
         ${play}${fbHtml}${action}${next}
@@ -4944,7 +5128,7 @@ textarea { font-size: var(--fs-min); }
     },
     shapeact() {
       const v = view.sa, A = E.SHAPE_ACTS[v.act], ex = v.act === 'explorer';
-      const top = `<div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="shapelab">${icoBack} Shape Lab</button><h1 style="margin:0;font-size:26px">${A.name}</h1><button class="kbtn" data-act="say" data-text="${esc(ex ? A.goal : slPrompt())}">${icoSpeaker} Listen</button></div>`;
+      const top = `<div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="shapelab">${icoBack} Shape Lab</button><h1 style="margin:0;font-size:26px">${A.name}</h1><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc(ex ? A.goal : slPrompt())}">${icoSpeaker} Listen</button></div></div>`;
       if (v.end) {
         return `<main class="stage"><div class="end"><h1>${ex ? 'Great exploring!' : 'Activity finished!'}</h1>${zuriChar(140, 'spark')}
           <p class="speech">${ex ? `You explored ${v.seen.length} solid shapes.` : `You finished ${esc(A.name)}!`}</p>
@@ -5243,7 +5427,7 @@ textarea { font-size: var(--fs-min); }
     speak(fr.text + (fr.idea ? ' ' + fr.idea.join(' ') : ''), () => {
       if (!session || !session.autoplay || view.name !== 'learn') return;
       if ((session.frame || 0) >= session.frames.length - 1) { session.autoplay = false; render(); return; }
-      setTimeout(() => { if (!session || !session.autoplay || view.name !== 'learn') return; session.frame = (session.frame || 0) + 1; render(); playFrames(); }, 900);
+      setTimeout(whenLive(() => { if (!session || !session.autoplay || view.name !== 'learn') return; session.frame = (session.frame || 0) + 1; render(); playFrames(); }), 900);
     });
   }
 
@@ -5522,6 +5706,7 @@ textarea { font-size: var(--fs-min); }
     const ch = child();
     switch (act) {
       case 'go': view = { name: b.dataset.to }; confirmDelete = null; render(); break;
+      case 'pauseLesson': pauseLesson(); break;
       case 'soundCheck': soundCheck(); break;
       case 'zuriPoke': {
         // Zuri plays her violin piece (7 seconds, sounds/zuri-violin.mp3, on the sound-effects volume); a second tap waits
@@ -5820,6 +6005,8 @@ textarea { font-size: var(--fs-min); }
   });
   // keyboard: number keys work on item screens
   document.addEventListener('keydown', (e) => {
+    // while a lesson is paused only the break screen answers keys: Escape resumes (or steps back from "leave?")
+    if (PAUSE.on) { if (e.key === 'Escape') { e.preventDefault(); if (PAUSE.confirm) { PAUSE.confirm = false; showPauseLayer(); } else resumeLesson(); } return; }
     if (islandKey(e)) return;
     if (e.key === 'Escape' && view.name === 'map' && view.dest) { const c = app.querySelector('.dest-card [data-act="destClose"]'); if (c) c.click(); return; }
     if (view.name === 'learn' && session && session.frames && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -5953,6 +6140,7 @@ textarea { font-size: var(--fs-min); }
       // data and graphs: every pair of things, so each question sentence has Zuri's clip
       if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); ['longest', 'shortest'].forEach((w) => F('Which ribbon is the ' + w + '?')); F('How many degrees is this angle?'); ['a quarter turn', 'a half turn', 'a full turn'].forEach((t) => F('How many degrees are in ' + t + '?')); ['pencil', 'crayon', 'ribbon'].forEach((t) => F('How many paper clips long is the ' + t + '?')); F('What is the best name for this quadrilateral?'); F('Is the dashed line a line of symmetry?'); ['Is every square a rectangle?', 'Is every rectangle a square?', 'Is every square a rhombus?', 'Is a trapezoid a quadrilateral?', 'Is every quadrilateral a rectangle?'].forEach(F); ['square', 'rectangle', 'rhombus', 'trapezoid'].forEach((q) => { F('How many right angles does this ' + q + ' have?'); F('How many pairs of parallel sides does this ' + q + ' have?'); }); ['square', 'rectangle', 'triangle', 'hexagon', 'parallelogram', 'pentagon'].forEach((q) => F('How many lines of symmetry does this ' + q + ' have?')); ['square', 'rectangle', 'rhombus', 'parallelogram'].forEach((q) => F('How many of these names fit every ' + q + ': quadrilateral, parallelogram, rectangle, rhombus?')); ['Is every square a parallelogram?', 'Is every rectangle a parallelogram?', 'Is every rhombus a parallelogram?', 'Is every rhombus a square?', 'Is every parallelogram a rectangle?', 'Is every parallelogram a quadrilateral?', 'Is every rectangle a rhombus?'].forEach(F); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
+      F(PAUSE_SAY); F(PAUSE_LEAVE); F(PAUSE_MSG); PAUSE_IDEAS.forEach((x) => F(x[1]));
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F('This is how I sound at this pace.'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });
@@ -6071,6 +6259,9 @@ textarea { font-size: var(--fs-min); }
     window.__tbSay = (t, cb) => speak(t, cb);
     window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '', active: AUDIO.sources.length, plan: AUDIO.lastPlan || null });
     window.__tbSetPace = (v) => { S.settings.pace = v; };
+    window.__tbPause = () => ({ on: PAUSE.on, confirm: PAUSE.confirm, held: PAUSE.held.length, clip: PAUSE.clip ? { n: PAUSE.clip.rest.length, end: PAUSE.clip.end, first: PAUSE.clip.rest.length ? PAUSE.clip.rest[0].off : null } : null, dev: !!PAUSE.dev,
+      playing: AUDIO.play && AUDIO.ctx ? { left: AUDIO.play.end - AUDIO.ctx.currentTime, n: AUDIO.play.sched.length, lesson: AUDIO.play.token === speakToken } : null, start: session ? session.start : null, inert: app.inert });
+    window.__tbPauseLines = () => ({ say: PAUSE_SAY, msg: PAUSE_MSG, leave: PAUSE_LEAVE, ideas: PAUSE_IDEAS.map((x) => x[1]) });
     window.__tbPractice = (id) => startSession('practice', id);
     window.__tbUseIt = (id) => { startSession('learn', id); child().skills[id].learned = true; session.count = session.cap - 1; nextItem(); return session.item; };
     window.__tbZuriHi = () => ZURI_HI;
