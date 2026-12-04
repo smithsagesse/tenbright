@@ -130,7 +130,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   Exit; the guide on screen reads it (`breakSay`, its own token, never `speakToken`). Exit asks "Leave this lesson now? You can
   come back to it any time." (Keep learning resumes; Escape steps back), then clicks the screen's own back button, so saving
   is exactly what Map/Games already did. Nothing is stored. The Play all toggle now says "■ Stop" (two "Pause" buttons would
-  confuse). Test: `test/pause_test.py`.
+  confuse). Owner confirmed the wording on Dec 4, 2026: "■ Stop", "Resume lesson", "Exit lesson" (sentence case) stay as is. Test: `test/pause_test.py`.
 - **Badges:** 9 badges that unlock Pip accessories (the 9th, Market maker, for 3 money adventures, gives a sun cap). Rewards are earned only and never sold.
 - **Child separation:** each child can have "secret pictures" (tap 3 of 9) to open their profile. Pictures are salted and hashed,
   and the lock is on by default from the second child.
