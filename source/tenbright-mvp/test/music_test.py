@@ -154,6 +154,8 @@ try:
         # grown-ups page controls
         pg.evaluate("window.__tbView('dashboard')"); pg.wait_for_timeout(200)
         ok(pg.locator('#music-on').count() == 1 and pg.locator('#music-env').count() == 1 and pg.locator('#music-vol').count() == 1, 'grown-ups music controls missing')
+        pg.click('[data-act=soundCheck]')
+        ok(until(pg, "document.getElementById('sound-report') && document.getElementById('sound-report').innerText.includes('Background music: ready.')", 20000), 'sound check did not report the music as ready')
         pg.select_option('#music-env', 'relax'); pg.uncheck('#music-on'); pg.wait_for_timeout(100)
         st = pg.evaluate("JSON.parse(localStorage.getItem('tenbright-mvp-v1')).settings")
         ok(st.get('music') is False and st.get('musicEnv') == 'relax', 'grown-ups controls did not save: %s' % st)

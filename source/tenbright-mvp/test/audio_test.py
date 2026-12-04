@@ -60,10 +60,11 @@ try:
         pg.fill('#nick', 'Ana'); pg.uncheck('#pic-lock'); pg.get_by_role('button', name='Add child').click()
         pg.evaluate("() => window.__tbView('dashboard')")
         pg.locator('[data-act="soundCheck"]').click()
-        pg.wait_for_function("() => document.querySelectorAll('#sound-report li.ok, #sound-report li.warn').length === 5", timeout=20000)
+        pg.wait_for_function("() => document.querySelectorAll('#sound-report li.ok, #sound-report li.warn').length === 6", timeout=20000)  # 6 lines since the background music line (Dec 4, 2026)
         rep = pg.locator('#sound-report').inner_text()
         print('sound check:', ' | '.join(l for l in rep.split('\n') if l.strip() and l.strip() not in ('✓', '!'))[:300])
-        assert pg.locator('#sound-report li.ok').count() == 5, rep
+        assert pg.locator('#sound-report li.ok').count() == 6, rep
+        assert 'Background music: off' in rep, rep
         pg.evaluate("() => window.__tbSetLang('fr')")
         assert 'Sound in this browser' not in pg.locator('#sound-report').inner_text() and 'Test the sound' not in pg.locator('main').inner_text()
         b.close()
