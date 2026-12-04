@@ -3,6 +3,9 @@
 Owner's directive, Dec 4, 2026: "Track Tenbright against competitors using measurable criteria rather than subjective
 opinions... use those to evaluate every feature and every development decision going forward."
 
+**Owner's decision (Dec 4, 2026, "approve as recommended"): the recommended weights below are adopted, and criterion EE6
+(procedural flexibility) is added.**
+
 This is the permanent method. Section 5 is a first baseline, dated Dec 4, 2026, built from public sources only. Re-score it
 every quarter and after each pilot.
 
@@ -52,6 +55,7 @@ A competitor that fails the gate is still scored, so the gap stays visible.
 | EE3 | Content accuracy | Every item verified automatically, 0 open P0/P1 content defects | Sampled verification, 0 open P0 | Manual review only | Known errors open | Unknown |
 | EE4 | Evidence-based practices (of 6: mastery gating, spaced retrieval, worked examples, misconception feedback, multiple representations, transfer/explanation) | 6 | 5 | 4 | 2–3 | 0–1 |
 | EE5 | Learning gain in own users (pre/post on held-out items) | ES ≥ 0.20 with comparison group | ES ≥ 0.10 with comparison | Gain, no comparison | Measured, no gain | Not measured |
+| EE6 | Procedural flexibility: share of children who solve a problem a second valid way (Another way, Teach Pip, Many names; first tries) | ≥ 70% | ≥ 55% | ≥ 40% | < 40% | Not measured |
 
 **CX: Child experience and healthy engagement (15%)**
 
@@ -160,7 +164,7 @@ Scores 0–4; U = unknown; evidence grade in brackets.
 
 | Category | Score | Evidenced criteria | What is missing |
 | --- | --- | --- | --- |
-| EE | 2.4 of 4 | 5 of 5 | EE1 = 0 and EE5 = 0 (no study) |
+| EE | 2.4 of 4 | 5 of 6 | EE1 = 0 and EE5 = 0 (no study); EE6 measured on the device once children use the pilot |
 | SP | 4.0 | 4 of 5 | No independent review yet |
 | PA | 3.3 | 3 of 4 | PA1 diagnostic not validated |
 | UX | 3.25 | 4 of 5 | Not tested with children |

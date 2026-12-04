@@ -104,6 +104,13 @@
       });
       return { frames, checks, bad: bad.slice(0, 30), badCount: bad.length };
     };
+    // Math Tricks & Treats pilot: open a Teach Pip or Many names question, or put an Another way card on the next right answer
+    window.__tbExtra = (kind, id) => {
+      window.__tbShow(id || 'AS05', 0);
+      const it = kind === 'teach' ? E.makeTeach(id || 'AS05', rng) : E.makeNames(id || 'AS05', rng, {});
+      session.item = it; session.tpicked = []; session.npicked = []; session.ways = null; session.twhy = null; render(); return it;
+    };
+    window.__tbWaysItem = (id, keep) => { if (keep) { session.feedback = null; session.tries = 0; session.entry = ''; session.why = null; } else window.__tbShow(id || 'AS05', 0); for (let k = 0; k < 200; k++) { const it = E.generate(id || 'AS05', rng); if (it.format === 'number' && E.ways(it)) { session.item = it; break; } } session.ways = null; render(); return session.item; };
     window.__tbShow = (id, hint) => {
       if (!S.children.length) { const L = makeSample(); S.children.push(L); S.activeChild = L.id; }
       S.activeChild = S.children[0].id;
@@ -151,6 +158,17 @@
       if (ZU) { const TH = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards']; TH.forEach((x) => { F('How many ' + x + ' are there?'); F('How many more ' + x + ' are there?'); F('How many fewer of the ' + x + ' are there?'); TH.forEach((y) => { if (x !== y) { F('Compare the ' + x + ' and the ' + y + '.'); F('Put the ' + x + ' and the ' + y + ' together.'); } }); });  ['leaves', 'shells'].forEach((x) => F('How many ' + x + ' were measured in all?')); ['leaves', 'shells'].forEach((x) => [1, 2, 3].forEach((q) => F('Put all the ' + x + ' that are ' + q + '/4 inch long end to end. How long is that? Write it in quarters: ?/4 inch'))); F('How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch'); ['circle', 'rectangle'].forEach((x) => { F('Is this ' + x + ' cut into equal shares?'); F('The ' + x + ' is cut into equal shares. What is each share called?'); ['halves', 'thirds', 'fourths'].forEach((h) => F('How many ' + h + ' make the whole ' + x + '?')); }); F('What kind of angle is this?'); F('Are these lines parallel or perpendicular?'); F('How many liters of water are in the jug?'); ['longest', 'shortest'].forEach((w) => F('Which ribbon is the ' + w + '?')); F('How many degrees is this angle?'); ['a quarter turn', 'a half turn', 'a full turn'].forEach((t) => F('How many degrees are in ' + t + '?')); ['pencil', 'crayon', 'ribbon'].forEach((t) => F('How many paper clips long is the ' + t + '?')); F('What is the best name for this quadrilateral?'); F('Is the dashed line a line of symmetry?'); ['Is every square a rectangle?', 'Is every rectangle a square?', 'Is every square a rhombus?', 'Is a trapezoid a quadrilateral?', 'Is every quadrilateral a rectangle?'].forEach(F); ['square', 'rectangle', 'rhombus', 'trapezoid'].forEach((q) => { F('How many right angles does this ' + q + ' have?'); F('How many pairs of parallel sides does this ' + q + ' have?'); }); ['square', 'rectangle', 'triangle', 'hexagon', 'parallelogram', 'pentagon'].forEach((q) => F('How many lines of symmetry does this ' + q + ' have?')); ['square', 'rectangle', 'rhombus', 'parallelogram'].forEach((q) => F('How many of these names fit every ' + q + ': quadrilateral, parallelogram, rectangle, rhombus?')); ['Is every square a parallelogram?', 'Is every rectangle a parallelogram?', 'Is every rhombus a parallelogram?', 'Is every rhombus a square?', 'Is every parallelogram a rectangle?', 'Is every parallelogram a quadrilateral?', 'Is every rectangle a rhombus?'].forEach(F); ['inches', 'centimeters'].forEach((u) => F('How many ' + u + ' longer is the longest one than the shortest one?')); }
       if (ZU) { F(ZURI_HI); F(GAME_DONE.zrace); F(GAME_CLUE.zrace); F('Right!'); F('Right! You used the clue.'); F('Here is how.'); }
       F(MUSIC_SAY); F(PAUSE_SAY); F(PAUSE_LEAVE); F(PAUSE_MSG); PAUSE_IDEAS.forEach((x) => F(x[1]));
+      // Math Tricks & Treats pilot (Pip's adding and taking-away skills): Another way, Teach Pip, Many names, Things I can do
+      if (!ZU) {
+        F(WAYS_EASY); F(TEACH_ASK); F(TEACH_WHY); Object.values(TEACH_CLUE).forEach((x) => F(x + ' Try again.')); CAN_DO.forEach((x) => F(x[1])); F(CAN_DO.map((x) => x[1]).join(' '));
+        Object.values(E.WAYS).forEach((w) => { F(WAYS_HEAD + ' ' + w.name + '. ' + w.why); F('You taught Pip! ' + w.name + '. ' + TEACH_WHY); F('Yes! ' + w.why); F('Here is why: ' + w.why); [1, 2, 3].forEach((n) => { F(wayCount(true, { name: w.name, n }) + ' ' + WAYS_EASY); F(wayCount(false, { name: w.name, n }) + ' ' + WAYS_EASY); }); });
+        for (let n = 2; n <= 200; n++) D(WAYS_BOTH(n));
+        for (let n = 8; n <= 99; n++) { D('Which ones make ' + n + '? Tap every one.'); D(NAMES_CLUE(n) + ' Try again.'); }
+        E.WAYS_PILOT.forEach((id) => { for (let r = 0; r < Math.max(2, per); r++) {
+          const tp = E.makeTeach(id, rng); if (tp) { D(tp.problem); D('Here is Pip’s way. ' + tp.way.name + '. ' + tp.way.steps.join(', ') + '.'); }
+          const nm = E.makeNames(id, rng, { mul: r % 2 === 1 }); if (nm) { D(nm.prompt); D('Yes! ' + nm.truths.map((e) => e + ' = ' + nm.n).join(', ') + '. Numbers can be split in many ways.'); D('These make ' + nm.n + '. ' + nm.truths.join(', ') + '.'); }
+        } });
+      }
       F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
       F('Got it!'); F('This is how I sound at this pace.'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });

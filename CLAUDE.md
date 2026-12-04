@@ -202,7 +202,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 58 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 60 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -215,21 +215,36 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 ## Feature preservation and the competitive scorecard (owner, Dec 4, 2026; standards section 12)
 
 - **Feature preservation requirement:** "Every new enhancement should have regression tests demonstrating that existing
-  functionality still works." Every shipped feature is in `source/tenbright-mvp/test/FEATURES.json` (44 on Dec 4, 2026) with
+  functionality still works." Every shipped feature is in `source/tenbright-mvp/test/FEATURES.json` (45 on Dec 4, 2026) with
   its suites and scorecard categories. `test/preservation_test.py` (in the gate) fails if a feature loses its suites, a suite
   is unclaimed, a feature is removed without the owner's recorded approval, a suite is deleted, or any suite has fewer check
-  lines than `test/preservation-baseline.json` (1,554 on Dec 4). After adding a feature: add its entry and suites, then
+  lines than `test/preservation-baseline.json` (1,621 on Dec 4, after the Math Tricks pilot). After adding a feature: add its entry and suites, then
   `python3 test/preservation_test.py --update` (only raises the baseline). Never weaken a test to make a change pass.
 - **Competitive scorecard:** `docs/COMPETITIVE_SCORECARD.md`, used for **every feature and development decision**. Owner
   proposed EE 25, child experience 20, personalization and AI 15, UX and accessibility 15, parent and educator 10, technical
-  10, differentiation 5. Recommended (awaiting the owner's choice): EE 25, CX 15 (healthy engagement, not time-on-app),
+  10, differentiation 5. **Adopted by the owner on Dec 4, 2026 ("approve as recommended"):** EE 25, CX 15 (healthy engagement, not time-on-app),
   **SP safety, privacy and ethical design 15 plus a pass/fail gate**, PA personalization and adaptivity 10 (outcomes, not "AI"),
   UX 15, PV 10, TQ 10, differentiation shown as the gap to the best competitor (not scored twice). Criteria are 0–4 with written
   anchors and evidence grades (A independent, B ours, C vendor/secondary, U unknown, never guessed). Before building: a
   Feature Decision Record (gate, criteria moved, criteria at risk, preservation, effort) in the summary to the owner and
   `docs/SCORECARD_LOG.md`; after: the measured result. Baseline (Dec 4, public sources): Tenbright leads on safety, cost,
   offline and languages; its biggest gap is EE1 independent efficacy (DreamBox, Zearn, IXL are Evidence for ESSA "Strong"),
-  closed only by the pilot and a study. Re-score quarterly.
+  closed only by the pilot and a study. Re-score quarterly. EE6 procedural flexibility (share of children who solve a
+  problem a second valid way, measured on the device) was added on Dec 4, 2026.
+- **Math Tricks & Treats pilot (owner approved Dec 4, 2026: "approve as recommended"; assessment and build notes in
+  `docs/MATH_TRICKS_ASSESSMENT.md`):** a teaching method inside existing lessons, not a map destination. Grades 1-2 adding and
+  taking away, 13 skills (`E.WAYS_PILOT`). Engine: `E.ways(item)` gives 2-3 valid ways from 15 (`E.WAYS`, each with its condition,
+  so near doubles only 1 or 2 apart, make a ten only when it passes a ten); `SKILL_WAY` is the lesson's way. Screens
+  (`src/app/29a-another-way.js`, `src/styles/19a-another-way.css`): the **"Another way!"** card after a right first answer
+  (once a session, only after 3 right on the child's own, never with "Why did that work?"; "Which way uses fewer steps?" is
+  evidence, "Which way is easier for you?" is not stored); **Teach Pip** (`E.makeTeach`: tap Pip's steps in order, one card
+  is false, then why it works); **Many names** (`E.makeNames`: tap every expression that makes a number; wrong ones from real
+  slips; multiplication only once MU03 is lit); **Things I can do** in the child journal (the five "I can" lines, each only with
+  evidence; no counts); the grown-ups card "Solving in more than one way (pilot)". Answers kept as answer records of kind
+  `ways`/`teach`/`names` (first tries, same six fields), never moving the mastery estimate or lantern rules; notice unchanged.
+  Exclusions kept: no Trick of the Day, no typed explanations, no percent or ratios, no meter, no points. Translations
+  machine-drafted (71 phrases x 5); Pip's clips recorded (packs `pip-c162`, `pip-c163`). Tests: `test/ways.test.js`,
+  `test/ways_test.py`. Next: Number Detective "Which ones make 12?" rounds; Grades 3-5 after the pilot's results.
 
 ## Narration standard (owner's narration directive, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/narration-standard.md`)
 

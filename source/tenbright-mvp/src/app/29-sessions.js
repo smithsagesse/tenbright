@@ -68,6 +68,12 @@
       else if (kind === 'transfer') session.item = E.makeTransfer(sk, rng);
       else if (kind === 'stepfill') session.item = E.makeStepFill(sk, rng);
     }
+    // Math Tricks & Treats pilot: Teach Pip and Many names, on the Grades 1-2 adding and taking-away skills
+    if (!session.item && E.WAYS_PILOT.includes(sk) && (session.mode === 'practice' || session.mode === 'learn' || session.mode === 'review') && session.count >= 2 && ch.skills[sk] && ch.skills[sk].learned) {
+      const q = rng.next();
+      if (q < 0.12) session.item = E.makeTeach(sk, rng);
+      else if (q < 0.22) session.item = E.makeNames(sk, rng, { mul: ['mastered', 'certified', 'placed'].includes((ch.skills.MU03 || {}).status) });
+    }
     if (!session.item) session.item = E.generate(sk, rng);
     // the walk asks each check in two kinds of question when the skill has them (typed and chosen answers)
     if (session.mode === 'placement' && !session.probe) {
@@ -76,6 +82,7 @@
     }
     session.mstage = session.item.format === 'mistake' ? 'why' : null; session.mnote = null; session.why = null;
     session.entry = ''; session.feedback = null; session.tries = 0; session.soroban = [0, 0, 0];
+    session.tpicked = []; session.npicked = []; session.ways = null; session.twhy = null;
     session.hint = session.mode === 'remediate' ? 2 : 0;
     session.guide = null; session.xkind = null; session.xi = 0; session.xnew = false; VOICE.heard = '';
     view = { name: 'item' };
@@ -156,6 +163,7 @@
 
   function doCheck() {
     const ch = child(), it = session.item;
+    if (it.format === 'teach' || it.format === 'names') return doCheckExtra(it);
     const response = it.format === 'build' ? String(session.soroban[0] * 100 + session.soroban[1] * 10 + session.soroban[2]) : session.entry;
     if (it.format !== 'build' && !response) return;
     const res = E.check(it, response);
@@ -191,11 +199,12 @@
         const others = []; for (let k = 0; others.length < 2 && k < 60; k++) { const id = rng.pick(same); if (!others.includes(C[id].strategy)) others.push(C[id].strategy); }
         if (others.length === 2) { session.whyCount = (session.whyCount || 0) + 1; const opts = [C[it.skill].strategy].concat(others); for (let i = 2; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } session.why = { options: opts, answer: opts.indexOf(C[it.skill].strategy) }; session.whyDone = true; }
       }
+      if (first && it.format !== 'mistake') waysOffer(it);
       if (!first && it.format !== 'mistake') { ch.stats = ch.stats || {}; ch.stats.fixedAfterClue = (ch.stats.fixedAfterClue || 0) + 1; save(); }
       react('capo'); sfx('correct'); setTimeout(() => sfx('berimbau'), 260); FX.burst = '.buddy, .pip-say .pip-fig';
       // about one correct answer in three (never twice within 20 s), Pip dives down from the galaxy instead
       if (it.format !== 'mistake' && animLevel() === 'full' && (FX.forceDive || (Math.random() < 0.34 && Date.now() - (FX.lastDive || 0) > 20000))) FX.dive = true;
-      speak(session.feedback.text);
+      speak(session.feedback.text + (session.ways ? ' ' + waysSay() : ''));
     } else {
       session.tries++;
       react('tilt'); sfx('clue');

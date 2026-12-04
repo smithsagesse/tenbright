@@ -2257,6 +2257,152 @@
     return ok[0] || null;
   }
 
+  // ---------- Another way (Math Tricks & Treats pilot, owner approved Dec 4, 2026) ----------
+  // Two or three valid ways to solve the same adding or taking-away problem, each a list of true number sentences that
+  // ends at the engine's answer. A way is offered only when its condition holds (near doubles only when the numbers are
+  // 1 or 2 apart, make a ten only when the sum passes a ten, and so on), so no "trick" is shown where it does not work.
+  // Pilot: Grades 1-2 adding and taking away. docs/MATH_TRICKS_ASSESSMENT.md.
+  const WAYS_PILOT = ['C102', 'C103', 'C104', 'C105', 'C107', 'C114', 'AS01', 'AS02', 'AS04', 'AS05', 'AS06', 'AS07', 'AS10'];
+  const AN = (a, op, b, c) => a + ' ' + op + ' ' + b + ' = ' + c;
+  const WAYS = {
+    'count-on': { name: 'Count on', why: 'Start at the bigger number and count on the smaller one.', op: '+',
+      ok: (a, b) => Math.min(a, b) >= 1 && Math.min(a, b) <= 3,
+      steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), out = []; for (let i = 0; i < small; i++) out.push(AN(big + i, '+', 1, big + i + 1)); return out; } },
+    'make-ten': { name: 'Make a ten', why: 'Move a few ones to make a ten. Tens are easy to add.', op: '+',
+      ok: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), k = 10 - (big % 10); return big % 10 !== 0 && small > k && (small < 10 || (big % 10) + (small % 10) >= 10); },
+      steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), k = 10 - (big % 10); return [AN(big, '+', k, big + k), AN(big + k, '+', small - k, a + b)]; } },
+    doubles: { name: 'Doubles', why: 'Two of the same number is a double.', op: '+',
+      ok: (a, b) => a === b && a >= 2,
+      steps: (a, b) => [AN(a, '+', b, a + b)] },
+    'near-doubles': { name: 'Near doubles', why: 'The numbers are close, so use a double and add the extra.', op: '+',
+      ok: (a, b) => { const d = Math.abs(a - b); return (d === 1 || d === 2) && Math.min(a, b) >= 2 && Math.max(a, b) <= 50; },
+      steps: (a, b) => { const s = Math.min(a, b), d = Math.abs(a - b); return [AN(s, '+', s, 2 * s), AN(2 * s, '+', d, a + b)]; } },
+    'double-down': { name: 'Double the bigger', why: 'Double the bigger number, then take off the extra.', op: '+',
+      ok: (a, b) => { const d = Math.abs(a - b); return (d === 1 || d === 2) && Math.min(a, b) >= 2 && Math.max(a, b) <= 50; },
+      steps: (a, b) => { const g = Math.max(a, b), d = Math.abs(a - b); return [AN(g, '+', g, 2 * g), AN(2 * g, '−', d, a + b)]; } },
+    'tens-ones': { name: 'Tens and ones', why: 'Add tens with tens and ones with ones, then put them together.', op: '+',
+      ok: (a, b) => a >= 10 && b >= 10 && a % 10 > 0 && b % 10 > 0,
+      steps: (a, b) => { const T = a - (a % 10) + b - (b % 10), O = (a % 10) + (b % 10); return [AN(a - (a % 10), '+', b - (b % 10), T), AN(a % 10, '+', b % 10, O), AN(T, '+', O, a + b)]; },
+      orders: [[1, 0, 2]] },
+    jump: { name: 'Jump tens, then ones', why: 'Jump the tens first, then the ones.', op: '+',
+      ok: (a, b) => Math.min(a, b) >= 10 && Math.min(a, b) % 10 > 0 && Math.max(a, b) % 10 > 0,
+      steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), t = small - (small % 10); return [AN(big, '+', t, big + t), AN(big + t, '+', small % 10, a + b)]; } },
+    friendly: { name: 'Friendly number', why: 'Add a friendly number that is easy, then take off the extra.', op: '+',
+      ok: (a, b) => { const small = Math.min(a, b); return small % 10 >= 8 && Math.max(a, b) >= 2; },
+      steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), k = 10 - (small % 10); return [AN(big, '+', small + k, big + small + k), AN(big + small + k, '−', k, a + b)]; } },
+    'count-back': { name: 'Count back', why: 'Start at the bigger number and count back.', op: '−',
+      ok: (a, b) => b >= 1 && b <= 3 && a - b >= 0,
+      steps: (a, b) => { const out = []; for (let i = 0; i < b; i++) out.push(AN(a - i, '−', 1, a - i - 1)); return out; } },
+    'think-add': { name: 'Think adding', why: 'Adding and taking away undo each other.', op: '−',
+      ok: (a, b) => a <= 20 && b >= 1 && a - b >= 1,
+      steps: (a, b) => [AN(b, '+', a - b, a), AN(a, '−', b, a - b)] },
+    'back-to-ten': { name: 'Back to a ten', why: 'Take away to get to a ten first, then take away the rest.', op: '−',
+      ok: (a, b) => a % 10 > 0 && b > a % 10 && a - b >= 0,
+      steps: (a, b) => { const k = a % 10; return [AN(a, '−', k, a - k), AN(a - k, '−', b - k, a - b)]; } },
+    'count-up': { name: 'Count up', why: 'Hop up from the smaller number to the bigger one. The hops add up to the difference.', op: '−',
+      ok: (a, b) => { const t = Math.ceil(b / 10) * 10; return b % 10 > 0 && t < a && b >= 1; },
+      steps: (a, b) => { const t = Math.ceil(b / 10) * 10; return [AN(b, '+', t - b, t), AN(t, '+', a - t, a), AN(t - b, '+', a - t, a - b)]; } },
+    'tens-ones-sub': { name: 'Tens and ones', why: 'Take tens from tens and ones from ones, then put them together.', op: '−',
+      ok: (a, b) => a >= 10 && b >= 10 && a % 10 > b % 10 && b % 10 > 0 && a - (a % 10) > b - (b % 10),
+      steps: (a, b) => { const T = a - (a % 10) - (b - (b % 10)), O = (a % 10) - (b % 10); return [AN(a - (a % 10), '−', b - (b % 10), T), AN(a % 10, '−', b % 10, O), AN(T, '+', O, a - b)]; },
+      orders: [[1, 0, 2]] },
+    'jump-back': { name: 'Jump back tens, then ones', why: 'Jump back the tens first, then the ones.', op: '−',
+      ok: (a, b) => b >= 10 && b % 10 > 0 && a - b >= 0,
+      steps: (a, b) => { const t = b - (b % 10); return [AN(a, '−', t, a - t), AN(a - t, '−', b % 10, a - b)]; } },
+    'friendly-sub': { name: 'Friendly number', why: 'Take away a friendly number, then give back the extra.', op: '−',
+      ok: (a, b) => { const k = 10 - (b % 10); return b % 10 >= 8 && a > b + k; },
+      steps: (a, b) => { const k = 10 - (b % 10); return [AN(a, '−', b + k, a - b - k), AN(a - b - k, '+', k, a - b)]; } }
+  };
+  // the way each skill's lesson teaches, when it fits the problem (else the first way that fits)
+  const SKILL_WAY = { C102: 'count-on', C103: 'count-back', C104: 'think-add', C105: 'doubles', C107: 'count-up', C112: 'jump', C113: 'tens-ones-sub', AS01: 'make-ten', AS02: 'make-ten', AS04: 'tens-ones', AS05: 'make-ten', AS06: 'tens-ones-sub', AS07: 'back-to-ten', AS10: 'count-up' };
+  const WAY_ORDER = { '+': ['make-ten', 'doubles', 'near-doubles', 'double-down', 'count-on', 'tens-ones', 'jump', 'friendly'], '−': ['count-up', 'think-add', 'back-to-ten', 'count-back', 'tens-ones-sub', 'jump-back', 'friendly-sub'] };
+  function wayOf(id, a, b) { const W = WAYS[id], steps = W.steps(a, b); return { id, name: W.name, why: W.why, steps, n: steps.length }; }
+  // the problem's two numbers and its sign, for the plain adding and taking-away questions of the pilot
+  function waysProblem(item) {
+    if (!item || !WAYS_PILOT.includes(item.skill) || !['number', 'choice'].includes(item.format)) return null;
+    const a = Number(item.a), b = Number(item.b);
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || !['+', '−'].includes(item.op)) return null;
+    if (item.op === '−' && a < b) return null;
+    return { a, b, op: item.op };
+  }
+  function ways(item) {
+    const p = waysProblem(item);
+    if (!p) return null;
+    const fit = WAY_ORDER[p.op].filter((id) => WAYS[id].ok(p.a, p.b));
+    if (fit.length < 2) return null;
+    const taughtId = fit.includes(SKILL_WAY[item.skill]) ? SKILL_WAY[item.skill] : fit[0];
+    return { a: p.a, b: p.b, op: p.op, answer: Number(item.answer), taught: wayOf(taughtId, p.a, p.b), others: fit.filter((id) => id !== taughtId).map((id) => wayOf(id, p.a, p.b)) };
+  }
+  // the evaluator the tests and Teach Pip use: is "a + b = c" true?
+  function sentenceTrue(s) {
+    const m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(s);
+    return !!m && (m[2] === '+' ? +m[1] + +m[3] : +m[1] - +m[3]) === +m[4];
+  }
+  // Teach Pip: Pip needs help with a problem; the child taps Pip's steps in order, leaving out one card that is not true,
+  // then picks why the way works. Built from a way of two or more steps.
+  function makeTeach(skill, r) {
+    for (let tries = 0; tries < 30; tries++) {
+      const base = GEN[skill](r), w = ways(base);
+      if (!w) continue;
+      const pool = [w.taught].concat(w.others).filter((x) => x.n >= 2 && x.n <= 3);
+      if (!pool.length) continue;
+      const way = r.pick(pool);
+      // a card that is not true: one step with its result off by one (or by ten for a tens step)
+      const j = Math.floor(r.next() * way.n), m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(way.steps[j]);
+      const off = +m[4] >= 20 && +m[4] % 10 === 0 ? 10 : 1, bad = AN(m[1], m[2], m[3], +m[4] + (r.next() < 0.5 && +m[4] - off >= 0 ? -off : off));
+      if (way.steps.includes(bad)) continue;
+      const cards = way.steps.concat([bad]);
+      for (let i = cards.length - 1; i > 0; i--) { const k = Math.floor(r.next() * (i + 1)); [cards[i], cards[k]] = [cards[k], cards[i]]; }
+      const orders = [way.steps].concat((WAYS[way.id].orders || []).map((o) => o.map((i) => way.steps[i])));
+      const whys = [way.why];
+      const otherWhys = Object.keys(WAYS).filter((id) => WAYS[id].why !== way.why && WAYS[id].op === w.op).map((id) => WAYS[id].why);
+      while (whys.length < 3 && otherWhys.length) { const k = Math.floor(r.next() * otherWhys.length); const x = otherWhys.splice(k, 1)[0]; if (!whys.includes(x)) whys.push(x); }
+      for (let i = whys.length - 1; i > 0; i--) { const k = Math.floor(r.next() * (i + 1)); [whys[i], whys[k]] = [whys[k], whys[i]]; }
+      const problem = AN(w.a, w.op, w.b, '?');
+      return { skill, format: 'teach', prompt: problem, problem, way, cards, bad, orders, whys, whyAnswer: whys.indexOf(way.why), answer: String(w.answer), base, steps: way.steps, model: base.model };
+    }
+    return null;
+  }
+  // is the child's order of cards a correct solution? (the card that is not true must be left out)
+  function teachCheck(it, picked) {
+    const seq = picked.map((i) => it.cards[i]);
+    if (seq.includes(it.bad)) return { correct: false, why: 'false' };
+    if (it.orders.some((o) => o.length === seq.length && o.every((s, i) => s === seq[i]))) return { correct: true };
+    return { correct: false, why: seq.length < it.way.n ? 'short' : 'order' };
+  }
+  // Many names for a number: tap every expression that makes the number. True ones split the number in different ways
+  // (tens and ones, a double, a sum, a difference, equal groups once multiplication is lit); the others come from real
+  // slips (one too many, tens and ones swapped, taking away one too many).
+  function makeNames(skill, r, opts) {
+    const g2 = /^AS/.test(skill), mul = !!(opts && opts.mul);
+    for (let tries = 0; tries < 40; tries++) {
+      const n = g2 ? r.int(21, 99) : r.int(8, 20);
+      const truths = new Set(), wrongs = new Set();
+      const key = (e) => e.split(' + ').map(Number).sort((x, y) => x - y).join('+'), has = (e) => [...truths].some((x) => key(x) === key(e));
+      const addT = (e) => { if (!has(e)) truths.add(e); };
+      if (n >= 10 && n % 10 > 0) addT((n - (n % 10)) + ' + ' + (n % 10));
+      if (n % 2 === 0) addT((n / 2) + ' + ' + (n / 2)); else addT(((n - 1) / 2) + ' + ' + ((n + 1) / 2));
+      for (let q = 0; q < 8 && truths.size < 3; q++) { const s = r.int(2, n - 2); addT(s + ' + ' + (n - s)); }
+      const k = r.int(2, 9); truths.add((n + k) + ' − ' + k);
+      if (mul) { const f = [2, 3, 4, 5].filter((x) => n % x === 0 && n / x <= 10); if (f.length) { const x = r.pick(f); truths.add(x + ' × ' + (n / x)); } }
+      const s2 = r.int(2, n - 2); wrongs.add(s2 + ' + ' + (n - s2 + 1));
+      wrongs.add((n + k) + ' − ' + (k + 1));
+      if (n >= 21 && n % 10 > 0 && n % 10 !== Math.floor(n / 10)) wrongs.add(((n % 10) * 10) + ' + ' + Math.floor(n / 10)); else { const s3 = r.int(2, n - 2); wrongs.add(s3 + ' + ' + (n - s3 - 1)); }
+      const T = [...truths].filter((x) => !x.endsWith(' + 0')).slice(0, 4), W = [...wrongs].filter((x) => !T.includes(x)).slice(0, 2);
+      if (T.length < 3 || W.length < 2) continue;
+      const val = (e) => { const m = /^(\d+) ([+−×]) (\d+)$/.exec(e); return m[2] === '+' ? +m[1] + +m[3] : m[2] === '−' ? +m[1] - +m[3] : +m[1] * +m[3]; };
+      if (!T.every((e) => val(e) === n) || W.some((e) => val(e) === n)) continue;
+      const choices = T.concat(W);
+      for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
+      return { skill, format: 'names', prompt: 'Which ones make ' + n + '? Tap every one.', n, choices, truths: T, answer: T.slice().sort().join('|'), steps: T.map((e) => e + ' = ' + n), model: { type: 'none' } };
+    }
+    return null;
+  }
+  function namesCheck(it, picked) {
+    const set = new Set(picked), right = it.truths.every((e) => set.has(e)) && picked.every((e) => it.truths.includes(e));
+    return { correct: right, missed: it.truths.filter((e) => !set.has(e)), extra: picked.filter((e) => !it.truths.includes(e)) };
+  }
+
   // ---------- Tenbright 2.0 Phase 5: games ----------
   // Three short games on skills the child has already lit, each with a real math purpose. Every number comes from here.
   // A game opens when its first skill is lit; harder levels open with later skills. No timers unless the child chooses
@@ -3504,7 +3650,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE };
+  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

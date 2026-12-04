@@ -287,9 +287,11 @@
       const mistake = it.format === 'mistake', fill = it.format === 'stepfill';
       const words = it.textChoices || /^WP/.test(it.skill) || /[a-z]{3,}/i.test(it.prompt.replace(/[0-9 +−×=?]/g, '')) && it.format !== 'choice' || it.skill === 'PV10' || it.format === 'build' || it.skill === 'MU03' || it.skill === 'PV04' || it.skill === 'PV12';
       const total = session.target;
-      let prompt = mistake ? 'Fix Pip’s mistake!' : escM(it.prompt);
+      const teach = it.format === 'teach', names = it.format === 'names', extra = teach || names;
+      let prompt = mistake ? 'Fix Pip’s mistake!' : teach ? `${TEACH_HEAD} <span class="num" style="display:block">${esc(it.problem)}</span>` : escM(it.prompt);
       if ((it.signs || it.skill === 'PV10') && it.format === 'choice') prompt = `${it.setting ? `<span style="display:block;font-size:22px;font-weight:700;line-height:1.35;margin-bottom:8px">${esc(it.setting)}</span>` : ''}<span style="font-family:var(--font-display);font-size:24px;font-weight:800;display:block">Which sign makes it true?</span><span class="num">${fracHtml(esc(it.a))}</span> ⬚ <span class="num">${fracHtml(esc(it.b))}</span>`;
-      const input = mistake && session.mstage === 'why'
+      const input = teach ? teachInput(it) : names ? namesInput(it)
+        : mistake && session.mstage === 'why'
         ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">What went wrong?</p><div class="choices text" role="group" aria-label="What went wrong">${it.options.map((o) => `<button data-act="mwhy" data-k="${o.k}">${esc(o.text)}</button>`).join('')}</div>`
         : mistake
         ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">What should the answer be?</p><div class="entry num" aria-label="Your answer">${session.entry ? esc(session.entry) : '?'}</div>
@@ -304,6 +306,8 @@
       const hintBox = session.hint > 0 && !fb ? `<div class="feedback clue">${icoClue}<div>${session.hint >= 4 ? explainHtml(it) : escM(hintLines[session.hint] || '')}</div></div>` : '';
       let fbHtml = '';
       if (fb && fb.ok) fbHtml = `<div class="feedback ok pop">${icoCheck}<div>${escM(fb.text)}</div></div>`;
+      if (fb && fb.ok && teach) fbHtml += teachWhyHtml(it);
+      if (fb && fb.ok && session.ways) fbHtml += waysHtml();
       if (fb && fb.ok && session.why) {
         const w = session.why;
         fbHtml += `<div class="why pop"><p class="why-q">Why did that work?</p>${w.picked === undefined ? `<div class="choices text" role="group" aria-label="Why did that work">${w.options.map((o, i) => `<button data-act="why" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `<p class="why-a">${w.picked === w.answer ? 'Yes! ' : 'Here is why: '}${esc(w.options[w.answer])}</p>`}</div>`;
@@ -316,7 +320,7 @@
         : fb && (fb.ok || fb.final)
         ? `<button class="checkbtn" data-act="next" data-autofocus>${session.mode !== 'placement' && session.count + 1 >= cap ? 'Finish' : 'Next'}</button>`
         : session.mode === 'placement' && fb ? `<button class="checkbtn" data-act="next" data-autofocus>Next</button>`
-        : `<button class="checkbtn" data-act="check" ${it.format === 'build' || session.entry ? '' : 'disabled'}>Check</button>`;
+        : `<button class="checkbtn" data-act="check" ${it.format === 'build' || (teach ? (session.tpicked || []).length : names ? (session.npicked || []).length : session.entry) ? '' : 'disabled'}>Check</button>`;
       const g = session.guide, guiding = g && g.i < g.steps.length && !(fb && (fb.ok || fb.final));
       const rightPanel = guiding
         ? (guideWaiting()
@@ -324,17 +328,17 @@
             <div class="pad">${['1','2','3','4','5','6','7','8','9'].map((d) => `<button data-act="digit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="del" aria-label="Delete">⌫</button><button data-act="digit" data-d="0" aria-label="0">0</button><button data-act="digit" data-d="." aria-label="Decimal point">.</button></div>
             <button class="checkbtn" data-act="guideCheck" ${session.entry ? '' : 'disabled'}>Check step</button>`
           : `<p class="speech" style="color:var(--ink);background:var(--surface);border-color:var(--hairline)">Write it on your paper, then tap <b>${g.i < 0 ? 'I wrote it' : 'Next'}</b>${voiceOn() ? ' or say "next"' : ''}.</p>`)
-        : `${input}${actionBtn}${!fb && session.mode !== 'placement' && !g && !mistake && !fill ? '<button class="kbtn guide-btn" data-act="startGuide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg> Work it with ' + guideName() + '</button>' : ''}${!fb ? micBtn('Say your answer') : ''}${heardLine()}`;
+        : `${input}${actionBtn}${!fb && session.mode !== 'placement' && !g && !mistake && !fill && !extra ? '<button class="kbtn guide-btn" data-act="startGuide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg> Work it with ' + guideName() + '</button>' : ''}${!fb && !extra ? micBtn('Say your answer') : ''}${heardLine()}`;
       return `<main class="stage">
         <div class="topbar">
           <button class="kbtn" data-act="exitSession">${icoBack} Map</button>
           <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${modeLabel}</span>${session.mode === 'placement' ? `<span style="font-size:15px;color:var(--on-dusk-muted)">Question ${done + 1}</span>` : `<span class="progress" aria-label="${done} of ${cap} done">${Array.from({ length: cap }, (_, i) => `<i class="${i < done ? 'done' : ''}"></i>`).join('')}</span>`}</div>
-          <div class="top-end">${pauseBtn()}${session.mode === 'placement' ? '' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue} Hint</button>`}</div>
+          <div class="top-end">${pauseBtn()}${session.mode === 'placement' || extra ? '' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue} Hint</button>`}</div>
         </div>
         <div class="work">
           <div class="panel">
             ${useCard(it)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="prompt ${words ? 'words' : ''}">${prompt}</p><button class="kbtn icon" style="background:var(--lantern);border-color:var(--lantern);color:#1E2A3B" data-act="say" data-text="${esc(it.prompt)}" aria-label="Hear the question">${icoSpeaker}</button></div>
-            ${mistake ? `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'think'}">${pipPose(110, fb && fb.ok ? 'cheer' : session.mnote && !session.mnote.ok ? 'encourage' : session.mnote ? 'proud' : 'think', { react: reactNow() })}</div><div class="bubble"><p>${fb && fb.ok ? 'Thank you for fixing my mistake!' : session.mstage === 'why' ? 'I worked this out, but I made a mistake. Can you find it?' : 'Now show me the right answer.'}</p></div></div><div class="paper-sheet pip-paper"><span class="paper-tag">Pip's paper</span><ol>${(it.lines || [it.prompt]).map((l, i, arr) => `<li class="${i === arr.length - 1 ? 'ptitle pip-wrong' : 'ptitle'}">${escM(l)}</li>`).join('')}</ol></div>${mnote}${session.mstage === 'fix' ? `<div class="model">${modelHtml(it, session.hint)}</div>` : ''}${fbHtml}` : guiding ? guideHtml() : g ? `<div class="model">${modelHtml(it, session.hint)}</div>${paperHtml(Object.assign({}, it, { steps: g.steps.map((x) => x.full) }), g.steps.length - 1)}` : fill ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">One step is missing. What number goes in the box?</p>${stepFillHtml(it)}${hintBox}` : `<div class="model">${modelHtml(it, session.hint)}</div>${hintBox}`}${mistake ? '' : fbHtml}
+            ${mistake ? `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'think'}">${pipPose(110, fb && fb.ok ? 'cheer' : session.mnote && !session.mnote.ok ? 'encourage' : session.mnote ? 'proud' : 'think', { react: reactNow() })}</div><div class="bubble"><p>${fb && fb.ok ? 'Thank you for fixing my mistake!' : session.mstage === 'why' ? 'I worked this out, but I made a mistake. Can you find it?' : 'Now show me the right answer.'}</p></div></div><div class="paper-sheet pip-paper"><span class="paper-tag">Pip's paper</span><ol>${(it.lines || [it.prompt]).map((l, i, arr) => `<li class="${i === arr.length - 1 ? 'ptitle pip-wrong' : 'ptitle'}">${escM(l)}</li>`).join('')}</ol></div>${mnote}${session.mstage === 'fix' ? `<div class="model">${modelHtml(it, session.hint)}</div>` : ''}${fbHtml}` : guiding ? guideHtml() : g ? `<div class="model">${modelHtml(it, session.hint)}</div>${paperHtml(Object.assign({}, it, { steps: g.steps.map((x) => x.full) }), g.steps.length - 1)}` : fill ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">One step is missing. What number goes in the box?</p>${stepFillHtml(it)}${hintBox}` : names ? hintBox : `<div class="model">${modelHtml(it, session.hint)}</div>${hintBox}`}${mistake ? '' : fbHtml}
           </div>
           <div class="panel">${mistake ? '' : `${session.zuriHi && guideId() === 'zuri' ? `<p class="speech zuri-hi">${esc(ZURI_HI)}</p>` : ''}<div class="buddy">${guideChar(124, buddyMood(), { react: reactNow(), hidden: true })}</div>`}${rightPanel}</div>
         </div>
@@ -742,7 +746,7 @@
         <div class="topbar"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="font-size:24px">${esc(ch.nickname)}'s journal</h1><span style="width:64px"></span></div>
         <div class="panel journal">
           <div class="pip-say"><div class="pip-fig pose-cheer">${pipPose(110, 'proud', { react: reactNow() })}</div><div class="bubble"><p>${month.length ? `This month you learned ${month.length} new thing${month.length > 1 ? 's' : ''}. Before, you couldn't do ${month.length > 1 ? 'them' : 'it'}. Now you can!` : 'Every lantern you light goes in this journal. Let\'s light one!'}</p></div></div>
-          ${journeyHtml(ch)}
+          ${canDoHtml(ch)}${journeyHtml(ch)}
           <div class="grid2">
             <section class="card"><span class="eyebrow">Things I can do now</span>${lit.length ? `<ol class="jlist">${lit.slice(0, 12).map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><span class="hint-text" data-notr>${new Date(ch.skills[id].masteredAt).toLocaleDateString(I.HTML_LANG[lang()], { month: 'short', day: 'numeric' })}</span></li>`).join('')}</ol>` : '<p>Nothing yet. Your first lantern is waiting!</p>'}${placed ? `<p class="hint-text">Plus ${placed} skill${placed > 1 ? 's' : ''} I already knew when I started.</p>` : ''}</section>
             <section class="card"><span class="eyebrow">My number sense</span>${spark || '<p>Play a Lantern Line warm-up to start your number-sense line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. Lower is sharper.</p>` : ''}</section>
@@ -842,7 +846,7 @@
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
         </div>
         ${workingOnHtml(ch, working)}
-        ${mathRealLifeHtml(ch)}
+        ${flexHtml(ch)}${mathRealLifeHtml(ch)}
         <section class="card"><span class="eyebrow">Why it may be hard</span><p>${why ? `${why.n > 1 ? `${why.n} times recently` : 'Recently'}, an answer matched a common pattern in <b>${esc(E.SKILLS[whySkill].name.toLowerCase())}</b>: ${esc(E.MISCONCEPTIONS[why.mis].parent)} This is a normal step on the way, and Tenbright is practicing it with the model.` : 'No repeated mistake patterns in the last 10 answers per skill.'}</p></section>
         <section class="card home-activity"><span class="eyebrow">Next home activity · about 10 minutes</span><p style="font-size:17px;font-weight:700">${esc(C[focus].home)}</p></section>
         <section class="card"><span class="eyebrow">How we'll know</span><p>A skill counts as mastered after at least 10 answers without big hints, 9 of the last 10 right, in two kinds of question, and a mastery estimate of 95%. It is certified only after it is still right 7 and 30 days later, and checked again at 90 days.</p><p class="hint-text">Next on the map: ${esc(E.SKILLS[na.skill].name)}. ${esc(na.reason)}</p></section>

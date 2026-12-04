@@ -3,6 +3,9 @@
 Owner's directive of Dec 4, 2026 ("Tenbright Math Tricks & Treats: Discover How Numbers Work"). This document covers Phases 1
 to 4 and stops at the Phase 5 approval gate. Nothing has been built.
 
+**Owner's decision (Dec 4, 2026): "approve as recommended".** All five decisions in section 8 are taken as recommended. The pilot
+was built the same day (see section 9).
+
 ## Verdict
 
 - **Integrate it as a teaching method inside existing lessons and practice, not as a new map destination.** This matches the owner's own recommendation.
@@ -157,3 +160,35 @@ Sources (checked Dec 4, 2026):
 - [Chase et al. 2009](https://link.springer.com/doi/10.1007/s10956-009-9180-4)
 - [Protégé effect and knowledge scores (poster)](https://www.lucs.lu.se/fileadmin/user_upload/project/lucs/ETG-pub/etg2017-conference-SweCog-poster.pdf)
 - [6.RP.A.3c, California Department of Education](https://www2.cde.ca.gov/cacs/id/web/437)
+
+## 9. What was built (Dec 4, 2026)
+
+- **Engine:** `E.ways`, `E.makeTeach` / `E.teachCheck` and `E.makeNames` / `E.namesCheck` in `src/engine.js`.
+  - There are 15 ways: count on, make a ten, doubles, near doubles, double the bigger, tens and ones, jump tens then ones, friendly number, count back, think adding, back to a ten, count up, tens and ones (taking away), jump back, and friendly number (taking away).
+  - Each way is offered only where its condition holds.
+- **Pilot skills (13):** C102, C103, C104, C105, C107, C114, AS01, AS02, AS04, AS05, AS06, AS07 and AS10.
+  - C112 and C113 were dropped: their problems almost never have two sensible ways.
+  - How often a problem has two or more ways varies by skill:
+    - 28% for C102 (small numbers);
+    - 81–100% for AS05, AS06, AS07 and AS10;
+    - 58–87% for the others.
+  - The card simply does not appear when there is only one way.
+- **Screens:** in `src/app/29a-another-way.js` and `src/styles/19a-another-way.css`.
+  - **"Another way!" card:** it appears after a right first answer, once a session, only after 3 right answers on the child's own, and never together with "Why did that work?".
+  - **Teach Pip and Many names:** these questions appear in practice, lessons and review on the pilot skills, about 1 in 8 and 1 in 10 questions once the skill has been met.
+  - **"Things I can do":** in the child's journal.
+  - **"Solving in more than one way (pilot)":** on the grown-ups page.
+- **Data:**
+  - Answer records keep their usual six fields, with the new kinds `ways`, `teach` and `names`.
+  - They are first tries only.
+  - They do not move the mastery estimate or the lantern rules.
+  - The "easier for you" choice is not stored, so the privacy notice is unchanged.
+- **Words and voice:**
+  - The new phrases are translated in all 5 languages: machine-drafted and appended to `src/i18n/*.js`, pending native-speaker review.
+  - Pip's new lines are recorded with Kokoro (`am_eric`) into two new packs.
+- **Tests:**
+  - `test/ways.test.js` checks about 537,000 ways and 1.2 million steps, every number pair from 0 to 99 for every way's condition, about 27,000 Teach Pip questions and 30,000 Many names questions.
+  - `test/ways_test.py` covers the screens, the rules for when each appears, what is stored, a 375 px phone and Spanish.
+- **Not built yet:**
+  - The Number Detective "Which ones make 12?" round is left for the next step: Many names already appears inside practice.
+  - Grades 3–5 (multiplication, division, fractions, decimals) wait for the pilot's results.

@@ -57,6 +57,8 @@
   "strategies_test.py": 19,
   "useit.test.js": 17,
   "useit_test.py": 19,
+  "ways.test.js": 31,
+  "ways_test.py": 36,
   "who_test.py": 19,
   "zuri_test.py": 32
  },
@@ -64,6 +66,7 @@
   "a11y-i18n",
   "adaptive",
   "adventures",
+  "another-way",
   "audio-memory",
   "buildlab",
   "child-limit",

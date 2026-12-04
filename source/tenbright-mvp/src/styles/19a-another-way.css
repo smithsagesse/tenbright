@@ -1,0 +1,18 @@
+/* ---------- Another way, Teach Pip, Many names, Things I can do (Math Tricks & Treats pilot, Dec 4, 2026) ---------- */
+.ways .why-q { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.ways .why-q svg { width: 24px; height: 24px; flex: none; }
+.ways-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 600px) { .ways-cols { grid-template-columns: minmax(0, 1fr); } }
+.ways-col { border: 2px solid var(--hairline); border-radius: 14px; padding: 10px 12px; background: var(--paper, var(--surface)); color: var(--ink); min-width: 0; }
+.ways-label { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+.ways-steps, .teach-built { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 22px; font-weight: 700; color: var(--ink); }
+.ways-why { margin: 6px 0 0; font-size: 17px; color: var(--muted); }
+.teach-built { background: var(--surface); border: 2px dashed var(--hairline); border-radius: 14px; padding: 10px 12px 10px 2.2em; margin: 0 0 10px; }
+.teach-cards button, .names-choices button { font-size: 22px; font-weight: 700; min-height: var(--t-child); }
+.teach-cards button[disabled] { border-style: dashed; }
+.names-choices button[aria-pressed="true"] { border-width: 3px; border-color: var(--river); font-weight: 800; }
+.can-do .can-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
+.can-do .can-list li { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; }
+.can-do .can-list svg { width: 26px; height: 26px; flex: none; }
+.ways-name { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--ink); }
+.ways .choices button { min-height: var(--t-child); }

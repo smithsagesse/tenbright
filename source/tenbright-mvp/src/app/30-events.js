@@ -217,6 +217,21 @@
         ch.stats = ch.stats || {}; if (okk) ch.stats.mistakesSpotted = (ch.stats.mistakesSpotted || 0) + 1; E.recordWhy(ch.skills, it2.skill, okk); save();
         session.mstage = 'fix'; react(okk ? 'capo' : 'tilt'); sfx(okk ? 'correct' : 'clue'); render(); speak(session.mnote.text + ' What should the answer be?'); break;
       }
+      case 'wFewer': {
+        const s = session.ways, best = s.w.taught.n < s.other.n ? 'taught' : 'other', okk = b.dataset.k === best;
+        s.fewer = okk ? 'right' : 'look'; recordExtra(session.item.skill, okk, 'ways');
+        react(okk ? 'proud' : 'think'); if (okk) sfx('correct');
+        render(); speak(wayCount(okk, best === 'taught' ? s.w.taught : s.other) + ' ' + WAYS_EASY); break;
+      }
+      case 'wEasy': { session.ways.easy = true; react('cheer'); render(); speak(WAYS_BOTH(session.ways.w.answer)); break; }
+      case 'tCard': { const i = +b.dataset.i; if (!session.tpicked.includes(i)) session.tpicked.push(i); session.feedback = session.feedback && session.feedback.final ? session.feedback : null; render(); break; }
+      case 'tUndo': session.tpicked.pop(); render(); break;
+      case 'tWhy': {
+        const it2 = session.item; session.twhy.picked = +b.dataset.i; const okk = session.twhy.picked === it2.whyAnswer;
+        react(okk ? 'proud' : 'think'); if (okk) sfx('correct');
+        render(); speak((okk ? 'Yes! ' : 'Here is why: ') + it2.whys[it2.whyAnswer]); break;
+      }
+      case 'nToggle': { const v = b.dataset.v, p = session.npicked; const k = p.indexOf(v); if (k >= 0) p.splice(k, 1); else p.push(v); session.feedback = session.feedback && session.feedback.final ? session.feedback : null; render(); break; }
       case 'why': {
         const w = session.why; w.picked = +b.dataset.i;
         E.recordWhy(ch.skills, session.item.skill, w.picked === w.answer); save();
