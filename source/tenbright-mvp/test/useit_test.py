@@ -25,6 +25,16 @@ def answer(pg):
     for k in range(3):  # Fix Pip's mistake: say what went wrong first, then the pad appears
         if pg.locator('[data-act="mwhy"]').count() == 0: break
         pg.locator('[data-act="mwhy"]').first.click(); pg.wait_for_timeout(150)
+    # Math Tricks & Treats pilot (Dec 4, 2026): Teach Pip (tap Pip's steps in order) and Many names (tap every one that makes n)
+    if it['format'] in ('teach', 'names'):
+        if it['format'] == 'teach':
+            for s in it['way']['steps']: pg.locator('[data-act="tCard"][data-i="%d"]' % it['cards'].index(s)).click()
+        else:
+            for c in it['truths']: pg.locator('[data-act="nToggle"][data-v="%s"]' % c).click()
+        pg.locator('[data-act="check"]').click(); pg.wait_for_timeout(120)
+        nxt = pg.locator('[data-act="next"]')
+        if nxt.count(): nxt.click(); pg.wait_for_timeout(150)
+        return
     if pg.locator('.pad').count() == 0 and pg.locator('.choices').count() == 0:
         raise AssertionError(('no answer controls', it.get('format'), it.get('kind'), pg.evaluate("() => window.__tbSession().mstage"), pg.locator('main').inner_text()[:300]))
     if it['format'] == 'choice':
