@@ -1583,6 +1583,9 @@ html.tb-paused #app *, html.tb-paused #app *::before, html.tb-paused #app *::aft
   .ws-pic, .ws-pic * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
 }
 .ws-box, .ws-sec > .ws-q { break-inside: avoid; page-break-inside: avoid; }
+.wb-note { font-size: 17px; font-weight: 700; margin: 0; }
+.wb-saved h3 { margin: 0 0 8px; }
+@media print { .wb-saved { display: none !important; } }
 /* ---------- Tenbright readability standard (Dec 2, 2026) ----------
    One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
    instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
@@ -15559,6 +15562,28 @@ TBi18n.add("es", {
 "Write {N} different ways to make {N}.": "Escribe {N} formas distintas de formar {N}.",
 "Add the answer key for grown-ups (a separate page)": "Agregar las respuestas para adultos (una página aparte)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("es", {
+"Save for later": "Guardar para después",
+"Saved for later": "Guardadas para después",
+"Open": "Abrir",
+"Remove": "Quitar",
+"The sheet was saved as a file.": "La hoja se guardó como archivo.",
+"Open it to print it, or to save it as a PDF.": "Ábralo para imprimirlo o guardarlo como PDF.",
+"The sheet could not be saved here.": "No se pudo guardar la hoja aquí.",
+"Open Tenbright in a web browser to print it.": "Abra Tenbright en un navegador web para imprimirla.",
+"Saved for later.": "Guardada para después.",
+"Find it under Saved for later.": "Búsquela en Guardadas para después.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "Para guardar hojas para después, acepte el aviso de privacidad actualizado en la página para adultos.",
+"To save sheets for later, agree to the updated privacy notice above.": "Para guardar hojas para después, acepte el aviso de privacidad actualizado arriba.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Ahora Tenbright puede guardar una lista corta de hojas en papel que su hijo guarda para después: la habilidad, el nivel y el código de la hoja, para poder imprimir la misma hoja otra vez.",
+"Nothing your child writes on paper is kept.": "No se guarda nada de lo que su hijo escribe en el papel.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "Desde el 1 de diciembre de 2026 también puede guardar lo que su hijo construye en Maker Island, para que pueda volver a ello.",
+"Saved worksheets (added in v1.5)": "Hojas guardadas (añadido en la v1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si usted o su hijo tocan \"Guardar para después\" en una hoja en papel, Tenbright guarda una lista corta en este dispositivo para poder abrir e imprimir la misma hoja otra vez: la habilidad, el nivel, un código de hoja y la fecha en que se guardó, como máximo 20 hojas.",
+"Nothing your child writes on paper is kept or seen by the app.": "La app no guarda ni ve nada de lo que su hijo escribe en el papel.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "La lista nunca se envía a ninguna parte, las hojas guardadas de más de 13 meses se eliminan, y usted puede quitar cualquier hoja en cualquier momento en la página para adultos o en la propia hoja."
+});
 
 /* Tenbright French (international) — machine-drafted, pending native-speaker review */
 TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
@@ -23208,6 +23233,28 @@ TBi18n.add("fr", {
 "Draw coins that make {N}¢.": "Dessine des pièces qui font {N}¢.",
 "Write {N} different ways to make {N}.": "Écris {N} façons différentes de faire {N}.",
 "Add the answer key for grown-ups (a separate page)": "Ajouter le corrigé pour les adultes (une page à part)"
+});
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("fr", {
+"Save for later": "Garder pour plus tard",
+"Saved for later": "Gardées pour plus tard",
+"Open": "Ouvrir",
+"Remove": "Retirer",
+"The sheet was saved as a file.": "La fiche a été enregistrée dans un fichier.",
+"Open it to print it, or to save it as a PDF.": "Ouvrez-le pour l’imprimer ou l’enregistrer en PDF.",
+"The sheet could not be saved here.": "La fiche n’a pas pu être enregistrée ici.",
+"Open Tenbright in a web browser to print it.": "Ouvrez Tenbright dans un navigateur web pour l’imprimer.",
+"Saved for later.": "Gardée pour plus tard.",
+"Find it under Saved for later.": "Retrouvez-la dans Gardées pour plus tard.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "Pour garder des fiches, acceptez l’avis de confidentialité mis à jour sur la page des adultes.",
+"To save sheets for later, agree to the updated privacy notice above.": "Pour garder des fiches, acceptez l’avis de confidentialité mis à jour ci-dessus.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Tenbright peut maintenant garder une courte liste des fiches papier que votre enfant garde pour plus tard : la compétence, le niveau et le code de la fiche, pour pouvoir réimprimer la même fiche.",
+"Nothing your child writes on paper is kept.": "Rien de ce que votre enfant écrit sur papier n’est gardé.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "Depuis le 1er décembre 2026, il peut aussi garder ce que votre enfant construit sur Maker Island, pour qu’il puisse y revenir.",
+"Saved worksheets (added in v1.5)": "Fiches gardées (ajouté dans la v1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si vous ou votre enfant touchez « Garder pour plus tard » sur une fiche papier, Tenbright garde une courte liste sur cet appareil pour pouvoir rouvrir et réimprimer la même fiche : la compétence, le niveau, un code de fiche et la date, 20 fiches au plus.",
+"Nothing your child writes on paper is kept or seen by the app.": "L’app ne garde ni ne voit rien de ce que votre enfant écrit sur papier.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "La liste n’est jamais envoyée nulle part, les fiches gardées depuis plus de 13 mois sont effacées, et vous pouvez retirer une fiche à tout moment sur la page des adultes ou sur la fiche elle-même."
 });
 
 /* Tenbright Haitian Creole (standard spelling) — machine-drafted, pending native-speaker review */
@@ -30859,6 +30906,28 @@ TBi18n.add("ht", {
 "Write {N} different ways to make {N}.": "Ekri {N} fason diferan pou fè {N}.",
 "Add the answer key for grown-ups (a separate page)": "Ajoute repons pou granmoun yo (yon lòt paj)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ht", {
+"Save for later": "Sere pou pita",
+"Saved for later": "Sere pou pita",
+"Open": "Louvri",
+"Remove": "Retire",
+"The sheet was saved as a file.": "Fèy la sove kòm yon fichye.",
+"Open it to print it, or to save it as a PDF.": "Louvri l pou enprime l, oswa pou sove l kòm PDF.",
+"The sheet could not be saved here.": "Nou pa t kapab sove fèy la isit la.",
+"Open Tenbright in a web browser to print it.": "Louvri Tenbright nan yon navigatè entènèt pou enprime l.",
+"Saved for later.": "Sere pou pita.",
+"Find it under Saved for later.": "Chèche l nan Sere pou pita.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "Pou sere fèy pou pita, aksepte nouvo avi sou vi prive a sou paj granmoun yo.",
+"To save sheets for later, agree to the updated privacy notice above.": "Pou sere fèy pou pita, aksepte nouvo avi sou vi prive a anlè a.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Kounye a Tenbright ka kenbe yon ti lis fèy papye pitit ou sere pou pita: konpetans lan, nivo a ak kòd fèy la, pou ka enprime menm fèy la ankò.",
+"Nothing your child writes on paper is kept.": "Yo pa kenbe anyen pitit ou ekri sou papye a.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "Depi 1ye desanm 2026, li ka kenbe tou sa pitit ou bati sou Maker Island, pou l ka tounen ladan l.",
+"Saved worksheets (added in v1.5)": "Fèy ki sere (ajoute nan v1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si oumenm oswa pitit ou tape \"Sere pou pita\" sou yon fèy papye, Tenbright kenbe yon ti lis sou aparèy sa a pou ka louvri epi enprime menm fèy la ankò: konpetans lan, nivo a, yon kòd fèy ak dat yo te sere l, 20 fèy pou pi plis.",
+"Nothing your child writes on paper is kept or seen by the app.": "App la pa kenbe ni wè anyen pitit ou ekri sou papye.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "Yo pa janm voye lis la okenn kote, fèy ki gen plis pase 13 mwa efase, epi ou ka retire nenpòt fèy nenpòt lè sou paj granmoun yo oswa sou fèy la menm."
+});
 
 /* Tenbright Traditional Chinese (Taiwan) — machine-drafted, pending native-speaker review */
 TBi18n.add("zh", {"Count to {N}":"數到{N}",
@@ -38508,6 +38577,28 @@ TBi18n.add("zh", {
 "Draw coins that make {N}¢.": "畫出合起來是 {N}¢ 的硬幣。",
 "Write {N} different ways to make {N}.": "寫出 {N} 種湊成 {N} 的不同方法。",
 "Add the answer key for grown-ups (a separate page)": "加上給大人的答案（另一頁）"
+});
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("zh", {
+"Save for later": "留著以後用",
+"Saved for later": "已留著以後用",
+"Open": "打開",
+"Remove": "移除",
+"The sheet was saved as a file.": "練習單已存成檔案。",
+"Open it to print it, or to save it as a PDF.": "打開檔案即可列印，或存成 PDF。",
+"The sheet could not be saved here.": "這裡無法儲存練習單。",
+"Open Tenbright in a web browser to print it.": "請在網頁瀏覽器中打開 Tenbright 來列印。",
+"Saved for later.": "已留著以後用。",
+"Find it under Saved for later.": "可以在「已留著以後用」裡找到。",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "若要保留練習單，請在大人頁面同意更新後的隱私權聲明。",
+"To save sheets for later, agree to the updated privacy notice above.": "若要保留練習單，請同意上方更新後的隱私權聲明。",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Tenbright 現在可以保留一份孩子留著以後用的紙本練習單短清單：技能、程度和練習單代碼，方便再次列印同一張練習單。",
+"Nothing your child writes on paper is kept.": "孩子在紙上寫的任何內容都不會被保留。",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "自 2026 年 12 月 1 日起，也可以保留孩子在 Maker Island 上蓋的東西，讓孩子可以回來繼續。",
+"Saved worksheets (added in v1.5)": "保留的練習單（v1.5 新增）",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "如果您或孩子在紙本練習單上點「留著以後用」，Tenbright 會在這台裝置上保留一份短清單，以便再次打開和列印同一張練習單：技能、程度、練習單代碼和保留的日期，最多 20 張。",
+"Nothing your child writes on paper is kept or seen by the app.": "孩子在紙上寫的任何內容，app 都不會保留也看不到。",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "這份清單不會傳送到任何地方，超過 13 個月的練習單會被刪除，您也可以隨時在大人頁面或練習單上移除任何一張。"
 });
 
 /* Tenbright Modern Standard Arabic — machine-drafted, pending native-speaker review */
@@ -46159,6 +46250,28 @@ TBi18n.add("ar", {
 "Write {N} different ways to make {N}.": "اكتب {N} طرق مختلفة لتكوين {N}.",
 "Add the answer key for grown-ups (a separate page)": "أضف مفتاح الإجابات للكبار (صفحة منفصلة)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ar", {
+"Save for later": "احفظ لوقت لاحق",
+"Saved for later": "المحفوظة لوقت لاحق",
+"Open": "افتح",
+"Remove": "أزل",
+"The sheet was saved as a file.": "حُفظت الورقة في ملف.",
+"Open it to print it, or to save it as a PDF.": "افتح الملف لطباعتها أو لحفظها بصيغة PDF.",
+"The sheet could not be saved here.": "تعذّر حفظ الورقة هنا.",
+"Open Tenbright in a web browser to print it.": "افتح Tenbright في متصفح ويب لطباعتها.",
+"Saved for later.": "حُفظت لوقت لاحق.",
+"Find it under Saved for later.": "تجدها في المحفوظة لوقت لاحق.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "لحفظ الأوراق لوقت لاحق، وافق على إشعار الخصوصية المحدَّث في صفحة الكبار.",
+"To save sheets for later, agree to the updated privacy notice above.": "لحفظ الأوراق لوقت لاحق، وافق على إشعار الخصوصية المحدَّث أعلاه.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "يمكن لـ Tenbright الآن الاحتفاظ بقائمة قصيرة لأوراق العمل الورقية التي يحفظها طفلك لوقت لاحق: المهارة والمستوى ورمز الورقة، لطباعة الورقة نفسها مرة أخرى.",
+"Nothing your child writes on paper is kept.": "لا يُحتفظ بأي شيء يكتبه طفلك على الورق.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "منذ 1 ديسمبر 2026 يمكنه أيضًا الاحتفاظ بما يبنيه طفلك في Maker Island، ليعود إليه.",
+"Saved worksheets (added in v1.5)": "أوراق العمل المحفوظة (أضيفت في الإصدار 1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "إذا ضغطت أنت أو طفلك على \"احفظ لوقت لاحق\" في ورقة عمل، يحتفظ Tenbright بقائمة قصيرة على هذا الجهاز لفتح الورقة نفسها وطباعتها مرة أخرى: المهارة والمستوى ورمز الورقة وتاريخ الحفظ، 20 ورقة على الأكثر.",
+"Nothing your child writes on paper is kept or seen by the app.": "لا يحتفظ التطبيق بأي شيء يكتبه طفلك على الورق ولا يراه.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "لا تُرسل القائمة إلى أي مكان، وتُحذف الأوراق المحفوظة الأقدم من 13 شهرًا، ويمكنك إزالة أي ورقة في أي وقت من صفحة الكبار أو من الورقة نفسها."
+});
 
 </script>
 <script>
@@ -46170,7 +46283,7 @@ TBi18n.add("ar", {
   const joinSteps = (arr) => arr.map((x) => (/[.?!]$/.test(String(x).trim()) ? String(x).trim() : String(x).trim() + '.')).join(' ');
   const plainSteps = (item) => { const src = item && item.format === 'stepfill' && item.base ? item.base : item; const x = X && X.explain(src); return x ? x.say : (src.steps || []); };
   const KEY = 'tenbright-mvp-v1';
-  const NOTICE_VERSION = 'Privacy notice v1.4, December 1, 2026';
+  const NOTICE_VERSION = 'Privacy notice v1.5, December 4, 2026';
   // Discovery Adventure (Tenbright 2.0): Pip's words for the starting walk
   const ADV = {
     intro: "Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. Welcome, Math Explorer! Let's go on a number adventure. I'll give you some puzzles. Some will be easy. Some may be tricky. That's okay! Every puzzle helps me learn how to help you.",
@@ -46180,6 +46293,9 @@ TBi18n.add("ar", {
   };
   const gentleStart = (ch) => !!(ch && ch.feel && (ch.feel.enjoy === 'notyet' || ch.feel.confidence === 'worried'));
   const consentCurrent = () => !!(S.parent && S.parent.notice === NOTICE_VERSION);
+  // what a feature may keep depends on the notice version the parent agreed to: Maker Island needs v1.4 or later, saved
+  // worksheets v1.5 or later (Dec 4, 2026). A parent on v1.4 keeps their island while the newer feature waits for v1.5.
+  const noticeAtLeast = (v) => { const m = /v(\d+)\.(\d+)/.exec((S.parent && S.parent.notice) || ''); return !!m && +m[1] + +m[2] / 10 >= v - 1e-9; };
   document.documentElement.lang = 'en';
   const app = document.getElementById('app');
 
@@ -46210,6 +46326,7 @@ TBi18n.add("ar", {
       [c.adventures, c.trials, c.projects].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
       if (c.games) Object.values(c.games).forEach((g) => { g.plays = keep(g.plays); });
       if (c.line) c.line = keep(c.line);
+      if (c.saved) { c.saved = keep(c.saved); if (!c.saved.length) delete c.saved; } // saved worksheets (notice v1.5)
       delete c.startHint; // never used; collected until Dec 2, 2026 (data minimization)
     });
     if (S.children.length) save(); // written back at once, so the old records are gone from storage too
@@ -46504,7 +46621,7 @@ TBi18n.add("ar", {
     return `<section class="card"><span class="eyebrow">Math in real life</span>
       ${done.length ? `<ul class="why-list">${done.map((id) => { const A = E.ADVENTURES[id], x = ch.adventures[id][ch.adventures[id].length - 1]; return `<li><b>${esc(A.name)}</b><p><span>${esc(A.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(A.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(A.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No money adventures yet. They open on the map when the math they use is lit.</p>'}
       ${next.length ? `<p class="hint-text">${next.map((id) => `<b>${esc(E.ADVENTURES[id].name)}</b>: <span>Opens when this is lit:</span> ${names(E.ADVENTURES[id].needs)}`).join('<br>')}</p>` : ''}
-      ${(() => { const I = islandData(ch), n = Object.keys(I.done || {}).length, got = makerBadges(ch).filter((b) => b.got).map((b) => b.name); return `<h3>Maker Island</h3><p><span>${n} of ${E.QUEST_ORDER.length} building challenges finished.</span>${got.length ? ` <span>Maker badges:</span> ${got.map((x) => `<span>${esc(x)}</span>`).join(', ')}` : ''}</p>${consentCurrent() ? '' : '<p class="hint-text">The island is not saved until you agree to the updated privacy notice.</p>'}`; })()}
+      ${(() => { const I = islandData(ch), n = Object.keys(I.done || {}).length, got = makerBadges(ch).filter((b) => b.got).map((b) => b.name); return `<h3>Maker Island</h3><p><span>${n} of ${E.QUEST_ORDER.length} building challenges finished.</span>${got.length ? ` <span>Maker badges:</span> ${got.map((x) => `<span>${esc(x)}</span>`).join(', ')}` : ''}</p>${noticeAtLeast(1.4) ? '' : '<p class="hint-text">The island is not saved until you agree to the updated privacy notice.</p>'}`; })()}
       ${(() => { const pd = Object.keys(E.PROJECTS).filter((id) => ((ch.projects || {})[id] || []).length); return `<h3>Build Lab projects</h3>${pd.length ? `<ul class="why-list">${pd.map((id) => { const P = E.PROJECTS[id], x = ch.projects[id][ch.projects[id].length - 1]; return `<li><b>${esc(P.name)}</b><p><span>${esc(P.idea)}</span> · <span>${x.first} of ${x.steps} steps right on the first try</span></p><p class="hint-text"><span>Math used:</span> ${names(P.skills)}</p><p class="hint-text"><span>Talk about it at home:</span> <span>${esc(P.home)}</span></p></li>`; }).join('')}</ul>` : '<p>No Build Lab projects yet. They open on the map when the math they use is lit.</p>'}`; })()}
       <label class="check"><input type="checkbox" id="adv-on" ${advOn() ? 'checked' : ''}> Money adventures (pretend money, built on math your child has learned)</label>
       <label class="check"><input type="checkbox" id="invest-on" ${investOn() ? 'checked' : ''}> Investing stories: owning a share of a company and savings that grow</label>
@@ -46926,10 +47043,10 @@ TBi18n.add("ar", {
   const tileSvg = (m) => `<svg viewBox="0 0 64 64" aria-hidden="true">${m ? TILE_ART[m] : '<rect width="64" height="64" fill="#F6E7BF"/><circle cx="20" cy="20" r="2" fill="#E2CC94"/><circle cx="44" cy="40" r="2" fill="#E2CC94"/>'}</svg>`;
   const islandOn = () => true;
   function islandData(ch) {
-    if (consentCurrent() && ch.island) return ch.island;
-    return (ISLAND_MEM[ch.id] = ISLAND_MEM[ch.id] || (ch.island && consentCurrent() ? ch.island : { g: E.islandEncode(E.islandNew()), done: {}, ways: {}, quest: null }));
+    if (noticeAtLeast(1.4) && ch.island) return ch.island;
+    return (ISLAND_MEM[ch.id] = ISLAND_MEM[ch.id] || (ch.island && noticeAtLeast(1.4) ? ch.island : { g: E.islandEncode(E.islandNew()), done: {}, ways: {}, quest: null }));
   }
-  function islandSave(ch, I) { if (consentCurrent()) { ch.island = I; save(); } else ISLAND_MEM[ch.id] = I; }
+  function islandSave(ch, I) { if (noticeAtLeast(1.4)) { ch.island = I; save(); } else ISLAND_MEM[ch.id] = I; }
   function openIsland() {
     const ch = child(), I = islandData(ch);
     view = { name: 'island', isl: { grid: E.islandDecode(I.g), mat: 'grass', tool: 'place', cur: [0, 0], list: false, phase: I.quest ? 'build' : null, fb: null, entry: '', tries: 0, follow: null } };
@@ -49428,6 +49545,8 @@ TBi18n.add("ar", {
           <p>With a parent's consent, the app keeps a child's nickname, birth year and school grade (used only to choose where to start and which grade to show first), and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip. If a parent turns on secret pictures, only a scrambled code of the child's pictures is kept, so that only that child opens the profile. If a parent chooses to answer them, two optional answers about how the child feels about math are kept, only to start the first puzzles more gently. Children type numbers and tap choices. The app has no chat, camera, photos, location or contacts, and asks for no real name.</p>
           <h2 style="font-size:20px">Maker Island (added in v1.4)</h2>
           <p>What your child builds on Maker Island is kept on this device so they can come back to it: the island's tiles, which building challenges they finished and which floor shapes they found. It is never sent anywhere, and it is erased with the rest of your child's data.</p>
+          <h2 style="font-size:20px">Saved worksheets (added in v1.5)</h2>
+          <p>If your child or you tap "Save for later" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets. Nothing your child writes on paper is kept or seen by the app. The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.</p>
           <h2 style="font-size:20px">Voice answers (off unless you turn them on)</h2>
           <p>If you switch on voice answers on the grown-ups page, your child can tap the Talk button and say a number or a short command such as "next". Speech is turned into text by your browser on this device; Tenbright uses it only if the browser can promise this happens on the device. The words are used once to read the answer and are then discarded. No audio and no transcript is recorded, kept or sent to us or anyone else. The microphone is used only after a tap on Talk, for one short answer. Pip never asks your child to say their name or anything about themselves. You can switch voice answers off at any time.</p>
           <h2 style="font-size:20px">Where it is kept</h2>
@@ -49914,7 +50033,7 @@ TBi18n.add("ar", {
           <div class="it-pal" role="group" aria-label="Materials">${pal}</div>
           ${lockedMats.length ? `<p class="hint-text it-lockhint">${lockedMats.map((M) => `<span>${esc(M.name)}</span> <span>opens with</span> <span>${esc(E.SKILLS[M.open || M.lit].name)}</span>`).join(' · ')}</p>` : ''}
           <div class="it-scroll"><div class="it-grid${mirror ? ' mirror' : ''}" role="group" aria-label="Island, 10 rows of 10 tiles. Use the arrow keys to move and Enter to build.">${tiles}</div></div>
-          ${consentCurrent() ? '<p class="hint-text">Your island is saved on this device.</p>' : '<p class="hint-text">Your island is not saved yet. A grown-up can turn on saving on the grown-ups page.</p>'}
+          ${noticeAtLeast(1.4) ? '<p class="hint-text">Your island is saved on this device.</p>' : '<p class="hint-text">Your island is not saved yet. A grown-up can turn on saving on the grown-ups page.</p>'}
           <section class="it-badges" aria-label="Maker badges"><h2 class="it-h2">Maker badges</h2><ul>${badges.map((b) => `<li class="${b.got ? 'got' : ''}"><span class="it-bico" aria-hidden="true">${b.got ? icoStar : ''}</span><b>${esc(b.name)}</b><span class="hint-text">${b.got ? 'Earned' : esc(b.how)}</span></li>`).join('')}</ul></section>
         </div>
       </div></main>`;
@@ -50162,7 +50281,7 @@ TBi18n.add("ar", {
           <div class="stat-row"><div class="stat"><b class="num">${weekSessions.length}</b><span>sessions</span></div><div class="stat"><b class="num">${minutes} min</b><span>learning</span></div><div class="stat"><b class="num">${masteredWeek}</b><span>skills mastered</span></div><div class="stat"><b class="num">${strong.length} of ${E.SKILL_ORDER.length}</b><span>lanterns lit</span></div></div>
         </section>
         ${trendsHtml(ch, t)}
-        ${S.parent && S.parent.notice && !S.parent.sampleOnly && !consentCurrent() ? `<section class="card"><span class="eyebrow">Privacy notice updated</span><p>The privacy notice changed on December 1, 2026. Tenbright can now keep what your child builds on Maker Island, so they can come back to it.${/v1\.[0-2]\b/.test(S.parent.notice || '') ? ' Since November 26, 2026 it can also keep two optional answers about how your child feels about math.' : ''} Nothing else changed, and nothing leaves this device.</p><div class="row"><button class="btn" data-act="doc" data-to="privacy">Read the privacy notice</button><button class="btn primary" data-act="reconsent">I agree</button></div></section>` : ''}
+        ${S.parent && S.parent.notice && !S.parent.sampleOnly && !consentCurrent() ? `<section class="card"><span class="eyebrow">Privacy notice updated</span><p>The privacy notice changed on December 4, 2026. Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again. Nothing your child writes on paper is kept.${noticeAtLeast(1.4) ? '' : ' Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.'}${/v1\.[0-2]\b/.test(S.parent.notice || '') ? ' Since November 26, 2026 it can also keep two optional answers about how your child feels about math.' : ''} Nothing else changed, and nothing leaves this device.</p><div class="row"><button class="btn" data-act="doc" data-to="privacy">Read the privacy notice</button><button class="btn primary" data-act="reconsent">I agree</button></div></section>` : ''}
         ${(() => {
           const d = ch.discovery; if (!d) return '';
           const nm = (id) => esc(E.SKILLS[id].name);
@@ -50758,10 +50877,53 @@ TBi18n.add("ar", {
     return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbBox(true)}</div>`);
   }
   const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
-  function wbOpen(skill, adult, level) {
-    const ch = child(), st = ch && ch.skills[skill];
-    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: (Math.random() * 4294967295) >>> 0, key: false, from: view.name } };
+  // the child the sheet is for: on the grown-ups page the child being viewed there, else the child playing
+  const wbChild = () => (view.wb && S.children.find((c) => c.id === view.wb.cid)) || child();
+  function wbOpen(skill, adult, level, seed, cid) {
+    const id = cid || (adult && view.childId) || S.activeChild, ch = S.children.find((c) => c.id === id) || child(), st = ch && ch.skills[skill];
+    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: seed || ((Math.random() * 4294967295) >>> 0), key: false, from: view.name, cid: ch && ch.id, note: null } };
     render();
+  }
+  // ---- saved for later (privacy notice v1.5): the skill, level, sheet code and date; at most 20, newest first, 13-month clean-up ----
+  const WB_SAVE_MAX = 20;
+  const wbIsSaved = (ch, w) => !!(ch && (ch.saved || []).some((x) => x.s === w.skill && x.l === w.level && x.seed === w.seed));
+  function wbSave() {
+    const ch = wbChild(), w = view.wb; if (!ch || !noticeAtLeast(1.5) || wbIsSaved(ch, w)) return;
+    ch.saved = [{ s: w.skill, l: w.level, seed: w.seed, at: now() }].concat(ch.saved || []).slice(0, WB_SAVE_MAX);
+    save(); w.note = 'saved'; render();
+  }
+  function wbUnsave(ch, i) { if (!ch || !ch.saved || !ch.saved[i]) return; ch.saved.splice(i, 1); if (!ch.saved.length) delete ch.saved; save(); render(); }
+  function wbSavedHtml(ch, adult) {
+    const list = (ch && ch.saved) || [];
+    if (!list.length) return '';
+    return `<section class="${adult ? '' : 'panel wb-panel '}wb-saved"><h3>Saved for later</h3><ul class="why-list">${list.map((x, i) => `<li><b>${esc(E.SKILLS[x.s] ? E.SKILLS[x.s].name : x.s)}</b> <span>${WB_LEVEL_NAME[x.l] || ''}</span><div class="row"><button class="kbtn" data-act="wbOpenSaved" data-i="${i}" data-cid="${ch.id}" data-adult="${adult ? 1 : 0}">Open</button><button class="kbtn" data-act="wbRemove" data-i="${i}" data-cid="${ch.id}">Remove</button></div></li>`).join('')}</ul></section>`;
+  }
+  // ---- printing: the browser's print window; where the page runs inside claude.ai (which ignores print), the sheet is
+  // offered as a file instead (the host's "downloads" capability): one HTML page, pictures inside it, that opens the print
+  // window by itself. It holds only the sheet: nothing about the child.
+  async function wbPrint() {
+    const host = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
+    if (!host) { try { window.print(); } catch (err) { /* printing is not available here */ } return; }
+    const w = view.wb;
+    try {
+      const html = await wbFileHtml();
+      await host.save({ filename: 'tenbright-' + w.skill + '-' + w.level + '-' + w.seed + '.html', data: html });
+      w.note = 'file';
+    } catch (err) { w.note = err && err.code === 'declined' ? null : 'nofile'; }
+    render();
+  }
+  async function wbFileHtml() {
+    const sheets = app.querySelector('.wb-sheets'), copy = sheets.cloneNode(true);
+    for (const img of copy.querySelectorAll('img')) {
+      const src = img.getAttribute('src') || '';
+      if (/^data:/.test(src)) continue;
+      try { const b = await (await fetch(src)).blob(); img.setAttribute('src', await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); })); } catch (err) { img.remove(); }
+    }
+    const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    const end = '<' + '/script>';
+    return '<!doctype html><html lang="' + (document.documentElement.lang || 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tenbright worksheet</title><style>' + css +
+      '</style><style>html,body{background:#fff!important;margin:0}.stage{background:#fff!important;min-height:0!important;padding:16px}.wb-sheets{padding:0}</style></head><body><main class="stage wb-main"><div class="wb-sheets">' + copy.innerHTML +
+      '</div></main><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},400)})' + end + '</body></html>';
   }
   VIEWS.workbook = function () {
     const w = view.wb, p = E.worksheetPlan(w.skill, w.level, w.seed), sug = E.workbookLevel(child() && child().skills[w.skill]);
@@ -50773,18 +50935,22 @@ TBi18n.add("ar", {
         <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
         <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
         ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}
-        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button><button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button>${wbChild() && noticeAtLeast(1.5) ? `<button class="kbtn" data-act="wbSave" ${wbIsSaved(wbChild(), w) ? 'disabled' : ''}>${wbIsSaved(wbChild(), w) ? 'Saved' : 'Save for later'}</button>` : ''}<button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+        ${w.note === 'file' ? '<p class="wb-note">The sheet was saved as a file. Open it to print it, or to save it as a PDF.</p>' : w.note === 'nofile' ? '<p class="wb-note">The sheet could not be saved here. Open Tenbright in a web browser to print it.</p>' : w.note === 'saved' ? '<p class="wb-note">Saved for later. Find it under Saved for later.</p>' : ''}
+        ${w.adult && !noticeAtLeast(1.5) ? '<p class="hint-text">To save sheets for later, agree to the updated privacy notice on the grown-ups page.</p>' : ''}
       </section>
+      ${wbSavedHtml(wbChild(), false)}
       <div class="wb-sheets">${p ? worksheetHtml(p, w.adult && w.key) : '<p>This sheet could not be made.</p>'}</div>
     </main>`;
   };
   // grown-ups page: suggested sheets for the skills in progress, and every sheet by grade
   function workbookCardHtml(ch) {
     const working = E.SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(ch.skills[id].status)).sort((a, b) => ch.skills[a].p - ch.skills[b].p).slice(0, 3);
-    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}">Open the sheet</button></li>`).join('');
+    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-cid="${ch.id}">Open the sheet</button></li>`).join('');
     return `<section class="card"><span class="eyebrow">Paper workbook</span>
       <p>Printable practice for any skill, Grades 1 to 5, at three levels. Every question and answer comes from the same math engine as the app. The sheet prints nothing about your child.</p>
       ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>Suggested sheets appear here once your child is working on a skill.</p>'}
+      ${noticeAtLeast(1.5) ? wbSavedHtml(ch, true) : '<p class="hint-text">To save sheets for later, agree to the updated privacy notice above.</p>'}
       <button class="kbtn" data-act="go" data-to="workbookLib">All worksheets</button></section>`;
   }
   VIEWS.workbookLib = function () {
@@ -51017,10 +51183,13 @@ TBi18n.add("ar", {
         session.mstage = 'fix'; react(okk ? 'capo' : 'tilt'); sfx(okk ? 'correct' : 'clue'); render(); speak(session.mnote.text + ' What should the answer be?'); break;
       }
       case 'wbOpen': wbOpen(b.dataset.skill, false); break;
-      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l); break;
+      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l, null, b.dataset.cid); break;
+      case 'wbSave': wbSave(); break;
+      case 'wbOpenSaved': { const ch = S.children.find((c) => c.id === b.dataset.cid), x = ch && ch.saved && ch.saved[+b.dataset.i]; if (x) wbOpen(x.s, b.dataset.adult === '1', x.l, x.seed, ch.id); break; }
+      case 'wbRemove': wbUnsave(S.children.find((c) => c.id === b.dataset.cid), +b.dataset.i); break;
       case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
-      case 'wbPrint': try { window.print(); } catch (err) { /* printing is not available here */ } break;
+      case 'wbPrint': wbPrint(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
       case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;
