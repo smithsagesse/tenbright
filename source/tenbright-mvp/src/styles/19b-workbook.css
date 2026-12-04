@@ -1,0 +1,54 @@
+/* ---------- Off-screen workbook (Dec 4, 2026): the sheet on screen, and US Letter in black and white when printed ---------- */
+.wb-panel { max-width: 8.5in; margin: 0 auto 16px; width: 100%; }
+.wb-lead { font-size: 19px; font-weight: 700; margin: 0; }
+.wb-levels .kbtn[aria-pressed="true"] { border: 3px solid var(--river); font-weight: 800; }
+.wb-sheets { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-bottom: 32px; width: 100%; }
+/* the paper: black on white in both themes, sized in print units so the screen shows what prints */
+.ws-page { background: #fff; color: #000; width: 100%; max-width: 8.5in; box-sizing: border-box; padding: 0.5in; border-radius: 8px;
+  font: 12pt/1.4 var(--font-body, system-ui, sans-serif); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
+.ws-page * { color: #000; }
+.ws-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 6px; gap: 12px; flex-wrap: wrap; }
+.ws-brand b { font-size: 16pt; letter-spacing: 0; }
+.ws-brand span, .ws-meta { font-size: 12pt; font-weight: 700; }
+.ws-name { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 4px; font-size: 12pt; flex-wrap: wrap; }
+.ws-title { font-size: 18pt; margin: 10px 0 2px; line-height: 1.2; }
+.ws-goal, .ws-instr { margin: 2px 0; font-size: 12pt; }
+.ws-cc { font-weight: 400; }
+.ws-sec { margin-top: 12px; }
+.ws-sec h3 { break-after: avoid; page-break-after: avoid; }
+.ws-sec h3 { font-size: 13pt; margin: 0 0 6px; padding: 2px 0; border-bottom: 1px solid #555; }
+.ws-example { border: 1.5px solid #000; border-radius: 6px; padding: 8px 12px; }
+.ws-example h3 { border-bottom: 0; }
+.ws-list { margin: 0; padding-left: 1.6em; display: grid; gap: 10px; }
+.ws-q { break-inside: avoid; page-break-inside: avoid; }
+.ws-prompt { font-size: 14pt; font-weight: 700; margin: 0 0 4px; }
+.ws-hint, .ws-note { font-size: 11pt; margin: 2px 0; }
+.ws-steps { margin: 4px 0 0; padding-left: 1.6em; font-size: 12pt; }
+.ws-pip { font-size: 14pt; font-weight: 700; margin: 4px 0; }
+.ws-choices { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 4px 0 0; font-size: 14pt; font-weight: 700; }
+.ws-choices span { border: 1.5px solid #000; border-radius: 999px; padding: 2px 14px; }
+.ws-box { border: 1.5px solid #555; border-radius: 6px; height: 0.65in; margin-top: 4px; }
+.ws-box.tall { height: 1.1in; }
+.ws-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-left: 1.6em; }
+.ws-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.ws-pic { margin: 4px 0; max-width: 100%; overflow: hidden; }
+.ws-pic svg, .ws-pic img { max-width: 100%; max-height: 1.45in; width: auto; height: auto; }
+.ws-pic .model, .ws-pic .model > * { max-height: 1.6in; }
+.ws-pic .model { background: #fff; }
+.ws-home { border-left: 4px solid #000; padding-left: 10px; }
+.ws-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #555; font-size: 10pt; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ws-keylist { padding-left: 1.6em; display: grid; gap: 6px; font-size: 12pt; }
+.ws-k-steps { font-size: 11pt; }
+@media (max-width: 600px) { .ws-page { padding: 16px; font-size: 15px; } .ws-two, .ws-grid { grid-template-columns: minmax(0, 1fr); } }
+@page { size: letter; margin: 0.5in; }
+@media print {
+  #sky, #pause-layer, .wb-controls, .topbar, .buddy, .fx-layer, .sparkles, .pip-fly { display: none !important; }
+  html, body, html.sky-on, html.sky-on body, .stage { background: #fff !important; color: #000 !important; }
+  .stage { min-height: 0 !important; padding: 0 !important; }
+  #app > main:not(.wb-main) { display: none !important; }
+  .wb-sheets { display: block; padding: 0; gap: 0; }
+  .ws-page { box-shadow: none; border-radius: 0; padding: 0; max-width: none; width: auto; font-size: 12pt; break-after: page; page-break-after: always; }
+  .ws-page:last-child { break-after: auto; page-break-after: auto; }
+  .ws-pic, .ws-pic * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+}
+.ws-box, .ws-sec > .ws-q { break-inside: avoid; page-break-inside: avoid; }

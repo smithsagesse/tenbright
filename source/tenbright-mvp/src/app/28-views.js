@@ -355,7 +355,7 @@
         ${badgeNews(r.badges)}
         ${r.invite ? `<section class="panel invite-card"><p class="speech"><span>You lit ${esc(E.SKILLS[r.invite.skill].name)}!</span> <span>Want to use it in ${esc(E.ADVENTURES[r.invite.adv].name)}?</span></p><div class="row" style="justify-content:center"><button class="kbtn big" data-act="advStart" data-id="${r.invite.adv}">Let\u2019s go</button><button class="kbtn" data-act="invLater">Later</button></div></section>` : ''}
         ${(() => { const monthAgo = now() - 30 * E.DAY; const then = E.SKILL_ORDER.filter((id) => ch.skills[id].masteredAt && ch.skills[id].masteredAt <= monthAgo && ['mastered', 'certified', 'placed'].includes(ch.skills[id].status)).length; const gained = litCount(ch) - then; return !r.placement && gained > 0 && ch.created < monthAgo ? `<p class="speech">A month ago you had ${then} lanterns. Now you have ${litCount(ch)}. Look how you've grown!</p>` : ''; })()}
-        <div class="row" style="justify-content:center"><button class="kbtn big" data-act="go" data-to="map" data-autofocus>Back to the map</button><button class="kbtn" data-act="go" data-to="journal">My journal</button><button class="kbtn" data-act="go" data-to="who">See you tomorrow</button></div>
+        <div class="row" style="justify-content:center"><button class="kbtn big" data-act="go" data-to="map" data-autofocus>Back to the map</button><button class="kbtn" data-act="go" data-to="journal">My journal</button>${!r.placement && session.skill && E.SKILLS[session.skill] ? `<button class="kbtn" data-act="wbOpen" data-skill="${session.skill}">Paper practice</button>` : ''}<button class="kbtn" data-act="go" data-to="who">See you tomorrow</button></div>
       </div></main>`;
     },
     line() {
@@ -846,7 +846,7 @@
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
         </div>
         ${workingOnHtml(ch, working)}
-        ${flexHtml(ch)}${mathRealLifeHtml(ch)}
+        ${workbookCardHtml(ch)}${flexHtml(ch)}${mathRealLifeHtml(ch)}
         <section class="card"><span class="eyebrow">Why it may be hard</span><p>${why ? `${why.n > 1 ? `${why.n} times recently` : 'Recently'}, an answer matched a common pattern in <b>${esc(E.SKILLS[whySkill].name.toLowerCase())}</b>: ${esc(E.MISCONCEPTIONS[why.mis].parent)} This is a normal step on the way, and Tenbright is practicing it with the model.` : 'No repeated mistake patterns in the last 10 answers per skill.'}</p></section>
         <section class="card home-activity"><span class="eyebrow">Next home activity · about 10 minutes</span><p style="font-size:17px;font-weight:700">${esc(C[focus].home)}</p></section>
         <section class="card"><span class="eyebrow">How we'll know</span><p>A skill counts as mastered after at least 10 answers without big hints, 9 of the last 10 right, in two kinds of question, and a mastery estimate of 95%. It is certified only after it is still right 7 and 30 days later, and checked again at 90 days.</p><p class="hint-text">Next on the map: ${esc(E.SKILLS[na.skill].name)}. ${esc(na.reason)}</p></section>

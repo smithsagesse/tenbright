@@ -1,0 +1,138 @@
+  // ---------- Off-screen workbook (owner's specification, Dec 4, 2026; plan in docs/WORKBOOK_PLAN.md) ----------
+  // A paper worksheet for any skill, Grades 1-5, at three levels (E.worksheetPlan): every question, picture and answer-key entry
+  // comes from the engine. Printed with the browser's own print dialog ("Save as PDF" makes the PDF), on US Letter, black on
+  // white. Nothing about the child is printed (Name and Date are blank lines) and nothing about the sheet is stored.
+  // Reached from the end of a lesson or practice ("Paper practice"), from the grown-ups page (suggested sheets for the skills in
+  // progress, and every sheet by grade and place). Children see the sheet and "Ask a grown-up to print it"; the answer key is
+  // offered only on the grown-ups route.
+  const WB_LEVEL_NAME = { foundation: 'Foundation', practice: 'Practice', challenge: 'Challenge' };
+  const WB_LEVEL_WHY = {
+    foundation: 'Foundation: a worked example, questions with a hint, then a few on your own.',
+    practice: 'Practice: a worked example, then questions on your own and a story.',
+    challenge: 'Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.'
+  };
+  const WB_REFLECT = {
+    foundation: 'Which problem was easiest? Draw or write how you did it.',
+    practice: 'Pick one problem. How do you know your answer is right?',
+    challenge: 'Which problem made you think the most? What helped you?'
+  };
+  // pictures that carry the facts of a question (a clock, coins, a graph...) are printed; pictures that only support the
+  // working (ten-frames, columns, bar models) become a "draw it" task instead
+  const WB_PIC = new Set(['coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose']);
+  // these pictures repeat what the question already says in numbers, so they print only when the question itself has fewer
+  // than two numbers (the facts are in the picture: "What fraction is shaded?", "What number do the blocks show?")
+  const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'fracline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);
+  const WB_DRAW = {
+    tenframe: 'Draw a ten-frame to show it.', numberline: 'Draw a number line. Show your jumps.', bar: 'Draw a bar model for it.', compareBar: 'Draw a bar model for it.',
+    array: 'Draw an array to show it.', groups: 'Draw equal groups to show it.', timesbar: 'Draw equal groups to show it.', area: 'Draw the rectangle and its rows.',
+    blocks: 'Draw tens and ones (sticks and dots) to show it.', add: 'Draw tens and ones (sticks and dots) to show it.', sub: 'Draw tens and ones (sticks and dots) to show it.', addlist: 'Draw tens and ones (sticks and dots) to show it.',
+    fracbar: 'Draw a picture of the fraction.', fracarea: 'Draw a picture of the fraction.', fracline: 'Draw a number line with the fraction on it.', clock: 'Draw a clock that shows the time.', coins: 'Draw the coins.'
+  };
+  const wbNeedsPic = (it) => !!(it && it.model && (WB_PIC.has(it.model.type) || (WB_PIC_IF_NEEDED.has(it.model.type) && (String(it.prompt).match(/\d+/g) || []).length < 2)));
+  // a story question carries its facts in words, so it prints a picture only when that picture is essential and the words lack the numbers
+  const wbPic = (it, story) => ((story ? !!(it && it.model && WB_PIC.has(it.model.type)) && (String(it.prompt).match(/\d+/g) || []).length < 2 : wbNeedsPic(it)) ? `<div class="ws-pic" aria-hidden="true">${modelHtml(it, 0)}</div>` : '');
+  const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
+  function wbQuestion(it, n, opts) {
+    const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
+    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${opts && opts.hint ? `<p class="ws-hint"><b>Hint:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+  }
+  function worksheetHtml(p, withKey) {
+    const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
+    let n = 0;
+    const qs = (list, opts) => list.map((it) => wbQuestion(it, ++n, opts)).join('');
+    const sec = (title, body, cls) => `<section class="ws-sec ${cls || ''}"><h3>${title}</h3>${body}</section>`;
+    const think = p.think.map((x) => {
+      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${escM((x.it.lines || [x.it.prompt]).join('  '))}</p><p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
+      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p><p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${escM(k === b.step ? s.slice(0, b.at) + '____' + s.slice(b.at + b.len) : s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
+      if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(x.it.prompt)}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
+      if (x.kind === 'names') return `<li class="ws-q"><p class="ws-prompt">${esc('Write 3 different ways to make ' + x.it.n + '.')}</p>${wbBox()}</li>`;
+      return '';
+    }).join('');
+    const page = `<article class="ws-page" aria-label="Worksheet">
+      <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Workbook</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
+      <div class="ws-name"><span><span>Name</span> <span data-notr>______________________</span></span><span><span>Date</span> <span data-notr>______________</span></span></div>
+      <h2 class="ws-title">${esc(p.name)}</h2>
+      <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
+      <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
+      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
+      ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
+      ${wbDrawHtml(p, sec)}
+      ${p.real.length ? sec('Use it in real life', `<ol class="ws-list" start="${n + 1}">${qs(p.real, { tall: true, story: true })}</ol>`) : ''}
+      ${think ? sec(p.level === 'challenge' ? 'Think deeper' : 'Challenge (optional)', `<ol class="ws-list" start="${n + 1}">${think}</ol>`) : ''}
+      ${sec('Try it with things at home', `<p>${esc(c.home)}</p>`, 'ws-home')}
+      ${sec('Think about it', `<div class="ws-q"><p>${esc(WB_REFLECT[p.level])}</p>${wbBox()}</div>`)}
+      <footer class="ws-foot"><span>Tenbright · Grade ${p.grade} · ${WB_LEVEL_NAME[p.level]}</span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
+    </article>`;
+    return page + (withKey ? worksheetKeyHtml(p) : '');
+  }
+  // the answer key for grown-ups: every answer and the engine's steps, numbered like the sheet
+  function worksheetKeyHtml(p) {
+    let n = 0;
+    const row = (it) => `<li><b class="num">${escM(String(it.answer))}</b> <span class="ws-k-steps">${escM((it.steps || []).join(', '))}</span></li>`;
+    const think = p.think.map((x) => {
+      if (x.kind === 'mistake') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>${esc(PIP_DID_TEXT(x.it.mis))}</span></li>`;
+      if (x.kind === 'stepfill') return `<li><b class="num">${escM(String(x.it.answer))}</b></li>`;
+      if (x.kind === 'twoways') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>Any two ways.</span> <span>Examples:</span> ${x.ways.slice(0, 3).map((w) => `<span>${esc(w.name)}:</span> <span class="num">${escM(w.steps.join(', '))}</span>`).join(' · ')}</li>`;
+      if (x.kind === 'names') return `<li><span>${esc('Any 3 that make ' + x.it.n + '.')}</span> <span>Examples:</span> <span class="num">${escM(x.it.truths.join(', '))}</span></li>`;
+      return '';
+    }).join('');
+    const list = [].concat(p.guided, p.own, p.real);
+    return `<article class="ws-page ws-key" aria-label="Answer key">
+      <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Answer key for grown-ups</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
+      <h2 class="ws-title">${esc(p.name)}</h2>
+      <ol class="ws-keylist">${list.map(row).join('')}${think}</ol>
+      <p class="ws-note">Look at how your child worked, not only the answer. If an answer is off, ask them to explain one step. A mistake is a clue to what to practice next.</p>
+      <footer class="ws-foot"><span><span data-notr>Tenbright</span> · <span>Answer key</span></span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
+    </article>`;
+  }
+  const PIP_DID_TEXT = (k) => (E.PIP_DID[k] || '');
+  // "Draw it": a problem to draw. When a question is about a picture (a clock, coins), the task is to draw that picture for
+  // the answer; other picture questions (graphs, shapes) have no drawing task, so nothing asks to copy a printed picture.
+  function wbDrawHtml(p, sec) {
+    const d = p.draw, t = d.model && d.model.type;
+    if ((t === 'clock' || t === 'clock2') && /^\d{1,2}:\d{2}$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw a clock that shows ' + d.answer + '.')}</p>${wbBox(true)}</div>`);
+    if (t === 'coins' && /^\d+$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw coins that make ' + d.answer + '¢.')}</p>${wbBox(true)}</div>`);
+    if (wbNeedsPic(d)) return '';
+    return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbBox(true)}</div>`);
+  }
+  const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
+  function wbOpen(skill, adult, level) {
+    const ch = child(), st = ch && ch.skills[skill];
+    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: (Math.random() * 4294967295) >>> 0, key: false, from: view.name } };
+    render();
+  }
+  VIEWS.workbook = function () {
+    const w = view.wb, p = E.worksheetPlan(w.skill, w.level, w.seed), sug = E.workbookLevel(child() && child().skills[w.skill]);
+    const lv = E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbLevel" data-l="${l}" aria-pressed="${w.level === l}">${WB_LEVEL_NAME[l]}${l === sug ? ' ✓' : ''}</button>`).join('');
+    return `<main class="stage wb-main">
+      <div class="topbar wb-controls"><button class="kbtn" data-act="wbBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Paper practice</h1><span style="width:64px"></span></div>
+      <section class="panel wb-controls wb-panel">
+        <p class="wb-lead">${w.adult ? 'Print this sheet, or choose Save as PDF in the print window.' : 'Ask a grown-up to print this page. Then do it on paper, away from the screen.'}</p>
+        <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
+        <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
+        ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}
+        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button><button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+      </section>
+      <div class="wb-sheets">${p ? worksheetHtml(p, w.adult && w.key) : '<p>This sheet could not be made.</p>'}</div>
+    </main>`;
+  };
+  // grown-ups page: suggested sheets for the skills in progress, and every sheet by grade
+  function workbookCardHtml(ch) {
+    const working = E.SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(ch.skills[id].status)).sort((a, b) => ch.skills[a].p - ch.skills[b].p).slice(0, 3);
+    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}">Open the sheet</button></li>`).join('');
+    return `<section class="card"><span class="eyebrow">Paper workbook</span>
+      <p>Printable practice for any skill, Grades 1 to 5, at three levels. Every question and answer comes from the same math engine as the app. The sheet prints nothing about your child.</p>
+      ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>Suggested sheets appear here once your child is working on a skill.</p>'}
+      <button class="kbtn" data-act="go" data-to="workbookLib">All worksheets</button></section>`;
+  }
+  VIEWS.workbookLib = function () {
+    const g = view.wbGrade || (child() && Number(child().grade)) || 1, ch = child();
+    const ids = E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g);
+    const byRegion = {};
+    ids.forEach((id) => { (byRegion[E.SKILLS[id].region] = byRegion[E.SKILLS[id].region] || []).push(id); });
+    return `<main class="stage parent"><div class="topbar"><button class="kbtn" data-act="go" data-to="dashboard">${icoBack} Grown-ups</button><h1 style="font-size:22px;margin:0">All worksheets</h1><span style="width:64px"></span></div>
+      <section class="card"><div class="row" role="group" aria-label="Grade">${[1, 2, 3, 4, 5].map((x) => `<button class="kbtn" data-act="wbGrade" data-g="${x}" aria-pressed="${x === g}">Grade ${x}</button>`).join('')}</div></section>
+      ${Object.keys(byRegion).map((rg) => `<section class="card"><h3>${esc(regionInfo(rg).name || rg)}</h3><ul class="why-list">${byRegion[rg].map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b> <span class="hint-text" data-notr>${esc(E.SKILLS[id].ccss)}</span><div class="row">${E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-l="${l}">${WB_LEVEL_NAME[l]}${ch && E.workbookLevel(ch.skills[id]) === l ? ' ✓' : ''}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
+    </main>`;
+  };

@@ -110,6 +110,8 @@
       const it = kind === 'teach' ? E.makeTeach(id || 'AS05', rng) : E.makeNames(id || 'AS05', rng, {});
       session.item = it; session.tpicked = []; session.npicked = []; session.ways = null; session.twhy = null; render(); return it;
     };
+    // off-screen workbook: open a sheet (child or grown-up route) with a fixed seed
+    window.__tbWorkbook = (id, adult, level, seed) => { wbOpen(id, adult, level); if (seed) { view.wb.seed = seed; render(); } return E.worksheetPlan(view.wb.skill, view.wb.level, view.wb.seed); };
     window.__tbWaysItem = (id, keep) => { if (keep) { session.feedback = null; session.tries = 0; session.entry = ''; session.why = null; } else window.__tbShow(id || 'AS05', 0); for (let k = 0; k < 200; k++) { const it = E.generate(id || 'AS05', rng); if (it.format === 'number' && E.ways(it)) { session.item = it; break; } } session.ways = null; render(); return session.item; };
     window.__tbShow = (id, hint) => {
       if (!S.children.length) { const L = makeSample(); S.children.push(L); S.activeChild = L.id; }

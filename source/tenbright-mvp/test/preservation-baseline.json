@@ -60,6 +60,8 @@
   "ways.test.js": 31,
   "ways_test.py": 36,
   "who_test.py": 19,
+  "workbook.test.js": 30,
+  "workbook_test.py": 24,
   "zuri_test.py": 32
  },
  "features": [
@@ -107,6 +109,7 @@
   "useit",
   "visual",
   "who",
+  "workbook",
   "zuri"
  ],
  "drops": []

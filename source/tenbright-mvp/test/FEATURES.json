@@ -534,6 +534,20 @@
    ]
   },
   {
+   "id": "workbook",
+   "name": "Off-screen workbook: printable sheets for every skill at three levels, answer key, lesson bridge",
+   "since": "2026-12-04",
+   "suites": [
+    "workbook.test.js",
+    "workbook_test.py"
+   ],
+   "score": [
+    "EE",
+    "PV",
+    "CX"
+   ]
+  },
+  {
    "id": "preservation",
    "name": "Feature preservation guard",
    "since": "2026-12-04",

@@ -202,7 +202,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 60 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 62 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
@@ -215,7 +215,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 ## Feature preservation and the competitive scorecard (owner, Dec 4, 2026; standards section 12)
 
 - **Feature preservation requirement:** "Every new enhancement should have regression tests demonstrating that existing
-  functionality still works." Every shipped feature is in `source/tenbright-mvp/test/FEATURES.json` (45 on Dec 4, 2026) with
+  functionality still works." Every shipped feature is in `source/tenbright-mvp/test/FEATURES.json` (46 on Dec 4, 2026) with
   its suites and scorecard categories. `test/preservation_test.py` (in the gate) fails if a feature loses its suites, a suite
   is unclaimed, a feature is removed without the owner's recorded approval, a suite is deleted, or any suite has fewer check
   lines than `test/preservation-baseline.json` (1,621 on Dec 4, after the Math Tricks pilot). After adding a feature: add its entry and suites, then
@@ -245,6 +245,24 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   Exclusions kept: no Trick of the Day, no typed explanations, no percent or ratios, no meter, no points. Translations
   machine-drafted (71 phrases x 5); Pip's clips recorded (packs `pip-c162`, `pip-c163`). Tests: `test/ways.test.js`,
   `test/ways_test.py`. Next: Number Detective "Which ones make 12?" rounds; Grades 3-5 after the pilot's results.
+
+## Off-screen workbook (owner's specification, Dec 4, 2026; audit, design, QA and how to extend: `docs/WORKBOOK_PLAN.md`)
+
+- Printable worksheets for all 149 skills at three levels (Foundation, Practice, Challenge), built by `E.worksheetPlan(skill,
+  level, seed)` from the engine's own questions, answers and steps (deterministic; the footer code `skill-seed` reproduces a
+  sheet). Suggested level `E.workbookLevel(st)` from what the child has shown (lit or understood → Challenge, partly →
+  Practice, else Foundation). Each sheet: Tenbright name, grade, level, topic, Common Core code, blank Name and Date lines, worked
+  example, hint questions (Foundation), on your own, draw it, real-life stories, hands-on (`content.js` `home`), reasoning
+  (Fix Pip's mistake, missing step, two ways and many names on the Math Tricks skills), reflection. Pictures print only where
+  they carry the facts (`WB_PIC`, `WB_PIC_IF_NEEDED`). Answer key page on request, grown-ups route only.
+- Screens `src/app/29b-workbook.js` (views `workbook`, `workbookLib`, card `workbookCardHtml`), print layout
+  `src/styles/19b-workbook.css` (US Letter, black on white). PDF = the browser's print dialog (no library, no outside URL).
+  Entry: "Paper practice" on the lesson/practice end screen (child mode, "Ask a grown-up to print"), the grown-ups card and
+  "All worksheets". Nothing printed about the child; nothing stored (notice unchanged).
+- Limits: the claude.ai family link ignores print and downloads, so printing works from a real website, the installed app or
+  `app/index.html`. Save for later, completion records and parent feedback need notice v1.5 (owner decision). Teacher
+  classes need accounts (open item 4). Samples: `docs/workbook-samples/` (one per grade). Tests: `test/workbook.test.js`,
+  `test/workbook_test.py`.
 
 ## Narration standard (owner's narration directive, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/narration-standard.md`)
 

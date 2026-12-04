@@ -2403,6 +2403,58 @@
     return { correct: right, missed: it.truths.filter((e) => !set.has(e)), extra: picked.filter((e) => !it.truths.includes(e)) };
   }
 
+  // ---------- Off-screen workbook (owner's specification, Dec 4, 2026) ----------
+  // A printable worksheet for any skill at three levels, built entirely from the engine's own questions, answers and steps,
+  // so every number and every answer-key entry is the engine's. Nothing about the child is printed or stored.
+  //   foundation: a worked example, questions with a hint, a few on your own, draw it, a story, a hands-on activity
+  //   practice:   a worked example, more on your own, draw it, stories, one reasoning question
+  //   challenge:  a few on your own, then error analysis (Fix Pip's mistake), a missing step, stories and, on the
+  //               Math Tricks skills, "solve it two ways" and "many names" (open answers with examples in the key)
+  const WB_LEVELS = ['foundation', 'practice', 'challenge'];
+  const WB_SIZE = { foundation: { guided: 3, own: 4, real: 1 }, practice: { guided: 0, own: 8, real: 2 }, challenge: { guided: 0, own: 4, real: 2 } };
+  function wbItem(skill, r, seen) {
+    for (let tries = 0; tries < 60; tries++) {
+      const it = GEN[skill](r);
+      if (it.format === 'build' || !it.prompt) continue;
+      const key = it.prompt + '|' + it.answer;
+      if (seen.has(key)) continue;
+      seen.add(key); return it;
+    }
+    return null;
+  }
+  // the level a worksheet should start at, from what the child has shown (never from the grade alone)
+  function workbookLevel(st) {
+    if (!st) return 'foundation';
+    if (['mastered', 'certified', 'placed'].includes(st.status)) return 'challenge';
+    const u = understanding(st);
+    if (u === 'understands') return 'challenge';
+    if (u === 'partly' || u === 'cantExplainYet') return 'practice';
+    return 'foundation';
+  }
+  function worksheetPlan(skill, level, seed) {
+    if (!SKILLS[skill] || !WB_LEVELS.includes(level)) return null;
+    const r = makeRng(seed >>> 0 || 1), seen = new Set(), size = WB_SIZE[level];
+    const take = (n) => { const out = []; for (let i = 0; i < n; i++) { const it = wbItem(skill, r, seen); if (it) out.push(it); } return out; };
+    const example = take(1)[0];
+    const guided = take(size.guided), own = take(size.own);
+    const real = [];
+    for (let i = 0; i < 12 && real.length < size.real; i++) {
+      const it = makeTransfer(skill, r) || (i === 0 ? useIt(skill, r) : null);
+      if (it && !seen.has(it.prompt + '|' + it.answer)) { seen.add(it.prompt + '|' + it.answer); real.push(it); }
+    }
+    const think = [];
+    if (level !== 'foundation') {
+      const m = makeMistake(skill, r); if (m) think.push({ kind: 'mistake', it: m });
+      if (level === 'challenge') { const f = makeStepFill(skill, r); if (f) think.push({ kind: 'stepfill', it: f }); }
+    }
+    if (level === 'challenge' && WAYS_PILOT.includes(skill)) {
+      for (let i = 0; i < 20; i++) { const it = GEN[skill](r), w = ways(it); if (w) { think.push({ kind: 'twoways', it, ways: [w.taught].concat(w.others) }); break; } }
+      const nm = makeNames(skill, r, {}); if (nm) think.push({ kind: 'names', it: nm });
+    }
+    return { skill, level, seed: seed >>> 0, grade: gradeOf(skill), name: SKILLS[skill].name, ccss: SKILLS[skill].ccss, region: SKILLS[skill].region,
+      example, guided, own, real, think, draw: take(1)[0] || example };
+  }
+
   // ---------- Tenbright 2.0 Phase 5: games ----------
   // Three short games on skills the child has already lit, each with a real math purpose. Every number comes from here.
   // A game opens when its first skill is lit; harder levels open with later skills. No timers unless the child chooses
@@ -3650,7 +3702,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck };
+  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

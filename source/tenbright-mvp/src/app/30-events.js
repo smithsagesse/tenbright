@@ -217,6 +217,14 @@
         ch.stats = ch.stats || {}; if (okk) ch.stats.mistakesSpotted = (ch.stats.mistakesSpotted || 0) + 1; E.recordWhy(ch.skills, it2.skill, okk); save();
         session.mstage = 'fix'; react(okk ? 'capo' : 'tilt'); sfx(okk ? 'correct' : 'clue'); render(); speak(session.mnote.text + ' What should the answer be?'); break;
       }
+      case 'wbOpen': wbOpen(b.dataset.skill, false); break;
+      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l); break;
+      case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
+      case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
+      case 'wbPrint': try { window.print(); } catch (err) { /* printing is not available here */ } break;
+      case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
+      case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
+      case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;
       case 'wFewer': {
         const s = session.ways, best = s.w.taught.n < s.other.n ? 'taught' : 'other', okk = b.dataset.k === best;
         s.fewer = okk ? 'right' : 'look'; recordExtra(session.item.skill, okk, 'ways');
@@ -272,6 +280,7 @@
     if (e.target.id === 'music-vol') { S.settings.musicVol = +e.target.value / 100; save(); musicUpdate(); return; }
     if (e.target.id === 'sfx-vol') { S.settings.sfxVol = +e.target.value / 100; save(); sfx('correct'); }
     if (e.target.id === 'anim-level') { S.settings.anim = e.target.value; save(); render(); const el = document.getElementById('anim-level'); if (el) el.focus(); }
+    if (e.target.id === 'wb-key' && view.wb) { view.wb.key = !!e.target.checked; render(); const el = document.getElementById('wb-key'); if (el) el.focus(); return; }
     if (['adv-on', 'invest-on', 'invite-on', 'loan-on'].includes(e.target.id)) { const k = { 'adv-on': 'adventures', 'invest-on': 'investing', 'invite-on': 'invites', 'loan-on': 'loans' }[e.target.id], id = e.target.id; S.settings[k] = !!e.target.checked; save(); render(); const el = document.getElementById(id); if (el) el.focus(); }
     if (e.target.id === 'trial-on') { S.settings.trials = !!e.target.checked; save(); render(); const el = document.getElementById('trial-on'); if (el) el.focus(); }
     if (e.target.id === 'voice-on') { S.settings.voice = !!e.target.checked && VOICE.status === 'available'; S.settings.voiceAt = S.settings.voice ? Date.now() : null; save(); render(); }

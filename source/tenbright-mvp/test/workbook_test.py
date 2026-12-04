@@ -1,0 +1,131 @@
+"""Off-screen workbook (owner's specification, Dec 4, 2026).
+1  The bridge: after a lesson or practice the end screen offers "Paper practice"; it opens the sheet for that skill at the
+   suggested level, in child mode (no answer key; "Ask a grown-up to print"); "Practice in the app" starts practice; Back
+   returns to the end screen.
+2  The grown-ups page has the "Paper workbook" card; "All worksheets" lists every skill by grade and place; a sheet opened
+   there offers the answer key, which adds a separate page.
+3  PDF (Chrome's print to PDF, US Letter): every grade, every level: 612 x 792 pt pages, the sheet in at most 4 pages,
+   Name and Date lines, the skill name, Tenbright, no child nickname, no web address; the answer key only when asked.
+4  Print layout: on the sheet every text is black, nothing is wider than the page, no text under 10 pt (13.3 px).
+5  Opening and changing sheets stores nothing (saved data unchanged); phone width (375 px) has no sideways scroll;
+   the sheet and its controls read in Spanish.
+WB_SAMPLES=1 also writes one sample PDF per grade to docs/workbook-samples/ (the deliverable samples).
+Run after build: python3 test/workbook_test.py"""
+import os, pathlib, subprocess, sys, time, socket
+from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = pathlib.Path(os.environ.get('WB_OUT', ROOT.parent.parent / '.qa-logs' / 'workbook')); OUT.mkdir(parents=True, exist_ok=True)
+SAMPLES = ROOT.parent.parent / 'docs' / 'workbook-samples'
+sock = socket.socket(); sock.bind(('127.0.0.1', 0)); PORT = sock.getsockname()[1]; sock.close()
+server = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT / 'dist', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(0.8)
+URL = 'http://127.0.0.1:%d/test.html#selftest' % PORT
+KEY = 'tenbright-mvp-v1'
+errors, report = [], []
+ok = lambda c, m: c or errors.append(m)
+NICK = 'Zanzibarra'
+# one skill per grade, each from a different strand
+GRADE_SKILLS = {1: 'C104', 2: 'TM02', 3: 'F301', 4: 'MS06', 5: 'F515'}
+
+
+def setup(pg):
+    pg.goto(URL); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_selector('text=Set up as a parent')
+    pg.get_by_text('Set up as a parent').click(); pg.fill('#gate-year', '1984'); pg.get_by_role('button', name='Continue').click()
+    pg.check('#c-guardian'); pg.check('#c-record'); pg.fill('#pin', '2580'); pg.get_by_role('button', name='Agree and continue').click()
+    pg.fill('#nick', NICK); pg.select_option('#sgrade', '2'); pg.uncheck('#pic-lock'); pg.get_by_role('button', name='Add child').click()
+
+
+def pdf_of(pg, path):
+    pg.emulate_media(media='print')
+    pg.pdf(path=str(path), format='Letter', print_background=False)
+    pg.emulate_media(media='screen')
+    r = PdfReader(str(path))
+    return r, '\n'.join(p.extract_text() or '' for p in r.pages)
+
+
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = b.new_page(viewport={'width': 1100, 'height': 1400}); pg.on('pageerror', lambda e: errors.append(str(e)))
+        setup(pg)
+        stored = lambda: pg.evaluate("localStorage.getItem('%s')" % KEY)
+        # 1. the bridge from a finished session
+        pg.evaluate("window.__tbPractice('C104')"); pg.wait_for_timeout(200); pg.evaluate('window.__tbFinish()'); pg.wait_for_timeout(300)
+        ok(pg.locator('[data-act=wbOpen]').count() == 1, 'no Paper practice on the end screen')
+        snap = stored()
+        pg.click('[data-act=wbOpen]'); pg.wait_for_timeout(300)
+        main = pg.locator('main').inner_text()
+        ok(pg.locator('.ws-page').count() == 1 and 'Ask a grown-up to print' in main, 'child sheet missing or no grown-up line')
+        ok(pg.locator('#wb-key').count() == 0 and pg.locator('.ws-key').count() == 0, 'answer key offered to the child')
+        ok(pg.evaluate("window.__tbView ? true : true") and pg.locator('.wb-levels [aria-pressed=true]').count() == 1, 'no level chosen')
+        pg.click('[data-act=wbNew]'); pg.click('[data-act=wbLevel][data-l=challenge]'); pg.wait_for_timeout(200)
+        ok(stored() == snap, 'opening or changing a sheet changed saved data')
+        pg.click('[data-act=wbBack]'); pg.wait_for_timeout(200)
+        ok(pg.get_by_text('Great work today!').count() == 1, 'Back did not return to the end screen')
+        pg.click('[data-act=wbOpen]'); pg.click('[data-act=wbApp]'); pg.wait_for_timeout(300)
+        ok(pg.evaluate("window.__tbSession() && window.__tbSession().mode") == 'practice', 'Practice in the app did not start practice')
+        report.append('bridge: end screen offers Paper practice; child mode has no answer key; Back and Practice in the app work; nothing stored')
+        # 2. grown-ups page
+        pg.evaluate("window.__tbView('dashboard')"); pg.wait_for_timeout(300)
+        ok('paper workbook' in pg.locator('main').inner_text().lower(), 'no Paper workbook card on the grown-ups page')
+        pg.click('[data-act=go][data-to=workbookLib]'); pg.wait_for_timeout(200)
+        pg.click('[data-act=wbGrade][data-g="3"]'); pg.wait_for_timeout(200)
+        n3 = pg.locator('[data-act=wbOpenAdult]').count()
+        ok(n3 >= 3 * 30, 'Grade 3 library lists %d sheets' % n3)
+        pg.locator('[data-act=wbOpenAdult][data-l=practice]').first.click(); pg.wait_for_timeout(300)
+        ok(pg.locator('#wb-key').count() == 1, 'no answer-key option on the grown-ups route')
+        pg.check('#wb-key'); pg.wait_for_timeout(200)
+        ok(pg.locator('.ws-key').count() == 1, 'answer key page not added')
+        report.append('grown-ups: Paper workbook card, All worksheets by grade (%d sheets in Grade 3), answer key on request' % n3)
+        # 3 + 4. PDFs for every grade and level
+        pages_seen = {}
+        for g, sk in GRADE_SKILLS.items():
+            for lv in ['foundation', 'practice', 'challenge']:
+                plan = pg.evaluate("window.__tbWorkbook('%s', true, '%s', %d)" % (sk, lv, 1000 + g))
+                pg.wait_for_timeout(250)
+                # print-layout checks in print media
+                pg.emulate_media(media='print')
+                lay = pg.evaluate("""() => { const pg = document.querySelector('.ws-page'), W = pg.getBoundingClientRect().width; let wide = 0, small = 0, color = 0;
+                  pg.querySelectorAll('*').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > W + 2 && !e.closest('svg')) wide++;
+                    if (e.closest('svg') || e.closest('.ws-pic')) return; const cs = getComputedStyle(e);
+                    if ([...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) { if (parseFloat(cs.fontSize) < 13.3) small++; if (cs.color !== 'rgb(0, 0, 0)') color++; } });
+                  return { wide, small, color }; }""")
+                pg.emulate_media(media='screen')
+                ok(lay['wide'] == 0 and lay['small'] == 0 and lay['color'] == 0, '%s %s print layout: %s' % (sk, lv, lay))
+                for key in (False, True):
+                    if pg.locator('#wb-key').is_checked() != key: pg.click('#wb-key'); pg.wait_for_timeout(150)
+                    path = OUT / ('%s-%s%s.pdf' % (sk, lv, '-key' if key else ''))
+                    r, text = pdf_of(pg, path)
+                    sizes = {(round(float(x.mediabox.width)), round(float(x.mediabox.height))) for x in r.pages}
+                    sheet_pages = len(r.pages) - (1 if key else 0)
+                    ok(sizes == {(612, 792)}, '%s %s: page size %s' % (sk, lv, sizes))
+                    ok(1 <= sheet_pages <= 4, '%s %s: sheet is %d pages' % (sk, lv, sheet_pages))
+                    for want in ['Tenbright', 'Name', 'Date', plan['name']]:
+                        ok(want in text.replace('\n', ' '), '%s %s: PDF lacks %r' % (sk, lv, want))
+                    ok(NICK not in text and 'http' not in text, '%s %s: nickname or web address in the PDF' % (sk, lv))
+                    ok(('Answer key' in text) == key, '%s %s: answer key presence %s' % (sk, lv, key))
+                    pages_seen['%s-%s' % (sk, lv)] = sheet_pages
+                if os.environ.get('WB_SAMPLES') and lv == 'practice':
+                    SAMPLES.mkdir(parents=True, exist_ok=True)
+                    if not pg.locator('#wb-key').is_checked(): pg.click('#wb-key'); pg.wait_for_timeout(150)
+                    pdf_of(pg, SAMPLES / ('grade-%d-%s-practice-with-key.pdf' % (g, sk)))
+        report.append('PDF, US Letter, Grades 1-5 x 3 levels x with/without key: sheet pages %s' % sorted(set(pages_seen.values())))
+        # 5. phone width and Spanish
+        ph = b.new_page(viewport={'width': 375, 'height': 812}); ph.on('pageerror', lambda e: errors.append(str(e)))
+        setup(ph)
+        ph.evaluate("window.__tbWorkbook('AS05', false, 'practice', 77)"); ph.wait_for_timeout(300)
+        ok(ph.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), 'sideways scroll at 375 px')
+        hs = ph.evaluate("[...document.querySelectorAll('.wb-controls button')].map((e) => e.getBoundingClientRect().height)")
+        ok(hs and min(hs) >= 64, 'a workbook button under 64 px: %s' % hs)
+        ph.evaluate("window.__tbSetLang('es')"); ph.wait_for_timeout(300)
+        es = ph.locator('main').inner_text()
+        ok('Práctica en papel' in es and 'Paper practice' not in es and 'Imprimir' in es, 'workbook not in Spanish: ' + es[:300])
+        report.append('375 px: no sideways scroll, buttons at least 64 px; Spanish reads in Spanish')
+        b.close()
+finally:
+    server.terminate()
+print('\n'.join(report))
+assert not errors, '\n'.join(errors)
+print('All workbook checks passed')
