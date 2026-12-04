@@ -112,6 +112,48 @@ try:
                     if not pg.locator('#wb-key').is_checked(): pg.click('#wb-key'); pg.wait_for_timeout(150)
                     pdf_of(pg, SAMPLES / ('grade-%d-%s-practice-with-key.pdf' % (g, sk)))
         report.append('PDF, US Letter, Grades 1-5 x 3 levels x with/without key: sheet pages %s' % sorted(set(pages_seen.values())))
+        # 6. save for later (privacy notice v1.5): a parent on v1.5 can save; the entry holds only skill, level, code and date;
+        #    Open brings back the same sheet; Remove deletes it; at most 20; entries older than 13 months are removed on load
+        notice = pg.evaluate("JSON.parse(localStorage.getItem('%s')).parent.notice" % KEY)
+        ok(notice.startswith('Privacy notice v1.5'), 'new parent not on notice v1.5: ' + notice)
+        plan = pg.evaluate("window.__tbWorkbook('AS05', false, 'practice', 31337)"); pg.wait_for_timeout(200)
+        code = pg.locator('.ws-foot').first.inner_text()
+        pg.click('[data-act=wbSave]'); pg.wait_for_timeout(200)
+        saved = pg.evaluate("JSON.parse(localStorage.getItem('%s')).children[0].saved" % KEY)
+        ok(saved and len(saved) == 1 and set(saved[0]) == {'s', 'l', 'seed', 'at'} and saved[0]['s'] == 'AS05' and saved[0]['seed'] == 31337, 'saved entry wrong: %s' % saved)
+        ok(pg.locator('[data-act=wbSave][disabled]').count() == 1, 'Save button not shown as saved')
+        pg.evaluate("window.__tbWorkbook('C104', false, 'foundation', 5)"); pg.wait_for_timeout(200)
+        pg.locator('.wb-saved [data-act=wbOpenSaved]').first.click(); pg.wait_for_timeout(200)
+        ok(pg.locator('.ws-foot').first.inner_text() == code, 'opening a saved sheet did not bring back the same sheet')
+        pg.evaluate("(() => { const c = window.__tbChild(); for (let i = 0; i < 25; i++) { c.saved = [{ s: 'C104', l: 'practice', seed: 100 + i, at: Date.now() }].concat(c.saved || []).slice(0, 20); } window.__tbSave(); })()")
+        pg.evaluate("window.__tbView('dashboard')"); pg.wait_for_timeout(250)
+        ok(pg.locator('.wb-saved [data-act=wbRemove]').count() == 20, 'saved list not capped at 20 on the grown-ups page')
+        pg.locator('.wb-saved [data-act=wbRemove]').first.click(); pg.wait_for_timeout(200)
+        ok(len(pg.evaluate("JSON.parse(localStorage.getItem('%s')).children[0].saved" % KEY)) == 19, 'Remove did not remove')
+        pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('%s')); s.children[0].saved[0].at = Date.now() - 400 * 86400000; localStorage.setItem('%s', JSON.stringify(s)); }""" % (KEY, KEY))
+        pg.reload(); pg.wait_for_timeout(500)
+        ok(len(pg.evaluate("JSON.parse(localStorage.getItem('%s')).children[0].saved" % KEY)) == 18, 'a saved sheet older than 13 months was kept')
+        # a parent still on v1.4: no saving, the update card names saved worksheets, the island stays saved
+        pg.evaluate("""() => { const s = JSON.parse(localStorage.getItem('%s')); s.parent.notice = 'Privacy notice v1.4, December 1, 2026'; s.children[0].island = { g: 'x', done: {}, ways: [] }; localStorage.setItem('%s', JSON.stringify(s)); }""" % (KEY, KEY))
+        pg.reload(); pg.wait_for_timeout(500); pg.evaluate("window.__tbShow('AS05', 0)")
+        pg.evaluate("window.__tbWorkbook('AS05', true, 'practice', 9)"); pg.wait_for_timeout(200)
+        ok(pg.locator('[data-act=wbSave]').count() == 0 and 'agree to the updated privacy notice' in pg.locator('main').inner_text(), 'saving offered before the parent agreed to v1.5')
+        ok(pg.evaluate("!!window.__tbIslandState().data && window.__tbIslandState().data.g === 'x'"), 'a v1.4 parent lost the saved island')
+        pg.evaluate("window.__tbView('dashboard')"); pg.wait_for_timeout(250)
+        dash = pg.locator('main').inner_text()
+        ok('privacy notice updated' in dash.lower() and 'worksheets your child saves' in dash, 'update card does not name saved worksheets')
+        pg.locator('[data-act=reconsent]').click(); pg.wait_for_timeout(200)
+        ok(pg.evaluate("JSON.parse(localStorage.getItem('%s')).parent.notice" % KEY).startswith('Privacy notice v1.5'), 're-agreeing did not record v1.5')
+        pg.evaluate("window.__tbView('privacy')"); ok('Saved worksheets (added in v1.5)' in pg.locator('main').inner_text(), 'privacy notice lacks the v1.5 section')
+        report.append('save for later (v1.5): entry is skill, level, code and date only; reopens the same sheet; Remove; 20 at most; 13-month clean-up; v1.4 parents keep the island and are asked to agree')
+        # 7. inside claude.ai (print ignored): Print hands over one HTML file through the host's downloads capability
+        got = pg.evaluate("""async () => { const files = []; Object.defineProperty(window, 'claude', { configurable: true, value: { use: async (n) => n === 'downloads' ? { save: async (r) => { files.push(r); return { status: 'saved' }; } } : null } });
+          window.__tbWorkbook('MY02', true, 'practice', 77); await new Promise((r) => setTimeout(r, 200));
+          document.querySelector('[data-act=wbPrint]').click(); for (let i = 0; i < 50 && !files.length; i++) await new Promise((r) => setTimeout(r, 100));
+          delete window.claude; return files.map((f) => ({ name: f.filename, size: f.data.length, head: f.data.slice(0, 15), sheet: f.data.includes('ws-page'), imgs: (f.data.match(/<img [^>]*src="(?!data:)/g) || []).length, http: /https?:[/][/](?!www[.]w3[.]org)/.test(f.data), nick: f.data.includes('%s'), auto: f.data.includes('print()') })); }""" % NICK)
+        ok(len(got) == 1 and got[0]['name'].endswith('.html') and got[0]['head'] == '<!doctype html>' and got[0]['sheet'] and got[0]['imgs'] == 0 and not got[0]['http'] and not got[0]['nick'] and got[0]['auto'], 'host print file wrong: %s' % got)
+        ok('saved as a file' in pg.locator('main').inner_text(), 'no note after the file was handed over')
+        report.append('claude.ai print path: one self-contained HTML file (pictures inside, opens the print window, nothing about the child), %d KB' % (got[0]['size'] // 1024 if got else 0))
         # 5. phone width and Spanish
         ph = b.new_page(viewport={'width': 375, 'height': 812}); ph.on('pageerror', lambda e: errors.append(str(e)))
         setup(ph)

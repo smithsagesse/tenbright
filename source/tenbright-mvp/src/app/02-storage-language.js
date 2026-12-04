@@ -25,6 +25,7 @@
       [c.adventures, c.trials, c.projects].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
       if (c.games) Object.values(c.games).forEach((g) => { g.plays = keep(g.plays); });
       if (c.line) c.line = keep(c.line);
+      if (c.saved) { c.saved = keep(c.saved); if (!c.saved.length) delete c.saved; } // saved worksheets (notice v1.5)
       delete c.startHint; // never used; collected until Dec 2, 2026 (data minimization)
     });
     if (S.children.length) save(); // written back at once, so the old records are gone from storage too

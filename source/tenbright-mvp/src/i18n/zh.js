@@ -7647,3 +7647,25 @@ TBi18n.add("zh", {
 "Write {N} different ways to make {N}.": "寫出 {N} 種湊成 {N} 的不同方法。",
 "Add the answer key for grown-ups (a separate page)": "加上給大人的答案（另一頁）"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("zh", {
+"Save for later": "留著以後用",
+"Saved for later": "已留著以後用",
+"Open": "打開",
+"Remove": "移除",
+"The sheet was saved as a file.": "練習單已存成檔案。",
+"Open it to print it, or to save it as a PDF.": "打開檔案即可列印，或存成 PDF。",
+"The sheet could not be saved here.": "這裡無法儲存練習單。",
+"Open Tenbright in a web browser to print it.": "請在網頁瀏覽器中打開 Tenbright 來列印。",
+"Saved for later.": "已留著以後用。",
+"Find it under Saved for later.": "可以在「已留著以後用」裡找到。",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "若要保留練習單，請在大人頁面同意更新後的隱私權聲明。",
+"To save sheets for later, agree to the updated privacy notice above.": "若要保留練習單，請同意上方更新後的隱私權聲明。",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Tenbright 現在可以保留一份孩子留著以後用的紙本練習單短清單：技能、程度和練習單代碼，方便再次列印同一張練習單。",
+"Nothing your child writes on paper is kept.": "孩子在紙上寫的任何內容都不會被保留。",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "自 2026 年 12 月 1 日起，也可以保留孩子在 Maker Island 上蓋的東西，讓孩子可以回來繼續。",
+"Saved worksheets (added in v1.5)": "保留的練習單（v1.5 新增）",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "如果您或孩子在紙本練習單上點「留著以後用」，Tenbright 會在這台裝置上保留一份短清單，以便再次打開和列印同一張練習單：技能、程度、練習單代碼和保留的日期，最多 20 張。",
+"Nothing your child writes on paper is kept or seen by the app.": "孩子在紙上寫的任何內容，app 都不會保留也看不到。",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "這份清單不會傳送到任何地方，超過 13 個月的練習單會被刪除，您也可以隨時在大人頁面或練習單上移除任何一張。"
+});

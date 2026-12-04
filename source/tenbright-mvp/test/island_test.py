@@ -112,7 +112,7 @@ try:
         pg.locator('[data-act="isMat"][data-m="grass"]').click(); tile(pg, 9, 9).click()
         assert not pg.evaluate("() => JSON.parse(localStorage.getItem('%s')).children[0].island" % KEY), 'saved before the parent agreed'
         pg.evaluate("() => window.__tbView('dashboard')"); pg.locator('[data-act="reconsent"]').click(); pg.wait_for_timeout(100)
-        assert pg.evaluate("() => JSON.parse(localStorage.getItem('%s')).parent.notice" % KEY).startswith('Privacy notice v1.4')
+        assert pg.evaluate("() => JSON.parse(localStorage.getItem('%s')).parent.notice" % KEY).startswith('Privacy notice v1.5')
         pg.evaluate("() => window.__tbView('privacy')"); assert 'Maker Island' in pg.locator('main').inner_text()
         # 9. every challenge is reachable, and its goal and real-life line have a recorded voice
         for qid in ['tower', 'row', 'field', 'floor', 'pen', 'mirror', 'pattern']:

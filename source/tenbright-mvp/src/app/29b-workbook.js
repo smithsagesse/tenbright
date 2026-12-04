@@ -97,10 +97,53 @@
     return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbBox(true)}</div>`);
   }
   const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
-  function wbOpen(skill, adult, level) {
-    const ch = child(), st = ch && ch.skills[skill];
-    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: (Math.random() * 4294967295) >>> 0, key: false, from: view.name } };
+  // the child the sheet is for: on the grown-ups page the child being viewed there, else the child playing
+  const wbChild = () => (view.wb && S.children.find((c) => c.id === view.wb.cid)) || child();
+  function wbOpen(skill, adult, level, seed, cid) {
+    const id = cid || (adult && view.childId) || S.activeChild, ch = S.children.find((c) => c.id === id) || child(), st = ch && ch.skills[skill];
+    view = { name: 'workbook', wb: { skill, adult: !!adult, level: level || E.workbookLevel(st), seed: seed || ((Math.random() * 4294967295) >>> 0), key: false, from: view.name, cid: ch && ch.id, note: null } };
     render();
+  }
+  // ---- saved for later (privacy notice v1.5): the skill, level, sheet code and date; at most 20, newest first, 13-month clean-up ----
+  const WB_SAVE_MAX = 20;
+  const wbIsSaved = (ch, w) => !!(ch && (ch.saved || []).some((x) => x.s === w.skill && x.l === w.level && x.seed === w.seed));
+  function wbSave() {
+    const ch = wbChild(), w = view.wb; if (!ch || !noticeAtLeast(1.5) || wbIsSaved(ch, w)) return;
+    ch.saved = [{ s: w.skill, l: w.level, seed: w.seed, at: now() }].concat(ch.saved || []).slice(0, WB_SAVE_MAX);
+    save(); w.note = 'saved'; render();
+  }
+  function wbUnsave(ch, i) { if (!ch || !ch.saved || !ch.saved[i]) return; ch.saved.splice(i, 1); if (!ch.saved.length) delete ch.saved; save(); render(); }
+  function wbSavedHtml(ch, adult) {
+    const list = (ch && ch.saved) || [];
+    if (!list.length) return '';
+    return `<section class="${adult ? '' : 'panel wb-panel '}wb-saved"><h3>Saved for later</h3><ul class="why-list">${list.map((x, i) => `<li><b>${esc(E.SKILLS[x.s] ? E.SKILLS[x.s].name : x.s)}</b> <span>${WB_LEVEL_NAME[x.l] || ''}</span><div class="row"><button class="kbtn" data-act="wbOpenSaved" data-i="${i}" data-cid="${ch.id}" data-adult="${adult ? 1 : 0}">Open</button><button class="kbtn" data-act="wbRemove" data-i="${i}" data-cid="${ch.id}">Remove</button></div></li>`).join('')}</ul></section>`;
+  }
+  // ---- printing: the browser's print window; where the page runs inside claude.ai (which ignores print), the sheet is
+  // offered as a file instead (the host's "downloads" capability): one HTML page, pictures inside it, that opens the print
+  // window by itself. It holds only the sheet: nothing about the child.
+  async function wbPrint() {
+    const host = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
+    if (!host) { try { window.print(); } catch (err) { /* printing is not available here */ } return; }
+    const w = view.wb;
+    try {
+      const html = await wbFileHtml();
+      await host.save({ filename: 'tenbright-' + w.skill + '-' + w.level + '-' + w.seed + '.html', data: html });
+      w.note = 'file';
+    } catch (err) { w.note = err && err.code === 'declined' ? null : 'nofile'; }
+    render();
+  }
+  async function wbFileHtml() {
+    const sheets = app.querySelector('.wb-sheets'), copy = sheets.cloneNode(true);
+    for (const img of copy.querySelectorAll('img')) {
+      const src = img.getAttribute('src') || '';
+      if (/^data:/.test(src)) continue;
+      try { const b = await (await fetch(src)).blob(); img.setAttribute('src', await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); })); } catch (err) { img.remove(); }
+    }
+    const css = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+    const end = '<' + '/script>';
+    return '<!doctype html><html lang="' + (document.documentElement.lang || 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tenbright worksheet</title><style>' + css +
+      '</style><style>html,body{background:#fff!important;margin:0}.stage{background:#fff!important;min-height:0!important;padding:16px}.wb-sheets{padding:0}</style></head><body><main class="stage wb-main"><div class="wb-sheets">' + copy.innerHTML +
+      '</div></main><script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},400)})' + end + '</body></html>';
   }
   VIEWS.workbook = function () {
     const w = view.wb, p = E.worksheetPlan(w.skill, w.level, w.seed), sug = E.workbookLevel(child() && child().skills[w.skill]);
@@ -112,18 +155,22 @@
         <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
         <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
         ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}
-        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button><button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button>${wbChild() && noticeAtLeast(1.5) ? `<button class="kbtn" data-act="wbSave" ${wbIsSaved(wbChild(), w) ? 'disabled' : ''}>${wbIsSaved(wbChild(), w) ? 'Saved' : 'Save for later'}</button>` : ''}<button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+        ${w.note === 'file' ? '<p class="wb-note">The sheet was saved as a file. Open it to print it, or to save it as a PDF.</p>' : w.note === 'nofile' ? '<p class="wb-note">The sheet could not be saved here. Open Tenbright in a web browser to print it.</p>' : w.note === 'saved' ? '<p class="wb-note">Saved for later. Find it under Saved for later.</p>' : ''}
+        ${w.adult && !noticeAtLeast(1.5) ? '<p class="hint-text">To save sheets for later, agree to the updated privacy notice on the grown-ups page.</p>' : ''}
       </section>
+      ${wbSavedHtml(wbChild(), false)}
       <div class="wb-sheets">${p ? worksheetHtml(p, w.adult && w.key) : '<p>This sheet could not be made.</p>'}</div>
     </main>`;
   };
   // grown-ups page: suggested sheets for the skills in progress, and every sheet by grade
   function workbookCardHtml(ch) {
     const working = E.SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(ch.skills[id].status)).sort((a, b) => ch.skills[a].p - ch.skills[b].p).slice(0, 3);
-    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}">Open the sheet</button></li>`).join('');
+    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-cid="${ch.id}">Open the sheet</button></li>`).join('');
     return `<section class="card"><span class="eyebrow">Paper workbook</span>
       <p>Printable practice for any skill, Grades 1 to 5, at three levels. Every question and answer comes from the same math engine as the app. The sheet prints nothing about your child.</p>
       ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>Suggested sheets appear here once your child is working on a skill.</p>'}
+      ${noticeAtLeast(1.5) ? wbSavedHtml(ch, true) : '<p class="hint-text">To save sheets for later, agree to the updated privacy notice above.</p>'}
       <button class="kbtn" data-act="go" data-to="workbookLib">All worksheets</button></section>`;
   }
   VIEWS.workbookLib = function () {

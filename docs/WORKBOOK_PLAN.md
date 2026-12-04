@@ -114,16 +114,37 @@ The levels are named Foundation, Practice and Challenge, with no labels about th
 - **A new kind of reasoning question:** add it to `worksheetPlan`, `worksheetHtml` and `worksheetKeyHtml`, and give it a check in `test/workbook.test.js`.
 - **New English text:** add translations in all 5 languages (machine-drafted, then the review workbook). The child never hears the sheet read aloud, so no new recordings are needed.
 
-## 7. Limitations and open decisions (owner)
+## 7. Owner decisions of Dec 4, 2026, and remaining limits
 
-1. **The current family link cannot print.**
-   - The link is a claude.ai artifact, and that host ignores print and downloads.
-   - The sheet shows there, but "Print or save as PDF" does nothing.
-   - Printing works when the app runs from its own website, from the installed app, or from `app/index.html`.
-   - This is a hosting limit, not a bug: tested in Chrome; Safari and Firefox print the same CSS.
-   - Real-device print checks are part of the open device-testing item.
-2. **Save for later, record completion, parent feedback, review of completed work in the app:** each stores new data about a child, so each needs privacy notice v1.5 and re-agreement. This is the owner's decision. Until then, the grown-up reviews the paper with the answer key.
-3. **A teacher workflow (classes, assignments) needs accounts and a backend:** open item 4, not built.
-4. **Translations:** 70 new phrases × 5 languages are machine-drafted, pending native-speaker review.
-5. **Wording:** some engine questions read naturally on screen but less so on paper (for example "What fraction is shaded? 2/?"). These are flagged for the subject specialist review.
-6. **Narration:** the sheet is for paper and is not read aloud. The app's lessons stay fully narrated.
+**The owner's decisions:**
+- Publish the workbook to the family link.
+- Update the privacy notice to v1.5 to allow "save for later", including the ability to print.
+
+**What was built for them:**
+1. **Privacy notice v1.5** (`NOTICE_VERSION`). The new section is "Saved worksheets (added in v1.5)".
+   - **What a saved sheet keeps:** the skill, level, sheet code and date. At most 20 sheets per child, newest first.
+   - **Retention:** the 13-month clean-up in `prune()` covers them.
+   - **Removal:** each sheet can be removed on the sheet or on the grown-ups page.
+   - **Stored field:** `saved` (`[{s, l, seed, at}]`), added to the security test's allow-list.
+   - **What is not kept:** nothing the child writes on paper.
+2. **Version-aware consent** (`noticeAtLeast(v)`).
+   - Maker Island saves for parents on v1.4 or later. A v1.4 parent keeps their island, and only saving sheets waits for v1.5.
+   - The update card explains v1.5, and also v1.4 for parents still on v1.3 or older.
+   - New parents agree to v1.5.
+3. **"Save for later" and "Saved for later":**
+   - "Save for later" sits on the sheet, for the child and the grown-up.
+   - A "Saved for later" list appears on the sheet screen and on the grown-ups card.
+   - Open brings back the very same sheet through its code.
+4. **Printing inside claude.ai (the family link):**
+   - The host ignores the print window, so "Print or save as PDF" hands the sheet over as one self-contained HTML file through the host's `downloads` capability.
+   - The file holds the pictures inside it, nothing about the child, and no outside address. It opens the print window by itself.
+   - Everywhere else (a website, the installed app, `app/index.html`) the button opens the print window directly.
+   - The family link is published with the capability `downloads: true`.
+
+**Remaining limits:**
+1. **Not built:** completion records, parent feedback and review of completed work in the app. Each would need another notice update; for now the paper and the answer key serve that purpose.
+2. **Teacher workflow:** classes and assignments need accounts and a backend (open item 4).
+3. **Translations:** about 90 new phrases × 5 languages are machine-drafted, pending native-speaker review.
+4. **Wording:** some engine questions read less naturally on paper (for example "What fraction is shaded? 2/?"). These are flagged for the subject specialist review.
+5. **Narration:** the sheet is for paper and is not read aloud.
+6. **Not yet tested by hand:** real-device print checks (iPhone, iPad, Android, Safari, Firefox, Edge) are part of the open device-testing item. The family link's file save shows the viewer a confirmation; a viewer may decline it.

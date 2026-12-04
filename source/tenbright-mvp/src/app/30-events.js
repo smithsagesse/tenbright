@@ -218,10 +218,13 @@
         session.mstage = 'fix'; react(okk ? 'capo' : 'tilt'); sfx(okk ? 'correct' : 'clue'); render(); speak(session.mnote.text + ' What should the answer be?'); break;
       }
       case 'wbOpen': wbOpen(b.dataset.skill, false); break;
-      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l); break;
+      case 'wbOpenAdult': wbOpen(b.dataset.skill, true, b.dataset.l, null, b.dataset.cid); break;
+      case 'wbSave': wbSave(); break;
+      case 'wbOpenSaved': { const ch = S.children.find((c) => c.id === b.dataset.cid), x = ch && ch.saved && ch.saved[+b.dataset.i]; if (x) wbOpen(x.s, b.dataset.adult === '1', x.l, x.seed, ch.id); break; }
+      case 'wbRemove': wbUnsave(S.children.find((c) => c.id === b.dataset.cid), +b.dataset.i); break;
       case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
-      case 'wbPrint': try { window.print(); } catch (err) { /* printing is not available here */ } break;
+      case 'wbPrint': wbPrint(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
       case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;

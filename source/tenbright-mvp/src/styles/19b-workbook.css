@@ -52,3 +52,6 @@
   .ws-pic, .ws-pic * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
 }
 .ws-box, .ws-sec > .ws-q { break-inside: avoid; page-break-inside: avoid; }
+.wb-note { font-size: 17px; font-weight: 700; margin: 0; }
+.wb-saved h3 { margin: 0 0 8px; }
+@media print { .wb-saved { display: none !important; } }

@@ -121,7 +121,7 @@ with sync_playwright() as p:
         assert pg.locator('#feel-conf').count() == 0, 'new answers offered before agreeing to the new notice'
         pg.evaluate("() => window.__tbView('dashboard')"); pg.locator('[data-act="reconsent"]').click()
         st = pg.evaluate("() => JSON.parse(localStorage.getItem('%s')).parent" % KEY)
-        assert st['notice'].startswith('Privacy notice v1.4') and st['consentHistory'][-1]['notice'].startswith('Privacy notice v1.2'), st
+        assert st['notice'].startswith('Privacy notice v1.5') and st['consentHistory'][-1]['notice'].startswith('Privacy notice v1.2'), st
         assert 'privacy notice updated' not in pg.locator('main').inner_text().lower()
         pg.evaluate("() => window.__tbView('addChild')"); assert pg.locator('#feel-conf').count() == 1
         # 6. the walk starts near the school grade (Grade 5) and a skipped question stores nothing

@@ -7647,3 +7647,25 @@ TBi18n.add("fr", {
 "Write {N} different ways to make {N}.": "Écris {N} façons différentes de faire {N}.",
 "Add the answer key for grown-ups (a separate page)": "Ajouter le corrigé pour les adultes (une page à part)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("fr", {
+"Save for later": "Garder pour plus tard",
+"Saved for later": "Gardées pour plus tard",
+"Open": "Ouvrir",
+"Remove": "Retirer",
+"The sheet was saved as a file.": "La fiche a été enregistrée dans un fichier.",
+"Open it to print it, or to save it as a PDF.": "Ouvrez-le pour l’imprimer ou l’enregistrer en PDF.",
+"The sheet could not be saved here.": "La fiche n’a pas pu être enregistrée ici.",
+"Open Tenbright in a web browser to print it.": "Ouvrez Tenbright dans un navigateur web pour l’imprimer.",
+"Saved for later.": "Gardée pour plus tard.",
+"Find it under Saved for later.": "Retrouvez-la dans Gardées pour plus tard.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "Pour garder des fiches, acceptez l’avis de confidentialité mis à jour sur la page des adultes.",
+"To save sheets for later, agree to the updated privacy notice above.": "Pour garder des fiches, acceptez l’avis de confidentialité mis à jour ci-dessus.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Tenbright peut maintenant garder une courte liste des fiches papier que votre enfant garde pour plus tard : la compétence, le niveau et le code de la fiche, pour pouvoir réimprimer la même fiche.",
+"Nothing your child writes on paper is kept.": "Rien de ce que votre enfant écrit sur papier n’est gardé.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "Depuis le 1er décembre 2026, il peut aussi garder ce que votre enfant construit sur Maker Island, pour qu’il puisse y revenir.",
+"Saved worksheets (added in v1.5)": "Fiches gardées (ajouté dans la v1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si vous ou votre enfant touchez « Garder pour plus tard » sur une fiche papier, Tenbright garde une courte liste sur cet appareil pour pouvoir rouvrir et réimprimer la même fiche : la compétence, le niveau, un code de fiche et la date, 20 fiches au plus.",
+"Nothing your child writes on paper is kept or seen by the app.": "L’app ne garde ni ne voit rien de ce que votre enfant écrit sur papier.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "La liste n’est jamais envoyée nulle part, les fiches gardées depuis plus de 13 mois sont effacées, et vous pouvez retirer une fiche à tout moment sur la page des adultes ou sur la fiche elle-même."
+});

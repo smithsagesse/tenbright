@@ -63,7 +63,7 @@ with sync_playwright() as p:
     child = data['children'][0]
     pics = child.get('pics') or child.get('picLock') or {}
     assert not re.search(r'"(pics|picLock)":\s*\[\s*\d', raw), 'secret pictures stored as plain picture numbers'
-    allowed = {'id', 'nickname', 'birthYear', 'created', 'grade', 'focus', 'skills', 'sessions', 'stats', 'placementDone', 'walk', 'nowMath', 'feel', 'games', 'adventures', 'projects', 'trials', 'line', 'island', 'badges', 'wear', 'pics', 'picLock', 'picHash', 'picSalt', 'look', 'seenBadges', 'explain', 'journal', 'lastSeen', 'placementSummary', 'placement', 'gifts', 'acc', 'face', 'outfit'}
+    allowed = {'id', 'nickname', 'birthYear', 'created', 'grade', 'focus', 'skills', 'sessions', 'stats', 'placementDone', 'walk', 'nowMath', 'feel', 'games', 'adventures', 'projects', 'trials', 'line', 'island', 'badges', 'wear', 'pics', 'picLock', 'picHash', 'picSalt', 'look', 'seenBadges', 'explain', 'journal', 'lastSeen', 'placementSummary', 'placement', 'gifts', 'acc', 'face', 'outfit', 'saved'}
     extra = sorted(set(child) - allowed)
     findings.append('child record keys: ' + ', '.join(sorted(child)))
     assert not extra, ('child record holds data not reviewed against the privacy notice', extra)

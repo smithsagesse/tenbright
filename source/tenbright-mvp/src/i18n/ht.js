@@ -7647,3 +7647,25 @@ TBi18n.add("ht", {
 "Write {N} different ways to make {N}.": "Ekri {N} fason diferan pou fè {N}.",
 "Add the answer key for grown-ups (a separate page)": "Ajoute repons pou granmoun yo (yon lòt paj)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ht", {
+"Save for later": "Sere pou pita",
+"Saved for later": "Sere pou pita",
+"Open": "Louvri",
+"Remove": "Retire",
+"The sheet was saved as a file.": "Fèy la sove kòm yon fichye.",
+"Open it to print it, or to save it as a PDF.": "Louvri l pou enprime l, oswa pou sove l kòm PDF.",
+"The sheet could not be saved here.": "Nou pa t kapab sove fèy la isit la.",
+"Open Tenbright in a web browser to print it.": "Louvri Tenbright nan yon navigatè entènèt pou enprime l.",
+"Saved for later.": "Sere pou pita.",
+"Find it under Saved for later.": "Chèche l nan Sere pou pita.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "Pou sere fèy pou pita, aksepte nouvo avi sou vi prive a sou paj granmoun yo.",
+"To save sheets for later, agree to the updated privacy notice above.": "Pou sere fèy pou pita, aksepte nouvo avi sou vi prive a anlè a.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "Kounye a Tenbright ka kenbe yon ti lis fèy papye pitit ou sere pou pita: konpetans lan, nivo a ak kòd fèy la, pou ka enprime menm fèy la ankò.",
+"Nothing your child writes on paper is kept.": "Yo pa kenbe anyen pitit ou ekri sou papye a.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "Depi 1ye desanm 2026, li ka kenbe tou sa pitit ou bati sou Maker Island, pou l ka tounen ladan l.",
+"Saved worksheets (added in v1.5)": "Fèy ki sere (ajoute nan v1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si oumenm oswa pitit ou tape \"Sere pou pita\" sou yon fèy papye, Tenbright kenbe yon ti lis sou aparèy sa a pou ka louvri epi enprime menm fèy la ankò: konpetans lan, nivo a, yon kòd fèy ak dat yo te sere l, 20 fèy pou pi plis.",
+"Nothing your child writes on paper is kept or seen by the app.": "App la pa kenbe ni wè anyen pitit ou ekri sou papye.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "Yo pa janm voye lis la okenn kote, fèy ki gen plis pase 13 mwa efase, epi ou ka retire nenpòt fèy nenpòt lè sou paj granmoun yo oswa sou fèy la menm."
+});

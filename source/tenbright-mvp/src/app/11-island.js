@@ -18,10 +18,10 @@
   const tileSvg = (m) => `<svg viewBox="0 0 64 64" aria-hidden="true">${m ? TILE_ART[m] : '<rect width="64" height="64" fill="#F6E7BF"/><circle cx="20" cy="20" r="2" fill="#E2CC94"/><circle cx="44" cy="40" r="2" fill="#E2CC94"/>'}</svg>`;
   const islandOn = () => true;
   function islandData(ch) {
-    if (consentCurrent() && ch.island) return ch.island;
-    return (ISLAND_MEM[ch.id] = ISLAND_MEM[ch.id] || (ch.island && consentCurrent() ? ch.island : { g: E.islandEncode(E.islandNew()), done: {}, ways: {}, quest: null }));
+    if (noticeAtLeast(1.4) && ch.island) return ch.island;
+    return (ISLAND_MEM[ch.id] = ISLAND_MEM[ch.id] || (ch.island && noticeAtLeast(1.4) ? ch.island : { g: E.islandEncode(E.islandNew()), done: {}, ways: {}, quest: null }));
   }
-  function islandSave(ch, I) { if (consentCurrent()) { ch.island = I; save(); } else ISLAND_MEM[ch.id] = I; }
+  function islandSave(ch, I) { if (noticeAtLeast(1.4)) { ch.island = I; save(); } else ISLAND_MEM[ch.id] = I; }
   function openIsland() {
     const ch = child(), I = islandData(ch);
     view = { name: 'island', isl: { grid: E.islandDecode(I.g), mat: 'grass', tool: 'place', cur: [0, 0], list: false, phase: I.quest ? 'build' : null, fb: null, entry: '', tries: 0, follow: null } };

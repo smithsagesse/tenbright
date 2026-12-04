@@ -271,7 +271,7 @@
     // open a game at a level for a test (unlocking the skill that opens it)
     window.__tbIsland = () => { openIsland(); return view.name === 'island'; };
     window.__tbIslandSet = (id, params) => { const ch = child(), I = islandData(ch), q = E.islandQuest(id, rng); Object.assign(q.p, params || {}); q.goal = E.questGoal(id, q.p); I.quest = q; islandSave(ch, I); Object.assign(view.isl, { list: false, phase: 'build', fb: null, entry: '', tries: 0, follow: null }); render(); return q; };
-    window.__tbIslandState = () => ({ data: islandData(child()), v: view.isl ? { mat: view.isl.mat, tool: view.isl.tool, phase: view.isl.phase, follow: view.isl.follow, fb: view.isl.fb } : null, consent: consentCurrent() });
+    window.__tbIslandState = () => ({ data: islandData(child()), v: view.isl ? { mat: view.isl.mat, tool: view.isl.tool, phase: view.isl.phase, follow: view.isl.follow, fb: view.isl.fb } : null, consent: noticeAtLeast(1.4) });
     window.__tbLoanLab = (ll) => { if (ll) view.ll = ll; openLoanLab(); return view.name === 'loanlab'; };
     window.__tbGrowthLab = (gl) => { if (gl) view.gl = gl; openGrowthLab(); return view.name === 'growlab'; };
     window.__tbProject = (id) => { startProject(id); return session && session.project === id ? session.rounds.length : 0; };

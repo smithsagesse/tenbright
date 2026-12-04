@@ -259,9 +259,14 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   `src/styles/19b-workbook.css` (US Letter, black on white). PDF = the browser's print dialog (no library, no outside URL).
   Entry: "Paper practice" on the lesson/practice end screen (child mode, "Ask a grown-up to print"), the grown-ups card and
   "All worksheets". Nothing printed about the child; nothing stored (notice unchanged).
-- Limits: the claude.ai family link ignores print and downloads, so printing works from a real website, the installed app or
-  `app/index.html`. Save for later, completion records and parent feedback need notice v1.5 (owner decision). Teacher
-  classes need accounts (open item 4). Samples: `docs/workbook-samples/` (one per grade). Tests: `test/workbook.test.js`,
+- **Privacy notice v1.5 (owner, Dec 4, 2026: "update the privacy notice to v1.5 to allow save for later including the ability
+  to print"):** `ch.saved` = [{s, l, seed, at}] (skill, level, sheet code, date; 20 at most; 13-month clean-up; removable on
+  the sheet and the grown-ups card); "Save for later" / "Saved for later" only once a parent agrees to v1.5. `noticeAtLeast(v)`
+  gates features by the version agreed (Maker Island v1.4+, saved sheets v1.5+), so a v1.4 parent keeps the island.
+  **Printing on the claude.ai family link:** the host ignores print, so the button hands the sheet over as one self-contained
+  HTML file through the host's `downloads` capability (`wbPrint`, `wbFileHtml`; pictures inline, nothing about the child, opens
+  the print window); elsewhere it opens the print window. The family link is published with `capabilities: {downloads: true}`.
+  Completion records and parent feedback are not built (another notice update). Teacher classes need accounts (open item 4). Samples: `docs/workbook-samples/` (one per grade). Tests: `test/workbook.test.js`,
   `test/workbook_test.py`.
 
 ## Narration standard (owner's narration directive, Dec 2, 2026; full rules in `source/tenbright-mvp/docs/narration-standard.md`)

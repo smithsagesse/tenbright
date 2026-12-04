@@ -7647,3 +7647,25 @@ TBi18n.add("ar", {
 "Write {N} different ways to make {N}.": "اكتب {N} طرق مختلفة لتكوين {N}.",
 "Add the answer key for grown-ups (a separate page)": "أضف مفتاح الإجابات للكبار (صفحة منفصلة)"
 });
+/* Saved worksheets, privacy notice v1.5 (Dec 4, 2026): machine-drafted, pending native-speaker review */
+TBi18n.add("ar", {
+"Save for later": "احفظ لوقت لاحق",
+"Saved for later": "المحفوظة لوقت لاحق",
+"Open": "افتح",
+"Remove": "أزل",
+"The sheet was saved as a file.": "حُفظت الورقة في ملف.",
+"Open it to print it, or to save it as a PDF.": "افتح الملف لطباعتها أو لحفظها بصيغة PDF.",
+"The sheet could not be saved here.": "تعذّر حفظ الورقة هنا.",
+"Open Tenbright in a web browser to print it.": "افتح Tenbright في متصفح ويب لطباعتها.",
+"Saved for later.": "حُفظت لوقت لاحق.",
+"Find it under Saved for later.": "تجدها في المحفوظة لوقت لاحق.",
+"To save sheets for later, agree to the updated privacy notice on the grown-ups page.": "لحفظ الأوراق لوقت لاحق، وافق على إشعار الخصوصية المحدَّث في صفحة الكبار.",
+"To save sheets for later, agree to the updated privacy notice above.": "لحفظ الأوراق لوقت لاحق، وافق على إشعار الخصوصية المحدَّث أعلاه.",
+"Tenbright can now keep a short list of paper worksheets your child saves for later: the skill, the level and the sheet code, so the same sheet can be printed again.": "يمكن لـ Tenbright الآن الاحتفاظ بقائمة قصيرة لأوراق العمل الورقية التي يحفظها طفلك لوقت لاحق: المهارة والمستوى ورمز الورقة، لطباعة الورقة نفسها مرة أخرى.",
+"Nothing your child writes on paper is kept.": "لا يُحتفظ بأي شيء يكتبه طفلك على الورق.",
+"Since December 1, 2026 it can also keep what your child builds on Maker Island, so they can come back to it.": "منذ 1 ديسمبر 2026 يمكنه أيضًا الاحتفاظ بما يبنيه طفلك في Maker Island، ليعود إليه.",
+"Saved worksheets (added in v1.5)": "أوراق العمل المحفوظة (أضيفت في الإصدار 1.5)",
+"If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "إذا ضغطت أنت أو طفلك على \"احفظ لوقت لاحق\" في ورقة عمل، يحتفظ Tenbright بقائمة قصيرة على هذا الجهاز لفتح الورقة نفسها وطباعتها مرة أخرى: المهارة والمستوى ورمز الورقة وتاريخ الحفظ، 20 ورقة على الأكثر.",
+"Nothing your child writes on paper is kept or seen by the app.": "لا يحتفظ التطبيق بأي شيء يكتبه طفلك على الورق ولا يراه.",
+"The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "لا تُرسل القائمة إلى أي مكان، وتُحذف الأوراق المحفوظة الأقدم من 13 شهرًا، ويمكنك إزالة أي ورقة في أي وقت من صفحة الكبار أو من الورقة نفسها."
+});
