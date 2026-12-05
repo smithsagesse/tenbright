@@ -9,7 +9,9 @@
     if (rm) return 'still';
     const a = setting('anim', 'full'); return a === 'gentle' || a === 'still' ? a : 'full';
   }
-  function setTalking(on) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} musicDuck(on); }
+  // on: the guide's mouth moves. heard (default true): the music dips too. speak() passes false and the music dips only
+  // once a recording or a device voice really starts, so a line with no voice never holds the music down
+  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
 
   // ---------- sound: two channels, each with its own volume ----------
   const SND = { voice: null, fx: null };
@@ -60,6 +62,7 @@
     if (r.busy) return '<li>Checking…</li>';
     return li(r.browser, r.browser ? 'Sound in this browser: on.' : 'Sound in this browser: blocked. Click anywhere on this page, then press Test the sound again.')
       + li(r.clips, r.clips ? 'Pip’s recorded voice: ready.' : r.file ? 'Pip’s recorded voice: not available when the app is opened as a file. Pip uses the computer’s own voice.' : 'Pip’s recorded voice: could not load. Pip uses the computer’s own voice.')
+      + li(r.dv || r.lang === 'en', r.dv ? `<span>Device voice for this language:</span> <b data-notr>${esc(r.dv)}</b>` : r.lang === 'en' ? 'Device voice for this language: none (Pip’s recordings still play).' : 'This device has no voice for this language. The words stay on the screen.')
       + li(r.music, r.music ? 'Music for Pip and Zuri: ready.' : 'Music for Pip and Zuri: could not load.')
       + li(r.bg !== false, r.bg === 'off' ? 'Background music: off (turn it on below or from the Music button on the map).' : r.bg ? 'Background music: ready.' : 'Background music: could not load.')
       + li(r.voiceVol > 0, `Pip’s voice volume: ${r.voiceVol}%.`)
@@ -80,6 +83,7 @@
         o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.42);
       } catch (e) {}
     }
+    try { pickVoice(); } catch (e) {} r.lang = lang(); r.dv = pipVoice ? pipVoice.name + ' (' + pipVoice.lang + ')' : '';
     r.clips = false;
     if (!r.file && AUDIO.map && ctx) { try { await clipBuffer('pip', Object.keys(AUDIO.map.clips)[0]); r.clips = true; } catch (e) {} }
     r.music = false;

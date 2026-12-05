@@ -7669,3 +7669,14 @@ TBi18n.add("zh", {
 "Nothing your child writes on paper is kept or seen by the app.": "孩子在紙上寫的任何內容，app 都不會保留也看不到。",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "這份清單不會傳送到任何地方，超過 13 個月的練習單會被刪除，您也可以隨時在大人頁面或練習單上移除任何一張。"
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("zh", {
+"Getting the voice ready.": "正在準備聲音。",
+"Tap to turn on sound.": "點一下打開聲音。",
+"Turn on sound": "打開聲音",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "這台裝置還沒有這種語言的聲音。請讀螢幕上的字，或請大人和你一起讀。",
+"OK": "好",
+"Device voice for this language:": "這種語言的裝置聲音：",
+"Device voice for this language: none (Pip’s recordings still play).": "這種語言的裝置聲音：沒有（Pip 的錄音仍會播放）。",
+"This device has no voice for this language. The words stay on the screen.": "這台裝置沒有這種語言的聲音。文字會留在螢幕上。"
+});

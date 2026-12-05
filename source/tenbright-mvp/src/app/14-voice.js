@@ -8,12 +8,65 @@
   const bufKey = (who, i) => (who === 'zuri' ? 'z' : '') + i;
   const hasClipFor = (who) => (k) => !!(voiceMap(who) && voiceMap(who).clips[k]);
   const hasClip = hasClipFor('pip');
+  // The one audio context for Pip's and Zuri's recordings, the music, tunes and effects. iPhone and iPad Safari start it
+  // suspended and can move it to "interrupted" (screen locked, a call, another app's sound); either way it plays again
+  // only after resume() inside a tap. Before Dec 5, 2026 only "suspended" was resumed, and only English narration called
+  // this inside taps, so after any interruption the music stayed silent in every other language (owner's iPhone, Kreyòl).
   function audioCtx() {
     try {
       if (!AUDIO.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; AUDIO.ctx = new AC(); }
-      if (AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume();
+      if (AUDIO.ctx.state !== 'running' && AUDIO.ctx.state !== 'closed') { const p = AUDIO.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
       return AUDIO.ctx;
     } catch (e) { return null; }
+  }
+  // ---------- sound that works in every language (owner's audio directive, Dec 5, 2026; test/audio_lang_test.py) ----------
+  // Every tap, in every language, wakes the audio: the context resumes, and the first tap also plays one silent sample
+  // and speaks one silent line, which is what iOS needs before the device voice may speak at all. Nothing is stored.
+  const SOUND = { primed: false, speechReady: false, note: null, noVoice: {}, seen: {}, last: null };
+  function soundUnlock() {
+    const ctx = audioCtx();
+    if (ctx && !SOUND.primed) {
+      try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); SOUND.primed = true; } catch (e) {}
+    }
+    if (!SOUND.speechReady && 'speechSynthesis' in window) {
+      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); SOUND.speechReady = true; } catch (e) {}
+    }
+    if (MUSIC && musicOn && musicOn() && !MUSIC.cur) setTimeout(musicUpdate, 0);
+  }
+  ['click', 'touchend', 'keydown', 'pointerup'].forEach((ev) => { try { window.addEventListener(ev, soundUnlock, { capture: true, passive: true }); } catch (e) {} });
+  // the app comes back to the front: try at once (works where allowed), else the next tap does it
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && AUDIO.ctx) audioCtx(); });
+  // what the child sees when the voice cannot be heard: the words stay on the screen, and one plain line says why
+  // ("blocked": iOS has not let the voice start yet, one tap fixes it; "novoice": this device has no voice for the language;
+  // "loading": the recordings are on their way)
+  const SOUND_TEXT = {
+    loading: ['Getting the voice ready.', ''],
+    blocked: ['Tap to turn on sound.', 'Turn on sound'],
+    novoice: ['This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.', 'OK']
+  };
+  function soundNote(kind) {
+    try {
+      if (kind === 'novoice' && SOUND.noVoice[lang()]) kind = null; // said once per language and visit
+      let el = document.getElementById('sound-note');
+      clearTimeout(SOUND.hideT);
+      if (!kind) { if (el) el.hidden = true; SOUND.note = null; document.documentElement.classList.remove('sound-note-on'); return; }
+      if (kind === 'loading' && SOUND.note && SOUND.note !== 'loading') return;
+      if (!el) {
+        el = document.createElement('div'); el.id = 'sound-note'; el.className = 'sound-note'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+        el.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-act]'); if (!b) return;
+          if (b.dataset.act === 'soundRetry') { soundUnlock(); soundNote(null); if (SOUND.last) speak(SOUND.last, null, true); }
+          if (b.dataset.act === 'soundOk') { SOUND.noVoice[lang()] = true; soundNote(null); }
+        });
+      }
+      const [msg, btn] = SOUND_TEXT[kind];
+      el.className = 'sound-note sound-' + kind; el.setAttribute('dir', I.RTL[lang()] ? 'rtl' : 'ltr'); el.setAttribute('lang', I.HTML_LANG[lang()]);
+      el.innerHTML = `<p>${esc(T(msg))}</p>${btn ? `<button class="kbtn" data-act="${kind === 'blocked' ? 'soundRetry' : 'soundOk'}">${esc(T(btn))}</button>` : ''}`;
+      el.hidden = false; SOUND.note = kind; SOUND.seen[kind + ':' + lang()] = true; document.documentElement.classList.add('sound-note-on');
+      // the no-voice note is said once, then gets out of the way (the words on the screen stay)
+      if (kind === 'novoice') SOUND.hideT = setTimeout(() => { if (SOUND.note === 'novoice') { SOUND.noVoice[lang()] = true; soundNote(null); } }, 8000);
+    } catch (e) { /* the words on the screen still carry everything */ }
   }
   // ---------- loading the recordings: small packs, one clip decoded at a time (TB-QA-020/021, Dec 4, 2026) ----------
   // Each clip is a standalone MP3 inside a pack of about 0.6 MB (narration/record.py). The map gives every clip
@@ -82,6 +135,8 @@
   }
   function playPlan(planned, token, done, who, bufs) {
     AUDIO.lastWho = who || 'pip';
+    if (SOUND.note === 'loading' || SOUND.note === 'blocked') soundNote(null);
+    musicDuck(true); // the music dips only for a voice that is really heard
     const ctx = audioCtx(), PAD = 0.03, P = pace(), sched = [];
     let t = ctx.currentTime + 0.06;
     planned.forEach((sentence) => {
@@ -124,7 +179,9 @@
     if (!text) { setTimeout(done, 0); return; }
     // grown-ups can turn automatic reading off (speaker buttons still read) or set Pip's volume to zero
     if ((!force && S.settings && S.settings.narrate === false) || voiceVol() === 0) { setTalking(false); setTimeout(done, Math.max(1500, String(text).split(/\s+/).length * 330)); return; }
-    setTalking(true);
+    SOUND.last = text;
+    setTalking(true, false); // Pip's mouth moves; the music dips only once sound really starts (playPlan, deviceFrom)
+    // every language other than English is read by a device voice of that language, never by an English or French one
     if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), done, true); return; }
     text = I.grammarEn(text);
     // the guide on screen speaks: Zuri in her lessons and questions, Pip everywhere else
@@ -132,36 +189,51 @@
     const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
     if (vm && !planned && AUDIO.misses.length < 200) AUDIO.misses.push(String(text));
     if (planned && location.protocol !== 'file:' && audioCtx()) {
-      const go = (fn) => { if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
-      prepareClips(planned, who).then((bufs) => go(() => playPlan(planned, token, done, who, bufs)), () => go(() => deviceSpeak(text, done)));
+      const go = (fn) => { clearTimeout(AUDIO.loadT); if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
+      clearTimeout(AUDIO.loadT); AUDIO.loadT = setTimeout(() => { if (token === speakToken) soundNote('loading'); }, 900);
+      prepareClips(planned, who).then((bufs) => go(() => playPlan(planned, token, done, who, bufs)), () => go(() => { if (SOUND.note === 'loading') soundNote(null); deviceSpeak(text, done); }));
       return;
     }
     deviceSpeak(text, done);
   }
   function deviceSpeak(text, done, ready) {
     AUDIO.deviceUsed = (AUDIO.deviceUsed || 0) + 1;
-    const fallback = () => setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330));
+    // no voice to speak with: the words stay on the screen for their reading time, and the music is not lowered for a
+    // voice nobody hears (before Dec 5, 2026 it stayed 18 dB down for that time, so in Kreyòl it was nearly always down)
+    const fallback = (why) => { musicDuck(false); if (why) soundNote(why); setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330)); };
     try {
-      if (!('speechSynthesis' in window)) { fallback(); return; }
+      if (!('speechSynthesis' in window)) { fallback('novoice'); return; }
       if (!pipVoice) pickVoice();
       const dv = guideId() === 'zuri' ? zuriVoice || pipVoice : pipVoice;
-      if (!dv) { fallback(); return; }
+      if (!dv) { fallback('novoice'); return; }
       // One utterance per sentence gives natural pauses between sentences (decimal points are not sentence ends).
       // English goes through the narration engine (math words, then the lexicon's respellings for device voices)
       const parts = ready ? (String(text).match(/[^.!?。！？]*(?:[.!?。！？]+|$)\s*/g) || []).map((x) => x.replace(/\s+$/, '')).filter((x) => x.trim()) : TBSpeech.sentences(text).map(TBSpeech.deviceText);
-      const st = { parts, i: 0, done, token: speakToken, rate: 0.9 * pace().rate, pitch: guideId() === 'zuri' ? 1.15 : 1.05, dv };
+      const st = { parts, i: 0, done, token: speakToken, rate: 0.9 * pace().rate, pitch: guideId() === 'zuri' ? 1.15 : 1.05, dv, fallback };
       AUDIO.dev = st; deviceFrom(st, 0);
     } catch (e) { fallback(); }
   }
   function deviceFrom(st, from) {
     // each reading has its own number: events from sentences cancelled by a pause arrive late and are ignored
     const gen = st.gen = (st.gen || 0) + 1;
+    const live = () => gen === st.gen && !st.over && PAUSE.dev !== st && st.token === speakToken;
+    clearTimeout(st.watch); clearTimeout(st.limit);
+    // iOS drops a line the voice may not speak yet, and sometimes never reports the end of a line spoken just after a
+    // cancel: without these two guards the music stayed lowered and the lesson waited for ever
+    const blocked = () => { if (!live() || st.started) return; st.over = true; try { window.speechSynthesis.cancel(); } catch (e) {} AUDIO.devBlocked = (AUDIO.devBlocked || 0) + 1; st.fallback('blocked'); };
+    st.watch = setTimeout(blocked, 2500);
+    const chars = st.parts.slice(from).join(' ').length;
+    st.limit = setTimeout(() => { if (!live() || !st.started) return; st.over = true; try { window.speechSynthesis.cancel(); } catch (e) {} setTalking(false); st.done(); }, 4000 + chars * 120 / Math.max(0.5, st.rate));
     st.parts.forEach((p, i) => {
       if (i < from) return;
       const u = new SpeechSynthesisUtterance(p);
       u.voice = st.dv; u.lang = st.dv.lang; u.rate = st.rate; u.pitch = st.pitch; u.volume = voiceVol();
-      u.onstart = () => { if (gen === st.gen) st.i = i; };
-      if (i === st.parts.length - 1) { const end = () => { if (gen !== st.gen || PAUSE.dev === st) return; st.over = true; st.done(); }; u.onend = end; u.onerror = end; }
+      u.onstart = () => { if (gen !== st.gen) return; st.i = i; if (!st.started) { st.started = true; clearTimeout(st.watch); if (SOUND.note === 'blocked') soundNote(null); } musicDuck(true); };
+      const end = () => { if (gen !== st.gen || PAUSE.dev === st || st.over) return; st.over = true; clearTimeout(st.watch); clearTimeout(st.limit); st.done(); };
+      if (i === st.parts.length - 1) u.onend = end;
+      // a real failure (not a cancel) ends the reading; "not-allowed" is iOS asking for a tap first
+      u.onerror = (ev) => { const er = ev && ev.error; if (er === 'interrupted' || er === 'canceled') { if (i === st.parts.length - 1) end(); return; }
+        if (gen !== st.gen || st.over) return; if (er === 'not-allowed' && !st.started) { blocked(); return; } end(); };
       window.speechSynthesis.speak(u);
     });
   }

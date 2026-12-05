@@ -8,10 +8,14 @@
   const T = (x) => I.t(x);
   const lang = () => I.getLang();
   function applyLang(l) {
+    // a line still being read in the old language stops at once (no two languages, no two voices)
+    // and a newly chosen language gets its own explanation if this device has no voice for it
+    try { if (typeof speakToken === 'number') { stopSpeaking(); soundNote(null); SOUND.noVoice = {}; SOUND.seen = {}; } } catch (e) {}
     I.setLang(l);
     try { refreshVoiceStatus().then(() => { if (view && view.name === 'dashboard') render(); }); } catch (e) {}
     try { document.documentElement.lang = I.HTML_LANG[I.getLang()]; document.documentElement.dir = I.RTL[I.getLang()] ? 'rtl' : 'ltr'; } catch (e) {}
     pipVoice = null; zuriVoice = null;
+    try { pickVoice(); } catch (e) {} // the new language's own device voice, or none (never another language's)
   }
   S.children.forEach((c) => E.migrateLearner(c));
   // retention: answer events and sessions older than 13 months are removed from this device

@@ -7669,3 +7669,14 @@ TBi18n.add("ar", {
 "Nothing your child writes on paper is kept or seen by the app.": "لا يحتفظ التطبيق بأي شيء يكتبه طفلك على الورق ولا يراه.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "لا تُرسل القائمة إلى أي مكان، وتُحذف الأوراق المحفوظة الأقدم من 13 شهرًا، ويمكنك إزالة أي ورقة في أي وقت من صفحة الكبار أو من الورقة نفسها."
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("ar", {
+"Getting the voice ready.": "جارٍ تجهيز الصوت.",
+"Tap to turn on sound.": "انقر لتشغيل الصوت.",
+"Turn on sound": "تشغيل الصوت",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "لا يوجد في هذا الجهاز صوت لهذه اللغة بعد. اقرأ الكلمات على الشاشة، أو اطلب من شخص بالغ أن يقرأ معك.",
+"OK": "حسنًا",
+"Device voice for this language:": "صوت الجهاز لهذه اللغة:",
+"Device voice for this language: none (Pip’s recordings still play).": "صوت الجهاز لهذه اللغة: لا يوجد (تسجيلات Pip تعمل كما هي).",
+"This device has no voice for this language. The words stay on the screen.": "لا يوجد في هذا الجهاز صوت لهذه اللغة. تبقى الكلمات على الشاشة."
+});

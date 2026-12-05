@@ -1586,6 +1586,19 @@ html.tb-paused #app *, html.tb-paused #app *::before, html.tb-paused #app *::aft
 .wb-note { font-size: 17px; font-weight: 700; margin: 0; }
 .wb-saved h3 { margin: 0 0 8px; }
 @media print { .wb-saved { display: none !important; } }
+/* ---------- the sound note (Dec 5, 2026): one plain line when the voice cannot be heard, with a tap to fix it ---------- */
+.sound-note { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 55;
+  width: min(560px, calc(100% - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  background: var(--raised); color: var(--ink); border: 2px solid var(--hairline); border-radius: 20px; padding: 10px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.sound-note[hidden] { display: none; }
+.sound-note p { margin: 0; flex: 1 1 220px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.sound-note .kbtn { min-height: var(--t-child, 64px); min-width: 120px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); font-weight: 800; }
+.sound-note.sound-blocked .kbtn { background: var(--river); color: #FFFFFF; border-color: var(--river); }
+.sound-note .kbtn:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+@media (prefers-contrast: more) { .sound-note { border: 3px solid var(--ink); } }
+@media print { .sound-note { display: none !important; } }
+/* room to scroll everything above the note, so it never hides an answer button */
+html.sound-note-on body { padding-bottom: 150px; }
 /* ---------- Tenbright readability standard (Dec 2, 2026) ----------
    One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
    instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
@@ -15584,6 +15597,17 @@ TBi18n.add("es", {
 "Nothing your child writes on paper is kept or seen by the app.": "La app no guarda ni ve nada de lo que su hijo escribe en el papel.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "La lista nunca se envía a ninguna parte, las hojas guardadas de más de 13 meses se eliminan, y usted puede quitar cualquier hoja en cualquier momento en la página para adultos o en la propia hoja."
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("es", {
+"Getting the voice ready.": "Preparando la voz.",
+"Tap to turn on sound.": "Toca para activar el sonido.",
+"Turn on sound": "Activar el sonido",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "Este dispositivo todavía no tiene una voz para este idioma. Lee las palabras en la pantalla o pide a una persona adulta que lea contigo.",
+"OK": "OK",
+"Device voice for this language:": "Voz del dispositivo para este idioma:",
+"Device voice for this language: none (Pip’s recordings still play).": "Voz del dispositivo para este idioma: ninguna (las grabaciones de Pip se siguen oyendo).",
+"This device has no voice for this language. The words stay on the screen.": "Este dispositivo no tiene voz para este idioma. Las palabras se quedan en la pantalla."
+});
 
 /* Tenbright French (international) — machine-drafted, pending native-speaker review */
 TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
@@ -23255,6 +23279,17 @@ TBi18n.add("fr", {
 "If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "Si vous ou votre enfant touchez « Garder pour plus tard » sur une fiche papier, Tenbright garde une courte liste sur cet appareil pour pouvoir rouvrir et réimprimer la même fiche : la compétence, le niveau, un code de fiche et la date, 20 fiches au plus.",
 "Nothing your child writes on paper is kept or seen by the app.": "L’app ne garde ni ne voit rien de ce que votre enfant écrit sur papier.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "La liste n’est jamais envoyée nulle part, les fiches gardées depuis plus de 13 mois sont effacées, et vous pouvez retirer une fiche à tout moment sur la page des adultes ou sur la fiche elle-même."
+});
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("fr", {
+"Getting the voice ready.": "La voix se prépare.",
+"Tap to turn on sound.": "Touche pour activer le son.",
+"Turn on sound": "Activer le son",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "Cet appareil n'a pas encore de voix pour cette langue. Lis les mots à l'écran ou demande à un adulte de lire avec toi.",
+"OK": "OK",
+"Device voice for this language:": "Voix de l'appareil pour cette langue :",
+"Device voice for this language: none (Pip’s recordings still play).": "Voix de l'appareil pour cette langue : aucune (les enregistrements de Pip fonctionnent toujours).",
+"This device has no voice for this language. The words stay on the screen.": "Cet appareil n'a pas de voix pour cette langue. Les mots restent à l'écran."
 });
 
 /* Tenbright Haitian Creole (standard spelling) — machine-drafted, pending native-speaker review */
@@ -30928,6 +30963,17 @@ TBi18n.add("ht", {
 "Nothing your child writes on paper is kept or seen by the app.": "App la pa kenbe ni wè anyen pitit ou ekri sou papye.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "Yo pa janm voye lis la okenn kote, fèy ki gen plis pase 13 mwa efase, epi ou ka retire nenpòt fèy nenpòt lè sou paj granmoun yo oswa sou fèy la menm."
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("ht", {
+"Getting the voice ready.": "N ap pare vwa a.",
+"Tap to turn on sound.": "Tape pou limen son an.",
+"Turn on sound": "Limen son an",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "Aparèy sa a poko gen yon vwa pou lang sa a. Li mo ki sou ekran an, oswa mande yon granmoun li avè w.",
+"OK": "OK",
+"Device voice for this language:": "Vwa aparèy la pou lang sa a:",
+"Device voice for this language: none (Pip’s recordings still play).": "Vwa aparèy la pou lang sa a: okenn (anrejistreman Pip yo toujou jwe).",
+"This device has no voice for this language. The words stay on the screen.": "Aparèy sa a pa gen vwa pou lang sa a. Mo yo rete sou ekran an."
+});
 
 /* Tenbright Traditional Chinese (Taiwan) — machine-drafted, pending native-speaker review */
 TBi18n.add("zh", {"Count to {N}":"數到{N}",
@@ -38599,6 +38645,17 @@ TBi18n.add("zh", {
 "If your child or you tap \"Save for later\" on a paper worksheet, Tenbright keeps a short list on this device so the same sheet can be opened and printed again: the skill, the level, a sheet code and the date it was saved, at most 20 sheets.": "如果您或孩子在紙本練習單上點「留著以後用」，Tenbright 會在這台裝置上保留一份短清單，以便再次打開和列印同一張練習單：技能、程度、練習單代碼和保留的日期，最多 20 張。",
 "Nothing your child writes on paper is kept or seen by the app.": "孩子在紙上寫的任何內容，app 都不會保留也看不到。",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "這份清單不會傳送到任何地方，超過 13 個月的練習單會被刪除，您也可以隨時在大人頁面或練習單上移除任何一張。"
+});
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("zh", {
+"Getting the voice ready.": "正在準備聲音。",
+"Tap to turn on sound.": "點一下打開聲音。",
+"Turn on sound": "打開聲音",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "這台裝置還沒有這種語言的聲音。請讀螢幕上的字，或請大人和你一起讀。",
+"OK": "好",
+"Device voice for this language:": "這種語言的裝置聲音：",
+"Device voice for this language: none (Pip’s recordings still play).": "這種語言的裝置聲音：沒有（Pip 的錄音仍會播放）。",
+"This device has no voice for this language. The words stay on the screen.": "這台裝置沒有這種語言的聲音。文字會留在螢幕上。"
 });
 
 /* Tenbright Modern Standard Arabic — machine-drafted, pending native-speaker review */
@@ -46272,6 +46329,17 @@ TBi18n.add("ar", {
 "Nothing your child writes on paper is kept or seen by the app.": "لا يحتفظ التطبيق بأي شيء يكتبه طفلك على الورق ولا يراه.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "لا تُرسل القائمة إلى أي مكان، وتُحذف الأوراق المحفوظة الأقدم من 13 شهرًا، ويمكنك إزالة أي ورقة في أي وقت من صفحة الكبار أو من الورقة نفسها."
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("ar", {
+"Getting the voice ready.": "جارٍ تجهيز الصوت.",
+"Tap to turn on sound.": "انقر لتشغيل الصوت.",
+"Turn on sound": "تشغيل الصوت",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "لا يوجد في هذا الجهاز صوت لهذه اللغة بعد. اقرأ الكلمات على الشاشة، أو اطلب من شخص بالغ أن يقرأ معك.",
+"OK": "حسنًا",
+"Device voice for this language:": "صوت الجهاز لهذه اللغة:",
+"Device voice for this language: none (Pip’s recordings still play).": "صوت الجهاز لهذه اللغة: لا يوجد (تسجيلات Pip تعمل كما هي).",
+"This device has no voice for this language. The words stay on the screen.": "لا يوجد في هذا الجهاز صوت لهذه اللغة. تبقى الكلمات على الشاشة."
+});
 
 </script>
 <script>
@@ -46309,10 +46377,14 @@ TBi18n.add("ar", {
   const T = (x) => I.t(x);
   const lang = () => I.getLang();
   function applyLang(l) {
+    // a line still being read in the old language stops at once (no two languages, no two voices)
+    // and a newly chosen language gets its own explanation if this device has no voice for it
+    try { if (typeof speakToken === 'number') { stopSpeaking(); soundNote(null); SOUND.noVoice = {}; SOUND.seen = {}; } } catch (e) {}
     I.setLang(l);
     try { refreshVoiceStatus().then(() => { if (view && view.name === 'dashboard') render(); }); } catch (e) {}
     try { document.documentElement.lang = I.HTML_LANG[I.getLang()]; document.documentElement.dir = I.RTL[I.getLang()] ? 'rtl' : 'ltr'; } catch (e) {}
     pipVoice = null; zuriVoice = null;
+    try { pickVoice(); } catch (e) {} // the new language's own device voice, or none (never another language's)
   }
   S.children.forEach((c) => E.migrateLearner(c));
   // retention: answer events and sessions older than 13 months are removed from this device
@@ -47371,12 +47443,65 @@ TBi18n.add("ar", {
   const bufKey = (who, i) => (who === 'zuri' ? 'z' : '') + i;
   const hasClipFor = (who) => (k) => !!(voiceMap(who) && voiceMap(who).clips[k]);
   const hasClip = hasClipFor('pip');
+  // The one audio context for Pip's and Zuri's recordings, the music, tunes and effects. iPhone and iPad Safari start it
+  // suspended and can move it to "interrupted" (screen locked, a call, another app's sound); either way it plays again
+  // only after resume() inside a tap. Before Dec 5, 2026 only "suspended" was resumed, and only English narration called
+  // this inside taps, so after any interruption the music stayed silent in every other language (owner's iPhone, Kreyòl).
   function audioCtx() {
     try {
       if (!AUDIO.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; AUDIO.ctx = new AC(); }
-      if (AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume();
+      if (AUDIO.ctx.state !== 'running' && AUDIO.ctx.state !== 'closed') { const p = AUDIO.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
       return AUDIO.ctx;
     } catch (e) { return null; }
+  }
+  // ---------- sound that works in every language (owner's audio directive, Dec 5, 2026; test/audio_lang_test.py) ----------
+  // Every tap, in every language, wakes the audio: the context resumes, and the first tap also plays one silent sample
+  // and speaks one silent line, which is what iOS needs before the device voice may speak at all. Nothing is stored.
+  const SOUND = { primed: false, speechReady: false, note: null, noVoice: {}, seen: {}, last: null };
+  function soundUnlock() {
+    const ctx = audioCtx();
+    if (ctx && !SOUND.primed) {
+      try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); SOUND.primed = true; } catch (e) {}
+    }
+    if (!SOUND.speechReady && 'speechSynthesis' in window) {
+      try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); SOUND.speechReady = true; } catch (e) {}
+    }
+    if (MUSIC && musicOn && musicOn() && !MUSIC.cur) setTimeout(musicUpdate, 0);
+  }
+  ['click', 'touchend', 'keydown', 'pointerup'].forEach((ev) => { try { window.addEventListener(ev, soundUnlock, { capture: true, passive: true }); } catch (e) {} });
+  // the app comes back to the front: try at once (works where allowed), else the next tap does it
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && AUDIO.ctx) audioCtx(); });
+  // what the child sees when the voice cannot be heard: the words stay on the screen, and one plain line says why
+  // ("blocked": iOS has not let the voice start yet, one tap fixes it; "novoice": this device has no voice for the language;
+  // "loading": the recordings are on their way)
+  const SOUND_TEXT = {
+    loading: ['Getting the voice ready.', ''],
+    blocked: ['Tap to turn on sound.', 'Turn on sound'],
+    novoice: ['This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.', 'OK']
+  };
+  function soundNote(kind) {
+    try {
+      if (kind === 'novoice' && SOUND.noVoice[lang()]) kind = null; // said once per language and visit
+      let el = document.getElementById('sound-note');
+      clearTimeout(SOUND.hideT);
+      if (!kind) { if (el) el.hidden = true; SOUND.note = null; document.documentElement.classList.remove('sound-note-on'); return; }
+      if (kind === 'loading' && SOUND.note && SOUND.note !== 'loading') return;
+      if (!el) {
+        el = document.createElement('div'); el.id = 'sound-note'; el.className = 'sound-note'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+        el.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-act]'); if (!b) return;
+          if (b.dataset.act === 'soundRetry') { soundUnlock(); soundNote(null); if (SOUND.last) speak(SOUND.last, null, true); }
+          if (b.dataset.act === 'soundOk') { SOUND.noVoice[lang()] = true; soundNote(null); }
+        });
+      }
+      const [msg, btn] = SOUND_TEXT[kind];
+      el.className = 'sound-note sound-' + kind; el.setAttribute('dir', I.RTL[lang()] ? 'rtl' : 'ltr'); el.setAttribute('lang', I.HTML_LANG[lang()]);
+      el.innerHTML = `<p>${esc(T(msg))}</p>${btn ? `<button class="kbtn" data-act="${kind === 'blocked' ? 'soundRetry' : 'soundOk'}">${esc(T(btn))}</button>` : ''}`;
+      el.hidden = false; SOUND.note = kind; SOUND.seen[kind + ':' + lang()] = true; document.documentElement.classList.add('sound-note-on');
+      // the no-voice note is said once, then gets out of the way (the words on the screen stay)
+      if (kind === 'novoice') SOUND.hideT = setTimeout(() => { if (SOUND.note === 'novoice') { SOUND.noVoice[lang()] = true; soundNote(null); } }, 8000);
+    } catch (e) { /* the words on the screen still carry everything */ }
   }
   // ---------- loading the recordings: small packs, one clip decoded at a time (TB-QA-020/021, Dec 4, 2026) ----------
   // Each clip is a standalone MP3 inside a pack of about 0.6 MB (narration/record.py). The map gives every clip
@@ -47445,6 +47570,8 @@ TBi18n.add("ar", {
   }
   function playPlan(planned, token, done, who, bufs) {
     AUDIO.lastWho = who || 'pip';
+    if (SOUND.note === 'loading' || SOUND.note === 'blocked') soundNote(null);
+    musicDuck(true); // the music dips only for a voice that is really heard
     const ctx = audioCtx(), PAD = 0.03, P = pace(), sched = [];
     let t = ctx.currentTime + 0.06;
     planned.forEach((sentence) => {
@@ -47487,7 +47614,9 @@ TBi18n.add("ar", {
     if (!text) { setTimeout(done, 0); return; }
     // grown-ups can turn automatic reading off (speaker buttons still read) or set Pip's volume to zero
     if ((!force && S.settings && S.settings.narrate === false) || voiceVol() === 0) { setTalking(false); setTimeout(done, Math.max(1500, String(text).split(/\s+/).length * 330)); return; }
-    setTalking(true);
+    SOUND.last = text;
+    setTalking(true, false); // Pip's mouth moves; the music dips only once sound really starts (playPlan, deviceFrom)
+    // every language other than English is read by a device voice of that language, never by an English or French one
     if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), done, true); return; }
     text = I.grammarEn(text);
     // the guide on screen speaks: Zuri in her lessons and questions, Pip everywhere else
@@ -47495,36 +47624,51 @@ TBi18n.add("ar", {
     const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
     if (vm && !planned && AUDIO.misses.length < 200) AUDIO.misses.push(String(text));
     if (planned && location.protocol !== 'file:' && audioCtx()) {
-      const go = (fn) => { if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
-      prepareClips(planned, who).then((bufs) => go(() => playPlan(planned, token, done, who, bufs)), () => go(() => deviceSpeak(text, done)));
+      const go = (fn) => { clearTimeout(AUDIO.loadT); if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
+      clearTimeout(AUDIO.loadT); AUDIO.loadT = setTimeout(() => { if (token === speakToken) soundNote('loading'); }, 900);
+      prepareClips(planned, who).then((bufs) => go(() => playPlan(planned, token, done, who, bufs)), () => go(() => { if (SOUND.note === 'loading') soundNote(null); deviceSpeak(text, done); }));
       return;
     }
     deviceSpeak(text, done);
   }
   function deviceSpeak(text, done, ready) {
     AUDIO.deviceUsed = (AUDIO.deviceUsed || 0) + 1;
-    const fallback = () => setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330));
+    // no voice to speak with: the words stay on the screen for their reading time, and the music is not lowered for a
+    // voice nobody hears (before Dec 5, 2026 it stayed 18 dB down for that time, so in Kreyòl it was nearly always down)
+    const fallback = (why) => { musicDuck(false); if (why) soundNote(why); setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330)); };
     try {
-      if (!('speechSynthesis' in window)) { fallback(); return; }
+      if (!('speechSynthesis' in window)) { fallback('novoice'); return; }
       if (!pipVoice) pickVoice();
       const dv = guideId() === 'zuri' ? zuriVoice || pipVoice : pipVoice;
-      if (!dv) { fallback(); return; }
+      if (!dv) { fallback('novoice'); return; }
       // One utterance per sentence gives natural pauses between sentences (decimal points are not sentence ends).
       // English goes through the narration engine (math words, then the lexicon's respellings for device voices)
       const parts = ready ? (String(text).match(/[^.!?。！？]*(?:[.!?。！？]+|$)\s*/g) || []).map((x) => x.replace(/\s+$/, '')).filter((x) => x.trim()) : TBSpeech.sentences(text).map(TBSpeech.deviceText);
-      const st = { parts, i: 0, done, token: speakToken, rate: 0.9 * pace().rate, pitch: guideId() === 'zuri' ? 1.15 : 1.05, dv };
+      const st = { parts, i: 0, done, token: speakToken, rate: 0.9 * pace().rate, pitch: guideId() === 'zuri' ? 1.15 : 1.05, dv, fallback };
       AUDIO.dev = st; deviceFrom(st, 0);
     } catch (e) { fallback(); }
   }
   function deviceFrom(st, from) {
     // each reading has its own number: events from sentences cancelled by a pause arrive late and are ignored
     const gen = st.gen = (st.gen || 0) + 1;
+    const live = () => gen === st.gen && !st.over && PAUSE.dev !== st && st.token === speakToken;
+    clearTimeout(st.watch); clearTimeout(st.limit);
+    // iOS drops a line the voice may not speak yet, and sometimes never reports the end of a line spoken just after a
+    // cancel: without these two guards the music stayed lowered and the lesson waited for ever
+    const blocked = () => { if (!live() || st.started) return; st.over = true; try { window.speechSynthesis.cancel(); } catch (e) {} AUDIO.devBlocked = (AUDIO.devBlocked || 0) + 1; st.fallback('blocked'); };
+    st.watch = setTimeout(blocked, 2500);
+    const chars = st.parts.slice(from).join(' ').length;
+    st.limit = setTimeout(() => { if (!live() || !st.started) return; st.over = true; try { window.speechSynthesis.cancel(); } catch (e) {} setTalking(false); st.done(); }, 4000 + chars * 120 / Math.max(0.5, st.rate));
     st.parts.forEach((p, i) => {
       if (i < from) return;
       const u = new SpeechSynthesisUtterance(p);
       u.voice = st.dv; u.lang = st.dv.lang; u.rate = st.rate; u.pitch = st.pitch; u.volume = voiceVol();
-      u.onstart = () => { if (gen === st.gen) st.i = i; };
-      if (i === st.parts.length - 1) { const end = () => { if (gen !== st.gen || PAUSE.dev === st) return; st.over = true; st.done(); }; u.onend = end; u.onerror = end; }
+      u.onstart = () => { if (gen !== st.gen) return; st.i = i; if (!st.started) { st.started = true; clearTimeout(st.watch); if (SOUND.note === 'blocked') soundNote(null); } musicDuck(true); };
+      const end = () => { if (gen !== st.gen || PAUSE.dev === st || st.over) return; st.over = true; clearTimeout(st.watch); clearTimeout(st.limit); st.done(); };
+      if (i === st.parts.length - 1) u.onend = end;
+      // a real failure (not a cancel) ends the reading; "not-allowed" is iOS asking for a tap first
+      u.onerror = (ev) => { const er = ev && ev.error; if (er === 'interrupted' || er === 'canceled') { if (i === st.parts.length - 1) end(); return; }
+        if (gen !== st.gen || st.over) return; if (er === 'not-allowed' && !st.started) { blocked(); return; } end(); };
       window.speechSynthesis.speak(u);
     });
   }
@@ -47953,7 +48097,9 @@ TBi18n.add("ar", {
     if (rm) return 'still';
     const a = setting('anim', 'full'); return a === 'gentle' || a === 'still' ? a : 'full';
   }
-  function setTalking(on) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} musicDuck(on); }
+  // on: the guide's mouth moves. heard (default true): the music dips too. speak() passes false and the music dips only
+  // once a recording or a device voice really starts, so a line with no voice never holds the music down
+  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
 
   // ---------- sound: two channels, each with its own volume ----------
   const SND = { voice: null, fx: null };
@@ -48004,6 +48150,7 @@ TBi18n.add("ar", {
     if (r.busy) return '<li>Checking…</li>';
     return li(r.browser, r.browser ? 'Sound in this browser: on.' : 'Sound in this browser: blocked. Click anywhere on this page, then press Test the sound again.')
       + li(r.clips, r.clips ? 'Pip’s recorded voice: ready.' : r.file ? 'Pip’s recorded voice: not available when the app is opened as a file. Pip uses the computer’s own voice.' : 'Pip’s recorded voice: could not load. Pip uses the computer’s own voice.')
+      + li(r.dv || r.lang === 'en', r.dv ? `<span>Device voice for this language:</span> <b data-notr>${esc(r.dv)}</b>` : r.lang === 'en' ? 'Device voice for this language: none (Pip’s recordings still play).' : 'This device has no voice for this language. The words stay on the screen.')
       + li(r.music, r.music ? 'Music for Pip and Zuri: ready.' : 'Music for Pip and Zuri: could not load.')
       + li(r.bg !== false, r.bg === 'off' ? 'Background music: off (turn it on below or from the Music button on the map).' : r.bg ? 'Background music: ready.' : 'Background music: could not load.')
       + li(r.voiceVol > 0, `Pip’s voice volume: ${r.voiceVol}%.`)
@@ -48024,6 +48171,7 @@ TBi18n.add("ar", {
         o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.42);
       } catch (e) {}
     }
+    try { pickVoice(); } catch (e) {} r.lang = lang(); r.dv = pipVoice ? pipVoice.name + ' (' + pipVoice.lang + ')' : '';
     r.clips = false;
     if (!r.file && AUDIO.map && ctx) { try { await clipBuffer('pip', Object.keys(AUDIO.map.clips)[0]); r.clips = true; } catch (e) {} }
     r.music = false;

@@ -139,6 +139,22 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   one clip's bytes, `prepareClips`) keeps at most 24 packs and 40 MB of decoded speech (`AUDIO_BUDGET`, oldest out) and
   only fetches pack 0 on choosing a child. Measured: +99 MB after the tap, +245 MB after 8 lessons, first line in 42 ms.
   Repacked from the recording cache (no new recordings). Test: `test/audio_memory_test.py` (in the gate, 55 suites).
+- **Multilingual audio fix (owner's audio directive, Dec 5, 2026; owner's iPhone: music and narration played in English, both
+  silent after switching to Haitian Creole).** Root cause, reproduced on an emulated iPhone: (1) only English narration
+  touched the audio context inside a tap, so once iOS suspended the app's audio (background, lock) a tap woke it in English
+  only; iOS's non-standard "interrupted" state was never resumed in any language; (2) outside English the music was lowered
+  18 dB for every line's reading time even with no voice to hear (an iPhone has no Kreyòl voice), and a device-voice line that
+  iOS dropped or never ended kept it lowered for good. Fix (`src/app/14-voice.js`): `audioCtx()` resumes any non-running state;
+  `soundUnlock` on every click, touchend, keydown and pointerup (silent sample plus one silent utterance, which iOS needs
+  before the device voice may speak); the music dips only when a recording or device voice really starts (`setTalking(on,
+  heard)`, `musicDuck` in `playPlan` and the utterance's onstart); a 2.5 s start watchdog and an end limit for device speech;
+  `applyLang` stops the old language's speech and picks the new language's own voice (never English or French for another
+  language). Child notice `#sound-note` (`soundNote`): "Tap to turn on sound." (Turn on sound button), "This device has no
+  voice for this language yet..." (once per language choice, hides after 8 s), "Getting the voice ready." (after 0.9 s of
+  loading); the page keeps room to scroll under it. The grown-ups Sound check names the device voice for the language. Nothing
+  stored. Permanent suite `test/audio_lang_test.py` (emulated iPhone, not a physical device; the standards' testing table
+  makes it mandatory for any change to languages, narration, lessons or music). Recorded Kreyòl and Arabic narration would
+  need a licensed voice or voice talent (owner decision, spend).
 - **Children per device and saved-data room (TB-QA-022; owner, Dec 4, 2026: "Limit to 6 children per device"):** at most 6
   children (`MAX_CHILDREN`, the sample learner not counted); with 6, Add Player (Who is playing?) and + Add child (grown-ups page)
   disappear, the grown-ups page says why (`CHILDREN_FULL`), and the add form refuses; a device that already holds more keeps

@@ -557,6 +557,22 @@
    "score": [
     "TQ"
    ]
+  },
+  {
+   "id": "multilingual-audio",
+   "name": "Narration and music in every language, iPhone audio unlock, voice notice and retry",
+   "since": "2026-12-05",
+   "suites": [
+    "audio_lang_test.py",
+    "music_test.py",
+    "audio_test.py",
+    "pause_test.py"
+   ],
+   "score": [
+    "UX",
+    "CX",
+    "TQ"
+   ]
   }
  ],
  "retired": []

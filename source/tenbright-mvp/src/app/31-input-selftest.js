@@ -289,6 +289,8 @@
     window.__tbSay = (t, cb) => speak(t, cb);
     window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '', active: AUDIO.sources.length, plan: AUDIO.lastPlan || null });
     window.__tbSetPace = (v) => { S.settings.pace = v; };
+    window.__tbClipsLive = () => !!(AUDIO.play && AUDIO.ctx && AUDIO.play.end > AUDIO.ctx.currentTime);
+    window.__tbSound = () => ({ seen: Object.keys(SOUND.seen), note: SOUND.note, primed: SOUND.primed, speechReady: SOUND.speechReady, ducked: MUSIC.ducked, blocked: AUDIO.devBlocked || 0, voice: pipVoice ? pipVoice.name + ' ' + pipVoice.lang : null });
     // every child at the storage caps (60 answers on every skill, 200 sessions): the worst case a device can hold
     window.__tbFillAll = () => { const t = Date.now(); S.children.forEach((c) => { E.SKILL_ORDER.forEach((id) => { const st = c.skills[id]; st.attempts = []; for (let i = 0; i < 60; i++) st.attempts.push({ correct: i % 3 > 0, format: 'number', hint: i % 3, mis: i % 5 ? null : 'AS1', at: t - i * 3600000, kind: 'plain' }); }); c.sessions = []; for (let i = 0; i < 200; i++) c.sessions.push({ start: t - i * 86400000, end: t - i * 86400000 + 900000, mode: 'practice', items: 8, correct: 6 }); }); save(); let stored = 0; try { stored = (localStorage.getItem(KEY) || '').length; } catch (e) {} return { failed: !!DATA.saveFailed, chars: stored, inMemory: JSON.stringify(S).length, children: S.children.length }; };
     window.__tbAddKids = (n) => { for (let i = 0; i < n; i++) S.children.push(E.newLearner('Kid' + (S.children.length + 1), 2018, null, '2')); save(); return childCount(); };

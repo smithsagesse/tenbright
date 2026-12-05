@@ -7669,3 +7669,14 @@ TBi18n.add("ht", {
 "Nothing your child writes on paper is kept or seen by the app.": "App la pa kenbe ni wè anyen pitit ou ekri sou papye.",
 "The list is never sent anywhere, saved sheets older than 13 months are removed, and you can remove any sheet at any time on the grown-ups page or on the sheet itself.": "Yo pa janm voye lis la okenn kote, fèy ki gen plis pase 13 mwa efase, epi ou ka retire nenpòt fèy nenpòt lè sou paj granmoun yo oswa sou fèy la menm."
 });
+// sound note (Dec 5, 2026): machine-drafted, pending native-speaker review
+TBi18n.add("ht", {
+"Getting the voice ready.": "N ap pare vwa a.",
+"Tap to turn on sound.": "Tape pou limen son an.",
+"Turn on sound": "Limen son an",
+"This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.": "Aparèy sa a poko gen yon vwa pou lang sa a. Li mo ki sou ekran an, oswa mande yon granmoun li avè w.",
+"OK": "OK",
+"Device voice for this language:": "Vwa aparèy la pou lang sa a:",
+"Device voice for this language: none (Pip’s recordings still play).": "Vwa aparèy la pou lang sa a: okenn (anrejistreman Pip yo toujou jwe).",
+"This device has no voice for this language. The words stay on the screen.": "Aparèy sa a pa gen vwa pou lang sa a. Mo yo rete sou ekran an."
+});

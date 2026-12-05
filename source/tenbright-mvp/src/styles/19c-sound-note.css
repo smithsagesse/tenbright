@@ -1,0 +1,13 @@
+/* ---------- the sound note (Dec 5, 2026): one plain line when the voice cannot be heard, with a tap to fix it ---------- */
+.sound-note { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 55;
+  width: min(560px, calc(100% - 32px)); box-sizing: border-box; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  background: var(--raised); color: var(--ink); border: 2px solid var(--hairline); border-radius: 20px; padding: 10px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.sound-note[hidden] { display: none; }
+.sound-note p { margin: 0; flex: 1 1 220px; font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.sound-note .kbtn { min-height: var(--t-child, 64px); min-width: 120px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); font-weight: 800; }
+.sound-note.sound-blocked .kbtn { background: var(--river); color: #FFFFFF; border-color: var(--river); }
+.sound-note .kbtn:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+@media (prefers-contrast: more) { .sound-note { border: 3px solid var(--ink); } }
+@media print { .sound-note { display: none !important; } }
+/* room to scroll everything above the note, so it never hides an answer button */
+html.sound-note-on body { padding-bottom: 150px; }
