@@ -48,9 +48,9 @@ Standard: five languages, one teaching standard, every device.
 | Language | Pip | Zuri | Notes |
 | --- | --- | --- | --- |
 | English | Kokoro am_eric | Kokoro af_heart | unchanged |
-| Haitian Creole | Kokoro ff_siwis | same voice | No Kreyòl voice model with a commercial licence was found (Meta MMS is CC-BY-NC). Kreyòl phonemes are said by the French voice. **Needs a native-speaker listening review.** |
+| Haitian Creole | Kokoro ff_siwis | same voice | Owner's decisions (Dec 5, 2026): all languages; a male voice for Pip except in Kreyòl, where the female French voice reads for both. No Kreyòl voice model with a commercial licence was found (Meta MMS is CC-BY-NC), so Kreyòl phonemes (`narration/kreyol.py`) are said by the French voice. **Needs a native-speaker listening review.** |
 | Spanish | Kokoro em_alex | Kokoro ef_dora | |
-| French | Kokoro ff_siwis | same voice | Kokoro has one French voice (female): Pip does not have a male French voice (owner decision). |
+| French | Kokoro em_alex (male, reading French) | Kokoro ff_siwis | Kokoro has one French voice (female). For a male Pip (owner's decision), the Spanish male voice reads French phonemes, so it has an accent. **Needs native review**; a native male French voice would need a licensed voice or voice talent. |
 | Chinese (Taiwan) | Kokoro zm_yunxi | Kokoro zf_xiaoxiao | Mainland Mandarin voices reading Traditional characters. Polyphone errors are possible (e.g. 地). **Needs native review.** |
 | Arabic | not recorded | not recorded | Written Arabic leaves out short vowels. eSpeak produced consonant clusters, and Kokoro has no Arabic voice, so Arabic keeps the device voice (iPhone, Android and Mac have one). A licensed Arabic voice is an owner decision (spend). |
 
@@ -102,5 +102,5 @@ The directive's examples "mathematical soccer", "slingshot" and "bubble-popping"
 1. **Native-speaker listening review** of each recorded language before families rely on it. Kreyòl first: its voice is French reading Kreyòl phonemes.
 2. **Family link space:** which languages to carry there (256 MB cap).
 3. **Arabic recorded voice:** a licensed Arabic TTS (spend), or human voice talent.
-4. **A male French and Kreyòl voice for Pip:** Kokoro has none; a licensed voice or voice talent would be needed.
+4. **Pip's male voice in French** is a Spanish male voice reading French sounds (owner chose a male Pip, Dec 5, 2026; Kreyòl uses the French female voice by the owner's choice). A native male voice would need a licensed voice or voice talent.
 5. **Physical-device testing** (iPhone, iPad, Android, Windows, Mac). Everything here is automated or emulated in Chromium.

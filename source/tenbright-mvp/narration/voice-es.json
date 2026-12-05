@@ -1,1 +1,1 @@
-{"pip": {"kokoro_voice": "em_alex", "speed": 0.8}, "zuri": {"kokoro_voice": "ef_dora", "speed": 0.8}}
+{"pip": {"kokoro_voice": "em_alex", "speed": 0.8, "clause_pause": 0.2, "sentence_pause": 0.3}, "zuri": {"kokoro_voice": "ef_dora", "speed": 0.8, "clause_pause": 0.2, "sentence_pause": 0.3}}
