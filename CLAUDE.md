@@ -155,6 +155,26 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   stored. Permanent suite `test/audio_lang_test.py` (emulated iPhone, not a physical device; the standards' testing table
   makes it mandatory for any change to languages, narration, lessons or music). Recorded Kreyòl and Arabic narration would
   need a licensed voice or voice talent (owner decision, spend).
+- **Recorded narration in every language (owner's narration parity directive, Dec 5, 2026; `source/tenbright-mvp/docs/MULTILINGUAL_NARRATION.md`).**
+  Root cause measured: the words existed in all languages (48 of 50,854 utterances had an untranslated sentence), but only
+  English was recorded; other languages used the device's voice, and no device has a Kreyòl voice, so a Kreyòl child heard
+  no instruction on any event (and es/fr/zh/ar were silent on a computer with English voices only). Now each language has its
+  own recordings, played by `speakLang` through the English player (pause, pace, ducking, one voice): clips from
+  `I.sentencesL`/`I.segmentL`/`I.numberChunksL`/`I.planL` in i18n.js (fixed lines whole; generated lines as phrases plus number
+  pieces in words, spelled-out numbers included); maps `audio/<lang>/<speaker>.json` fetched when the language is chosen
+  (`loadLangVoices`, `/*AUDIOLANGS*/` index from build.js; `TB_VOICE_LANGS=ht` limits a build); a line without a recording
+  uses the device voice of the same language, never English. Recorder `narration/record_lang.py --lang <l> --jobs 4`
+  (corpus from `__tbSpeechCorpus(per, who, raw)`, cache in ~/.cache/tenbright-narration, 24 kb/s packs of 1.5 MB).
+  **Voices (owner, Dec 5, 2026): all languages; male Pip except Kreyòl.** Kreyòl: Kokoro ff_siwis for Pip and Zuri, phonemes
+  from `narration/kreyol.py` (phonemic official spelling, final stress); Spanish em_alex / ef_dora; French em_alex (Spanish male
+  voice reading French) / ff_siwis; Chinese zm_yunxi / zf_xiaoxiao (misaki G2P). Arabic is not recorded (no voice here reads
+  unvowelled Arabic; licensed voice = owner decision) and keeps the device voice. Kreyòl recorded (10,906 clips, 96.7 MB,
+  99.76% coverage); es, fr, zh recording. Family link: 256 MB per version, so English + Kreyòl only. Fixed on the way: a
+  comparison sign between numbers was named as a sign in all 5 languages ("25 the greater-than sign 19"); spoken answers:
+  Kreyòl numbers ending in 14 ("katòz" lost its ò, 714 heard as 704) and French 420-429. Tests: `test/narration_parity_test.py`
+  (11 instructional events x 6 languages x emulated iPhone and English-only computer, against English, plus 99.5% coverage),
+  `node test/speech.test.js` (every number 0-999 round-trips in every language). Native-speaker listening review pending:
+  voice review page https://claude.ai/artifact/4HmFGPBSTu8NL5s6Nv65jn
 - **Children per device and saved-data room (TB-QA-022; owner, Dec 4, 2026: "Limit to 6 children per device"):** at most 6
   children (`MAX_CHILDREN`, the sample learner not counted); with 6, Add Player (Who is playing?) and + Add child (grown-ups page)
   disappear, the grown-ups page says why (`CHILDREN_FULL`), and the add form refuses; a device that already holds more keeps
