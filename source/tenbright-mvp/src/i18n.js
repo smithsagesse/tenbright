@@ -520,7 +520,7 @@
     if (dg) return dg[0].replace(',', '.');
     if (lang === 'zh') return zhToNumber(t);
     if (lang === 'ar') return arToNumber(t);
-    const toks = t.replace(/[-–]/g, ' ').replace(/[^a-záéíóúüñàâçèêëîïôûœ ]/g, ' ').split(/\s+/).filter(Boolean);
+    const toks = t.replace(/[-–]/g, ' ').replace(/[^a-záéíóúüñàâçèêëîïòôùûœ ]/g, ' ').split(/\s+/).filter(Boolean);
     let total = 0, cur = 0, seen = false, frac = '', inFrac = false, prev = 0;
     for (const w of toks) {
       if (['punto', 'coma', 'virgule', 'point'].includes(w)) { inFrac = true; seen = true; continue; }
@@ -536,8 +536,9 @@
         if (w === 'mil') { total += (cur || 1) * 1000; cur = 0; seen = true; continue; }
       } else {
         if (w === 'et') continue;
-        if (w === 'cent' || w === 'cents') { cur = (cur || 1) * 100; seen = true; continue; }
-        if (w === 'mille') { total += (cur || 1) * 1000; cur = 0; seen = true; continue; }
+        // prev resets: in "quatre cent vingt" the quatre belongs to the hundreds, not to quatre-vingt (420 was read as 476)
+        if (w === 'cent' || w === 'cents') { cur = (cur || 1) * 100; prev = 0; seen = true; continue; }
+        if (w === 'mille') { total += (cur || 1) * 1000; cur = 0; prev = 0; seen = true; continue; }
         if (w in FR_W) {
           const v = FR_W[w];
           if (inFrac) { frac += String(v); seen = true; continue; }

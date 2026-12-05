@@ -133,5 +133,9 @@ L('ar', '25 > 19', '25 أكبر من 19');
   eq(I.numberChunksL('es', '1250000'), ['un millón', 'doscientos cincuenta mil'], 'es millions');
   eq(I.numberChunksL('fr', '3,5'), ['trois', 'virgule', 'cinq'], 'fr decimal comma');
   eq(I.numberChunksL('ht', '1,234'), ['mil', 'de san trannkat'], 'ht thousands');
+  // a child's spoken answer in words reads back as the same number, every number 0-999 in every language (Dec 5, 2026:
+  // Kreyòl "katòz" lost its ò, so 714 was heard as 704; French "quatre cent vingt" was heard as 476)
+  for (const l of ['es', 'fr', 'ht', 'zh', 'ar']) for (let k = 0; k < 1000; k++) eq(String(I.wordsNumber(l, I.numberWords(l, k))), String(k), l + ' says ' + k);
+  for (const l of ['es', 'fr', 'ht', 'zh']) for (const k of [1000, 1234, 4500, 20009, 99999]) eq(String(I.wordsNumber(l, I.numberChunksL(l, String(k)).join(l === 'zh' ? '' : ' '))), String(k), l + ' says ' + k);
 }
 console.log('Narration engine checks passed: ' + n);
