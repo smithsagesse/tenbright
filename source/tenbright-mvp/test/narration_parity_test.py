@@ -168,7 +168,32 @@ def run(device, voices):
             report.append('  %-38s %s' % (name, '  '.join('%s: %s' % (l, table[l][name]) for l in LANGS)))
 
 
+COVER = 0.995  # share of everything Pip and Zuri say (a fresh sample) that a recorded language plays fully from recordings
+
+
+def coverage():
+    """5 every recorded language covers what the app says: a wording change that is not re-recorded fails here"""
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = b.new_page(); pg.goto(URL)
+        res = pg.evaluate("""async () => { const I = window.TBi18n, S = window.TBSpeech, idx = window.__tbVoiceLangs().index, out = {};
+          for (const l of Object.keys(idx)) for (const who of ['pip', 'zuri']) {
+            const m = await (await fetch(idx[l][who])).json(), has = (k) => !!m.clips[k];
+            const c = window.__tbSpeechCorpus(8, who, true), all = c.fixed.concat(c.dynamic);
+            let ok = 0; const miss = [];
+            for (const u of all) { const sp = I.speakableL(l, I.t(u, l)); if (I.planL(l, sp, has, S.PAUSE)) ok++; else if (miss.length < 5) miss.push(sp.slice(0, 100)); }
+            out[l + ' ' + who] = { n: all.length, ok, miss };
+          }
+          return out; }""")
+        b.close()
+    for k, r in res.items():
+        share = r['ok'] / max(1, r['n'])
+        report.append('coverage %s: %d of %d utterances fully recorded (%.2f%%)' % (k, r['ok'], r['n'], 100 * share))
+        ok(share >= COVER, 'coverage %s %.2f%% < %.1f%%: re-record (narration/record_lang.py); e.g. %s' % (k, 100 * share, 100 * COVER, r['miss'][:3]))
+
+
 try:
+    coverage()
     run('emulated iPhone', IPHONE)
     run('emulated computer with English voices only', ENGLISH_ONLY)
 finally:

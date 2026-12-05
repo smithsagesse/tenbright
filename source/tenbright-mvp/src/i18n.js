@@ -136,8 +136,49 @@
   }
   const keyOfL = (t) => String(t).normalize('NFC').toLowerCase().replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
   const NUM_IN_SPEECH = { fr: /\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g, other: /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g };
+  // numbers already written in words ("twa san swasantuit", place-value lessons): a run of two or more number words that
+  // reads back as one number and spells exactly that number is said with the number clips, as English does
+  const WORD_RUNS = {};
+  function wordRunRe(lang) {
+    if (WORD_RUNS[lang] !== undefined) return WORD_RUNS[lang];
+    if (lang === 'zh') return (WORD_RUNS[lang] = /[零一二三四五六七八九十百千萬兩]{2,}/g);
+    const vocab = new Set();
+    for (let n = 0; n < 1000; n++) String(numberWords(lang, n) || '').split(/[\s-]+/).forEach((w) => w && vocab.add(w.toLowerCase()));
+    [THOUSAND_W, MILLION_W].forEach((T) => { if (T[lang]) for (const k of [1, 2]) String(T[lang](k) || '').split(/\s+/).forEach((w) => w && vocab.add(w.toLowerCase())); });
+    if (!vocab.size) return (WORD_RUNS[lang] = null);
+    const alt = [...vocab].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    return (WORD_RUNS[lang] = new RegExp('(?:' + alt + ')(?:[ -](?:' + alt + '))+(?![\\p{L}])', 'giu'));
+  }
+  function wordNumbers(lang, sentence) {
+    const re = wordRunRe(lang), out = []; if (!re) return out;
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(sentence))) {
+      const run = m[0], i = m.index;
+      if (i > 0 && /[\p{L}]/u.test(sentence[i - 1])) continue;
+      const v = wordsNumber(lang, run), ch = v && /^\d+$/.test(v) ? numberChunksL(lang, v) : null;
+      if (ch && keyOfL(ch.join(' ')) === keyOfL(run)) out.push({ i, len: run.length, chunks: ch });
+    }
+    return out;
+  }
   // one spoken sentence -> [{key, text, pause}]: phrases between numbers and the number pieces; null if a number cannot be said
   function segmentL(lang, sentence) {
+    const words = wordNumbers(lang, sentence);
+    if (words.length) {
+      // the same as below, with the spelled-out numbers as number pieces too
+      const parts = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g'), toks = []; let mm;
+      while ((mm = re.exec(sentence))) { const ch = numberChunksL(lang, mm[0]); if (!ch) return null; toks.push({ i: mm.index, len: mm[0].length, chunks: ch }); }
+      words.forEach((w) => { if (!toks.some((t) => w.i < t.i + t.len && t.i < w.i + w.len)) toks.push(w); });
+      toks.sort((a, b) => a.i - b.i);
+      let last = 0, pend = false;
+      const phrase = (raw) => {
+        const k = keyOfL(raw);
+        if (k) { parts.push({ key: 'P:' + k, text: raw.replace(/^[\s,;:،，、"“”]+|[\s,;:،，、"“”]+$/g, ''), pause: pend || /^\s*[,;:،，、]/.test(raw) }); pend = /[,;:،，、]\s*$/.test(raw); }
+        else if (/[,;:،，、]/.test(raw)) pend = true;
+      };
+      for (const t of toks) { phrase(sentence.slice(last, t.i)); t.chunks.forEach((c, i) => parts.push({ key: 'N:' + keyOfL(c), text: c, pause: i === 0 && pend })); pend = false; last = t.i + t.len; }
+      phrase(sentence.slice(last));
+      return parts;
+    }
     const parts = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g');
     let last = 0, pend = false, m;
     const phrase = (raw) => {
@@ -403,6 +444,8 @@
       .replace(/(^|[\s,:(])\?\s*=/g, '$1' + w.missing + ' =')
       .replace(/(\d), \?\s*$/g, '$1' + w.next)
       .replace(/([+\u00d7\u00f7\u2212=-])\s*\?(?=[\s,.)]|$)/g, (m0, op) => (op === '=' ? m0 : op + w.what))
+      // a sign between two numbers is the comparison ("25 is greater than 19"); only a sign on its own is named as a sign
+      .replace(/([\d?])\s*<\s*(?=[\d?])/g, '$1' + y.lt).replace(/([\d?])\s*>\s*(?=[\d?])/g, '$1' + y.gt)
       .replace(/(^|\s)<(?=[\s.,!?\u061f\u3002]|$)/g, '$1' + w.lts).replace(/(^|\s)>(?=[\s.,!?\u061f\u3002]|$)/g, '$1' + w.gts);
     s = s.replace(/(\d+|\?)\/(\d+|\?)/g, (m0, a, b) => {
       if (lang === 'ar') {

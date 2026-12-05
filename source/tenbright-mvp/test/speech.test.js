@@ -113,4 +113,25 @@ L('zh', '游泳課4:20開始', '游泳課4點20分開始');
 L('ar', 'الجواب <.', 'الجواب إشارة أصغر من.');
 L('ar', '3.05 دولار', '3 دولار و5 سنت');
 L('ar', '90°', '90 درجة');
+// a comparison sign between two numbers is said as the comparison, not named as a sign (Dec 5, 2026: "25 > 19" was read
+// "25 the greater-than sign 19" in all five languages)
+L('es', '25 > 19', '25 es mayor que 19');
+L('fr', '3/4 < 4/5', '3 quarts est plus petit que 4 cinquièmes');
+L('ht', '25 > 19', '25 pi gran pase 19');
+L('ht', '3/4 < 4/5', '3 ka pi piti pase 4 senkyèm');
+L('zh', '25 > 19', '25大於19');
+L('ar', '25 > 19', '25 أكبر من 19');
+// recorded narration in other languages: spelled-out numbers become number clips, numbers split into reusable pieces
+{
+  const I = require('../src/i18n.js'), eq = (a, b, m) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { console.error('FAIL', m, JSON.stringify(a), '!=', JSON.stringify(b)); process.exit(1); } };
+  eq(I.segmentL('ht', 'Tape nonb lan: twa san swasantuit.').map((p) => p.key), ['P:tape nonb lan', 'N:twa san swasantuit'], 'ht spelled-out number');
+  eq(I.segmentL('es', 'Escribe el número: trescientos sesenta y ocho.').map((p) => p.key), ['P:escribe el número', 'N:trescientos sesenta y ocho'], 'es spelled-out number');
+  eq(I.segmentL('ht', 'Mwen se yon èd.').map((p) => p.key), ['P:mwen se yon èd'], 'ht: an ordinary word stays in its phrase');
+  eq(I.numberChunksL('zh', '34567'), ['三萬', '四千', '五百六十七'], 'zh wan');
+  eq(I.numberChunksL('zh', '1034'), ['一千', '零', '三十四'], 'zh zero');
+  eq(I.numberChunksL('es', '21000'), ['veintiún mil'], 'es thousands');
+  eq(I.numberChunksL('es', '1250000'), ['un millón', 'doscientos cincuenta mil'], 'es millions');
+  eq(I.numberChunksL('fr', '3,5'), ['trois', 'virgule', 'cinq'], 'fr decimal comma');
+  eq(I.numberChunksL('ht', '1,234'), ['mil', 'de san trannkat'], 'ht thousands');
+}
 console.log('Narration engine checks passed: ' + n);
