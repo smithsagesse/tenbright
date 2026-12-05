@@ -14,6 +14,13 @@ const audioMap = fs.existsSync(path.join(audioDir, 'map.json')) ? fs.readFileSyn
 // Zuri's voice (Kokoro af_heart): her own clips, recorded by narration/record.py --speaker zuri
 const zuriDir = path.join(__dirname, 'narration/audio-zuri');
 const zuriMap = fs.existsSync(path.join(zuriDir, 'map.json')) ? fs.readFileSync(path.join(zuriDir, 'map.json'), 'utf8').trim() : 'null';
+// recorded narration in the other languages (narration/record_lang.py): narration/audio-<lang>/index.json names each
+// speaker's map; the maps and packs are copied to dist/audio/<lang>/ and the page only gets this small index
+// TB_VOICE_LANGS=ht,es limits which recorded languages a build carries (the claude.ai family link holds 256 MB in all);
+// a language left out keeps its device voice of the same language
+const VOICE_PICK = process.env.TB_VOICE_LANGS ? process.env.TB_VOICE_LANGS.split(',') : null;
+const LANG_REC = ['es', 'fr', 'ht', 'zh', 'ar'].filter((l) => (!VOICE_PICK || VOICE_PICK.includes(l)) && fs.existsSync(path.join(__dirname, 'narration/audio-' + l, 'index.json')));
+const audioLangs = JSON.stringify(Object.fromEntries(LANG_REC.map((l) => [l, JSON.parse(fs.readFileSync(path.join(__dirname, 'narration/audio-' + l, 'index.json'), 'utf8'))])));
 if (/<\/script/i.test(shapes + engine + content + speech + explain + audioMap + zuriMap + i18n)) throw new Error('script close tag in source');
 const face = (family, file, weight) => `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src/fonts', file)).toString('base64')}) format("woff2");}`;
 const fonts = '/* Nunito, Atkinson Hyperlegible, Cairo (Arabic) and Playwrite US Modern (the map\'s cursive names), SIL Open Font License 1.1, embedded so no outside server is contacted */\n' + [
@@ -25,7 +32,7 @@ const fonts = '/* Nunito, Atkinson Hyperlegible, Cairo (Arabic) and Playwrite US
 // background music (tools/art/bgmusic.py): only the loop points go into the page; the files stay in sounds/music/
 const musicFile = path.join(__dirname, 'src/sounds/music/music.json');
 const musicMap = fs.existsSync(musicFile) ? JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(musicFile, 'utf8'))).map(([k, v]) => [k, { env: v.env, loop: v.loop, pad: v.pad }]))) : '{}';
-const full = tpl.replace('/*FONTS*/', () => fonts).replace('/*SHAPES*/', () => shapes).replace('/*ENGINE*/', () => engine).replace('/*CONTENT*/', () => content).replace('/*SPEECH*/', () => speech).replace('/*EXPLAIN*/', () => explain).replace('/*STRATEGIES*/', () => strategies).replace('/*I18N*/', () => i18n).replace('/*AUDIOMAP*/null', () => audioMap).replace('/*MUSICMAP*/{}', () => musicMap).replace('/*AUDIOMAP_ZURI*/null', () => zuriMap);
+const full = tpl.replace('/*FONTS*/', () => fonts).replace('/*SHAPES*/', () => shapes).replace('/*ENGINE*/', () => engine).replace('/*CONTENT*/', () => content).replace('/*SPEECH*/', () => speech).replace('/*EXPLAIN*/', () => explain).replace('/*STRATEGIES*/', () => strategies).replace('/*I18N*/', () => i18n).replace('/*AUDIOMAP*/null', () => audioMap).replace('/*MUSICMAP*/{}', () => musicMap).replace('/*AUDIOMAP_ZURI*/null', () => zuriMap).replace('/*AUDIOLANGS*/{}', () => audioLangs);
 const release = full.replace(/\/\*SELFTEST-START\*\/[\s\S]*?\/\*SELFTEST-END\*\//, '');
 if (/https?:\/\/(?!www\.w3\.org)/.test(release.replace(/<!--[\s\S]*?-->/g, ''))) {
   const m = release.match(/https?:\/\/(?!www\.w3\.org)[^\s"'<)]+/g); throw new Error('external URL in release build: ' + m.slice(0, 5).join(', '));
@@ -62,6 +69,18 @@ if (audioMap !== 'null') {
   if (zuriMap !== 'null') JSON.parse(zuriMap).sprites.forEach((rel) => fs.copyFileSync(path.join(zuriDir, path.basename(rel)), path.join(__dirname, 'dist', rel)));
   // remove voice files left over from an earlier build
   const keep = new Set(JSON.parse(audioMap).sprites.concat(zuriMap !== 'null' ? JSON.parse(zuriMap).sprites : []).map((rel) => path.basename(rel)));
-  fs.readdirSync(path.join(__dirname, 'dist/audio')).filter((f) => !keep.has(f)).forEach((f) => fs.unlinkSync(path.join(__dirname, 'dist/audio', f)));
+  fs.readdirSync(path.join(__dirname, 'dist/audio')).filter((f) => !keep.has(f) && !fs.statSync(path.join(__dirname, 'dist/audio', f)).isDirectory()).forEach((f) => fs.unlinkSync(path.join(__dirname, 'dist/audio', f)));
+  // each recorded language: its speaker maps and the packs they name
+  ['es', 'fr', 'ht', 'zh', 'ar'].forEach((l) => fs.rmSync(path.join(__dirname, 'dist/audio', l), { recursive: true, force: true }));
+  LANG_REC.forEach((l) => {
+    const src = path.join(__dirname, 'narration/audio-' + l), dst = path.join(__dirname, 'dist/audio', l);
+    fs.mkdirSync(dst, { recursive: true });
+    new Set(Object.values(JSON.parse(fs.readFileSync(path.join(src, 'index.json'), 'utf8')))).forEach((rel) => {
+      const name = path.basename(rel), raw = fs.readFileSync(path.join(src, name), 'utf8'), m = JSON.parse(raw);
+      if (/https?:/.test(raw)) throw new Error('outside address in ' + name);
+      fs.copyFileSync(path.join(src, name), path.join(dst, name));
+      m.sprites.forEach((sp) => fs.copyFileSync(path.join(src, path.basename(sp)), path.join(__dirname, 'dist', sp)));
+    });
+  });
 }
 console.log('Built dist/index.html (release)', Buffer.byteLength(release), 'bytes (budget ' + PAGE_BUDGET + '); dist/test.html (with self-test)');

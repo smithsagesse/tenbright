@@ -573,6 +573,22 @@
     "CX",
     "TQ"
    ]
+  },
+  {
+   "id": "narration-parity",
+   "name": "Recorded narration in every language (Kreyòl first), same-language device voice otherwise, parity with English on every instructional event",
+   "since": "2026-12-05",
+   "suites": [
+    "narration_parity_test.py",
+    "audio_lang_test.py",
+    "audio_test.py"
+   ],
+   "score": [
+    "EE",
+    "UX",
+    "CX",
+    "TQ"
+   ]
   }
  ],
  "retired": []

@@ -16,6 +16,7 @@
     try { document.documentElement.lang = I.HTML_LANG[I.getLang()]; document.documentElement.dir = I.RTL[I.getLang()] ? 'rtl' : 'ltr'; } catch (e) {}
     pipVoice = null; zuriVoice = null;
     try { pickVoice(); } catch (e) {} // the new language's own device voice, or none (never another language's)
+    try { if (typeof AUDIO === 'object' && AUDIO.langs[l]) loadLangVoices(l); } catch (e) {} // its recordings, if it has them
   }
   S.children.forEach((c) => E.migrateLearner(c));
   // retention: answer events and sessions older than 13 months are removed from this device

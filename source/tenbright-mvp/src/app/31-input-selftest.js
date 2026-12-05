@@ -148,10 +148,11 @@
     };
     // every sentence Pip can say, built with the app's own wording functions (used to choose what to record)
     // who: 'pip' (default) lists everything Pip says; 'zuri' lists what Zuri says (her skills, her hello, the shared lines)
-    window.__tbSpeechCorpus = (per, who) => {
+    // raw: the text exactly as speak() receives it (other languages translate this, before the English agreement pass)
+    window.__tbSpeechCorpus = (per, who, raw) => {
       const SK = who === 'zuri' ? E.SKILL_ORDER.filter(zuriSkill) : E.SKILL_ORDER, ZU = who === 'zuri';
-      const fixed = new Set(), dyn = new Set();
-      const F = (t) => { if (t) fixed.add(I.grammarEn(String(t))); }, D = (t) => { if (t) dyn.add(I.grammarEn(String(t))); };
+      const fixed = new Set(), dyn = new Set(), G = raw ? (x) => String(x) : (x) => I.grammarEn(String(x));
+      const F = (t) => { if (t) fixed.add(G(t)); }, D = (t) => { if (t) dyn.add(G(t)); };
       F("Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. I collect light beads. Ten beads make a lantern. Will you help me light the lanterns?");
       F(ADV.intro); F(ADV.back); F(ADV.rest); D('I found 12 lanterns you can already light. ' + ADV.found); D('I found 1 lanterns you can already light. ' + ADV.found);
       F('Who is playing? Choose your player to start your Tenbright adventure!');
@@ -289,6 +290,8 @@
     window.__tbSay = (t, cb) => speak(t, cb);
     window.__tbAudioState = () => ({ clipsPlayed: AUDIO.played || 0, deviceVoice: AUDIO.deviceUsed || 0, misses: AUDIO.misses.length, voice: AUDIO.lastWho || '', active: AUDIO.sources.length, plan: AUDIO.lastPlan || null });
     window.__tbSetPace = (v) => { S.settings.pace = v; };
+    window.__tbNarrLog = () => (AUDIO.log || []).slice();
+    window.__tbVoiceLangs = () => ({ index: AUDIO.langs, loaded: Object.keys(AUDIO.lmaps) });
     window.__tbClipsLive = () => !!(AUDIO.play && AUDIO.ctx && AUDIO.play.end > AUDIO.ctx.currentTime);
     window.__tbSound = () => ({ seen: Object.keys(SOUND.seen), note: SOUND.note, primed: SOUND.primed, speechReady: SOUND.speechReady, ducked: MUSIC.ducked, blocked: AUDIO.devBlocked || 0, voice: pipVoice ? pipVoice.name + ' ' + pipVoice.lang : null });
     // every child at the storage caps (60 answers on every skill, 200 sessions): the worst case a device can hold

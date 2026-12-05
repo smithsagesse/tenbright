@@ -45,7 +45,18 @@
     stopClips(); try { window.speechSynthesis.cancel(); } catch (e) {}
     if (voiceVol() === 0) return;
     const who = guideId(), vm = voiceMap(who), nop = () => {};
-    if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), nop, true); return; }
+    if (lang() !== 'en') {
+      // the break screen in the child's language: its recordings when they exist, else that language's device voice
+      const spoken = I.speakableL(lang(), T(text)), l = lang();
+      PAUSE.sayTok = {}; const tok = PAUSE.sayTok;
+      loadLangVoices(l).then((ok) => {
+        if (!PAUSE.on || PAUSE.sayTok !== tok) return;
+        const lw = ok && langSpeaker(l, who), pl = lw ? I.planL(l, spoken, hasClipFor(lw), TBSpeech.PAUSE) : null;
+        if (pl && audioCtx()) prepareClips(pl, lw).then((bufs) => { if (PAUSE.on && PAUSE.sayTok === tok) playPlan(pl, tok, nop, lw, bufs); }, () => deviceSpeak(spoken, nop, true));
+        else deviceSpeak(spoken, nop, true);
+      });
+      return;
+    }
     text = I.grammarEn(text);
     const planned = vm ? TBSpeech.plan(text, hasClipFor(who)) : null;
     if (planned && location.protocol !== 'file:' && audioCtx()) {

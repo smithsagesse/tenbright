@@ -93,6 +93,83 @@
     return thw + (r ? ' و' + arWords(r) : '');
   }
   const numberWords = (lang, n) => (lang === 'es' ? esWords(n) : lang === 'fr' ? frWords(n) : lang === 'ht' ? htWords(n) : lang === 'zh' ? zhWords(n) : lang === 'ar' ? arWords(n) : null);
+
+  // ---------- recorded narration in every language (owner's narration parity directive, Dec 5, 2026) ----------
+  // The same design as Pip's English recordings (src/speech.js): a spoken sentence plays as one whole clip ("S:") when it
+  // is a fixed line, else as its phrases ("P:") with the numbers between them ("N:", in words). The recorder
+  // (narration/record_lang.py) and the app both use these functions, so a clip is always found under the same key.
+  const POINT_W = { es: 'punto', fr: 'virgule', ht: 'pwen', zh: '點', ar: 'فاصلة' };
+  const THOUSAND_W = {
+    es: (th) => (th === 1 ? 'mil' : esWords(th).replace(/uno$/, 'ún') + ' mil'), fr: (th) => (th === 1 ? 'mille' : frWords(th) + ' mille'),
+    ht: (th) => (th === 1 ? 'mil' : htWords(th) + ' mil'), zh: (th) => (th < 10 ? zhWords(th * 1000) : null),
+    ar: (th) => (th === 1 ? 'ألف' : th === 2 ? 'ألفان' : th <= 10 ? AR1[th] + ' آلاف' : null)
+  };
+  const MILLION_W = {
+    es: (mi) => (mi === 1 ? 'un millón' : esWords(mi).replace(/uno$/, 'ún') + ' millones'), fr: (mi) => (mi === 1 ? 'un million' : frWords(mi) + ' millions'),
+    ht: (mi) => (mi === 1 ? 'yon milyon' : htWords(mi) + ' milyon'), ar: (mi) => (mi === 1 ? 'مليون' : mi === 2 ? 'مليونان' : null)
+  };
+  // a number as it is written in a spoken sentence ("1,234", "1 234", "3.5", "3,5" in French) -> its words, in pieces that
+  // repeat across many numbers: up to 999 whole, then the thousands, then the decimal point and each digit
+  function numberChunksL(lang, raw) {
+    if (!POINT_W[lang]) return null;
+    let s = String(raw).replace(/[  ]/g, ' ');
+    s = lang === 'fr' ? s.replace(/(\d) (?=\d{3}\b)/g, '$1').replace(',', '.') : s.replace(/(\d),(?=\d{3}\b)/g, '$1');
+    const m = s.match(/^(\d+)(?:\.(\d+))?$/);
+    if (!m || m[1].length > 9) return null;
+    const n = +m[1], out = [];
+    if (lang === 'zh') {
+      // Chinese counts in 萬 (ten thousands): 三萬四千五百六十七; a 零 marks a skipped place
+      const wan = Math.floor(n / 10000), rest = n % 10000, th = Math.floor(rest / 1000), r = rest % 1000;
+      if (wan) { if (wan > 9999) return null; out.push(zhWords(wan) + '萬'); }
+      if (wan && rest && rest < 1000) out.push('零');
+      if (th) out.push(zhWords(th * 1000));
+      if (th && r && r < 100) out.push('零');
+      if (r || !n) out.push(zhWords(r));
+    } else {
+      const mi = Math.floor(n / 1e6), th = Math.floor(n / 1000) % 1000, r = n % 1000;
+      if (mi) { const w = MILLION_W[lang] && MILLION_W[lang](mi); if (!w) return null; out.push(w); }
+      if (th) { const w = THOUSAND_W[lang](th); if (!w) return null; out.push(w); }
+      if (r || !n) out.push(numberWords(lang, r));
+    }
+    if (m[2] !== undefined) { out.push(POINT_W[lang]); for (const d of m[2]) out.push(numberWords(lang, +d)); }
+    return out;
+  }
+  const keyOfL = (t) => String(t).normalize('NFC').toLowerCase().replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  const NUM_IN_SPEECH = { fr: /\d{1,3}(?:[   ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g, other: /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g };
+  // one spoken sentence -> [{key, text, pause}]: phrases between numbers and the number pieces; null if a number cannot be said
+  function segmentL(lang, sentence) {
+    const parts = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g');
+    let last = 0, pend = false, m;
+    const phrase = (raw) => {
+      const k = keyOfL(raw);
+      if (k) { parts.push({ key: 'P:' + k, text: raw.replace(/^[\s,;:،，、]+|[\s,;:،，、]+$/g, ''), pause: pend || /^\s*[,;:،，、]/.test(raw) }); pend = /[,;:،，、]\s*$/.test(raw); }
+      else if (/[,;:،，、]/.test(raw)) pend = true;
+    };
+    while ((m = re.exec(sentence))) {
+      // in French "3, 4 et 5" is a list, not 3,4: a comma followed by a space ends the number
+      phrase(sentence.slice(last, m.index));
+      const ch = numberChunksL(lang, m[0]);
+      if (!ch) return null;
+      ch.forEach((c, i) => parts.push({ key: 'N:' + keyOfL(c), text: c, pause: i === 0 && pend }));
+      pend = false; last = m.index + m[0].length;
+    }
+    phrase(sentence.slice(last));
+    return parts;
+  }
+  const sentencesL = (lang, text) => splitSentences(String(text)).map((x) => x.trim()).filter((x) => keyOfL(x));
+  const sentenceKeyL = (s) => 'S:' + keyOfL(s);
+  // the clip plan for a spoken utterance in `lang`, or null if any clip is missing (then the device voice of the same
+  // language reads it, never another language's voice)
+  function planL(lang, text, has, PAUSE) {
+    const out = [];
+    for (const s of sentencesL(lang, text)) {
+      if (has(sentenceKeyL(s))) { out.push([sentenceKeyL(s)]); continue; }
+      const seg = segmentL(lang, s);
+      if (!seg || !seg.length || seg.some((p) => !has(p.key))) return null;
+      out.push(seg.reduce((a, p) => (p.pause && a.length ? a.concat(PAUSE || ',', p.key) : a.concat(p.key)), []));
+    }
+    return out.length ? out : null;
+  }
   // numbers in each language's written style
   function fmtNumber(lang, s) {
     if (lang !== 'fr') return s;
@@ -499,7 +576,7 @@
     s = s.replace(/\b(\d+) (ones|tens|hundreds) is not enough\b/g, (m, n, w) => (n === '1' ? m : n + ' ' + w + ' are not enough'));
     return s;
   }
-  const api = { grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS };
+  const api = { numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBi18n = api;
 })(typeof window !== 'undefined' ? window : globalThis);

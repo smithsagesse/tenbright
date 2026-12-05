@@ -4,8 +4,41 @@
   const PAUSE = { on: false, held: [], at: 0, confirm: false, clip: null, dev: null }; // Pause and take a break (below)
   const AUDIO = { map: /*AUDIOMAP*/null, zmap: /*AUDIOMAP_ZURI*/null, ctx: null, loading: {}, sources: [], misses: [] };
   // Zuri has her own recordings (audio/zuri-c*.mp3, narration/audio-zuri); Pip's are audio/pip-c*.mp3
-  const voiceMap = (who) => (who === 'zuri' ? AUDIO.zmap : AUDIO.map);
-  const bufKey = (who, i) => (who === 'zuri' ? 'z' : '') + i;
+  // ---------- recorded narration in the other languages (owner's narration parity directive, Dec 5, 2026) ----------
+  // Before Dec 5, 2026 only English was recorded; every other language depended on the device having a voice for it,
+  // and no iPhone, Android phone or Windows PC has a Haitian Creole voice, so a Kreyòl child heard no teaching at all.
+  // Each recorded language has its own clip maps (audio/<lang>/<speaker>.json, narration/record_lang.py), fetched when
+  // that language is chosen: speaker ids are 'pip:ht', 'zuri:ht' and so on. A line with no recording is read by the
+  // device voice of the same language; never by an English or another language's voice.
+  AUDIO.langs = /*AUDIOLANGS*/{}; AUDIO.lmaps = {};
+  const voiceMap = (who) => {
+    if (who === 'zuri') return AUDIO.zmap;
+    if (who && who.indexOf(':') > 0) { const [w, l] = who.split(':'); return (AUDIO.lmaps[l] || {})[w] || null; }
+    return AUDIO.map;
+  };
+  const bufKey = (who, i) => (who === 'zuri' ? 'z' : who === 'pip' || !who ? '' : who + '|') + i;
+  // the chosen language's maps (each a small JSON file next to the page); resolves with whether any loaded
+  function loadLangVoices(l) {
+    const files = AUDIO.langs[l];
+    if (!files || location.protocol === 'file:') return Promise.resolve(false);
+    if (AUDIO.lmaps[l]) return Promise.resolve(true);
+    if (!AUDIO.lmapLoading) AUDIO.lmapLoading = {};
+    if (!AUDIO.lmapLoading[l]) {
+      const got = {}, byFile = {};
+      Object.keys(files).forEach((w) => { (byFile[files[w]] = byFile[files[w]] || []).push(w); });
+      AUDIO.lmapLoading[l] = Promise.all(Object.keys(byFile).map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error('voice map ' + r.status); return r.json(); })
+        .then((m) => { byFile[f].forEach((w) => { got[w] = m; }); })))
+        .then(() => { AUDIO.lmaps[l] = got; return true; }, () => { AUDIO.lmapLoading[l] = null; return false; });
+    }
+    return AUDIO.lmapLoading[l];
+  }
+  // the speaker id that reads in this language now: the guide's own recording, or the other guide's, or none
+  function langSpeaker(l, guide) {
+    const m = AUDIO.lmaps[l]; if (!m) return null;
+    if (m[guide]) return guide + ':' + l;
+    const other = guide === 'zuri' ? 'pip' : 'zuri';
+    return m[other] ? other + ':' + l : null;
+  }
   const hasClipFor = (who) => (k) => !!(voiceMap(who) && voiceMap(who).clips[k]);
   const hasClip = hasClipFor('pip');
   // The one audio context for Pip's and Zuri's recordings, the music, tunes and effects. iPhone and iPad Safari start it
@@ -112,7 +145,9 @@
   }
   // a small head start: the first pack (numbers and the most common lines) is fetched, not decoded
   function preloadPipAudio() {
-    if (!AUDIO.map || location.protocol === 'file:' || !audioCtx() || AUDIO.preloading) return;
+    if (!AUDIO.map || location.protocol === 'file:' || !audioCtx()) return;
+    if (lang() !== 'en' && AUDIO.langs[lang()]) { loadLangVoices(lang()).catch(() => {}); return; } // the chosen language's map only
+    if (AUDIO.preloading) return;
     AUDIO.preloading = true;
     loadSprite(0, 'pip').catch(() => {});
   }
@@ -133,8 +168,15 @@
     AUDIO.stretched.set(key, nb);
     return nb;
   }
+  // what each line was heard as (memory only, the last 60): recordings, a device voice, or nothing; for the parity tests
+  function narrLog(route, who, extra) {
+    if (!AUDIO.log) AUDIO.log = [];
+    AUDIO.log.push(Object.assign({ at: Date.now(), lang: lang(), route, who: who || '', text: AUDIO.curText || '' }, extra || {}));
+    if (AUDIO.log.length > 60) AUDIO.log.shift();
+  }
   function playPlan(planned, token, done, who, bufs) {
     AUDIO.lastWho = who || 'pip';
+    narrLog('rec', who);
     if (SOUND.note === 'loading' || SOUND.note === 'blocked') soundNote(null);
     musicDuck(true); // the music dips only for a voice that is really heard
     const ctx = audioCtx(), PAD = 0.03, P = pace(), sched = [];
@@ -179,10 +221,10 @@
     if (!text) { setTimeout(done, 0); return; }
     // grown-ups can turn automatic reading off (speaker buttons still read) or set Pip's volume to zero
     if ((!force && S.settings && S.settings.narrate === false) || voiceVol() === 0) { setTalking(false); setTimeout(done, Math.max(1500, String(text).split(/\s+/).length * 330)); return; }
-    SOUND.last = text;
+    SOUND.last = text; AUDIO.curText = String(text).slice(0, 160);
     setTalking(true, false); // Pip's mouth moves; the music dips only once sound really starts (playPlan, deviceFrom)
-    // every language other than English is read by a device voice of that language, never by an English or French one
-    if (lang() !== 'en') { deviceSpeak(I.speakableL(lang(), T(text)), done, true); return; }
+    // every other language: its own recordings, else the device voice of that same language (never English or French)
+    if (lang() !== 'en') { speakLang(I.speakableL(lang(), T(text)), token, done); return; }
     text = I.grammarEn(text);
     // the guide on screen speaks: Zuri in her lessons and questions, Pip everywhere else
     const who = guideId(), vm = voiceMap(who);
@@ -196,11 +238,25 @@
     }
     deviceSpeak(text, done);
   }
+  function speakLang(spoken, token, done) {
+    const l = lang();
+    const go = (fn) => { clearTimeout(AUDIO.loadT); if (token !== speakToken) return; if (PAUSE.on) PAUSE.held.push(fn); else fn(); };
+    const viaDevice = () => go(() => { if (SOUND.note === 'loading') soundNote(null); deviceSpeak(spoken, done, true); });
+    if (!AUDIO.langs[l] || location.protocol === 'file:' || !audioCtx()) { deviceSpeak(spoken, done, true); return; }
+    clearTimeout(AUDIO.loadT); AUDIO.loadT = setTimeout(() => { if (token === speakToken) soundNote('loading'); }, 900);
+    loadLangVoices(l).then((ok) => {
+      if (token !== speakToken) return;
+      const who = ok && langSpeaker(l, guideId());
+      const planned = who ? I.planL(l, spoken, hasClipFor(who), TBSpeech.PAUSE) : null;
+      if (!planned) { if (who && AUDIO.misses.length < 200) AUDIO.misses.push(l + ': ' + spoken); viaDevice(); return; }
+      prepareClips(planned, who).then((bufs) => go(() => playPlan(planned, token, done, who, bufs)), viaDevice);
+    });
+  }
   function deviceSpeak(text, done, ready) {
     AUDIO.deviceUsed = (AUDIO.deviceUsed || 0) + 1;
     // no voice to speak with: the words stay on the screen for their reading time, and the music is not lowered for a
     // voice nobody hears (before Dec 5, 2026 it stayed 18 dB down for that time, so in Kreyòl it was nearly always down)
-    const fallback = (why) => { musicDuck(false); if (why) soundNote(why); setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330)); };
+    const fallback = (why) => { musicDuck(false); if (why) soundNote(why); narrLog(why === 'blocked' ? 'blocked' : 'none', guideId()); setTimeout(done, Math.max(1800, String(text || '').split(/\s+/).length * 330)); };
     try {
       if (!('speechSynthesis' in window)) { fallback('novoice'); return; }
       if (!pipVoice) pickVoice();
@@ -228,7 +284,7 @@
       if (i < from) return;
       const u = new SpeechSynthesisUtterance(p);
       u.voice = st.dv; u.lang = st.dv.lang; u.rate = st.rate; u.pitch = st.pitch; u.volume = voiceVol();
-      u.onstart = () => { if (gen !== st.gen) return; st.i = i; if (!st.started) { st.started = true; clearTimeout(st.watch); if (SOUND.note === 'blocked') soundNote(null); } musicDuck(true); };
+      u.onstart = () => { if (gen !== st.gen) return; st.i = i; if (!st.started) { st.started = true; clearTimeout(st.watch); if (SOUND.note === 'blocked') soundNote(null); if (st.token === speakToken) narrLog('device', guideId(), { voice: st.dv.name, vlang: st.dv.lang }); } musicDuck(true); };
       const end = () => { if (gen !== st.gen || PAUSE.dev === st || st.over) return; st.over = true; clearTimeout(st.watch); clearTimeout(st.limit); st.done(); };
       if (i === st.parts.length - 1) u.onend = end;
       // a real failure (not a cancel) ends the reading; "not-allowed" is iOS asking for a tap first

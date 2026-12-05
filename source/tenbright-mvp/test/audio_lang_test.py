@@ -134,11 +134,19 @@ def narration(pg, l, before, where):
         ok(clips > 0, '%s en: Pip\'s recordings did not play (%s)' % (where, st))
         ok(all(e['vlang'].startswith('en') for e in log), '%s en: a non-English device voice spoke %s' % (where, log))
     else:
-        ok(clips == 0, '%s %s: English recordings played in %s (%d clips)' % (where, l, l, clips))
+        # since Dec 5, 2026 a language can have its own recordings (narration/record_lang.py): those play, on any device
+        recorded = l in pg.evaluate('Object.keys(window.__tbVoiceLangs().index)')
+        heard = [e for e in pg.evaluate('window.__tbNarrLog()') if e['at'] >= before.get('at', 0)]
+        ok(all(e['lang'] == l and (e['route'] != 'rec' or e['who'].endswith(':' + l)) for e in heard),
+           '%s %s: recordings of another language played: %s' % (where, l, [e['who'] for e in heard if e['route'] == 'rec'][:3]))
+        if not recorded:
+            ok(clips == 0, '%s %s: English recordings played in %s (%d clips)' % (where, l, l, clips))
         wrong = [e for e in log if not e['vlang'].lower().startswith(VOICE_LANG[l].lower())]
         ok(not wrong, '%s %s: wrong-language voice %s' % (where, l, wrong[:2]))
         has_voice = pg.evaluate("(l) => __ios.voices.some((v) => v.lang.toLowerCase().startsWith(l))", VOICE_LANG[l].lower())
-        if has_voice:
+        if recorded:
+            ok(clips > 0 and any(e['route'] == 'rec' for e in heard), '%s %s: its recordings did not play (%s)' % (where, l, heard[-2:]))
+        elif has_voice:
             ok(log, '%s %s: no narration in %s although the device has a voice (%s)' % (where, l, l, IOSS(pg)))
         else:
             ok(not log, '%s %s: something spoke with no voice for the language: %s' % (where, l, log[:2]))
@@ -147,7 +155,7 @@ def narration(pg, l, before, where):
 
 
 def mark(pg):
-    return {'log': pg.evaluate('__ios.log.length'), 'clips': pg.evaluate('window.__tbAudioState().clipsPlayed')}
+    return {'log': pg.evaluate('__ios.log.length'), 'clips': pg.evaluate('window.__tbAudioState().clipsPlayed'), 'at': pg.evaluate('Date.now()')}
 
 
 def run(withHt):
@@ -197,7 +205,8 @@ def run(withHt):
             ok(pg.evaluate('__ios.contexts.every((c) => c.state === "suspended")'), '%s: emulator could not suspend' % l)
             tap(pg, 'main [data-act=say]')
             ok(music_heard(pg), '[%s] %s: music did not come back after the app was suspended and Listen was tapped (%s)' % (tag, l, M(pg)))
-            report.append('%s %s: music heard; narration %s' % (tag, l, 'recordings' if l == 'en' else (('device voice ' + n['log'][0]['voice']) if n['log'] else 'none on this device, notice shown: ' + repr(n['notice'][:60]))))
+            rec = l != 'en' and l in pg.evaluate('Object.keys(window.__tbVoiceLangs().index)')
+            report.append('%s %s: music heard; narration %s' % (tag, l, 'recordings' if l == 'en' else ('its own recordings' if rec else (('device voice ' + n['log'][0]['voice']) if n['log'] else 'none on this device, notice shown: ' + repr(n['notice'][:60])))))
 
         if QUICK: b.close(); return
         # 5 switching stress test, 5 rounds, through the grown-ups language menu
@@ -224,10 +233,10 @@ def run(withHt):
 
         # 6 the retry: a voice blocked by iOS (no tap ever reached it) is brought back by "Turn on sound"
         if not withHt:
-            setup(pg, 'es'); pg.reload(); pg.wait_for_timeout(300)
+            setup(pg, 'ar'); pg.reload(); pg.wait_for_timeout(300)  # Arabic: a device-voice language (never recorded)
             pg.evaluate("window.__tbShow('AS05', 0)"); pg.wait_for_timeout(300)
             # a line said without any tap yet (as a screen that speaks on its own after a reload): iOS drops it
-            pg.evaluate("window.__tbSay('Hola. Vamos a contar.')"); pg.wait_for_timeout(3500)
+            pg.evaluate("window.__tbSay('Let us count.')"); pg.wait_for_timeout(3500)
             ok(pg.evaluate('__ios.dropped') > 0, 'emulator: the line was not dropped (%s)' % IOSS(pg))
             ok(M(pg)['duck'] is None or M(pg)['duck'] > 0.9, 'a dropped line held the music down (%s)' % M(pg))
             note = pg.locator('#sound-note')
@@ -236,7 +245,7 @@ def run(withHt):
                 btn = pg.locator('#sound-note [data-act=soundRetry]')
                 ok(btn.is_visible() and btn.bounding_box()['height'] >= 64, 'retry button missing or smaller than 64 px')
                 m = mark(pg); btn.click(); pg.wait_for_timeout(2500)
-                ok(pg.evaluate('(n) => __ios.log.slice(n).some((e) => e.vlang.startsWith("es"))', m['log']), 'retry did not bring the Spanish voice back')
+                ok(pg.evaluate('(n) => __ios.log.slice(n).some((e) => e.vlang.startsWith("ar"))', m['log']), 'retry did not bring the Arabic voice back')
                 ok(not pg.locator('#sound-note').is_visible() or 'not on this device' in pg.locator('#sound-note').inner_text(), 'notice stayed after the voice came back')
                 report.append('retry: a blocked voice shows "Turn on sound"; one tap brings the voice back')
         b.close()
