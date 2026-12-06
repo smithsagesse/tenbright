@@ -69,6 +69,25 @@ with sync_playwright() as p:
     pg.evaluate("() => window.__tbView('who')")
     assert pg.evaluate("() => window.scrollY") == 0, 'the new screen opens at the top'
     ctx.close()
+    # 6b. the language button (owner, Dec 6, 2026): shows the current language, opens every language, a choice switches the
+    # page (the language file loads on demand), closes the choices, and is kept as the device setting
+    ctx = b.new_context(viewport={'width': 375, 'height': 812}); pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
+    setup(pg)
+    lb = pg.locator('.w2-tools [data-act="whoLang"]')
+    assert lb.count() == 1 and 'English' in lb.inner_text() and lb.get_attribute('aria-expanded') == 'false', 'language button on Who is playing?'
+    lb.click(); pg.wait_for_timeout(150)
+    assert pg.locator('#w2-langs [data-act="lang"]').count() == pg.evaluate('() => Object.keys(TBi18n.LANGS).length') == 7, 'every language offered'
+    assert pg.locator('.w2-tools [data-act="whoLang"]').get_attribute('aria-expanded') == 'true'
+    axe(pg, 'who languages open')
+    pg.locator('#w2-langs [data-l="ko"]').click()
+    pg.wait_for_function("() => document.documentElement.lang === 'ko'", timeout=10000); pg.wait_for_timeout(200)
+    assert pg.locator('#w2-langs').count() == 0 and '한국어' in pg.locator('.w2-tools [data-act="whoLang"]').inner_text(), 'choice closes, button shows it'
+    assert '누가' in pg.locator('.w2-banner h1').inner_text(), 'the screen is in Korean'
+    assert pg.evaluate("() => JSON.parse(localStorage.getItem('tenbright-mvp-v1')).settings.lang") == 'ko', 'kept as the device setting'
+    assert pg.evaluate("() => document.documentElement.scrollWidth <= innerWidth + 1"), 'no sideways scroll'
+    pg.locator('.w2-tools [data-act="whoLang"]').click(); pg.locator('#w2-langs [data-l="en"]').click()
+    pg.wait_for_function("() => document.documentElement.lang === 'en'", timeout=10000)
+    ctx.close()
     # 7. dark mode and Arabic: readable and accessible
     for scheme, lang in [('dark', 'en'), ('light', 'ar')]:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, color_scheme=scheme, reduced_motion='reduce'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))

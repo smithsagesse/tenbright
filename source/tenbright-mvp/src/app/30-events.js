@@ -210,7 +210,8 @@
         render(); const li = L.items[L.i]; speak('Where does ' + li.label + ' go?'); break;
       }
       case 'lineExit': view = { name: 'map' }; session = null; render(); break;
-      case 'lang': { S.settings.lang = b.dataset.l; save(); if (applyLang(S.settings.lang) === true) render(); break; }
+      case 'whoLang': { whoLangOpen = !whoLangOpen; render(); break; }
+      case 'lang': { whoLangOpen = false; S.settings.lang = b.dataset.l; save(); if (applyLang(S.settings.lang) === true) render(); break; }
       case 'mwhy': {
         const it2 = session.item, k = b.dataset.k, okk = k === it2.mis;
         session.mnote = { ok: okk, text: (okk ? 'Yes! ' : 'Not quite. ') + E.PIP_DID[it2.mis] };
