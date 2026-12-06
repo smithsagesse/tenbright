@@ -75,7 +75,17 @@ with sync_playwright() as p:
     setup(pg)
     lb = pg.locator('.w2-tools [data-act="whoLang"]')
     assert lb.count() == 1 and 'English' in lb.inner_text() and lb.get_attribute('aria-expanded') == 'false', 'language button on Who is playing?'
+    top0 = pg.evaluate("() => document.querySelector('.w2-panel').getBoundingClientRect().top")
     lb.click(); pg.wait_for_timeout(150)
+    # the choices stay off the picture (owner, Dec 6, 2026: "don't cover the images, including the little castle"): they open
+    # inside the panel under the banner, the panel does not move down over the picture, and the top bar keeps one line
+    lay = pg.evaluate("""() => { const q = (s) => document.querySelector(s).getBoundingClientRect(), l = q('#w2-langs'), bn = q('.w2-banner');
+      const bar = [...document.querySelectorAll('.w2-top .w2-brand, .w2-tools button')].map((e) => e.getBoundingClientRect());
+      return { inPanel: !!document.querySelector('.w2-panel #w2-langs'), below: l.top >= bn.bottom - 1, top: q('.w2-panel').top,
+        right: Math.max(...bar.map((r) => r.right)), lines: new Set(bar.map((r) => Math.round((r.top + r.bottom) / 8))).size, W: innerWidth }; }""")
+    assert lay['inPanel'] and lay['below'], ('choices inside the panel, under the banner', lay)
+    assert abs(lay['top'] - top0) < 1, ('the panel stays where it was', top0, lay)
+    assert lay['right'] <= lay['W'] and lay['lines'] == 1, ('top bar on one line, on screen', lay)
     assert pg.locator('#w2-langs [data-act="lang"]').count() == pg.evaluate('() => Object.keys(TBi18n.LANGS).length') == 7, 'every language offered'
     assert pg.locator('.w2-tools [data-act="whoLang"]').get_attribute('aria-expanded') == 'true'
     axe(pg, 'who languages open')
