@@ -148,6 +148,15 @@ L('ar', '25 > 19', '25 أكبر من 19');
   eq(I.speakableL('ko', '7 × 8 = ?'), '7 곱하기 8은 얼마일까요?', 'ko speak eqq'); eq(I.speakableL('ko', '25 < 30'), '25는 30보다 작아요', 'ko speak lt');
   eq(I.speakableL('ko', '3/4'), '4분의 3', 'ko fraction'); eq(I.numberWords('ko', 1205), '천이백오', 'ko words');
   eq(I.parseVoiceL('ko', ['다음'], null, (x) => x).value, 'next', 'ko next');
+  // Chinese (Dec 6, 2026): a sentence joined by 。 with no clip of its own plays its recorded parts; data things and ribbon
+  // colours are clips of their own, so a pair of them never needs a recording of its own
+  { const segs = (s) => I.segmentL('zh', s).map((p) => p.key);
+    eq(segs('比較珠子和葉子。'), ['P:比較', 'P:珠子', 'P:和', 'P:葉子'], 'zh things are their own clips');
+    eq(segs('藍色緞帶比綠色緞帶長。'), ['P:藍色', 'P:緞帶比', 'P:綠色', 'P:緞帶長'], 'zh colours are their own clips');
+    const rec = new Set(['S:比較珠子和葉子', 'S:葉子少多少']), has = (k) => rec.has(k);
+    eq(I.planL('zh', '比較珠子和葉子。葉子少多少？', has, ','), [['S:比較珠子和葉子'], ['S:葉子少多少']], 'zh plays the parts of a joined sentence');
+    eq(I.planL('zh', '比較珠子和葉子。葉子多多少？', has, ','), null, 'zh a missing part still goes to the device voice');
+    eq(I.planL('es', 'Hola.Adiós.', (k) => k === 'S:hola' || k === 'S:adiós', ','), null, 'only 。！？ split this way'); }
   for (const l of ['es', 'fr', 'ht', 'zh']) for (const k of [1000, 1234, 4500, 20009, 99999]) eq(String(I.wordsNumber(l, I.numberChunksL(l, String(k)).join(l === 'zh' ? '' : ' '))), String(k), l + ' says ' + k);
 }
 console.log('Narration engine checks passed: ' + n);

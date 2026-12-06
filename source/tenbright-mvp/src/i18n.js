@@ -225,6 +225,11 @@
   // picked (Dec 6, 2026: a phrase recorded with some names but not others sent the whole line to the device voice)
   const NAME_RES = {};
   const nameRe = (lang) => NAME_RES[lang] || (NAME_RES[lang] = new RegExp('(?:' + NAMES.map((n) => nameL(lang, n)).sort((a, b) => b.length - a.length).join('|') + ')', 'g'));
+  // Chinese: the data-and-graph things are clips of their own too, as names are. A data question names two of them with no
+  // number between ("比較珠子和葉子"), so without this every pair in every sentence was a recording of its own (Dec 6, 2026)
+  // and the ribbon colours of "Order by length" (MS09), whose sentences compare two colours the same way
+  const ZH_THINGS = ['貝殼', '葉子', '橡實', '珠子', '彈珠', '郵票', '貼紙', '卡片', '紅色', '藍色', '綠色'];
+  const ZH_THING_RE = new RegExp('(?:' + ZH_THINGS.join('|') + ')', 'g');
   function segmentL(lang, sentence) {
     const toks = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g'); let mm;
     const free = (i, len) => !toks.some((t) => i < t.i + t.len && t.i < i + len);
@@ -237,6 +242,7 @@
       if (/^[A-Za-z]/.test(mm[0]) && ((mm.index > 0 && /[\p{L}]/u.test(sentence[mm.index - 1])) || /[\p{L}]/u.test(sentence[mm.index + mm[0].length] || ''))) continue;
       if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' });
     }
+    if (lang === 'zh') { ZH_THING_RE.lastIndex = 0; while ((mm = ZH_THING_RE.exec(sentence))) if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' }); }
     toks.sort((x, y) => x.i - y.i);
     // phrase text as recorded before (quotes trimmed only where spelled-out numbers were found), so no clip changes its text
     const TRIM = words.length ? /^[\s,;:،，、"“”]+|[\s,;:،，、"“”]+$/g : /^[\s,;:،，、]+|[\s,;:،，、]+$/g;
@@ -259,13 +265,26 @@
   const sentenceKeyL = (s) => 'S:' + keyOfL(s);
   // the clip plan for a spoken utterance in `lang`, or null if any clip is missing (then the device voice of the same
   // language reads it, never another language's voice)
+  // Chinese writes no space after 。！？, so splitSentences keeps "比較珠子和葉子。葉子少多少？" whole; when that whole has
+  // no clip, its parts (each recorded on its own) are tried as sentences of their own (Dec 6, 2026)
+  const CJK_END = /([。！？])(?=\S)/g;
+  function planS(lang, s, has, PAUSE, deep) {
+    if (has(sentenceKeyL(s))) return [[sentenceKeyL(s)]];
+    const seg = segmentL(lang, s);
+    if (seg && seg.length && seg.every((p) => has(p.key))) return [seg.reduce((a, p) => (p.pause && a.length ? a.concat(PAUSE || ',', p.key) : a.concat(p.key)), [])];
+    if (deep) return null;
+    const parts = splitAfter(s, CJK_END).map((x) => x.trim()).filter((x) => keyOfL(x));
+    if (parts.length < 2) return null;
+    const out = [];
+    for (const x of parts) { const r = planS(lang, x, has, PAUSE, true); if (!r) return null; out.push(...r); }
+    return out;
+  }
   function planL(lang, text, has, PAUSE) {
     const out = [];
     for (const s of sentencesL(lang, text)) {
-      if (has(sentenceKeyL(s))) { out.push([sentenceKeyL(s)]); continue; }
-      const seg = segmentL(lang, s);
-      if (!seg || !seg.length || seg.some((p) => !has(p.key))) return null;
-      out.push(seg.reduce((a, p) => (p.pause && a.length ? a.concat(PAUSE || ',', p.key) : a.concat(p.key)), []));
+      const r = planS(lang, s, has, PAUSE, false);
+      if (!r) return null;
+      out.push(...r);
     }
     return out.length ? out : null;
   }
@@ -728,7 +747,7 @@
     s = s.replace(/\b(\d+) (ones|tens|hundreds) is not enough\b/g, (m, n, w) => (n === '1' ? m : n + ' ' + w + ' are not enough'));
     return s;
   }
-  const api = { ensure, hasLang, numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS, nameL, koJosa };
+  const api = { ensure, hasLang, numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS, ZH_THINGS, nameL, koJosa };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBi18n = api;
 })(typeof window !== 'undefined' ? window : globalThis);

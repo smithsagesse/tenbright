@@ -150,7 +150,9 @@
     // every sentence Pip can say, built with the app's own wording functions (used to choose what to record)
     // who: 'pip' (default) lists everything Pip says; 'zuri' lists what Zuri says (her skills, her hello, the shared lines)
     // raw: the text exactly as speak() receives it (other languages translate this, before the English agreement pass)
-    window.__tbSpeechCorpus = (per, who, raw) => {
+    // opts.dataPer (recorder for other languages only): more random questions for the data skills, whose sentences hold two
+    // story things with no number between them in Chinese, so every pair is a sentence of its own (Dec 6, 2026)
+    window.__tbSpeechCorpus = (per, who, raw, opts) => {
       const SK = who === 'zuri' ? E.SKILL_ORDER.filter(zuriSkill) : E.SKILL_ORDER, ZU = who === 'zuri';
       const fixed = new Set(), dyn = new Set(), G = raw ? (x) => String(x) : (x) => I.grammarEn(String(x));
       const F = (t) => { if (t) fixed.add(G(t)); }, D = (t) => { if (t) dyn.add(G(t)); };
@@ -182,7 +184,8 @@
         F(c.hook); c.teach.forEach(F); F(c.nudge); F(c.strategy); if (c.history) F(c.history);
         F(c.hook + ' ' + c.teach.join(' '));
         F('Nice thinking! ' + c.strategy); F('Nice thinking! ' + c.strategy + ' You fixed it.'); F('A clue! ' + c.nudge + ' Try again.');
-        for (let r = 0; r < per; r++) {
+        const loops = opts && opts.dataPer && /^DA/.test(id) ? Math.max(per, opts.dataPer) : per;
+        for (let r = 0; r < loops; r++) {
           let it = E.generate(id, rng);
           if (it.format === 'build') it = E.generate(id, rng);
           D(it.prompt); plainSteps(it).forEach(D); if (it.steps) D(joinSteps(plainSteps(it)));
