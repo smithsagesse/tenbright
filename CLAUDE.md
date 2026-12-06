@@ -169,7 +169,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   from `narration/kreyol.py` (phonemic official spelling, final stress); Spanish em_alex / ef_dora; French em_alex (Spanish male
   voice reading French) / ff_siwis; Chinese zm_yunxi / zf_xiaoxiao (misaki G2P). Arabic is not recorded (no voice here reads
   unvowelled Arabic; licensed voice = owner decision) and keeps the device voice. Kreyòl recorded (10,906 clips, 96.7 MB,
-  99.76% coverage); es, fr, zh recording. Family link: 256 MB per version, so English + Kreyòl only. Fixed on the way: a
+  99.76% coverage); Spanish recorded Dec 6 (Pip 10,293 clips 95 MB, Zuri 5,343 clips 48 MB; coverage 99.71% / 99.76%); fr, zh recording. Family link: 256 MB per version, so English + Kreyòl only. Fixed on the way: a
   comparison sign between numbers was named as a sign in all 5 languages ("25 the greater-than sign 19"); spoken answers:
   Kreyòl numbers ending in 14 ("katòz" lost its ò, 714 heard as 704) and French 420-429. Tests: `test/narration_parity_test.py`
   (11 instructional events x 6 languages x emulated iPhone and English-only computer, against English, plus 99.5% coverage),

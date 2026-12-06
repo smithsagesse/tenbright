@@ -119,6 +119,12 @@ def cold_start(pg, l):
     tap(pg, '[data-act=pick]'); pg.wait_for_timeout(300)
 
 
+def voice_done(pg, ms=30000):
+    """the guide's line has finished: recordings in every recorded language last several seconds, as in English, and the
+    music rightly stays lowered under them (since Dec 5, 2026 Spanish and Kreyòl are recorded, not 1-second device lines)"""
+    return until(pg, "!window.__tbClipsLive() && !(window.speechSynthesis && window.speechSynthesis.speaking)", ms)
+
+
 def music_heard(pg, ms=9000):
     """music is audible: a track playing, the audio running and the music not held down"""
     return until(pg, "(() => { const m = window.__tbMusic(); return m.status === 'playing' && m.ctx === 'running' && m.fade > 0.5 && m.duck > 0.9; })()", ms)
@@ -180,6 +186,7 @@ def run(withHt):
             pg.evaluate("window.__tbShow('AS05', 0)"); pg.wait_for_timeout(1800)
             tap(pg, 'main [data-act=say]'); pg.wait_for_timeout(2500)
             n = narration(pg, l, m0, '[%s] question' % tag)
+            ok(voice_done(pg), '[%s] %s: the guide never finished speaking' % (tag, l))
             ok(music_heard(pg, 6000), '[%s] %s: music held down after the question was read (%s)' % (tag, l, M(pg)))
             # 3 lesson navigation: three screens of a lesson, then two questions
             m1 = mark(pg)
@@ -226,6 +233,7 @@ def run(withHt):
                 tap(pg, 'main [data-act=say]'); pg.wait_for_timeout(1500)
                 narration(pg, l, m, '[%s] round %d' % (tag, rnd + 1))
                 overlaps += pg.evaluate('(n) => __ios.log.slice(n).filter((e) => e.clips).length', m['log'])
+                ok(voice_done(pg), '[%s] round %d %s: the guide never finished speaking' % (tag, rnd + 1, l))
                 ok(music_heard(pg, 6000), '[%s] round %d %s: music held down after narration (%s)' % (tag, rnd + 1, l, M(pg)))
         ok(overlaps == 0, '[%s] a device voice spoke while recordings played (%d times)' % (tag, overlaps))
         ok(pg.evaluate('__ios.maxQueue') <= 40, '[%s] speech piled up: %d lines queued at once' % (tag, pg.evaluate('__ios.maxQueue')))

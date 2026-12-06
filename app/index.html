@@ -47567,7 +47567,7 @@ TBi18n.add("ar", {
   // Each recorded language has its own clip maps (audio/<lang>/<speaker>.json, narration/record_lang.py), fetched when
   // that language is chosen: speaker ids are 'pip:ht', 'zuri:ht' and so on. A line with no recording is read by the
   // device voice of the same language; never by an English or another language's voice.
-  AUDIO.langs = {"ht":{"pip":"audio/ht/both.json","zuri":"audio/ht/both.json"}}; AUDIO.lmaps = {};
+  AUDIO.langs = {"es":{"pip":"audio/es/pip.json","zuri":"audio/es/zuri.json"},"ht":{"pip":"audio/ht/both.json","zuri":"audio/ht/both.json"}}; AUDIO.lmaps = {};
   const voiceMap = (who) => {
     if (who === 'zuri') return AUDIO.zmap;
     if (who && who.indexOf(':') > 0) { const [w, l] = who.split(':'); return (AUDIO.lmaps[l] || {})[w] || null; }
