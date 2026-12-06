@@ -108,7 +108,7 @@ with sync_playwright() as p:
     pg.close()
     # translated in every language, including a nickname the translator has never seen
     NEW = ["Not me", "Secret pictures", "Skip for now", "Undo", "Turn off", "Set secret pictures", "Change secret pictures", "Ask a grown-up"]
-    for L in ['es', 'fr', 'ht', 'zh', 'ar']:
+    for L in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg = ctx.new_page()
         pg.on('pageerror', lambda e: errors.append(str(e)))
         setup(pg); add_child(pg, 'Zed', True)

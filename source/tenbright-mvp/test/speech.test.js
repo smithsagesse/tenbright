@@ -135,7 +135,19 @@ L('ar', '25 > 19', '25 أكبر من 19');
   eq(I.numberChunksL('ht', '1,234'), ['mil', 'de san trannkat'], 'ht thousands');
   // a child's spoken answer in words reads back as the same number, every number 0-999 in every language (Dec 5, 2026:
   // Kreyòl "katòz" lost its ò, so 714 was heard as 704; French "quatre cent vingt" was heard as 476)
-  for (const l of ['es', 'fr', 'ht', 'zh', 'ar']) for (let k = 0; k < 1000; k++) eq(String(I.wordsNumber(l, I.numberWords(l, k))), String(k), l + ' says ' + k);
+  for (const l of ['es', 'fr', 'ht', 'zh', 'ar', 'ko']) for (let k = 0; k < 1000; k++) eq(String(I.wordsNumber(l, I.numberWords(l, k))), String(k), l + ' says ' + k);
+  // Korean (Dec 6, 2026): particles follow the sound before them (받침), after numbers, names and things alike
+  global.TBi18n = I; require('../src/i18n/ko.js');
+  const ko = (en) => I.t(en, 'ko');
+  eq(ko('So 30 is odd.'), '그러니까 30은 홀수예요.', 'ko 30은'); eq(ko('So 32 is even.'), '그러니까 32는 짝수예요.', 'ko 32는');
+  eq(ko('It is 6.'), '6이에요.', 'ko 6이에요'); eq(ko('It is 5.'), '5예요.', 'ko 5예요');
+  eq(ko('Share 12 into 3 equal groups.'), '12를 똑같은 3묶음으로 나눠요.', 'ko 12를');
+  eq(ko('Omar wants a kite that costs $7.'), '오마르는 7달러짜리 연을 갖고 싶어요.', 'ko name 는');
+  eq(ko('Compare the shells and the acorns.'), '조개껍데기와 도토리를 비교해요.', 'ko thing 와/를');
+  eq(ko('Count by 2s until you reach 10.'), '10이 될 때까지 2씩 세어요.', 'ko 10이');
+  eq(I.speakableL('ko', '7 × 8 = ?'), '7 곱하기 8은 얼마일까요?', 'ko speak eqq'); eq(I.speakableL('ko', '25 < 30'), '25는 30보다 작아요', 'ko speak lt');
+  eq(I.speakableL('ko', '3/4'), '4분의 3', 'ko fraction'); eq(I.numberWords('ko', 1205), '천이백오', 'ko words');
+  eq(I.parseVoiceL('ko', ['다음'], null, (x) => x).value, 'next', 'ko next');
   for (const l of ['es', 'fr', 'ht', 'zh']) for (const k of [1000, 1234, 4500, 20009, 99999]) eq(String(I.wordsNumber(l, I.numberChunksL(l, String(k)).join(l === 'zh' ? '' : ' '))), String(k), l + ' says ' + k);
 }
 console.log('Narration engine checks passed: ' + n);

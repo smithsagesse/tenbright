@@ -84,7 +84,7 @@ with sync_playwright() as p:
     # 6. translated (no English left on the race screens) and right-to-left
     ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
     setup(pg)
-    for lang in ['es', 'fr', 'ht', 'zh', 'ar']:
+    for lang in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
         pg.evaluate("(l) => window.__tbSetLang(l)", lang)
         for g in ['race', 'zrace']:
             pg.evaluate("(g) => window.__tbGame(g, 1)", g); pg.wait_for_timeout(100)

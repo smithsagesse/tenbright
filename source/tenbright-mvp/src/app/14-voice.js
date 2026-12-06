@@ -77,6 +77,17 @@
     blocked: ['Tap to turn on sound.', 'Turn on sound'],
     novoice: ['This device has no voice for this language yet. Read the words on the screen, or ask a grown-up to read with you.', 'OK']
   };
+  // a language whose phrases could not be read: say so (in English, the only words in hand) and offer to try again
+  function langNote() {
+    let el = document.getElementById('lang-note');
+    if (!LANG_FAIL) { if (el) el.remove(); return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'lang-note'; el.className = 'sound-note'; el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+      el.addEventListener('click', (e) => { if (e.target.closest('[data-act="langRetry"]')) { const l = LANG_FAIL; el.remove(); applyLang(l); } });
+    }
+    el.innerHTML = `<p>${esc(I.LANGS[LANG_FAIL])} could not load. Connect to the internet once, then try again.</p><button class="kbtn" data-act="langRetry">Try again</button>`;
+  }
   function soundNote(kind) {
     try {
       if (kind === 'novoice' && SOUND.noVoice[lang()]) kind = null; // said once per language and visit

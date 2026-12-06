@@ -210,7 +210,7 @@
         render(); const li = L.items[L.i]; speak('Where does ' + li.label + ' go?'); break;
       }
       case 'lineExit': view = { name: 'map' }; session = null; render(); break;
-      case 'lang': { S.settings.lang = b.dataset.l; save(); applyLang(S.settings.lang); render(); break; }
+      case 'lang': { S.settings.lang = b.dataset.l; save(); if (applyLang(S.settings.lang) === true) render(); break; }
       case 'mwhy': {
         const it2 = session.item, k = b.dataset.k, okk = k === it2.mis;
         session.mnote = { ok: okk, text: (okk ? 'Yes! ' : 'Not quite. ') + E.PIP_DID[it2.mis] };
@@ -272,7 +272,7 @@
 
   app.addEventListener('change', (e) => {
     if (e.target.id === 'sess-len') { S.settings.sessionMin = +e.target.value; save(); }
-    if (e.target.id === 'app-lang') { S.settings.lang = e.target.value; save(); applyLang(S.settings.lang); render(); }
+    if (e.target.id === 'app-lang') { S.settings.lang = e.target.value; save(); if (applyLang(S.settings.lang) === true) render(); }
     if (e.target.id === 'big-text') { S.settings.bigText = !!e.target.checked; save(); render(); }
     if (e.target.id === 'narr-on') { S.settings.narrate = !!e.target.checked; save(); }
     if (e.target.id === 'speech-pace') { S.settings.pace = PACE[e.target.value] ? e.target.value : 'standard'; save(); speak('This is how I sound at this pace.', null, true); }

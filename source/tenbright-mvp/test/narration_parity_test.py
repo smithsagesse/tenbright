@@ -22,10 +22,10 @@ sock = socket.socket(); sock.bind(('127.0.0.1', 0)); PORT = sock.getsockname()[1
 server = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=DIST, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(0.8)
 URL = 'http://127.0.0.1:%d/test.html#selftest' % PORT
-LANGS = os.environ.get('LANGS', 'en,es,fr,ht,zh,ar').split(',')
-VPREFIX = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh', 'ar': 'ar', 'en': 'en'}
+LANGS = os.environ.get('LANGS', 'en,es,fr,ht,zh,ar,ko').split(',')
+VPREFIX = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh', 'ar': 'ar', 'ko': 'ko', 'en': 'en'}
 IPHONE = [('Samantha', 'en-US'), ('Aaron', 'en-US'), ('Paulina', 'es-MX'), ('Jorge', 'es-ES'), ('Thomas', 'fr-FR'), ('Amélie', 'fr-CA'),
-          ('Meijia', 'zh-TW'), ('Majed', 'ar-001')]
+          ('Meijia', 'zh-TW'), ('Majed', 'ar-001'), ('Yuna', 'ko-KR')]
 ENGLISH_ONLY = [('Microsoft David', 'en-US'), ('Microsoft Zira', 'en-US')]
 
 # a device: its voices, speech that iOS-style needs a first tap, and an audio context that resumes only inside a tap
@@ -178,17 +178,25 @@ def coverage():
         pg = b.new_page(); pg.goto(URL)
         res = pg.evaluate("""async () => { const I = window.TBi18n, S = window.TBSpeech, idx = window.__tbVoiceLangs().index, out = {};
           for (const l of Object.keys(idx)) for (const who of ['pip', 'zuri']) {
+            await I.ensure(l);  // phrases load on demand
             const m = await (await fetch(idx[l][who])).json(), has = (k) => !!m.clips[k];
             const c = window.__tbSpeechCorpus(8, who, true), all = c.fixed.concat(c.dynamic);
             let ok = 0; const miss = [];
             for (const u of all) { const sp = I.speakableL(l, I.t(u, l)); if (I.planL(l, sp, has, S.PAUSE)) ok++; else if (miss.length < 5) miss.push(sp.slice(0, 100)); }
-            out[l + ' ' + who] = { n: all.length, ok, miss };
+            // 6 a story line plays from recordings whichever name the story picked (names are clips of their own)
+            const NRE = new RegExp('\\b(?:' + I.NAMES.join('|') + ')\\b', 'g'); let nameBad = 0; const nameMiss = [];
+            for (const u of all) { NRE.lastIndex = 0; if (!NRE.test(u)) continue;
+              if (!I.planL(l, I.speakableL(l, I.t(u, l)), has, S.PAUSE)) continue;
+              for (const nm of I.NAMES) { const v = u.replace(NRE, nm), sp = I.speakableL(l, I.t(v, l));
+                if (!I.planL(l, sp, has, S.PAUSE)) { nameBad++; if (nameMiss.length < 3) nameMiss.push(sp.slice(0, 100)); } } }
+            out[l + ' ' + who] = { n: all.length, ok, miss, nameBad, nameMiss };
           }
           return out; }""")
         b.close()
     for k, r in res.items():
         share = r['ok'] / max(1, r['n'])
         report.append('coverage %s: %d of %d utterances fully recorded (%.2f%%)' % (k, r['ok'], r['n'], 100 * share))
+        ok(r['nameBad'] == 0, 'coverage %s: %d story lines lose their recording with another name, e.g. %s' % (k, r['nameBad'], r['nameMiss']))
         ok(share >= COVER, 'coverage %s %.2f%% < %.1f%%: re-record (narration/record_lang.py); e.g. %s' % (k, 100 * share, 100 * COVER, r['miss'][:3]))
 
 

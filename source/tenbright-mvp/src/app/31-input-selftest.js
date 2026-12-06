@@ -29,7 +29,8 @@
     else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { const btn = app.querySelector('.checkbtn:not([disabled])'); if (btn) btn.click(); }
   });
 
-  applyLang((S.settings && S.settings.lang) || 'en');
+  // the saved language first: the first screen waits for its phrases (a local file), so it never opens in English by mistake
+  const BOOT_LANG = applyLang((S.settings && S.settings.lang) || 'en');
   refreshVoiceStatus().then(() => { if (view && ['dashboard', 'item', 'learn'].includes(view.name)) render(); });
   // installable, offline app when served from a website (not when opened as a file or inside a sandboxed frame)
   try {
@@ -127,7 +128,7 @@
       return session.frames ? session.frames.length : (render(), session.frames.length);
     };
     window.__tbFrame = (f) => { session.frame = f; render(); };
-    window.__tbSetLang = (l) => { S.settings.lang = l; applyLang(l); render(); };
+    window.__tbSetLang = (l) => { S.settings.lang = l; const r = applyLang(l); if (r === true) { render(); return true; } return r; }; // a promise while a language loads
     window.__tbView = (name) => { view = { name }; render(); return app.innerText; };
     window.__tbSave = () => save();
     window.__tbPath = (k) => { view = { name: 'x', pl: { k: k || 0 } }; openPath(); return view.pl ? view.pl.pz : null; };
@@ -313,4 +314,4 @@
     window.__tbVoice = { parse: (alts, item) => parseVoice(alts, item), num: parseSpokenNumber, status: () => VOICE.status, refresh: refreshVoiceStatus, on: voiceOn };
   }
   /*SELFTEST-END*/
-  render();
+  if (BOOT_LANG === true) render(); // else the language loader renders once the saved language is in

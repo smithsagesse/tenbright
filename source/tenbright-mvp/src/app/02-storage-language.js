@@ -7,7 +7,17 @@
   const I = TBi18n;
   const T = (x) => I.t(x);
   const lang = () => I.getLang();
+  let LANG_FAIL = null; // a language whose phrases could not be read (offline before they were ever saved)
+  // Switch the whole app to language l. Its phrases load on demand (i18n/<l>.js); until they are in, the app stays in the
+  // language it had, so no screen or spoken line is ever half in English. Returns true when the switch happened now, else
+  // a promise that switches and renders once the phrases arrive (or stays put if they cannot be read).
   function applyLang(l) {
+    if (I.LANGS[l] && !I.hasLang(l)) {
+      const want = l;
+      return I.ensure(l).then(() => { if (((S.settings && S.settings.lang) || 'en') === want) { applyLang(want); render(); } return true; },
+        () => { LANG_FAIL = want; render(); return false; });
+    }
+    LANG_FAIL = null;
     // a line still being read in the old language stops at once (no two languages, no two voices)
     // and a newly chosen language gets its own explanation if this device has no voice for it
     try { if (typeof speakToken === 'number') { stopSpeaking(); soundNote(null); SOUND.noVoice = {}; SOUND.seen = {}; } } catch (e) {}
@@ -17,6 +27,7 @@
     pipVoice = null; zuriVoice = null;
     try { pickVoice(); } catch (e) {} // the new language's own device voice, or none (never another language's)
     try { if (typeof AUDIO === 'object' && AUDIO.langs[l]) loadLangVoices(l); } catch (e) {} // its recordings, if it has them
+    return true;
   }
   S.children.forEach((c) => E.migrateLearner(c));
   // retention: answer events and sessions older than 13 months are removed from this device

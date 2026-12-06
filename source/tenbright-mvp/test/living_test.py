@@ -272,7 +272,7 @@ with sync_playwright() as p:
 "With a parent's consent, the app keeps a child's nickname and birth year, and a record of their answers: which skill, whether it was right, which hints they used, which strategy they chose and how long they took, plus how close their number-line warm-up estimates were, the badges they earned and the look they chose for Pip."
 ]
     NEWRE = [re.compile('^' + re.escape(k).replace(re.escape('{N}'), r'\d+') + '$') for k in NEW]
-    for L in ['es', 'fr', 'ht', 'zh', 'ar']:
+    for L in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
         ctx = b.new_context(viewport={'width': 390, 'height': 844})
         pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.goto(URL); pg.evaluate('localStorage.clear()'); pg.reload()

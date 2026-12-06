@@ -41,8 +41,9 @@ def corpus(lang, per):
             b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
             pg = b.new_page()
             pg.goto('http://127.0.0.1:%d/test.html#selftest' % port)
-            out = pg.evaluate("""([lang, per]) => {
+            out = pg.evaluate("""async ([lang, per]) => {
               const I = window.TBi18n, res = {};
+              await I.ensure(lang);  // the language's phrases load on demand (Dec 6, 2026)
               for (const who of ['pip', 'zuri']) {
                 const c = window.__tbSpeechCorpus(per, who, true), clips = {}, skipped = [];
                 const say = (u) => { const n = I.misses.size; const t = I.t(u, lang); return [I.speakableL(lang, t), I.misses.size > n]; };
@@ -60,6 +61,8 @@ def corpus(lang, per):
                 for (let n = 0; n < 1000; n++) for (const w of I.numberChunksL(lang, String(n))) clips['N:' + I.keyOfL(w)] = w;
                 for (let th = 1; th < 1000; th++) { const ch = I.numberChunksL(lang, String(th * 1000)); if (ch) ch.forEach((w) => { clips['N:' + I.keyOfL(w)] = w; }); }
                 for (let mi = 1; mi < 10; mi++) { const ch = I.numberChunksL(lang, String(mi * 1000000)); if (ch) ch.forEach((w) => { clips['N:' + I.keyOfL(w)] = w; }); }
+                // every story name, said on its own (segmentL makes names their own clip, like numbers)
+                (I.NAMES || []).forEach((nm) => { const w = I.nameL(lang, nm); clips['P:' + I.keyOfL(w)] = w; });
                 ['0.5'].forEach((x) => I.numberChunksL(lang, x).forEach((w) => { clips['N:' + I.keyOfL(w)] = w; }));
                 res[who] = { clips, skipped: skipped.slice(0, 50), nskipped: skipped.length };
               }

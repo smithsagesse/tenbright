@@ -169,6 +169,7 @@
     try { mount3D(app); } catch (e) { /* flat pictures */ }
     try { afterRender(); } catch (e) { /* motion is optional */ }
     musicUpdate();
+    try { langNote(); } catch (e) {}
     if (newScreen) { try { window.scrollTo(0, 0); } catch (e) { /* not available */ } }
     const focus = app.querySelector('[data-autofocus]');
     if (focus) focus.focus({ preventScroll: !newScreen });

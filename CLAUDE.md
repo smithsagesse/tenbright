@@ -107,8 +107,13 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   `kokoro-onnx` is used because PyTorch's download server is blocked in cloud sessions.
 - **Voice answers** (opt-in) use the on-device Web Speech API. Children write problems on paper while Pip
   works them step by step, then answer by voice.
-- **Languages:** English, Spanish (Latin America), French, Haitian Creole, Traditional Chinese (Taiwan)
-  and Modern Standard Arabic, with full RTL, an embedded Cairo font and LTR isolation for math. All translations are
+- **Languages:** English, Spanish (Latin America), French, Haitian Creole, Traditional Chinese (Taiwan),
+  Modern Standard Arabic and **Korean** (added Dec 6, 2026 at the owner's request: all 7,665 phrases machine-drafted, story names
+  in Hangul (`NAME_KO`), Sino-Korean number words, particles 은/는, 이/가, 을/를, 과/와, (으)로, 이에요/예요 chosen from the sound
+  before them (`koJosa`; translations write the after-a-consonant form), Korean device voice, spoken answers and commands;
+  not recorded: no Kokoro Korean voice). **Since Dec 6, 2026 the page holds English only; each other language's phrases are
+  `i18n/<lang>.js`, loaded when chosen (`I.ensure`, `applyLang` returns a promise while loading) and cached offline,** which
+  keeps the page at about 2.4 MB; with full RTL, an embedded Cairo font and LTR isolation for math. All translations are
   machine-drafted and need native-speaker review: `source/tenbright-mvp/tenbright-translation-review.xlsx`, rebuilt Nov 26, 2026
   with all 4,942 phrases and Arabic (`tools/translation-review/` regenerates it from the source).
 - **"Living Pip"** animation: one character rig with moods, capoeira on correct answers (aú, meia-lua, bananeira
@@ -169,7 +174,9 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   from `narration/kreyol.py` (phonemic official spelling, final stress); Spanish em_alex / ef_dora; French em_alex (Spanish male
   voice reading French) / ff_siwis; Chinese zm_yunxi / zf_xiaoxiao (misaki G2P). Arabic is not recorded (no voice here reads
   unvowelled Arabic; licensed voice = owner decision) and keeps the device voice. Kreyòl recorded (10,906 clips, 96.7 MB,
-  99.76% coverage); Spanish recorded Dec 6 (Pip 10,293 clips 95 MB, Zuri 5,343 clips 48 MB; coverage 99.71% / 99.76%); fr, zh recording. Family link: 256 MB per version, so English + Kreyòl only. Fixed on the way: a
+  99.76% coverage); Spanish recorded Dec 6 (Pip 10,293 clips 95 MB, Zuri 5,343 clips 48 MB; coverage 99.71% / 99.76%); fr, zh recording. Family link: 256 MB per version, so English + Kreyòl only. **Story names are clips of their own** (Dec 6, 2026, `segmentL`/`nameL`): a phrase was recorded with only some of the 17
+  names, so a line with another name fell back to the device voice (found by the parity test: Spanish "Elijah"); the parity test
+  now replays every story line with every name. Fixed on the way: a
   comparison sign between numbers was named as a sign in all 5 languages ("25 the greater-than sign 19"); spoken answers:
   Kreyòl numbers ending in 14 ("katòz" lost its ò, 714 heard as 704) and French 420-429. Tests: `test/narration_parity_test.py`
   (11 instructional events x 6 languages x emulated iPhone and English-only computer, against English, plus 99.5% coverage),
@@ -421,7 +428,7 @@ Make changes in `source/tenbright-mvp/src/`, rebuild and run every suite.
 
 **Owner's standing instruction (Nov 25, 2026): refresh `app/` every time the source changes.** Once the suites pass,
 copy the build into `app/` in the same commit as the source change:
-`index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, and replace `app/art/`, `app/audio/` and `app/sounds/` whole.
+`index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, and replace `app/art/`, `app/audio/`, `app/sounds/` and `app/i18n/` whole.
 **Never copy `dist/test.html`**: it carries the test hooks, and shipping a test hook was compliance finding F11.
 Afterwards `diff -rq source/tenbright-mvp/dist app` must report only `test.html`.
 Refreshing `app/` in the repository is not a release. Publishing to families (the live link, a website or the app stores)

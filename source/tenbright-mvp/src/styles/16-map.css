@@ -64,8 +64,8 @@ html.sky-map #sky { background-image:
 html.sky-on .stage:not(.w2), html.sky-on .map-universe { background: transparent; }
 /* the page itself is the sky's darkest colour too: overscroll, forced colours and contrast checkers see a dark page */
 html.sky-on body { background-color: #141C46; }
-html[lang^="zh"] .cursive, html[lang^="ar"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
-html[lang^="zh"] .twin, html[lang^="ar"] .twin { display: none; }
+html[lang^="zh"] .cursive, html[lang^="ar"] .cursive, html[lang^="ko"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
+html[lang^="zh"] .twin, html[lang^="ar"] .twin, html[lang^="ko"] .twin { display: none; }
 .universe-head h1.cursive { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }
 .universe-head .twin { margin-top: 2px; color: var(--text-on-sky); }
 .dest-cat > h2 { align-items: baseline; flex-wrap: wrap; column-gap: 12px; row-gap: 0; }

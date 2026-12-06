@@ -5,15 +5,18 @@
  */
 (function (root) {
   'use strict';
-  const LANGS = { en: 'English', es: 'Español', fr: 'Français', ht: 'Kreyòl ayisyen', zh: '繁體中文', ar: 'العربية' };
-  const HTML_LANG = { en: 'en', es: 'es-419', fr: 'fr', ht: 'ht', zh: 'zh-Hant-TW', ar: 'ar' };
+  const LANGS = { en: 'English', es: 'Español', fr: 'Français', ht: 'Kreyòl ayisyen', zh: '繁體中文', ar: 'العربية', ko: '한국어' };
+  const HTML_LANG = { en: 'en', es: 'es-419', fr: 'fr', ht: 'ht', zh: 'zh-Hant-TW', ar: 'ar', ko: 'ko' };
   const RTL = { ar: true };
-  const SPEECH_LANG = { en: 'en-US', es: 'es-US', fr: 'fr-FR', ht: 'ht-HT', zh: 'zh-TW', ar: 'ar-SA' };
-  const DICT = { es: {}, fr: {}, ht: {}, zh: {}, ar: {} };
+  const SPEECH_LANG = { en: 'en-US', es: 'es-US', fr: 'fr-FR', ht: 'ht-HT', zh: 'zh-TW', ar: 'ar-SA', ko: 'ko-KR' };
+  const DICT = { es: {}, fr: {}, ht: {}, zh: {}, ar: {}, ko: {} };
   const NAMES = ['Ava', 'Kofi', 'Mei', 'Diego', 'Amara', 'Liam', 'Priya', 'Noah', 'Zara', 'Mateo', 'Hana', 'Elijah', 'Sofia', 'Kai', 'Nia', 'Omar', 'Maya'];
   const NAME_ZH = { Ava: '艾娃', Kofi: '科菲', Mei: '小美', Diego: '迪亞哥', Amara: '阿瑪拉', Liam: '連恩', Priya: '普莉雅', Noah: '諾亞', Zara: '莎拉', Mateo: '馬帝歐', Hana: '花子', Elijah: '以利亞', Sofia: '蘇菲亞', Kai: '凱', Nia: '妮亞', Omar: '歐瑪', Maya: '瑪雅' };
   // Arabic names, with the gender that Arabic verbs agree with (⟨masculine|feminine⟩ forms in the translations)
   const NAME_AR = { Ava: 'آفا', Kofi: 'كوفي', Mei: 'مي', Diego: 'دييغو', Amara: 'أمارا', Liam: 'ليام', Priya: 'بريا', Noah: 'نوح', Zara: 'زارا', Mateo: 'ماتيو', Hana: 'هنا', Elijah: 'إلياس', Sofia: 'صوفيا', Kai: 'كاي', Nia: 'نيا', Omar: 'عمر', Maya: 'مايا' };
+  const NAME_KO = { Ava: '에이바', Kofi: '코피', Mei: '메이', Diego: '디에고', Amara: '아마라', Liam: '리암', Priya: '프리야', Noah: '노아', Zara: '자라', Mateo: '마테오', Hana: '하나', Elijah: '일라이자', Sofia: '소피아', Kai: '카이', Nia: '니아', Omar: '오마르', Maya: '마야' };
+  // a story name as each language writes it
+  const nameL = (lang, v) => (lang === 'zh' ? NAME_ZH[v] : lang === 'ar' ? NAME_AR[v] : lang === 'ko' ? NAME_KO[v] : null) || v;
   const FEMALE = { Ava: 1, Mei: 1, Amara: 1, Priya: 1, Zara: 1, Hana: 1, Sofia: 1, Nia: 1, Maya: 1 };
   const THINGS = ['loaves of bread', 'beads', 'stickers', 'shells', 'marbles', 'stamps', 'leaves', 'cards', 'acorns', 'pizzas', 'pies', 'melons'];
   // word problems: objects chosen so the sentence agrees in each language (all feminine in Spanish and French)
@@ -22,6 +25,7 @@
     fr: { beads: 'perles', stickers: 'images', shells: 'coquilles', marbles: 'billes', stamps: 'cartes postales', leaves: 'feuilles', cards: 'cartes', acorns: 'noisettes', pizzas: 'pizzas', pies: 'tartes', 'loaves of bread': 'baguettes', melons: 'pastèques' },
     ht: { beads: 'pèl', stickers: 'etikèt', shells: 'kokiy', marbles: 'mab', stamps: 'tenm', leaves: 'fèy', cards: 'kat', acorns: 'zanmann', pizzas: 'pitza', pies: 'tat', 'loaves of bread': 'pen', melons: 'melon dlo' },
     ar: { beads: 'خرزات', stickers: 'ملصقات', shells: 'أصداف', marbles: 'كرات زجاجية', stamps: 'طوابع', leaves: 'أوراق شجر', cards: 'بطاقات', acorns: 'ثمرات بلوط', pizzas: 'قطع بيتزا', pies: 'فطائر', 'loaves of bread': 'أرغفة خبز', melons: 'بطيخات' },
+    ko: { beads: '구슬', stickers: '스티커', shells: '조개껍데기', marbles: '유리구슬', stamps: '우표', leaves: '나뭇잎', cards: '카드', acorns: '도토리', pizzas: '피자', pies: '파이', 'loaves of bread': '빵', melons: '수박' },
     zh: { beads: '顆珠子', stickers: '張貼紙', shells: '個貝殼', marbles: '顆彈珠', stamps: '張郵票', leaves: '片葉子', cards: '張卡片', acorns: '顆橡實', pizzas: '個披薩', pies: '個派', 'loaves of bread': '條麵包', melons: '顆西瓜' }
   };
   const NW = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand';
@@ -80,6 +84,61 @@
     s += n % 10000 ? four(n % 10000) : '';
     return s.replace(/^一十/, '十').replace(/(^|[萬零])二(?=[千百])/g, '$1兩');
   }
+  // Korean number words (Sino-Korean, as numbers are read in math): 이십삼, 백오, 천이백, 만
+  const KO_D = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  function koWords(n) {
+    if (n === 0) return '영';
+    const four = (x) => { let s = ''; [[1000, '천'], [100, '백'], [10, '십']].forEach(([v, u]) => { const d = Math.floor(x / v) % 10; if (d) s += (d === 1 ? '' : KO_D[d]) + u; }); return s + (x % 10 ? KO_D[x % 10] : ''); };
+    const man = Math.floor(n / 10000), r = n % 10000;
+    return (man ? (man === 1 ? '' : four(man)) + '만' : '') + (r ? four(r) : '');
+  }
+  // Korean particles that change with the sound before them (받침): 은/는, 이/가, 을/를, 과/와, 으로/로, 이에요/예요.
+  // Translations are written in the after-a-consonant form (or as 은(는)); this picks the right one after a filled-in
+  // number or word and anywhere a digit comes right before a particle.
+  const KO_DIGIT_FINAL = [21, 8, 0, 16, 0, 0, 1, 8, 8, 0]; // 영 일 이 삼 사 오 육 칠 팔 구 (0 = no final consonant, 8 = ㄹ)
+  function koFinal(w) {
+    const t = String(w).replace(/[\s"'”’)\]]+$/, '');
+    const c = t.charCodeAt(t.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28;
+    const m = t.match(/(\d[\d,]*)(?:\.(\d+))?$/);
+    if (m) {
+      if (m[2]) return KO_DIGIT_FINAL[+m[2].slice(-1)];
+      const d = m[1].replace(/,/g, ''); if (/^0+$/.test(d)) return 21;
+      const z = d.length - d.replace(/0+$/, '').length;
+      return z === 0 ? KO_DIGIT_FINAL[+d.slice(-1)] : [17, 1, 4, 4, 17, 1, 4, 1][z - 1]; // 십 백 천 만 십만 백만 천만 억
+    }
+    if (/%$/.test(t)) return 0; // 퍼센트
+    if (/[a-z]$/i.test(t)) return /[aeiouy]$/i.test(t) ? 0 : 4;
+    return -1;
+  }
+  function koPick(prev, p) {
+    const f = koFinal(prev); if (f < 0) return null;
+    const cons = f > 0;
+    switch (p) {
+      case '은(는)': case '은': case '는': return cons ? '은' : '는';
+      case '이(가)': case '가': return cons ? '이' : '가';
+      case '을(를)': case '을': case '를': return cons ? '을' : '를';
+      case '과(와)': case '과': case '와': return cons ? '과' : '와';
+      case '(으)로': case '으로': case '로': return cons && f !== 8 ? '으로' : '로';
+      case '이에요': case '예요': return cons ? '이에요' : '예요';
+      case '(이)': case '이~': return cons ? '이' : '';
+      default: return null;
+    }
+  }
+  const KO_SLOT = '\u0001([^\u0002]*)\u0002';
+  const KO_P1 = new RegExp(KO_SLOT + '(이에요|예요|으로|은|는|을|를|과|와|로)(?!\\()', 'g');
+  const KO_P2 = new RegExp(KO_SLOT + '(이|가)(?=[\\s.,!?:;)]|$)', 'g');            // subject: 3이 / 2가
+  const KO_P3 = new RegExp(KO_SLOT + '이(?=었|면|고|나|라|야|며|지|니|든|랑)', 'g');  // copula: 3이면 / 2면
+  function koJosa(s) {
+    s = String(s).replace(KO_P1, (m0, v, p) => v + (koPick(v, p) || p))
+      .replace(KO_P2, (m0, v, p) => { const f = koFinal(v); return v + (f < 0 ? p : f > 0 ? '이' : '가'); })
+      .replace(KO_P3, (m0, v) => v + (koFinal(v) === 0 ? '' : '이'))
+      .replace(/[\u0001\u0002]/g, '')
+      .replace(/([^\s(]+?)(은\(는\)|이\(가\)|을\(를\)|과\(와\)|\(으\)로)/g, (m0, w, p) => w + (koPick(w, p) || p.replace(/\(.*\)/, '')))
+      // a digit right before a particle in plain text ("3은", "7이에요", "4을")
+      .replace(/(\d[\d,.]*)(이에요|예요|은|는|을|를|과|와|으로|로)(?![가-힣])/g, (m0, d, p) => d + (koPick(d, p) || p));
+    return s;
+  }
   // Modern Standard Arabic number words (cardinal, masculine counting form, as read aloud)
   const AR1 = ['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
   const AR10 = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
@@ -92,7 +151,7 @@
     const thw = th === 1 ? 'ألف' : th === 2 ? 'ألفان' : th <= 10 ? AR1[th] + ' آلاف' : arWords(th) + ' ألفًا';
     return thw + (r ? ' و' + arWords(r) : '');
   }
-  const numberWords = (lang, n) => (lang === 'es' ? esWords(n) : lang === 'fr' ? frWords(n) : lang === 'ht' ? htWords(n) : lang === 'zh' ? zhWords(n) : lang === 'ar' ? arWords(n) : null);
+  const numberWords = (lang, n) => (lang === 'es' ? esWords(n) : lang === 'fr' ? frWords(n) : lang === 'ht' ? htWords(n) : lang === 'zh' ? zhWords(n) : lang === 'ar' ? arWords(n) : lang === 'ko' ? koWords(n) : null);
 
   // ---------- recorded narration in every language (owner's narration parity directive, Dec 5, 2026) ----------
   // The same design as Pip's English recordings (src/speech.js): a spoken sentence plays as one whole clip ("S:") when it
@@ -142,6 +201,7 @@
   function wordRunRe(lang) {
     if (WORD_RUNS[lang] !== undefined) return WORD_RUNS[lang];
     if (lang === 'zh') return (WORD_RUNS[lang] = /[零一二三四五六七八九十百千萬兩]{2,}/g);
+    if (lang === 'ko') return (WORD_RUNS[lang] = null);  // Korean writes numbers as digits; its number syllables are also ordinary words
     const vocab = new Set();
     for (let n = 0; n < 1000; n++) String(numberWords(lang, n) || '').split(/[\s-]+/).forEach((w) => w && vocab.add(w.toLowerCase()));
     [THOUSAND_W, MILLION_W].forEach((T) => { if (T[lang]) for (const k of [1, 2]) String(T[lang](k) || '').split(/\s+/).forEach((w) => w && vocab.add(w.toLowerCase())); });
@@ -161,38 +221,36 @@
     return out;
   }
   // one spoken sentence -> [{key, text, pause}]: phrases between numbers and the number pieces; null if a number cannot be said
+  // story names are said as a clip of their own, like numbers, so a recorded phrase never depends on which name the story
+  // picked (Dec 6, 2026: a phrase recorded with some names but not others sent the whole line to the device voice)
+  const NAME_RES = {};
+  const nameRe = (lang) => NAME_RES[lang] || (NAME_RES[lang] = new RegExp('(?:' + NAMES.map((n) => nameL(lang, n)).sort((a, b) => b.length - a.length).join('|') + ')', 'g'));
   function segmentL(lang, sentence) {
+    const toks = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g'); let mm;
+    const free = (i, len) => !toks.some((t) => i < t.i + t.len && t.i < i + len);
+    while ((mm = re.exec(sentence))) { const ch = numberChunksL(lang, mm[0]); if (!ch) return null; toks.push({ i: mm.index, len: mm[0].length, chunks: ch, p: 'N:' }); }
     const words = wordNumbers(lang, sentence);
-    if (words.length) {
-      // the same as below, with the spelled-out numbers as number pieces too
-      const parts = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g'), toks = []; let mm;
-      while ((mm = re.exec(sentence))) { const ch = numberChunksL(lang, mm[0]); if (!ch) return null; toks.push({ i: mm.index, len: mm[0].length, chunks: ch }); }
-      words.forEach((w) => { if (!toks.some((t) => w.i < t.i + t.len && t.i < w.i + w.len)) toks.push(w); });
-      toks.sort((a, b) => a.i - b.i);
-      let last = 0, pend = false;
-      const phrase = (raw) => {
-        const k = keyOfL(raw);
-        if (k) { parts.push({ key: 'P:' + k, text: raw.replace(/^[\s,;:،，、"“”]+|[\s,;:،，、"“”]+$/g, ''), pause: pend || /^\s*[,;:،，、]/.test(raw) }); pend = /[,;:،，、]\s*$/.test(raw); }
-        else if (/[,;:،，、]/.test(raw)) pend = true;
-      };
-      for (const t of toks) { phrase(sentence.slice(last, t.i)); t.chunks.forEach((c, i) => parts.push({ key: 'N:' + keyOfL(c), text: c, pause: i === 0 && pend })); pend = false; last = t.i + t.len; }
-      phrase(sentence.slice(last));
-      return parts;
+    words.forEach((w) => { if (free(w.i, w.len)) toks.push(Object.assign(w, { p: 'N:' })); });
+    const NRE = nameRe(lang); NRE.lastIndex = 0;
+    while ((mm = NRE.exec(sentence))) {
+      // a Latin name must stand as a word of its own ("Kai" is not the end of another word)
+      if (/^[A-Za-z]/.test(mm[0]) && ((mm.index > 0 && /[\p{L}]/u.test(sentence[mm.index - 1])) || /[\p{L}]/u.test(sentence[mm.index + mm[0].length] || ''))) continue;
+      if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' });
     }
-    const parts = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g');
-    let last = 0, pend = false, m;
+    toks.sort((x, y) => x.i - y.i);
+    // phrase text as recorded before (quotes trimmed only where spelled-out numbers were found), so no clip changes its text
+    const TRIM = words.length ? /^[\s,;:،，、"“”]+|[\s,;:،，、"“”]+$/g : /^[\s,;:،，、]+|[\s,;:،，、]+$/g;
+    const parts = []; let last = 0, pend = false;
     const phrase = (raw) => {
       const k = keyOfL(raw);
-      if (k) { parts.push({ key: 'P:' + k, text: raw.replace(/^[\s,;:،，、]+|[\s,;:،，、]+$/g, ''), pause: pend || /^\s*[,;:،，、]/.test(raw) }); pend = /[,;:،，、]\s*$/.test(raw); }
+      if (k) { parts.push({ key: 'P:' + k, text: raw.replace(TRIM, ''), pause: pend || /^\s*[,;:،，、]/.test(raw) }); pend = /[,;:،，、]\s*$/.test(raw); }
       else if (/[,;:،，、]/.test(raw)) pend = true;
     };
-    while ((m = re.exec(sentence))) {
+    for (const t of toks) {
       // in French "3, 4 et 5" is a list, not 3,4: a comma followed by a space ends the number
-      phrase(sentence.slice(last, m.index));
-      const ch = numberChunksL(lang, m[0]);
-      if (!ch) return null;
-      ch.forEach((c, i) => parts.push({ key: 'N:' + keyOfL(c), text: c, pause: i === 0 && pend }));
-      pend = false; last = m.index + m[0].length;
+      phrase(sentence.slice(last, t.i));
+      t.chunks.forEach((c, i) => parts.push({ key: t.p + keyOfL(c), text: c, pause: i === 0 && pend }));
+      pend = false; last = t.i + t.len;
     }
     phrase(sentence.slice(last));
     return parts;
@@ -285,7 +343,7 @@
     if (slot.type === 'N') return fmtNumber(lang, slot.value);
     if (slot.type === 'Q') return '?';
     if (slot.type === 'C') return slot.value;
-    if (slot.type === 'P') return lang === 'zh' ? NAME_ZH[slot.value] || slot.value : lang === 'ar' ? NAME_AR[slot.value] || slot.value : slot.value;
+    if (slot.type === 'P') return nameL(lang, slot.value);
     if (slot.type === 'T') return (THING_L[lang] || {})[slot.value] || slot.value;
     if (slot.type === 'W') return numberWords(lang, wordsToNumber(slot.value)) || slot.value;
     return slot.value;
@@ -296,17 +354,19 @@
     const used = {};
     // Arabic verbs agree with the person in the story: ⟨masculine|feminine⟩
     if (/⟨/.test(tr)) { const p = (byType.P || [])[0], fem = !!(p && FEMALE[p.value]); tr = tr.replace(/⟨([^|⟩]*)\|([^⟩]*)⟩/g, (m0, m, f) => (fem ? f : m)); }
-    return tr.replace(/\{([NWPTQC])(\d*)\}/g, (m, type, idx, off) => {
+    const filled = tr.replace(/\{([NWPTQC])(\d*)\}/g, (m, type, idx, off) => {
       const arr = byType[type] || [];
       let slot;
       if (idx) slot = arr[Number(idx) - 1];
       else { used[type] = (used[type] || 0); slot = arr[used[type]++]; }
       if (!slot) return m;
       const out = renderSlot(lang, slot);
+      if (lang === 'ko') return '\u0001' + out + '\u0002';
       // Chinese things carry a measure word ("個貝殼"): it belongs after a number, so drop it anywhere else ("比較貝殼")
       if (lang === 'zh' && type === 'T' && out !== slot.value && !/\{N\d*\}$/.test(tr.slice(0, off))) return out.slice(1);
       return out;
     });
+    return lang === 'ko' ? koJosa(filled) : filled;
   }
   // sentence wrappers: the inside is translated on its own
   const FRAMES = [
@@ -411,6 +471,7 @@
     fr: { plus: ' plus ', minus: ' moins ', times: ' fois ', div: ' divisé par ', eqq: ' égale combien ?', eq: ' égale ', lt: ' est plus petit que ', gt: ' est plus grand que ', rem: ' reste ', blank: ' case vide ' },
     ht: { plus: ' plis ', minus: ' mwens ', times: ' fwa ', div: ' divize pa ', eqq: ' egal konbyen?', eq: ' egal ', lt: ' pi piti pase ', gt: ' pi gran pase ', rem: ' rès ', blank: ' espas vid ' },
     ar: { plus: ' زائد ', minus: ' ناقص ', times: ' ضرب ', div: ' قسمة ', eqq: ' يساوي كم؟', eq: ' يساوي ', lt: ' أصغر من ', gt: ' أكبر من ', rem: ' والباقي ', blank: ' فراغ ' },
+    ko: { plus: ' 더하기 ', minus: ' 빼기 ', times: ' 곱하기 ', div: ' 나누기 ', eqq: '은(는) 얼마일까요?', eq: '은(는) ', lt: '은(는) 다음보다 작아요: ', gt: '은(는) 다음보다 커요: ', rem: ' 나머지 ', blank: ' 빈칸 ' },
     zh: { plus: '加', minus: '減', times: '乘以', div: '除以', eqq: '等於多少？', eq: '等於', lt: '小於', gt: '大於', rem: '餘', blank: '空格' }
   };
   // the narration standard's meaning-keeping rules in each language (docs/narration-standard.md): money, clock times, mixed
@@ -421,12 +482,15 @@
     fr: { and: ' et ', sum: (a, b) => 'la somme de ' + a + ' et ' + b, prod: (a, b) => 'le produit de ' + a + ' et ' + b, res: (a, o, b) => 'le r\u00e9sultat de ' + a + o + b, then: ', puis ', what: ' combien', missing: 'le nombre manquant', next: ', quel nombre vient ensuite ?', lts: 'le signe plus petit que', gts: 'le signe plus grand que', deg: ['degr\u00e9', 'degr\u00e9s'], usd: ['dollar', 'dollars'], cent: ['cent', 'cents'], mj: ' et ', clock: (h, m) => h + (h === '1' ? ' heure' : ' heures') + (m === '00' ? '' : ' ' + +m) },
     ht: { and: ' ak ', sum: (a, b) => 's\u00f2m ' + a + ' ak ' + b, prod: (a, b) => 'pwodwi ' + a + ' ak ' + b, res: (a, o, b) => 'rezilta ' + a + o + b, then: ', apre sa ', what: ' konbyen', missing: 'nonb ki manke a', next: ', ki nonb ki vini apre?', lts: 'siy pi piti pase a', gts: 'siy pi gran pase a', deg: ['degre', 'degre'], usd: ['dola', 'dola'], cent: ['santim', 'santim'], mj: ' ak ', clock: (h, m) => h + ' \u00e8' + (m === '00' ? '' : ' ' + +m) },
     zh: { and: '\u53c8', sum: (a, b) => a + '\u52a0' + b + '\u7684\u548c', prod: (a, b) => a + '\u4e58\u4ee5' + b + '\u7684\u7a4d', res: (a, o, b) => a + o + b + '\u7684\u7d50\u679c', then: '\uff0c\u518d', what: '\u591a\u5c11', missing: '\u7f3a\u5c11\u7684\u6578', next: '\uff0c\u4e0b\u4e00\u500b\u6578\u662f\u591a\u5c11\uff1f', lts: '\u5c0f\u65bc\u865f', gts: '\u5927\u65bc\u865f', deg: ['\u5ea6', '\u5ea6'], usd: ['\u7f8e\u5143', '\u7f8e\u5143'], cent: ['\u7f8e\u5206', '\u7f8e\u5206'], mj: '', clock: (h, m) => h + '\u9ede' + (m === '00' ? '\u6574' : +m + '\u5206') },
+    ko: { and: '과(와) ', sum: (a, b) => a + '과(와) ' + b + '의 합', prod: (a, b) => a + '과(와) ' + b + '의 곱', res: (a, o, b) => a + o + b + '의 결과', then: ', 그다음 ', what: ' 얼마', missing: '빠진 수', next: ', 다음 수는 무엇일까요?', lts: '작다는 기호', gts: '크다는 기호', deg: ['도', '도'], usd: ['달러', '달러'], cent: ['센트', '센트'], mj: ' ', clock: (h, m) => h + '시' + (m === '00' ? ' 정각' : ' ' + +m + '분') },
     ar: { and: ' \u0648', sum: (a, b) => '\u0645\u062c\u0645\u0648\u0639 ' + a + ' \u0648' + b, prod: (a, b) => '\u062d\u0627\u0635\u0644 \u0636\u0631\u0628 ' + a + ' \u0648' + b, res: (a, o, b) => '\u0646\u0627\u062a\u062c ' + a + o + b, then: '\u060c \u062b\u0645 ', what: ' \u0643\u0645', missing: '\u0627\u0644\u0639\u062f\u062f \u0627\u0644\u0646\u0627\u0642\u0635', next: '\u060c \u0645\u0627 \u0627\u0644\u0639\u062f\u062f \u0627\u0644\u062a\u0627\u0644\u064a\u061f', lts: '\u0625\u0634\u0627\u0631\u0629 \u0623\u0635\u063a\u0631 \u0645\u0646', gts: '\u0625\u0634\u0627\u0631\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646', deg: ['\u062f\u0631\u062c\u0629', '\u062f\u0631\u062c\u0629'], usd: ['\u062f\u0648\u0644\u0627\u0631', '\u062f\u0648\u0644\u0627\u0631'], cent: ['\u0633\u0646\u062a', '\u0633\u0646\u062a'], mj: ' \u0648', clock: (h, m) => '\u0627\u0644\u0633\u0627\u0639\u0629 ' + h + (m === '00' ? '' : ' \u0648' + +m + ' \u062f\u0642\u064a\u0642\u0629') }
   };
   function speakableL(lang, text) {
     const y = SYM[lang]; if (!y) return text;
     const w = MW[lang];
     let s = String(text).replace(/[\u2066-\u2069\u200e\u200f]/g, '');
+    if (lang === 'ko') s = s.replace(/(^|[\s(])\?(?=\s*[+×÷−-])/g, '$1빠진 수').replace(/([\d?][\d,.]*)\s*<\s*([\d?][\d,.]*)/g, '$1은(는) $2보다 작아요').replace(/([\d?][\d,.]*)\s*>\s*([\d?][\d,.]*)/g, '$1은(는) $2보다 커요')
+      .replace(/\s*=\s*\?/g, '은(는) 얼마일까요?').replace(/(\S)\s*=\s*/g, '$1은(는) ');
     const one = (n, pair) => n + (lang === 'zh' ? '' : ' ') + (+String(n).replace(/[^\d]/g, '') === 1 ? pair[0] : pair[1]);
     const cash = (d, c) => { d = String(d).replace(/[\s,]/g, ''); return (+d || !c || c === '00' ? one(d, w.usd) : '') + (c && c !== '00' ? (+d ? w.mj : '') + one(String(+c), w.cent) : ''); };
     s = s.replace(/\$\s?(\d[\d,]*)(?:\.(\d\d))?(?!\d)/g, (m0, d, c) => cash(d, c))   // $3.00 (es, ht)
@@ -455,6 +519,7 @@
         return nm ? (a === '1' ? nm[0] + ' واحد' : a === '2' ? nm[0] + 'ان' : a + ' ' + (+a <= 10 ? nm[1] : nm[0])) : a + ' على ' + b;
       }
       if (lang === 'zh') return (b === '?' ? '幾' : b) + '分之' + (a === '?' ? '幾' : a);
+      if (lang === 'ko') return (b === '?' ? '몇' : b) + '분의 ' + (a === '?' ? '몇' : a);
       const nm = FRAC_W[lang][b];
       if (lang === 'ht') {
         if (a === '?') return 'konbyen ' + (nm ? nm[1] : 'pati sou ' + b);
@@ -468,6 +533,7 @@
     s = s.replace(/(\d) R (\d|\?)/g, '$1' + y.rem + '$2').replace(/⬚/g, y.blank).replace(/\s<\s/g, y.lt).replace(/\s>\s/g, y.gt)
       .replace(/=\s*\?/g, y.eqq).replace(/=/g, y.eq).replace(/\+/g, y.plus).replace(/[−]/g, y.minus).replace(/(\d)\s*-\s*(\d)/g, '$1' + y.minus + '$2').replace(/×/g, y.times).replace(/÷/g, y.div)
       .replace(/(\d) (\d)/g, '$1$2');
+    if (lang === 'ko') s = koJosa(s);
     return s.replace(/\s{2,}/g, ' ').trim();
   }
   // spoken numbers and commands in each language
@@ -490,6 +556,27 @@
     }
     const whole = String(total + sec + num);
     return f !== undefined ? whole + '.' + f.split('').map((c) => ZH_D[c]).join('') : whole;
+  }
+  // Korean spoken numbers: 이십삼, 백오, 천이백 (Sino-Korean), 하나 둘 셋 (native, up to 아흔아홉); speech recognition
+  // usually returns digits, which are read before this
+  const KO_SD = { 영: 0, 공: 0, 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 륙: 6, 칠: 7, 팔: 8, 구: 9 };
+  const KO_NAT = [['아흔', 90], ['여든', 80], ['일흔', 70], ['예순', 60], ['쉰', 50], ['마흔', 40], ['서른', 30], ['스물', 20], ['스무', 20], ['열', 10], ['하나', 1], ['둘', 2], ['셋', 3], ['넷', 4], ['다섯', 5], ['여섯', 6], ['일곱', 7], ['여덟', 8], ['아홉', 9]];
+  function koToNumber(t) {
+    const m = t.replace(/\s+/g, '').match(/[영공일이삼사오육륙칠팔구십백천만]+(?:점[영공일이삼사오육륙칠팔구]+)?/);
+    if (m && (/[십백천만점]/.test(m[0]) || m[0].length === 1)) {
+      const [w, f] = m[0].split('점'); let total = 0, sec = 0, num = 0;
+      for (const ch of w) {
+        if (ch in KO_SD) num = KO_SD[ch];
+        else if (ch === '십') { sec += (num || 1) * 10; num = 0; } else if (ch === '백') { sec += (num || 1) * 100; num = 0; }
+        else if (ch === '천') { sec += (num || 1) * 1000; num = 0; } else if (ch === '만') { total += ((sec + num) || 1) * 10000; sec = 0; num = 0; }
+      }
+      const whole = String(total + sec + num);
+      return f !== undefined ? whole + '.' + f.split('').map((c) => KO_SD[c]).join('') : whole;
+    }
+    let rest = t.replace(/\s+/g, ''), v = 0, seen = false;
+    for (const [w, n] of KO_NAT) { const i = rest.indexOf(w); if (i >= 0 && n >= 10) { v += n; rest = rest.slice(0, i) + ' ' + rest.slice(i + w.length); seen = true; break; } }
+    for (const [w, n] of KO_NAT) { if (n < 10 && rest.includes(w)) { v += n; seen = true; break; } }
+    return seen ? String(v) : null;
   }
   // Arabic spoken numbers: "ثلاثمئة وخمسة وأربعون", "اثنين", "مية" (common spoken forms are accepted too)
   const AR_W = { صفر: 0, واحد: 1, واحدة: 1, اثنان: 2, اثنين: 2, اثنتان: 2, اثنتين: 2, ثلاثة: 3, ثلاث: 3, أربعة: 4, اربعة: 4, أربع: 4, اربع: 4, خمسة: 5, خمس: 5, ستة: 6, ست: 6, سبعة: 7, سبع: 7, ثمانية: 8, ثماني: 8, ثمان: 8, تسعة: 9, تسع: 9, عشرة: 10, عشر: 10 };
@@ -520,6 +607,7 @@
     if (dg) return dg[0].replace(',', '.');
     if (lang === 'zh') return zhToNumber(t);
     if (lang === 'ar') return arToNumber(t);
+    if (lang === 'ko') return koToNumber(t);
     const toks = t.replace(/[-–]/g, ' ').replace(/[^a-záéíóúüñàâçèêëîïòôùûœ ]/g, ' ').split(/\s+/).filter(Boolean);
     let total = 0, cur = 0, seen = false, frac = '', inFrac = false, prev = 0;
     for (const w of toks) {
@@ -559,6 +647,7 @@
     fr: [['next', /(suivant|pr[eê]t|c'est bon|continue|je l'ai [eé]crit)/], ['back', /(retour|pr[eé]c[eé]dent|reviens)/], ['repeat', /(r[eé]p[eè]te|encore|quoi)/], ['help', /(aide|indice|je ne sais pas)/], ['check', /(v[eé]rifie)/], ['clear', /(efface)/]],
     ht: [['next', /(swivan|pwochen|kontinye|m(?:wen)? pare|m(?:wen)? fini|m(?:wen)? ekri l)/], ['back', /(retounen|tounen|anvan)/], ['repeat', /(repete|ankò|anko|kisa ou di)/], ['help', /(ède|ede|èd|m(?:wen)? pa konn)/], ['check', /(verifye|tcheke)/], ['clear', /(efase)/]],
     ar: [['next', /(التالي|التالية|بعده|جاهز|انتهيت|خلصت|كتبت|تابع|استمر|كمل)/], ['back', /(رجوع|ارجع|السابق|للخلف)/], ['repeat', /(كرر|أعد|اعد|مرة أخرى|مره ثانيه|ماذا قلت|شو قلت)/], ['help', /(مساعدة|ساعدني|تلميح|لا أعرف|لا اعرف|ما بعرف)/], ['check', /(تحقق|افحص|صحح)/], ['clear', /(امسح|احذف)/]],
+    ko: [['next', /(다음|다 했|다했|끝났|됐어|계속)/], ['back', /(뒤로|이전|돌아가)/], ['repeat', /(다시|한 번 더|한번 더|뭐라고)/], ['help', /(도와|힌트|모르겠)/], ['check', /(확인|검사)/], ['clear', /(지워|지우기)/]],
     zh: [['next', /(下一|好了|繼續|继续|寫好|写好)/], ['back', /(上一|返回|回去)/], ['repeat', /(再說|再说|重複|重复)/], ['help', /(幫忙|帮忙|提示|不知道)/], ['check', /(檢查|检查)/], ['clear', /(清除|刪除)/]]
   };
   const SIGNS = {
@@ -566,6 +655,7 @@
     fr: [['>', /(plus grand|sup[eé]rieur)/], ['<', /(plus petit|inf[eé]rieur)/], ['=', /([eé]gal)/]],
     ht: [['>', /(pi gran|pi gwo)/], ['<', /(pi piti)/], ['=', /(egal)/]],
     ar: [['>', /(أكبر|اكبر)/], ['<', /(أصغر|اصغر)/], ['=', /(يساوي|تساوي)/]],
+    ko: [['>', /(크|큰)/], ['<', /(작|적)/], ['=', /(같)/]],
     zh: [['>', /(大於|大于)/], ['<', /(小於|小于)/], ['=', /(等於|等于)/]]
   };
   function parseVoiceL(lang, alts, item, translateChoice) {
@@ -591,7 +681,25 @@
   }
   const setLang = (l) => { LANG = LANGS[l] ? l : 'en'; };
   const getLang = () => LANG;
-  const add = (lang, entries) => Object.assign(DICT[lang], entries);
+  const add = (lang, entries) => { if (!DICT[lang]) DICT[lang] = {}; Object.assign(DICT[lang], entries); LOADED[lang] = true; };
+  // each language's phrases load on demand from i18n/<lang>.js (build.js), once, as a script of the app's own (no outside
+  // address); English is built in. ensure(l) resolves when they are in, and rejects if the file cannot be read.
+  const LOADED = { en: true }, LOADING = {};
+  const hasLang = (l) => !!LOADED[l] || (DICT[l] && Object.keys(DICT[l]).length > 0);
+  function ensure(l) {
+    if (!LANGS[l] || hasLang(l)) return Promise.resolve(true);
+    if (typeof document === 'undefined') return Promise.resolve(false);
+    if (!LOADING[l]) {
+      LOADING[l] = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'i18n/' + l + '.js';
+        sc.onload = () => { LOADED[l] = true; res(true); };
+        sc.onerror = () => { LOADING[l] = null; sc.remove(); rej(new Error('language file ' + l)); };
+        document.head.appendChild(sc);
+      });
+    }
+    return LOADING[l];
+  }
   // ---------- English grammar for generated text (language review, Nov 28, 2026) ----------
   // Sentences built from patterns say "1 groups", "1 boxes are full" or "There are 1." when the engine picks 1.
   // grammarEn makes the noun (and its verb) singular after the number 1. No lookbehind (old Safari).
@@ -620,7 +728,7 @@
     s = s.replace(/\b(\d+) (ones|tens|hundreds) is not enough\b/g, (m, n, w) => (n === '1' ? m : n + ' ' + w + ' are not enough'));
     return s;
   }
-  const api = { numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS };
+  const api = { ensure, hasLang, numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS, nameL, koJosa };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBi18n = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -35,9 +35,9 @@ sock = socket.socket(); sock.bind(('127.0.0.1', 0)); PORT = sock.getsockname()[1
 server = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=DIST, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(0.8)
 URL = 'http://127.0.0.1:%d/test.html#selftest' % PORT
-LANGS = os.environ.get('LANGS', 'en,es,fr,ht,zh,ar').split(',')  # LANGS=en,ht limits a quick look; the gate runs all
+LANGS = os.environ.get('LANGS', 'en,es,fr,ht,zh,ar,ko').split(',')  # LANGS=en,ht limits a quick look; the gate runs all
 QUICK = os.environ.get('TB_QUICK') == '1'  # skips the stress test and pass 2 (quick looks only, never the gate)
-VOICE_LANG = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh-TW', 'ar': 'ar'}
+VOICE_LANG = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh-TW', 'ar': 'ar', 'ko': 'ko'}
 
 # ---------- the emulated iPhone (installed before the page's own script runs) ----------
 IOS = r"""(withHt) => {
@@ -46,7 +46,7 @@ IOS = r"""(withHt) => {
   ['click', 'touchend', 'keydown', 'pointerup', 'mouseup'].forEach((ev) => window.addEventListener(ev, () => { L.gesture = true; setTimeout(() => { L.gesture = false; }, 0); }, true));
   const V = (name, lang) => ({ name, lang, localService: true, default: false, voiceURI: 'com.apple.voice.' + name });
   L.voices = [V('Samantha', 'en-US'), V('Aaron', 'en-US'), V('Daniel', 'en-GB'), V('Paulina', 'es-MX'), V('Jorge', 'es-ES'), V('Thomas', 'fr-FR'), V('Amélie', 'fr-CA'),
-    V('Meijia', 'zh-TW'), V('Tingting', 'zh-CN'), V('Sinji', 'zh-HK'), V('Majed', 'ar-001')];
+    V('Meijia', 'zh-TW'), V('Tingting', 'zh-CN'), V('Sinji', 'zh-HK'), V('Majed', 'ar-001'), V('Yuna', 'ko-KR')];
   if (withHt) L.voices.push(V('Kreyol', 'ht-HT'));
   class Utterance { constructor(t) { this.text = String(t == null ? '' : t); this.lang = ''; this.voice = null; this.rate = 1; this.pitch = 1; this.volume = 1; this.onstart = this.onend = this.onerror = null; } }
   window.SpeechSynthesisUtterance = Utterance;
@@ -179,7 +179,7 @@ def run(withHt):
             setup(pg, l)
             # 1 cold start in that language: the first tap starts the music
             cold_start(pg, l)
-            ok(pg.evaluate('document.documentElement.lang').lower().startswith({'zh': 'zh', 'ar': 'ar', 'ht': 'ht'}.get(l, l)), '%s: page language not set' % l)
+            ok(pg.evaluate('document.documentElement.lang').lower().startswith({'zh': 'zh', 'ar': 'ar', 'ht': 'ht', 'ko': 'ko'}.get(l, l)), '%s: page language not set' % l)
             ok(music_heard(pg), '[%s] %s cold start: music not heard after the first tap (%s; %s)' % (tag, l, M(pg), IOSS(pg)))
             # 2 a question: the guide reads it on its own, then again on Listen
             m0 = mark(pg)
@@ -218,12 +218,14 @@ def run(withHt):
         if QUICK: b.close(); return
         # 5 switching stress test, 5 rounds, through the grown-ups language menu
         setup(pg, 'en'); cold_start(pg, 'en')
-        order = ['en', 'es', 'fr', 'ht', 'zh', 'ar', 'en']
+        order = ['en', 'es', 'fr', 'ht', 'zh', 'ar', 'ko', 'en']
         overlaps = 0
         for rnd in range(5):
             for l in order:
                 pg.evaluate("window.__tbView('dashboard')"); pg.wait_for_timeout(150)
-                pg.select_option('#app-lang', l); pg.wait_for_timeout(150)
+                pg.select_option('#app-lang', l)
+                # the language's phrases load on demand (Dec 6, 2026): wait until the page has switched
+                ok(until(pg, "document.documentElement.lang.toLowerCase().startsWith('%s')" % l, 5000), 'round %d: %s did not load' % (rnd + 1, l))
                 tap(pg, 'main'); pg.evaluate("window.__tbView('map')"); pg.wait_for_timeout(150)
                 ok(music_heard(pg, 7000), '[%s] round %d %s: map music not heard after switching (%s)' % (tag, rnd + 1, l, M(pg)))
                 m = mark(pg)

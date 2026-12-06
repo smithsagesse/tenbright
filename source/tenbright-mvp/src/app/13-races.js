@@ -48,7 +48,7 @@
   // Picks the most natural on-device English voice. Online voices are never used:
   // they would send the text and the device's IP address to a third party.
   let pipVoice = null, zuriVoice = null;
-  const MALE_VOICE = /\b(male|man|boy|alex|aaron|arthur|daniel|evan|fred|gordon|nathan|oliver|reed|rishi|rocko|tom|eddy|grandpa|david|mark|guy|andrew|brian|christopher|eric|roger|ryan|steffan|thomas|henri|paul|r[ée]my|antoine|jorge|diego|juan|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|yunxi|yunyang|yunjian|kangkang|zhiwei|hamed|maged|shakir|naayf|tarik)\b/i;
+  const MALE_VOICE = /\b(male|man|boy|alex|aaron|arthur|daniel|evan|fred|gordon|nathan|oliver|reed|rishi|rocko|tom|eddy|grandpa|david|mark|guy|andrew|brian|christopher|eric|roger|ryan|steffan|thomas|henri|paul|r[ée]my|antoine|jorge|diego|juan|[aá]lvaro|pablo|ra[uú]l|carlos|enrique|yunxi|yunyan|injoon|minsu|hyunsu|bongjin|gookming|yunjian|kangkang|zhiwei|hamed|maged|shakir|naayf|tarik)\b/i;
   function rankVoice(v) {
     let s = 0;
     if (/premium/i.test(v.name)) s += 40;
@@ -65,9 +65,9 @@
   const rankZuri = (v) => rankVoice(v) - (MALE_VOICE.test(v.name) ? 70 : 0);
   function pickVoice() {
     try {
-      const l = lang(), want = { en: /^en/i, es: /^es/i, fr: /^fr/i, ht: /^ht/i, zh: /^(zh|cmn)/i, ar: /^ar/i }[l] || /^en/i;
+      const l = lang(), want = { en: /^en/i, es: /^es/i, fr: /^fr/i, ht: /^ht/i, zh: /^(zh|cmn)/i, ar: /^ar/i, ko: /^ko/i }[l] || /^en/i;
       const vs = window.speechSynthesis.getVoices().filter((v) => v.localService && want.test(v.lang) && !(l === 'zh' && /HK|yue/i.test(v.lang)));
-      const pref = { es: /^es[-_](US|MX|419)/i, fr: /^fr[-_]FR/i, ht: /^ht/i, zh: /^zh[-_](TW|Hant)/i, ar: /^ar[-_](SA|001)/i, en: /^en[-_]US/i }[l];
+      const pref = { es: /^es[-_](US|MX|419)/i, fr: /^fr[-_]FR/i, ht: /^ht/i, zh: /^zh[-_](TW|Hant)/i, ar: /^ar[-_](SA|001)/i, ko: /^ko[-_]KR/i, en: /^en[-_]US/i }[l];
       vs.sort((a, b) => (rankVoice(b) + (pref.test(b.lang) ? 20 : 0)) - (rankVoice(a) + (pref.test(a.lang) ? 20 : 0)));
       pipVoice = vs[0] || null;
       zuriVoice = vs.slice().sort((a, b) => (rankZuri(b) + (pref.test(b.lang) ? 20 : 0)) - (rankZuri(a) + (pref.test(a.lang) ? 20 : 0)))[0] || null;

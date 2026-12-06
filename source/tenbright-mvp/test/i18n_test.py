@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist' / 'test.html').as_uri()
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'test' / 'shots'
 OUT.mkdir(parents=True, exist_ok=True)
-HTML_LANG = {'es': 'es-419', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh-Hant-TW', 'ar': 'ar'}
-SPEECH = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh', 'ar': 'ar'}
+HTML_LANG = {'es': 'es-419', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh-Hant-TW', 'ar': 'ar', 'ko': 'ko'}
+SPEECH = {'es': 'es', 'fr': 'fr', 'ht': 'ht', 'zh': 'zh', 'ar': 'ar', 'ko': 'ko'}
 # words that may stay as they are in every language
 KEEP = re.compile(r"\b(Pip|Tenbright|GMIA|PIN|MVP|FTC|AI|IA|Common Core|English|Español|Français|soroban|Soroban|Global Mathematics Intelligence Academy|Vedic Mathematics|Bharati Krishna Tirtha|min|cm|R|C|v\d+|[A-Z]\.[A-Z]+\.[A-Z]\.\d+[a-z]?|\d\.[A-Z]{2,3}\.[A-D]\.\d+[a-z]?|Ava|Maya|Kofi|Mei|Diego|Amara|Liam|Priya|Noah|Zara|Mateo|Hana|Elijah|Sofia|Kai|Nia|Omar)\b")
 EN_WORDS = re.compile(r"\b(the|and|you|your|what|with|this|that|then|tens|ones|hundreds|answer|number|skill|skills|grade|lesson|lanterns?|next|back|check|write|paper|step|child)\b", re.I)
@@ -54,7 +54,7 @@ def answer(page):
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-    for L in (os.environ.get('LANGS') or 'es,fr,ht,zh,ar').split(','):
+    for L in (os.environ.get('LANGS') or 'es,fr,ht,zh,ar,ko').split(','):
         page = b.new_page(viewport={'width': 390, 'height': 844})
         page.on('pageerror', lambda e, L=L: errors.append(L + ' pageerror: ' + str(e)))
         page.on('request', lambda r, L=L: errors.append(L + ' outside request ' + r.url) if not r.url.startswith(('file:', 'data:', 'blob:')) else None)
@@ -67,6 +67,8 @@ with sync_playwright() as p:
             if bad: leftovers[name] = bad[:6]
             if not no_overflow(page): errors.append('%s %s: page scrolls sideways at phone width' % (L, name))
         page.locator('[data-act="lang"][data-l="%s"]' % L).click()
+        # the language's dictionary loads on demand (i18n/<l>.js), then the page switches
+        page.wait_for_function('(l) => document.documentElement.lang === l', arg=HTML_LANG[L], timeout=10000)
         assert page.evaluate('document.documentElement.lang') == HTML_LANG[L], 'html lang not set'
         assert page.evaluate('document.documentElement.dir') == ('rtl' if L == 'ar' else 'ltr'), 'page direction not set'
         look('welcome'); axe(page, L + ' welcome'); page.screenshot(path=str(OUT / ('%s-welcome.png' % L)))
@@ -162,16 +164,16 @@ with sync_playwright() as p:
     t = b.new_page()
     # a device with one on-device voice per language (headless Chrome has none)
     t.add_init_script("""window.__said = []; try {
-      const fake = ['en-US', 'es-US', 'fr-FR', 'zh-TW', 'ar-SA'].map((l) => ({ name: 'Local ' + l, lang: l, localService: true, default: false, voiceURI: l }));
+      const fake = ['en-US', 'es-US', 'fr-FR', 'zh-TW', 'ar-SA', 'ko-KR'].map((l) => ({ name: 'Local ' + l, lang: l, localService: true, default: false, voiceURI: l }));
       window.SpeechSynthesisUtterance = function (text) { this.text = text; this.lang = ''; this.voice = null; };
       const S = window.speechSynthesis;
       S.getVoices = () => fake; S.cancel = () => {};
       S.speak = (u) => { window.__said.push({ text: u.text, lang: u.lang }); setTimeout(() => { u.onend && u.onend(); }, 5); };
     } catch (e) {}""")
     t.goto(URL + '#selftest')
-    for L in ['es', 'fr', 'ht', 'zh', 'ar']:
-        r = t.evaluate("""(L) => new Promise((resolve) => {
-          window.__tbSetLang(L); window.__said.length = 0;
+    for L in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
+        r = t.evaluate("""(L) => new Promise(async (resolve) => {
+          await window.__tbSetLang(L); window.__said.length = 0;  // the language's phrases load on demand
           window.__tbSay('Ava has 8 beads and finds 5 more. How many beads now? 3/4 of 12 = ?', () => resolve(window.__said.slice()));
           setTimeout(() => resolve(window.__said.slice()), 4000);
         })""", L)
@@ -184,9 +186,9 @@ with sync_playwright() as p:
         elif re.search(r'\b(has|beads|finds|more|How many|of)\b', joined): errors.append(L + ': English spoken: ' + joined)
         elif not all((x['lang'] or '').lower().startswith(SPEECH[L]) for x in r): errors.append(L + ': wrong voice language ' + str([x['lang'] for x in r]))
         # voice answers in the language: spoken numbers and commands
-        v = t.evaluate("""(L) => ({ n: TBi18n.parseVoiceL(L, { es: ['cuarenta y dos'], fr: ['quatre-vingt-dix-sept'], ht: ['twa san karannde'], zh: ['三百零五'], ar: ['ثلاثمئة وخمسة وأربعون'] }[L], null, (x) => x), c: TBi18n.parseVoiceL(L, { es: ['siguiente'], fr: ['suivant'], ht: ['swivan'], zh: ['下一個'], ar: ['التالي'] }[L], null, (x) => x) })""", L)
+        v = t.evaluate("""(L) => ({ n: TBi18n.parseVoiceL(L, { es: ['cuarenta y dos'], fr: ['quatre-vingt-dix-sept'], ht: ['twa san karannde'], zh: ['三百零五'], ar: ['ثلاثمئة وخمسة وأربعون'], ko: ['삼백이십칠'] }[L], null, (x) => x), c: TBi18n.parseVoiceL(L, { es: ['siguiente'], fr: ['suivant'], ht: ['swivan'], zh: ['下一個'], ar: ['التالي'], ko: ['다음'] }[L], null, (x) => x) })""", L)
         print(L, 'voice:', v)
-        want = {'es': '42', 'fr': '97', 'ht': '342', 'zh': '305', 'ar': '345'}[L]
+        want = {'es': '42', 'fr': '97', 'ht': '342', 'zh': '305', 'ar': '345', 'ko': '327'}[L]
         if str(v['n'].get('value')) != want: errors.append(L + ': spoken number misread ' + str(v))
         if v['c'].get('value') != 'next': errors.append(L + ': spoken command misread ' + str(v))
     # back to English: nothing left translated

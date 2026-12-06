@@ -8,7 +8,10 @@ const content = R('src/content.js');
 const speech = R('src/speech.js');
 const explain = R('src/explain.js');
 const strategies = R('src/strategies.js');
-const i18n = R('src/i18n.js') + '\n' + ['es', 'fr', 'ht', 'zh', 'ar'].map((l) => (fs.existsSync(path.join(__dirname, 'src/i18n', l + '.js')) ? R('src/i18n/' + l + '.js') : '')).join('\n');
+// each language's phrases are their own file (i18n/<lang>.js), loaded when that language is chosen (Dec 6, 2026): the page
+// holds English only, so adding a language (Korean) no longer grows the page for everyone
+const I18N_LANGS = ['es', 'fr', 'ht', 'zh', 'ar', 'ko'].filter((l) => fs.existsSync(path.join(__dirname, 'src/i18n', l + '.js')));
+const i18n = R('src/i18n.js');
 const audioDir = path.join(__dirname, 'narration/audio');
 const audioMap = fs.existsSync(path.join(audioDir, 'map.json')) ? fs.readFileSync(path.join(audioDir, 'map.json'), 'utf8').trim() : 'null';
 // Zuri's voice (Kokoro af_heart): her own clips, recorded by narration/record.py --speaker zuri
@@ -55,7 +58,14 @@ const version = require('crypto').createHash('sha1').update(release + audioMap +
 // story-object pictures (art/obj/*.svg) are cached for offline use with the rest of the artwork
 const OBJ_FILES = fs.readdirSync(path.join(__dirname, 'src/art/obj')).filter((f) => /\.svg$/.test(f)).sort();
 OBJ_FILES.forEach((f) => { const t = fs.readFileSync(path.join(__dirname, 'src/art/obj', f), 'utf8'); if (/https?:\/\/(?!www\.w3\.org\/)/.test(t) || /<script|href="(?!#)/i.test(t)) throw new Error('art/obj/' + f + ' has a link or script'); });
-fs.writeFileSync(path.join(__dirname, 'dist/sw.js'), R('src/pwa/sw.js').replace('__VERSION__', version).replace("'./art/coin-quarter.webp']", "'./art/coin-quarter.webp'" + OBJ_FILES.map((f) => ", './art/obj/" + f + "'").join('') + ']'));
+fs.rmSync(path.join(__dirname, 'dist/i18n'), { recursive: true, force: true }); fs.mkdirSync(path.join(__dirname, 'dist/i18n'), { recursive: true });
+I18N_LANGS.forEach((l) => {
+  const t = R('src/i18n/' + l + '.js');
+  if (/<\/script/i.test(t) || /https?:\/\//.test(t)) throw new Error('i18n/' + l + '.js: script tag or outside address');
+  fs.writeFileSync(path.join(__dirname, 'dist/i18n', l + '.js'), t);
+});
+const i18nVersion = require('crypto').createHash('sha1').update(I18N_LANGS.map((l) => R('src/i18n/' + l + '.js')).join('')).digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(__dirname, 'dist/sw.js'), R('src/pwa/sw.js').replace('__VERSION__', version + i18nVersion.slice(0, 4)).replace("'./art/coin-quarter.webp']", "'./art/coin-quarter.webp'" + OBJ_FILES.map((f) => ", './art/obj/" + f + "'").join('') + I18N_LANGS.map((l) => ", './i18n/" + l + ".js'").join('') + ']'));
 ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'].forEach((f) => fs.copyFileSync(path.join(__dirname, 'src/pwa', f), path.join(__dirname, 'dist', f)));
 // artwork: copied next to the page (no outside image hosts)
 fs.mkdirSync(path.join(__dirname, 'dist/art'), { recursive: true });
