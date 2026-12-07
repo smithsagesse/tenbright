@@ -26,7 +26,7 @@ SR = record.SR
 LANGS = ('es', 'fr', 'ht', 'zh')
 PER = 60                 # random items per skill, as for English
 PACK_BYTES = 1_500_000   # bigger packs than English: fewer files on the family link (511 files per version)
-BITRATE = '24k'          # mono speech; English is 32k
+BITRATE = '24k'          # mono speech; English is 32k (--bitrate changes it for a smaller copy, e.g. a family link)
 
 
 def corpus(lang, per):
@@ -191,7 +191,12 @@ def main():
     ap.add_argument('--say')
     ap.add_argument('--per', type=int, default=PER)
     ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('--bitrate', help='e.g. 16k: a smaller copy for the 256 MB family link (with --out)')
+    ap.add_argument('--out', help='write the packs and maps here instead of narration/audio-<lang> (build with TB_VOICE_SRC)')
     args = ap.parse_args()
+    global BITRATE
+    if args.bitrate:
+        BITRATE = args.bitrate
     cfg = json.loads((NARR / ('voice-%s.json' % args.lang)).read_text())
     if args.say:
         import soundfile as sf
@@ -204,7 +209,7 @@ def main():
     voices = {}
     for who in ('pip', 'zuri'):
         voices.setdefault(json.dumps(cfg[who], sort_keys=True), []).append(who)
-    outdir = NARR / ('audio-' + args.lang); outdir.mkdir(exist_ok=True)
+    outdir = (pathlib.Path(args.out) if args.out else NARR) / ('audio-' + args.lang); outdir.mkdir(parents=True, exist_ok=True)
     maps = {}
     for vkey, whos in voices.items():
         vc = json.loads(vkey)

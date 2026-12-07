@@ -12,18 +12,23 @@ const strategies = R('src/strategies.js');
 // holds English only, so adding a language (Korean) no longer grows the page for everyone
 const I18N_LANGS = ['es', 'fr', 'ht', 'zh', 'ar', 'ko'].filter((l) => fs.existsSync(path.join(__dirname, 'src/i18n', l + '.js')));
 const i18n = R('src/i18n.js');
-const audioDir = path.join(__dirname, 'narration/audio');
+// TB_EN_VOICE_SRC=<dir> takes the English recordings from <dir>/audio and <dir>/audio-zuri (a smaller copy made with
+// tools/narration/shrink_en.py, for a family link that also carries a large recorded language)
+const EN_SRC = process.env.TB_EN_VOICE_SRC ? path.resolve(process.env.TB_EN_VOICE_SRC) : path.join(__dirname, 'narration');
+const audioDir = path.join(EN_SRC, 'audio');
 const audioMap = fs.existsSync(path.join(audioDir, 'map.json')) ? fs.readFileSync(path.join(audioDir, 'map.json'), 'utf8').trim() : 'null';
 // Zuri's voice (Kokoro af_heart): her own clips, recorded by narration/record.py --speaker zuri
-const zuriDir = path.join(__dirname, 'narration/audio-zuri');
+const zuriDir = path.join(EN_SRC, 'audio-zuri');
 const zuriMap = fs.existsSync(path.join(zuriDir, 'map.json')) ? fs.readFileSync(path.join(zuriDir, 'map.json'), 'utf8').trim() : 'null';
 // recorded narration in the other languages (narration/record_lang.py): narration/audio-<lang>/index.json names each
 // speaker's map; the maps and packs are copied to dist/audio/<lang>/ and the page only gets this small index
 // TB_VOICE_LANGS=ht,es limits which recorded languages a build carries (the claude.ai family link holds 256 MB in all);
 // a language left out keeps its device voice of the same language
 const VOICE_PICK = process.env.TB_VOICE_LANGS ? process.env.TB_VOICE_LANGS.split(',') : null;
-const LANG_REC = ['es', 'fr', 'ht', 'zh', 'ar'].filter((l) => (!VOICE_PICK || VOICE_PICK.includes(l)) && fs.existsSync(path.join(__dirname, 'narration/audio-' + l, 'index.json')));
-const audioLangs = JSON.stringify(Object.fromEntries(LANG_REC.map((l) => [l, JSON.parse(fs.readFileSync(path.join(__dirname, 'narration/audio-' + l, 'index.json'), 'utf8'))])));
+// TB_VOICE_SRC=<dir> takes the language recordings from <dir>/audio-<lang> (a smaller copy made with record_lang.py --out --bitrate)
+const VOICE_SRC = process.env.TB_VOICE_SRC ? path.resolve(process.env.TB_VOICE_SRC) : path.join(__dirname, 'narration');
+const LANG_REC = ['es', 'fr', 'ht', 'zh', 'ar'].filter((l) => (!VOICE_PICK || VOICE_PICK.includes(l)) && fs.existsSync(path.join(VOICE_SRC, 'audio-' + l, 'index.json')));
+const audioLangs = JSON.stringify(Object.fromEntries(LANG_REC.map((l) => [l, JSON.parse(fs.readFileSync(path.join(VOICE_SRC, 'audio-' + l, 'index.json'), 'utf8'))])));
 if (/<\/script/i.test(shapes + engine + content + speech + explain + audioMap + zuriMap + i18n)) throw new Error('script close tag in source');
 const face = (family, file, weight) => `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'src/fonts', file)).toString('base64')}) format("woff2");}`;
 const fonts = '/* Nunito, Atkinson Hyperlegible, Cairo (Arabic) and Playwrite US Modern (the map\'s cursive names), SIL Open Font License 1.1, embedded so no outside server is contacted */\n' + [
@@ -83,7 +88,7 @@ if (audioMap !== 'null') {
   // each recorded language: its speaker maps and the packs they name
   ['es', 'fr', 'ht', 'zh', 'ar'].forEach((l) => fs.rmSync(path.join(__dirname, 'dist/audio', l), { recursive: true, force: true }));
   LANG_REC.forEach((l) => {
-    const src = path.join(__dirname, 'narration/audio-' + l), dst = path.join(__dirname, 'dist/audio', l);
+    const src = path.join(VOICE_SRC, 'audio-' + l), dst = path.join(__dirname, 'dist/audio', l);
     fs.mkdirSync(dst, { recursive: true });
     new Set(Object.values(JSON.parse(fs.readFileSync(path.join(src, 'index.json'), 'utf8')))).forEach((rel) => {
       const name = path.basename(rel), raw = fs.readFileSync(path.join(src, name), 'utf8'), m = JSON.parse(raw);
