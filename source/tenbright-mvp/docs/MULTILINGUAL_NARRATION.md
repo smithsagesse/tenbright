@@ -63,10 +63,12 @@ Kokoro-82M and its voices are Apache-2.0. Recordings are made on this machine; n
 | English (existing, 32 kb/s) | 12,600 | about 500 min | about 136 MB |
 | Haitian Creole | about 10,800 | about 400 min (estimate) | about 72 MB |
 | Spanish | about 14,600 | about 650 min | about 117 MB |
-| French | about 11,600 | about 580 min | about 105 MB |
-| Chinese | about 19,500 | about 440 min | about 80 MB |
+| French (recorded Dec 6, 2026) | 16,341 | about 580 min | 137 MB |
+| Chinese (recorded Dec 6, 2026) | 16,844 | about 960 min | 187 MB |
 
 The claude.ai family link holds at most 256 MB and 511 files per version, and it already uses about 141 MB. Only one more language fits there, so the owner decides which. A website or app-store build has no such limit.
+
+Chinese: written Chinese has no space after 。, so a question such as 比較珠子和葉子。葉子少多少？ reached the player as one sentence, and every pair of data things or ribbon colours needed a recording of its own (coverage 98.66%). The player now plays a joined sentence's recorded parts, and in Chinese the eight data things and red, blue and green are clips of their own, like story names (coverage 99.89% Pip, 99.90% Zuri).
 
 ## 5. Inventory of instructional voice events (all through `speak()`)
 

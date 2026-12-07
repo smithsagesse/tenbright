@@ -184,7 +184,8 @@
         F(c.hook); c.teach.forEach(F); F(c.nudge); F(c.strategy); if (c.history) F(c.history);
         F(c.hook + ' ' + c.teach.join(' '));
         F('Nice thinking! ' + c.strategy); F('Nice thinking! ' + c.strategy + ' You fixed it.'); F('A clue! ' + c.nudge + ' Try again.');
-        const loops = opts && opts.dataPer && /^DA/.test(id) ? Math.max(per, opts.dataPer) : per;
+        // opts.zuriPer: more questions for Zuri's skills, which she says in full in each language (recorder only)
+        const loops = opts && opts.dataPer && /^DA/.test(id) ? Math.max(per, opts.dataPer) : opts && opts.zuriPer && ZU ? Math.max(per, opts.zuriPer) : per;
         for (let r = 0; r < loops; r++) {
           let it = E.generate(id, rng);
           if (it.format === 'build') it = E.generate(id, rng);

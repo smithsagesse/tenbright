@@ -229,7 +229,13 @@
   // number between ("比較珠子和葉子"), so without this every pair in every sentence was a recording of its own (Dec 6, 2026)
   // and the ribbon colours of "Order by length" (MS09), whose sentences compare two colours the same way
   const ZH_THINGS = ['貝殼', '葉子', '橡實', '珠子', '彈珠', '郵票', '貼紙', '卡片', '紅色', '藍色', '綠色'];
-  const ZH_THING_RE = new RegExp('(?:' + ZH_THINGS.join('|') + ')', 'g');
+  // Spanish, French and Kreyòl (Dec 6, 2026, found by the parity test's fresh sample: "Mets les billes et les coquilles
+  // ensemble"): the same eight things, as whole words
+  const DATA_EN = ['shells', 'leaves', 'acorns', 'beads', 'marbles', 'stamps', 'stickers', 'cards'];
+  const thingClips = (lang) => (lang === 'zh' ? ZH_THINGS : THING_L[lang] ? DATA_EN.map((x) => THING_L[lang][x]).filter(Boolean) : []);
+  const THING_RES = {};
+  const thingRe = (lang) => THING_RES[lang] || (THING_RES[lang] = thingClips(lang).length ? new RegExp('(?:' + thingClips(lang).slice().sort((a, b) => b.length - a.length).join('|') + ')', 'g') : null);
+  const CLIP_LANGS = ['es', 'fr', 'ht', 'zh'];
   function segmentL(lang, sentence) {
     const toks = [], re = new RegExp((NUM_IN_SPEECH[lang] || NUM_IN_SPEECH.other).source, 'g'); let mm;
     const free = (i, len) => !toks.some((t) => i < t.i + t.len && t.i < i + len);
@@ -242,7 +248,11 @@
       if (/^[A-Za-z]/.test(mm[0]) && ((mm.index > 0 && /[\p{L}]/u.test(sentence[mm.index - 1])) || /[\p{L}]/u.test(sentence[mm.index + mm[0].length] || ''))) continue;
       if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' });
     }
-    if (lang === 'zh') { ZH_THING_RE.lastIndex = 0; while ((mm = ZH_THING_RE.exec(sentence))) if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' }); }
+    const TRE = CLIP_LANGS.includes(lang) ? thingRe(lang) : null;
+    if (TRE) { TRE.lastIndex = 0; while ((mm = TRE.exec(sentence))) {
+      // a Latin thing must stand as a word of its own ("mab" is not inside another word)
+      if (lang !== 'zh' && ((mm.index > 0 && /[\p{L}]/u.test(sentence[mm.index - 1])) || /[\p{L}]/u.test(sentence[mm.index + mm[0].length] || ''))) continue;
+      if (free(mm.index, mm[0].length)) toks.push({ i: mm.index, len: mm[0].length, chunks: [mm[0]], p: 'P:' }); } }
     toks.sort((x, y) => x.i - y.i);
     // phrase text as recorded before (quotes trimmed only where spelled-out numbers were found), so no clip changes its text
     const TRIM = words.length ? /^[\s,;:،，、"“”]+|[\s,;:،，、"“”]+$/g : /^[\s,;:،，、]+|[\s,;:،，、]+$/g;
@@ -747,7 +757,7 @@
     s = s.replace(/\b(\d+) (ones|tens|hundreds) is not enough\b/g, (m, n, w) => (n === '1' ? m : n + ' ' + w + ' are not enough'));
     return s;
   }
-  const api = { ensure, hasLang, numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS, ZH_THINGS, nameL, koJosa };
+  const api = { ensure, hasLang, numberChunksL, segmentL, sentencesL, sentenceKeyL, planL, keyOfL, grammarEn, splitAfter, RTL, setNicknames, speakableL, wordsNumber, parseVoiceL, LANGS, HTML_LANG, SPEECH_LANG, DICT, add, t, setLang, getLang, patternOf, fill, numberWords, fmtNumber, misses, splitSentences, NAMES, THINGS, ZH_THINGS, thingClips, nameL, koJosa };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBi18n = api;
 })(typeof window !== 'undefined' ? window : globalThis);

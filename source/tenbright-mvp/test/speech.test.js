@@ -156,6 +156,10 @@ L('ar', '25 > 19', '25 أكبر من 19');
     const rec = new Set(['S:比較珠子和葉子', 'S:葉子少多少']), has = (k) => rec.has(k);
     eq(I.planL('zh', '比較珠子和葉子。葉子少多少？', has, ','), [['S:比較珠子和葉子'], ['S:葉子少多少']], 'zh plays the parts of a joined sentence');
     eq(I.planL('zh', '比較珠子和葉子。葉子多多少？', has, ','), null, 'zh a missing part still goes to the device voice');
+    eq(I.segmentL('fr', 'Mets les billes et les coquilles ensemble.').map((p) => p.text), ['Mets les', 'billes', 'et les', 'coquilles', 'ensemble.'], 'fr things are their own clips');
+    eq(I.segmentL('fr', 'Compare les cartes postales et les cartes.').map((p) => p.text), ['Compare les', 'cartes postales', 'et les', 'cartes'], 'fr longest thing first');
+    eq(I.segmentL('ht', 'Mete mab yo ak kokiy yo ansanm.').map((p) => p.text), ['Mete', 'mab', 'yo ak', 'kokiy', 'yo ansanm.'], 'ht things are their own clips');
+    eq(I.segmentL('ht', 'Mabèl ap konte.').length, 1, 'ht a thing inside another word is not split');
     eq(I.planL('es', 'Hola.Adiós.', (k) => k === 'S:hola' || k === 'S:adiós', ','), null, 'only 。！？ split this way'); }
   for (const l of ['es', 'fr', 'ht', 'zh']) for (const k of [1000, 1234, 4500, 20009, 99999]) eq(String(I.wordsNumber(l, I.numberChunksL(l, String(k)).join(l === 'zh' ? '' : ' '))), String(k), l + ' says ' + k);
 }
