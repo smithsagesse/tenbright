@@ -4,7 +4,7 @@ Owner's directive: "Complete application script extraction, language audit and c
 (phase 1: extract and inventory everything, propose corrections, change nothing until approved).
 
 **Status: approved by the owner ("Approve as recommended", Dec 10, 2026) and applied** (merged to `main` 19ea6ce; all 64
-QA suites pass). Still open: 226 worksheet lines print in English in other languages; 1,073 phrases need reachability checks.
+QA suites pass). Worksheets print fully in every language since Dec 10, 2026 (see CLAUDE.md). Still open: 1,073 phrases need reachability checks.
 
 ## Files
 

@@ -237,7 +237,15 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   Numbers, Thinking Puzzles and Math in Your Head, Money adventurer, Young Business Builder, Young Inventor, worksheet level
   "Getting started" (was Foundation), music "Thinking" (was Focus); rounding lessons say "the closer 100". 203 new phrases
   machine-drafted in all 6 languages. "Mastered"/"Certified" stay (grown-ups table only).
-- Open from the audit: 226 worksheet lines still print in English in other languages; 1,073 phrases need reachability checks.
+- **Worksheets print fully in every language (Dec 10, 2026).** The audit's 226 lines were one sheet per skill and level; across
+  sheets the real count was 1,644 English sentences in Spanish. Causes: the answer key joined steps into one sentence, Pip's
+  mistake joined two lines, a missing step's blank ("tens: 6 − 2 = ____") hid its pattern, and 54 home activities and labels
+  had no translation. Now each sentence reaches the translator alone (`wbJoin`, one `escM` per line), a blank is translated
+  with a stand-in number then blanked (`wbBlank`), Chinese sheets use 。 after math-only sentences (`wbZh`, display only, so
+  the recorded narration is unchanged) and the 54 phrases are machine-drafted in all 6 languages (shown, not spoken: no new
+  recordings). `test/workbook_test.py` renders every sheet and answer key (894 per language) in es, fr, ht, zh, ar, ko: 0
+  English sentences.
+- Open from the audit: 1,073 phrases need reachability checks.
 
 ## Release audit rules (Nov 26, 2026; report: https://claude.ai/artifact/ApwqaLXDvYgev5PwtMUJzv)
 

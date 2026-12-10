@@ -12907,7 +12907,7 @@ textarea { font-size: var(--fs-min); }
   const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
   function wbQuestion(it, n, opts) {
     const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
-    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${opts && opts.hint ? `<p class="ws-hint"><b>Hint:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
   }
   function worksheetHtml(p, withKey) {
     const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
@@ -12915,8 +12915,8 @@ textarea { font-size: var(--fs-min); }
     const qs = (list, opts) => list.map((it) => wbQuestion(it, ++n, opts)).join('');
     const sec = (title, body, cls) => `<section class="ws-sec ${cls || ''}"><h3>${title}</h3>${body}</section>`;
     const think = p.think.map((x) => {
-      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${escM((x.it.lines || [x.it.prompt]).join('  '))}</p><p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
-      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p><p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${escM(k === b.step ? s.slice(0, b.at) + '____' + s.slice(b.at + b.len) : s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
+      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${(x.it.lines || [x.it.prompt]).map((l) => escM(l)).join(' &nbsp; ')}</p><p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
+      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p><p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${k === b.step ? wbBlank(s, b) : escM(s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
       if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(x.it.prompt)}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
       if (x.kind === 'names') return `<li class="ws-q"><p class="ws-prompt">${esc('Write 3 different ways to make ' + x.it.n + '.')}</p>${wbBox()}</li>`;
       return '';
@@ -12937,17 +12937,17 @@ textarea { font-size: var(--fs-min); }
       ${sec('Think about it', `<div class="ws-q"><p>${esc(WB_REFLECT[p.level])}</p>${wbBox()}</div>`)}
       <footer class="ws-foot"><span>Tenbright · Grade ${p.grade} · ${WB_LEVEL_NAME[p.level]}</span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
     </article>`;
-    return page + (withKey ? worksheetKeyHtml(p) : '');
+    return wbZh(page + (withKey ? worksheetKeyHtml(p) : ''));
   }
   // the answer key for grown-ups: every answer and the engine's steps, numbered like the sheet
   function worksheetKeyHtml(p) {
     let n = 0;
-    const row = (it) => `<li><b class="num">${escM(String(it.answer))}</b> <span class="ws-k-steps">${escM((it.steps || []).join(', '))}</span></li>`;
+    const row = (it) => `<li><b class="num">${escM(String(it.answer))}</b> <span class="ws-k-steps">${wbJoin(it.steps || [])}</span></li>`;
     const think = p.think.map((x) => {
       if (x.kind === 'mistake') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>${esc(PIP_DID_TEXT(x.it.mis))}</span></li>`;
       if (x.kind === 'stepfill') return `<li><b class="num">${escM(String(x.it.answer))}</b></li>`;
-      if (x.kind === 'twoways') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>Any two ways.</span> <span>Examples:</span> ${x.ways.slice(0, 3).map((w) => `<span>${esc(w.name)}:</span> <span class="num">${escM(w.steps.join(', '))}</span>`).join(' · ')}</li>`;
-      if (x.kind === 'names') return `<li><span>${esc('Any 3 that make ' + x.it.n + '.')}</span> <span>Examples:</span> <span class="num">${escM(x.it.truths.join(', '))}</span></li>`;
+      if (x.kind === 'twoways') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>Any two ways.</span> <span><span>Examples</span>:</span> ${x.ways.slice(0, 3).map((w) => `<span><span>${esc(w.name)}</span>:</span> <span class="num">${wbJoin(w.steps)}</span>`).join(' · ')}</li>`;
+      if (x.kind === 'names') return `<li><span>${esc('Any 3 that make ' + x.it.n + '.')}</span> <span><span>Examples</span>:</span> <span class="num">${escM(x.it.truths.join(', '))}</span></li>`;
       return '';
     }).join('');
     const list = [].concat(p.guided, p.own, p.real);
@@ -12960,6 +12960,24 @@ textarea { font-size: var(--fs-min); }
     </article>`;
   }
   const PIP_DID_TEXT = (k) => (E.PIP_DID[k] || '');
+  // Chinese: a sentence that is only math ("3 × 3 = 9.") keeps its English full stop, and Chinese joins sentences without a
+  // space ("9.所以"), so on the sheet that stop becomes 。 (display only: the narration keeps the translator's own text)
+  const wbZh = (h) => (lang() === 'zh' ? h.replace(/([\d_])\.(?=[\u3400-\u9fff])/g, '$1。') : h);
+  // the answer key's steps, one translated sentence at a time, joined the way the language writes a list
+  function wbJoin(steps) {
+    if (lang() !== 'zh') return steps.map((s) => escM(s)).join(', ');
+    const out = steps.map((s) => T(s).replace(/(\d)\.$/, '$1。')).reduce((a, x, i) => (i ? a + (/[。！？]$/.test(a) ? '' : '，') + x : x), '');
+    return `<span class="tr">${fracHtml(esc(out))}</span>`;
+  }
+  // a step with its number left out: in another language the step is translated with a stand-in number in the gap (the
+  // translator matches whole sentences, and "tens: 6 - 2 = ____" is not one), then the stand-in becomes the blank
+  function wbBlank(s, b) {
+    const en = s.slice(0, b.at) + '____' + s.slice(b.at + b.len);
+    if (lang() === 'en') return escM(en);
+    let k = 901; while (s.indexOf(String(k)) >= 0) k++;
+    const tr = T(s.slice(0, b.at) + k + s.slice(b.at + b.len)), at = tr.indexOf(String(k));
+    return at < 0 || tr.indexOf(String(k), at + 1) >= 0 ? escM(en) : `<span class="tr">${fracHtml(esc(tr.slice(0, at) + '____' + tr.slice(at + String(k).length)))}</span>`;
+  }
   // "Draw it": a problem to draw. When a question is about a picture (a clock, coins), the task is to draw that picture for
   // the answer; other picture questions (graphs, shapes) have no drawing task, so nothing asks to copy a printed picture.
   function wbDrawHtml(p, sec) {
@@ -13020,7 +13038,7 @@ textarea { font-size: var(--fs-min); }
   }
   VIEWS.workbook = function () {
     const w = view.wb, p = E.worksheetPlan(w.skill, w.level, w.seed), sug = E.workbookLevel(child() && child().skills[w.skill]);
-    const lv = E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbLevel" data-l="${l}" aria-pressed="${w.level === l}">${WB_LEVEL_NAME[l]}${l === sug ? ' ✓' : ''}</button>`).join('');
+    const lv = E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbLevel" data-l="${l}" aria-pressed="${w.level === l}"><span>${WB_LEVEL_NAME[l]}</span>${l === sug ? ' ✓' : ''}</button>`).join('');
     return `<main class="stage wb-main">
       <div class="topbar wb-controls"><button class="kbtn" data-act="wbBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Paper practice</h1><span style="width:64px"></span></div>
       <section class="panel wb-controls wb-panel">
@@ -13039,7 +13057,7 @@ textarea { font-size: var(--fs-min); }
   // grown-ups page: suggested sheets for the skills in progress, and every sheet by grade
   function workbookCardHtml(ch) {
     const working = E.SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(ch.skills[id].status)).sort((a, b) => ch.skills[a].p - ch.skills[b].p).slice(0, 3);
-    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span>Suggested level:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-cid="${ch.id}">Open the sheet</button></li>`).join('');
+    const rows = working.map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><p><span><span>Suggested level</span>:</span> <span>${WB_LEVEL_NAME[E.workbookLevel(ch.skills[id])]}</span></p><button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-cid="${ch.id}">Open the sheet</button></li>`).join('');
     return `<section class="card"><span class="eyebrow">Paper workbook</span>
       <p>Printable practice for any skill, Grades 1 to 5, at three levels. Every question and answer comes from the same math engine as the app. The sheet prints nothing about your child.</p>
       ${rows ? `<ul class="why-list">${rows}</ul>` : '<p>Suggested sheets appear here once your child is working on a skill.</p>'}
@@ -13053,7 +13071,7 @@ textarea { font-size: var(--fs-min); }
     ids.forEach((id) => { (byRegion[E.SKILLS[id].region] = byRegion[E.SKILLS[id].region] || []).push(id); });
     return `<main class="stage parent"><div class="topbar"><button class="kbtn" data-act="go" data-to="dashboard">${icoBack} Grown-ups</button><h1 style="font-size:22px;margin:0">All worksheets</h1><span style="width:64px"></span></div>
       <section class="card"><div class="row" role="group" aria-label="Grade">${[1, 2, 3, 4, 5].map((x) => `<button class="kbtn" data-act="wbGrade" data-g="${x}" aria-pressed="${x === g}">Grade ${x}</button>`).join('')}</div></section>
-      ${Object.keys(byRegion).map((rg) => `<section class="card"><h3>${esc(regionInfo(rg).name || rg)}</h3><ul class="why-list">${byRegion[rg].map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b> <span class="hint-text" data-notr>${esc(E.SKILLS[id].ccss)}</span><div class="row">${E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-l="${l}">${WB_LEVEL_NAME[l]}${ch && E.workbookLevel(ch.skills[id]) === l ? ' ✓' : ''}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
+      ${Object.keys(byRegion).map((rg) => `<section class="card"><h3>${esc(regionInfo(rg).name || rg)}</h3><ul class="why-list">${byRegion[rg].map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b> <span class="hint-text" data-notr>${esc(E.SKILLS[id].ccss)}</span><div class="row">${E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-l="${l}"><span>${WB_LEVEL_NAME[l]}</span>${ch && E.workbookLevel(ch.skills[id]) === l ? ' ✓' : ''}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
     </main>`;
   };
   // ---------- events ----------
