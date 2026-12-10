@@ -4,7 +4,19 @@ Owner's directive: "Complete application script extraction, language audit and c
 (phase 1: extract and inventory everything, propose corrections, change nothing until approved).
 
 **Status: approved by the owner ("Approve as recommended", Dec 10, 2026) and applied** (merged to `main` 19ea6ce; all 64
-QA suites pass). Worksheets print fully in every language since Dec 10, 2026 (see CLAUDE.md). Still open: 1,073 phrases need reachability checks.
+QA suites pass). Worksheets print fully in every language since Dec 10, 2026 (see CLAUDE.md).
+
+**Reachability of the unreached phrases (Dec 10, 2026; `reachability-2026-12-10.csv`).** Re-run on today's code: 1,232 phrases
+not reached by the audit's sampling (the 1,073 plus today's new wording). Method: a 10x deeper run of every generator, every
+phrase traced to the sentence builder that makes it (invitation card, per-game summaries, soroban labels, island tiles, Work it
+with Pip hints, shape descriptions, check frames) against today's names, and the English searched in the git history of the
+source. Result: 673 live (15 reached by the deeper run, 657 made by current code but on screens the crawl does not drive:
+failures, grown-ups details, Work it with Pip, Maker Island, soroban); 238 retired (English only in earlier versions: old
+names, the removed timed run, "carry"/"borrowing", the old computer-made lines; each read by hand and none with most of its
+words still in the code) and removed from all 6 language files (7,940 to 7,702 each); 321 kept unconfirmed (254 too close to
+current wording to call, 67 with no match anywhere). Found on the way and fixed: the Dec 10 wording pass had dropped the welcome
+note's "Nothing is sent to a server, shared, or used to train AI."; restored, and `test/qa_security_test.py` now requires both
+"train AI" promises.
 
 ## Files
 
