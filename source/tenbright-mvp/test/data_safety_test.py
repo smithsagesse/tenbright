@@ -51,7 +51,7 @@ with sync_playwright() as p:
     c.evaluate("() => window.__tbView('map')")
     assert 'open in another window' in c.locator('main').inner_text(), 'the stale tab keeps its warning'
     assert json.loads(a.evaluate(f"() => localStorage.getItem('{KEY}')"))['children'][0]['nickname'] == 'Newer', 'the stale tab did not overwrite newer progress'
-    c.get_by_role('button', name='Reload').click(); c.wait_for_load_state()
+    c.get_by_role('button', name='Start again').click(); c.wait_for_load_state()
     assert 'open in another window' not in c.locator('body').inner_text()
     # erasing everything in one tab also stops the other tab from writing the child back
     d = ctx.new_page(); d.goto(URL)

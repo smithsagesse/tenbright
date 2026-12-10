@@ -332,7 +332,7 @@ ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 148, '148 cor
   }
   // explainers for the three adventures that have them: 5 frames, true number sentences, honest closing line
   ['lemonade', 'growth', 'company'].forEach((id) => { ok(E.ADVENTURES[id].explainer, id + ' has an explainer'); for (let i = 0; i < 500; i++) { const fr = E.adventureExplainer(id, RF); ok(fr.length === 5 && fr.every((f) => f.say && f.pic && f.pic.type), id + ' explainer frames'); fr.forEach((f) => { trueSentences(f.say, id + ' explainer'); ok(!/undefined|NaN/.test(f.say), id + ' explainer text'); (f.pic.bars || []).forEach((b) => ok(b[1] > 0, id + ' bar')); }); } });
-  ok(/not a promise/.test(E.adventureExplainer('company', RF)[4].say) && /can change/.test(E.adventureExplainer('growth', RF)[4].say), 'explainers say gains are not promised');
+  ok(/does not mean sure money/.test(E.adventureExplainer('company', RF)[4].say) && /can change/.test(E.adventureExplainer('growth', RF)[4].say), 'explainers say gains are not promised');
   // investing stories open only when a parent turns them on
   const LI = E.newLearner('I', 2015, 'pv', '5');
   LI.skills.FN05.status = 'mastered'; LI.skills.FN07.status = 'mastered';

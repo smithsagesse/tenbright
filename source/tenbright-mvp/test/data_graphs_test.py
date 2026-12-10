@@ -123,7 +123,7 @@ with sync_playwright() as p:
         # reading the protractor's other row gets its clue
         it = show(pg, 'GE09', 'protractor', lambda it: 'MG3' in it['predicted'])
         for ch in it['predicted']['MG3']: pg.locator('.pad button[data-d="%s"]' % ch).click()
-        pg.locator('.checkbtn').click(); assert 'read that row of numbers' in pg.locator('.feedback').inner_text()
+        pg.locator('.checkbtn').click(); assert 'Read that row of numbers' in pg.locator('.feedback').inner_text()
         # 5. lessons, Fix Pip's mistake and Where will I use this? play through
         for sid in ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09', 'MS10']:
             n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
