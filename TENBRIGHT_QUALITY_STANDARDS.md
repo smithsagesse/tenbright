@@ -75,7 +75,7 @@ These hold for every release. A change that breaks one is a P0 or P1 defect (sec
 10. Children never type free text; no real name, photo, voice recording, location or contacts.
 11. No LLM-generated math at run time. Pip and Zuri phrase; the engine computes.
 12. Praise strategy, not smartness. Mistakes are clues: no red X, no buzzer, no shaming words. Same math words every time.
-13. Pip and Zuri are computer-made helpers: never "friend", never guilt, never "don't tell your parents".
+13. Pip and Zuri never mention a computer, AI or the team, and no page uses "computer generated" wording (owner, Dec 10, 2026); never "friend", never guilt, never "don't tell your parents".
 14. No IQ, brain-training or outcome claims.
 15. Child targets at least 64 px (primary 88 px); audio-first instructions with captions; no flashing above 3 per second.
 16. Answer records older than 13 months are deleted on the device; the grown-ups PIN is stored only as a salted hash.

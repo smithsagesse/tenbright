@@ -32,7 +32,7 @@ try:
         setup(pg)
         # 1. nothing done yet: one plain sentence, no empty slots
         pg.evaluate("() => window.__tbView('journal')"); pg.wait_for_timeout(150)
-        assert journey(pg).count() == 1 and 'it goes here' in journey(pg).inner_text()
+        assert journey(pg).count() == 1 and 'It shows up here' in journey(pg).inner_text()
         assert pg.locator('.jy-item').count() == 0
         # 2. a project, two adventures and an island challenge, all from data already kept
         pg.evaluate("""() => { const c = window.__tbChild(), t = Date.now();

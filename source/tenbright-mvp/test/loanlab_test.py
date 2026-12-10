@@ -110,7 +110,7 @@ try:
             enter(pg, rd, rd['answer']); assert pg.locator('.feedback.ok').count() == 1
             pg.locator('[data-act="gameNext"]').click(); pg.wait_for_timeout(80)
         end = pg.locator('.end').inner_text()
-        assert 'Two Shops' in end and 'does not promise more money' in end.replace('\n', ' ')
+        assert 'Two Shops' in end and 'does not mean more money for sure' in end.replace('\n', ' ')
         # 6. other languages: nothing left in English
         for lang in ['es', 'ar']:
             pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.evaluate("() => window.TBi18n.misses.clear()")

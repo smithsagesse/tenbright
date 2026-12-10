@@ -19,7 +19,15 @@ RULES = {
     'broken text': r'undefined|\bNaN\b|\[object',
     'repeated word': r'\b(the|a|is|to|and|of|in|on|it) \1\b',
     'To times by': r'\bTo times by\b',
+    # owner, Dec 10, 2026: children never hear or read about a computer, AI or the team (the privacy notice's promise
+    # that data is not used "to train AI" stays for grown-ups)
+    'computer, AI or team': r'\bcomputers?\b|\bartificial\b|\bTenbright team\b|\bvoice model\b|(?<!train )\bAI\b(?! training)',
 }
+# owner, Dec 10, 2026: no "computer generated" wording anywhere in the app, grown-ups pages included
+SRC = [ROOT / 'src' / f for f in ('engine.js', 'content.js', 'explain.js')] + sorted((ROOT / 'src' / 'app').glob('*.js'))
+NO_GEN = re.compile(r"computer[- ]generated|computer[- ]made|made (?:by|with|using) a computer|AI voice model|computer['’]s own voice|Tenbright team (?:made|using)")
+src_bad = [(f.name, m.group(0)) for f in SRC if '31-input' not in f.name for m in NO_GEN.finditer(f.read_text(encoding='utf8'))]
+assert not src_bad, 'computer-generated wording in the app source: ' + repr(src_bad[:5])
 errors = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])

@@ -57,7 +57,7 @@ with sync_playwright() as p:
         assert pg.evaluate('() => window.__tbChild().feel.confidence') == 'worried'
         pg.locator('.kid').first.click()
         intro = pg.locator('.speech').inner_text()
-        assert 'Welcome, Math Explorer!' in intro and 'made by a computer' in intro, 'adventure greeting or computer-helper line missing'
+        assert 'Welcome, Math Explorer!' in intro and 'computer' not in intro.lower() and 'team' not in intro.lower(), 'adventure greeting missing, or it mentions a computer or the team (owner, Dec 10, 2026)'
         pg.get_by_text("Let's explore!").click()
         assert pg.evaluate('() => window.__tbSession().item.skill') == 'C107', 'gentle start should open with an easier check'
         assert 'Number adventure' in pg.locator('main').inner_text()

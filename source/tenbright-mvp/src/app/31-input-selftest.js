@@ -156,7 +156,7 @@
       const SK = who === 'zuri' ? E.SKILL_ORDER.filter(zuriSkill) : E.SKILL_ORDER, ZU = who === 'zuri';
       const fixed = new Set(), dyn = new Set(), G = raw ? (x) => String(x) : (x) => I.grammarEn(String(x));
       const F = (t) => { if (t) fixed.add(G(t)); }, D = (t) => { if (t) dyn.add(G(t)); };
-      F("Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. I collect light beads. Ten beads make a lantern. Will you help me light the lanterns?");
+      F("Hi, I'm Pip! I collect light beads. Ten beads make a lantern. Will you help me light the lanterns?");
       F(ADV.intro); F(ADV.back); F(ADV.rest); D('I found 12 lanterns you can already light. ' + ADV.found); D('I found 1 lanterns you can already light. ' + ADV.found);
       F('Who is playing? Choose your player to start your Tenbright adventure!');
       if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }

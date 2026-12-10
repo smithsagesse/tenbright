@@ -72,7 +72,7 @@ try:
                         pressed = pg.evaluate("() => [...document.querySelectorAll('[data-act=\"glSet\"][aria-pressed=\"true\"]')].map((x) => x.dataset.k + '=' + x.dataset.v).sort()")
                         assert 'mode=' + mode in pressed and 'start=%d' % start in pressed and 't=%d' % t in pressed, pressed
                         assert len(pg.locator('.gl-bar').all()) == 2 * len(sim['rows'])
-        assert 'pretend' in pg.locator('.gl-panel').inner_text() and 'rates can change' in pg.locator('.gl-panel').inner_text()
+        assert 'pretend' in pg.locator('.gl-panel').inner_text() and 'It can change' in pg.locator('.gl-panel').inner_text()
         plan = pg.evaluate("() => window.__tbSpeakPlan('Jar A adds the same amount each year. Jar B grows by a part of what is in it, so its growth grows too.')")
         assert plan, 'no recorded clip for the Growth Lab explanation'
         # 3. the questions use the child's own settings; the end goes back to the same settings

@@ -77,7 +77,7 @@ with sync_playwright() as p:
         answer(pg, rd, 'Revenue'); pg.locator('[data-act="gameNext"]').click()
         # 3. the end screen names the math and the money idea
         end = pg.locator('main').inner_text()
-        for t in ['Adventure complete!', 'You got 1 of 4 calculations right on the first try.', 'What math did you use?', 'Price times quantity', 'Revenue, cost and profit', 'The money in this story is pretend.']:
+        for t in ['Adventure complete!', 'You got 1 of 4 calculations right on the first try.', 'What math did you use?', 'Price times how many', 'Money in, money out and profit', 'The money in this story is pretend.']:
             assert t in end, (t, end[:300])
         axe(pg, 'adventure end ' + scheme)
         # 4. what is kept: first answers as story evidence, and the result like a game; nothing about spending

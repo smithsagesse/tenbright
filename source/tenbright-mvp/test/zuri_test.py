@@ -29,8 +29,8 @@ try:
         pg.on('request', lambda r: outside.append(r.url) if not r.url.startswith(('http://127.0.0.1:%d' % PORT, 'data:', 'blob:')) else None)
         setup(pg)
         hi = pg.evaluate('() => window.__tbZuriHi()')
-        # hard rule 6: she says she is computer-made and never claims to be a friend
-        assert 'computer' in hi and 'friend' not in hi.lower(), hi
+        # hard rule 6 (owner, Dec 10, 2026): she never mentions a computer, AI or the team, and never claims to be a friend
+        assert 'computer' not in hi.lower() and 'team' not in hi.lower() and 'friend' not in hi.lower() and hi.startswith("Hi, I'm Zuri!"), hi
         # 1. her first practice question: Zuri beside the answer box, her hello captioned once
         pg.evaluate("() => window.__tbPractice('GE01')"); pg.wait_for_timeout(300)
         assert pg.evaluate("() => window.__tbGuide()") == 'zuri'

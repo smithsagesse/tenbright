@@ -94,7 +94,7 @@ try:
             pg.locator('[data-act="isCheck"]').click(); pg.wait_for_timeout(80)
             f = answer(pg); assert int(f['answer']) == 12
         assert sorted(state(pg)['data']['ways']['12']) == ['2x6', '3x4'], state(pg)['data']['ways']
-        assert 'got' in pg.locator('.it-badges li', has_text='Young Innovator').get_attribute('class')
+        assert 'got' in pg.locator('.it-badges li', has_text='Young Inventor').get_attribute('class')
         assert 'got' in pg.locator('.it-badges li', has_text='Young Explorer').get_attribute('class')
         # 7. saved on this device (notice v1.4): reload brings the island back
         saved = pg.evaluate("() => JSON.parse(localStorage.getItem('%s')).children[0].island" % KEY)

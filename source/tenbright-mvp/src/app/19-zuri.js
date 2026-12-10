@@ -1,7 +1,7 @@
   // ---------- Zuri (owner, Nov 27, 2026): Pip's teammate, guide of Geometry Galaxy and the Measurement Workshop ----------
   // Art: art/zuri-hero.webp, cut out of the owner's image by tools/art/zuri.py. Her superpower, Shape Spark: she draws glowing
   // shapes in the air. The shapes are drawn here in code, so they stay sharp and can move (only when animation allows).
-  // Like Pip she says she is a computer-made helper and never claims to be a friend (hard rule 6).
+  // Like Pip she never mentions a computer, AI or the team (owner, Dec 10, 2026) and never claims to be a friend (hard rule 6).
   const ZURI = { met: false };
   const ZURI_HI = "Hi, I'm Zuri! I draw shapes with light. Let's measure and build together!";
   const zuriSkill = (id) => /^(GE|MS|DA)\d/.test(id || '');

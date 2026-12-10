@@ -68,7 +68,7 @@ for (let seed = 0; seed < 500; seed++) {
   const [aRain, aSun, bRain, bAll] = st.map((x) => Number(x.answer));
   if (aRain + aSun !== bAll) fail('twoshops: both shops must pay the same in all as one shop');
   if (bAll !== 2 * bRain || aRain <= bRain || aSun >= bRain) fail('twoshops: both shops must swing less');
-  if (!idea.idea || idea.answer !== 'Owning both shops' || !/does not promise more money/.test(idea.how)) fail('twoshops: idea check');
+  if (!idea.idea || idea.answer !== 'Owning both shops' || !/does not mean more money for sure/.test(idea.how)) fail('twoshops: idea check');
   if (!/^In a rainy year/.test(st[0].prompt) || !/^In a sunny year/.test(st[1].prompt)) fail('twoshops: the written scenario order');
 }
 console.log(fails ? fails + ' failures' : 'All Loan Lab and Two Shops checks passed', '(' + checked + ' years, questions and stories)');

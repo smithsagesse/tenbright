@@ -1990,7 +1990,7 @@
     AS06: 'You take away to find how much money is left after you buy something.',
     AS07: 'Breaking a ten is like trading a dime for 10 pennies to pay.',
     AS08: 'You add a list of numbers to find the total on a receipt.',
-    AS09: 'A friendly number makes a sum easy. You can do it in your head at the shop.',
+    AS09: 'A friendly number makes a sum easy. Do it in your head at the shop.',
     AS10: 'Counting up is how a cashier counts out your change.',
     AS11: 'You add 3-digit numbers to plan a trip or a big shopping list.',
     AS12: 'On a trip, you take away 3-digit numbers. Then you know how far is left.',

@@ -36,7 +36,7 @@ with sync_playwright() as p:
         # 1. the universe: a title, three categories and nothing the app does not teach
         txt = pg.locator('main').inner_text()
         assert 'Tenbright Discovery Universe' in txt
-        assert [h.inner_text() for h in pg.locator('.dest-cat > h2 .cursive').all()] == ['Mathematics', 'Financial Intelligence', 'Thinking and Discovery']
+        assert [h.inner_text() for h in pg.locator('.dest-cat > h2 .cursive').all()] == ['Mathematics', 'Money Smarts', 'Thinking and Discovery']
         for word in ['Percent', 'Bond', 'Banking', 'Science', 'Technology', 'Stock market']:
             assert word not in txt, word + ' is not taught yet'
         # 2. every region has a labelled tile with a subject, a description and a picture; plus adventures, games and the warm-up

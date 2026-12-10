@@ -31,7 +31,7 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   (`ZURI_HI`, captioned) plays once per page visit (memory only, nothing stored). Her voice: Kokoro **`af_heart`**
   (`narration/voice-zuri.json`, clips in `narration/audio-zuri/` as `audio/zuri-*.mp3`, recorded with
   `python3 narration/record.py --speaker zuri`); speak() uses her clips whenever she is the guide on screen, and her device
-  voice prefers a non-male voice. Like Pip she is a computer-made helper and never claims to be a friend (hard rule 6).
+  voice prefers a non-male voice. Like Pip she never mentions a computer, AI or the team (owner, Dec 10, 2026) and never claims to be a friend (hard rule 6).
   The art-rights decision applies to her picture as to Pip's.
   **Her violin and Pip's piano** (owner, Nov 28, 2026: 10 seconds each since Nov 28 (15 seconds briefly before), "some hip-hop flavor", "make certain the kids are
   having fun while learning"): Zuri stands on the map row with Pip (since Dec 4, 2026 on the right: Pip, the idea button, Zuri; see Pause below); a tap (`zuriPoke`) puts a violin and bow over her picture
@@ -46,7 +46,7 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   on the grown-ups page (`soundCheck`): a chime straight to the speakers, Pip's line "This is Pip. Can you hear me?" and a
   report (browser sound, Pip's recordings, the music, both volumes, then what to check outside the app). Nothing stored.
 - **The Tenbright Discovery Universe** (owner, Nov 28, 2026): the map's identity. A starry night sky, the title "Tenbright
-  Discovery Universe", and three categories, each shown only where real lessons exist: Mathematics, Financial Intelligence
+  Discovery Universe", and three categories, each shown only where real lessons exist: Mathematics, Money Smarts (was Financial Intelligence until Dec 10, 2026)
   and Thinking and Discovery (`DEST_CATS`). Every destination (`DEST`: the 11 regions plus Money Adventures, Math Games and
   the Lantern Line) has its existing name, a subject chip, one child-friendly line, a real-life line, a picture of its subject
   (`DEST_ART`: drawn in code or the app's own object art) and, for Zuri's two places, her face badge (`art/*-face.webp`,
@@ -210,7 +210,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   (`S.settings.music`, `musicEnv`, `musicVol`), nothing in the child record, so the notice is unchanged. Logging which music
   was on per session for the pilot would need notice v1.5 (owner decision). The clue sound is now a soft rising pair; one effect
   never repeats within 330 ms. Test: `test/music_test.py`.
-- **Badges:** 9 badges that unlock Pip accessories (the 9th, Market maker, for 3 money adventures, gives a sun cap). Rewards are earned only and never sold.
+- **Badges:** 9 badges that unlock Pip accessories (the 9th, Money adventurer (was Market maker until Dec 10, 2026), for 3 money adventures, gives a sun cap). Rewards are earned only and never sold.
 - **Child separation:** each child can have "secret pictures" (tap 3 of 9) to open their profile. Pictures are salted and hashed,
   and the lock is on by default from the second child.
 - **Pictures of what is being learned** (owner's rule, Nov 27, 2026: "show an image of a dime using the correct currency... the same
@@ -225,6 +225,19 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   ElevenLabs images made on the free plan (Zuri concept, `art-source/objects/sheet-1.png`) have no commercial licence: not in the app.
 - **PWA:** installable and offline, using `sw.js` and `manifest.webmanifest`. The service worker registers only over http(s).
 - **Art:** the welcome, celebrate and journal scenes in `art/` have depth maps for mouse and device-tilt parallax.
+
+## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
+
+- Every written and spoken line is inventoried (`docs/content-audit/tenbright-content-inventory-2026-12-10.xlsx`, 8,251 items) and
+  re-auditable with `bash docs/content-audit/tools/run_audit.sh` (about 70 s). **Approved by the owner ("Approve as recommended",
+  Dec 10, 2026) and applied:** Pip and Zuri no longer say they are computer-made or name the team; the grown-ups pages drop the
+  "AI voice model" and "computer's own voice" wording (the two "train AI" data promises stay); 146 child lines simplified to the
+  5–6-year-old standard (one idea a sentence, under 14 words, plain words for item, promise, several, whether, instructions,
+  materials, rate, number sense); math curriculum words stay with their explanations; renamed: Money Smarts, Patterns and Mystery
+  Numbers, Thinking Puzzles and Math in Your Head, Money adventurer, Young Business Builder, Young Inventor, worksheet level
+  "Getting started" (was Foundation), music "Thinking" (was Focus); rounding lessons say "the closer 100". 203 new phrases
+  machine-drafted in all 6 languages. "Mastered"/"Certified" stay (grown-ups table only).
+- Open from the audit: 226 worksheet lines still print in English in other languages; 1,073 phrases need reachability checks.
 
 ## Release audit rules (Nov 26, 2026; report: https://claude.ai/artifact/ApwqaLXDvYgev5PwtMUJzv)
 
@@ -380,7 +393,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 4. **No LLM-generated math.** Pip may *phrase* things, but every number comes from the engine.
 5. Praise strategy, not "smartness". Mistakes are "clues": no red X and no buzzer. Use the same math words every time
    ("regroup", never "borrow").
-6. Pip says he is a computer-made helper. He never says "don't tell your parents", never guilts a child into staying, and never claims to be a friend.
+6. Pip and Zuri never mention a computer, AI or the team, and no page (grown-ups pages included) uses "computer generated" wording (owner, Dec 10, 2026; until then they said they were computer-made helpers). They never say "don't tell your parents", never guilt a child into staying, and never claim to be a friend. `test/language_test.py` checks every spoken sentence and the app source.
 7. Make no IQ, "brain training" or outcome claims. Vedic and soroban methods are taught for their math, with an honest history note.
 8. Accessibility: child touch targets at least 64 px (88 px for primary actions), text contrast at least 4.5:1 (7:1 for numbers),
    audio-first instructions with captions, and no flashing above 3 times per second.
@@ -641,7 +654,7 @@ Lantern with PV03 (lit), never with coins (`E.matOpen`). **The island checks wha
 `ways` and "Can you find another?"), Fenced Garden (MS03, a fence tile next to every side: fence tiles = perimeter), Mirror
 Garden (MU01, flowers mirrored across a gold line) and Pattern Path (MU06). A near miss gets a kind clue; a match brings one
 question computed from the child's own build (first answer = story evidence), then "Where will I use this?". Maker badges
-(owner's decision 3, earned, never a rank): Young Explorer, Young Creator, Young Entrepreneur (the Lemonade Company), Young
+(owner's decision 3, earned, never a rank; renamed Dec 10, 2026: Young Business Builder, Young Inventor): Young Explorer, Young Creator, Young Entrepreneur (the Lemonade Company), Young
 Innovator (2 rectangles for one floor), Future Builder (all 7). **Privacy notice v1.4 (Dec 1, 2026):** `ch.island` = { g (200
 characters), done, ways, quest } is kept on this device only once a parent agrees to v1.4; before that the island works in
 memory only and says "Your island is not saved yet."; the update card names Maker Island. Tests: `test/island.test.js`
