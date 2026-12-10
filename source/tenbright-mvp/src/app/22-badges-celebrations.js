@@ -1,14 +1,14 @@
   // ---------- badges: effort, persistence and curiosity, never speed or streaks ----------
   const BADGES = [
     { id: 'explorer', name: 'Explorer', how: 'Explore the map with Pip.', gift: { acc: 'hat' }, test: (ch) => ch.sessions.some((x) => x.mode === 'placement') },
-    { id: 'first', name: 'First practice', how: 'Finish a practice session.', gift: { acc: 'bowtie' }, test: (ch) => ch.sessions.some((x) => x.mode !== 'placement' && x.mode !== 'line') },
+    { id: 'first', name: 'First practice', how: 'Finish a practice.', gift: { acc: 'bowtie' }, test: (ch) => ch.sessions.some((x) => x.mode !== 'placement' && x.mode !== 'line') },
     { id: 'persist', name: 'Never give up', how: 'Fix 5 answers after a clue.', gift: { acc: 'scarf' }, test: (ch) => ((ch.stats || {}).fixedAfterClue || 0) >= 5 },
     { id: 'detective', name: 'Detective', how: 'Fix 3 of Pip’s mistakes.', gift: { acc: 'glasses' }, test: (ch) => ((ch.stats || {}).mistakesFixed || 0) >= 3 },
     { id: 'warmup', name: 'Warm-up finisher', how: 'Finish 3 Lantern Line warm-ups.', gift: { acc: 'flower' }, test: (ch) => ch.sessions.filter((x) => x.mode === 'line').length >= 3 },
     { id: 'lantern1', name: 'First lantern', how: 'Light a lantern by practicing.', gift: { acc: 'crown' }, test: (ch) => practicedLit(ch) >= 1 },
     { id: 'why', name: 'Why explainer', how: 'Explain why it worked 3 times.', gift: { face: 'wink' }, test: (ch) => ((ch.stats || {}).whyRight || 0) >= 3 },
     { id: 'lantern10', name: 'Lantern keeper', how: 'Light 10 lanterns by practicing.', gift: { face: 'stars' }, test: (ch) => practicedLit(ch) >= 10 },
-    { id: 'market', name: 'Market maker', how: 'Finish 3 money adventures.', gift: { acc: 'cap' }, test: (ch) => Object.values(ch.adventures || {}).reduce((a, x) => a + x.length, 0) >= 3 }
+    { id: 'market', name: 'Money adventurer', how: 'Finish 3 money adventures.', gift: { acc: 'cap' }, test: (ch) => Object.values(ch.adventures || {}).reduce((a, x) => a + x.length, 0) >= 3 }
   ];
   const GIFT_NAME = { cap: 'sun cap', hat: 'party hat', bowtie: 'bow tie', scarf: 'scarf', glasses: 'glasses', flower: 'flower', crown: 'star crown', wink: 'wink', stars: 'star eyes' };
   const GIFT_LINE = { cap: 'Pip has a new sun cap to wear. Try it in your journal.', hat: 'Pip has a new party hat to wear. Try it in your journal.', bowtie: 'Pip has a new bow tie to wear. Try it in your journal.', scarf: 'Pip has a new scarf to wear. Try it in your journal.', glasses: 'Pip has new glasses to wear. Try them in your journal.', flower: 'Pip has a new flower to wear. Try it in your journal.', crown: 'Pip has a new star crown to wear. Try it in your journal.', wink: 'Pip learned a new happy face: a wink. Try it in your journal.', stars: 'Pip learned a new happy face: star eyes. Try it in your journal.' };

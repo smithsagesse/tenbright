@@ -204,7 +204,7 @@
     },
     PV03(it) {
       const n = Number(it.answer), h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10;
-      if (it.format === 'build') return { meaning: ['On the soroban, a top bead is worth 5. Each bottom bead is worth 1.'], say: [n + ' is ' + count(h, 'hundreds') + ', ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. Show ' + h + ' on the hundreds rod, ' + t + ' on the tens rod and ' + o + ' on the ones rod.'], check: null };
+      if (it.format === 'build') return { meaning: ['On the soroban, a top bead is worth 5. Each bottom bead is worth 1.'], say: [n + ' is ' + count(h, 'hundreds') + ', ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. Show ' + h + ' on the hundreds rod. Show ' + t + ' on the tens rod and ' + o + ' on the ones rod.'], check: null };
       if (it.steps.length !== 4) return null;
       return { meaning: ['A flat square is 100. A long rod is 10. A small cube is 1.'], say: ['Count the flat squares. ' + count(h, 'hundreds') + ' is ' + 100 * h + '.', 'Count the long rods. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Count the small cubes. ' + count(o, 'ones') + ' is ' + o + '.', 'Put them together: ' + 100 * h + ', ' + 10 * t + ' and ' + o + ' make ' + n + '.'], check: 'Check: ' + n + ' is ' + placePhrase(n) + '.' };
     },
@@ -290,12 +290,12 @@
       const mk = /Make (\d+) a friendly number: \d+ \+ (\d+) = (\d+)/.exec(it.steps[0] || '');
       if (mk && it.steps.length === 3) {
         const x = +mk[1], k = +mk[2], f = +mk[3], y = it.a === x ? it.b : it.a;
-        return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + f + '. Give it ' + k + ' to make the friendly number ' + f + '. ' + x + ' + ' + k + ' = ' + f + '.', 'That ' + k + ' comes from ' + y + '. Now it is ' + (y - k) + '.', 'Add the new numbers. ' + f + ' + ' + (y - k) + ' = ' + c], check: 'The total stays the same, because we only moved ' + k + ' from one number to the other.' };
+        return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + f + '. Give it ' + k + ' to make the friendly number ' + f + '. ' + x + ' + ' + k + ' = ' + f + '.', 'That ' + k + ' comes from ' + y + '. Now it is ' + (y - k) + '.', 'Add the new numbers. ' + f + ' + ' + (y - k) + ' = ' + c], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
       }
       const g = /Give (\d+) from (\d+) to (\d+)/.exec(it.steps[0] || '');
       if (!g || it.steps.length !== 2) return null;
       const k = +g[1], y = +g[2], x = +g[3];
-      return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + (x + k) + '. Give ' + k + ' from ' + y + ' to ' + x + '.', 'Now ' + x + ' + ' + k + ' = ' + (x + k) + ' and ' + y + ' − ' + k + ' = ' + (y - k) + '.'], check: 'The total stays the same, because we only moved ' + k + ' from one number to the other.' };
+      return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + (x + k) + '. Give ' + k + ' from ' + y + ' to ' + x + '.', 'Now ' + x + ' + ' + k + ' = ' + (x + k) + ' and ' + y + ' − ' + k + ' = ' + (y - k) + '.'], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
     },
     AS10(it) {
       const hops = (it.model && it.model.hops) || [], c = Number(it.answer);
@@ -396,7 +396,7 @@
     PV14(it) {
       const n = Number((/^Round (\d+) to/.exec(it.prompt) || [])[1]), [lo, hi] = between(n, 100), t = Math.floor(n / 10) % 10;
       if (!n || it.steps.length !== 2) return null;
-      return { meaning: ['Rounding finds the nearest hundred.', 'The tens digit tells which hundred is closer.'], say: [n + ' is between ' + lo + ' and ' + hi + '. Picture them on a number line.', roundWords(n, 100, t, 'tens')], check: 'Check: ' + n + ' is ' + (n - lo) + ' away from ' + lo + ' and ' + (hi - n) + ' away from ' + hi + '.' };
+      return { meaning: ['Rounding finds the closer 100.', 'The tens digit tells which 100 is closer.'], say: [n + ' is between ' + lo + ' and ' + hi + '. Picture them on a number line.', roundWords(n, 100, t, 'tens')], check: 'Check: ' + n + ' is ' + (n - lo) + ' away from ' + lo + ' and ' + (hi - n) + ' away from ' + hi + '.' };
     },
     AS16(it) {
       const m = /About how much is (\d+) \+ (\d+)\?/.exec(it.prompt), est = Number(it.answer);
@@ -404,7 +404,7 @@
       const a = +m[1], b = +m[2], ra = between(a, 100)[(Math.floor(a / 10) % 10) >= 5 ? 1 : 0], rb = between(b, 100)[(Math.floor(b / 10) % 10) >= 5 ? 1 : 0];
       if (ra + rb !== est) return null;
       const why = (x, rx) => x + ' has ' + count(Math.floor(x / 10) % 10, 'tens') + ', so it rounds ' + (rx > x ? 'up' : 'down') + ' to ' + rx + '.';
-      return { meaning: ['"About how much" asks for an estimate.', 'An estimate is a close answer that is quick to find.'], say: ['Round each number to the nearest hundred. ' + why(a, ra) + ' ' + why(b, rb), 'Now add the round numbers. ' + ra + ' + ' + rb + ' = ' + est, 'The exact answer is ' + (a + b) + '. That is close to ' + est + ', so the estimate makes sense.'], check: null };
+      return { meaning: ['"About how much" asks for an estimate.', 'An estimate is a close answer that is quick to find.'], say: ['Round each number to the closer 100. ' + why(a, ra) + ' ' + why(b, rb), 'Now add the round numbers. ' + ra + ' + ' + rb + ' = ' + est, 'The exact answer is ' + (a + b) + '. That is close to ' + est + ', so the estimate makes sense.'], check: null };
     },
     MU03(it) {
       const g = it.a, s = it.b, c = Number(it.answer);
@@ -426,7 +426,7 @@
       const m = /Skip-count by (\d+), (\d+) times/.exec(it.steps[0]), c = Number(it.answer);
       if (!m || it.steps.length !== 2) return null;
       const f = +m[1], x = +m[2];
-      const tip = f === 10 ? 'Check: counting by 10s always lands on a number that ends in 0.' : f === 5 ? 'Check: counting by 5s always lands on a number that ends in 0 or 5.' : 'Check: counting by 2s always lands on an even number.';
+      const tip = f === 10 ? 'Check: counting by 10s always lands on a number ending in 0.' : f === 5 ? 'Check: counting by 5s always lands on a number ending in 0 or 5.' : 'Check: counting by 2s always lands on an even number.';
       return { meaning: [it.a + ' × ' + it.b + ' means ' + it.a + ' groups of ' + it.b + '.', 'Facts with 2, 5 and 10 are quick to skip-count.'], say: ['Count by ' + f + 's. Hold up a finger for each jump. Stop at ' + plural(x, 'jump', 'jumps') + '.', 'Count: ' + skip(f, x) + '. The last number you say is the answer. So ' + it.a + ' × ' + it.b + ' is ' + c + '.'], check: tip };
     },
     MU07(it) {
@@ -545,7 +545,7 @@
       else {
         let k = 0; while (k < sa.length && sa[k] === sb[k]) k++;
         s0 = 'Both numbers have ' + sa.length + ' digits. So compare from the left, one place at a time.';
-        if (k < sa.length) s0 += ' The first digits that are different are in the ' + PLACES6[6 - sa.length + k] + ' place: ' + sa[k] + ' and ' + sb[k] + '.';
+        if (k < sa.length) s0 += ' Find the first digits that are different. They are in the ' + PLACES6[6 - sa.length + k] + ' place: ' + sa[k] + ' and ' + sb[k] + '.';
       }
       const big = Math.max(A, Bn);
       const s1 = A === Bn ? 'Every digit is the same, so the numbers are equal. ' + last : fmt(big) + ' has the bigger digit there, so ' + fmt(big) + ' is greater. ' + last;
@@ -647,7 +647,7 @@
       const m = /^(\d+)\/(\d+) = \?\/(\d+)$/.exec(it.prompt), c = Number(it.answer);
       if (!m || it.steps.length !== 2) return null;
       const n = +m[1], d = +m[2], D = +m[3], k = D / d;
-      return { meaning: ['Equivalent fractions name the same amount.', 'Cut every piece into the same number of parts, and the amount stays the same.'], say: ['Look at the bottom numbers. ' + d + ' × ' + k + ' = ' + D + '. So each piece is cut into ' + k + ' smaller pieces.', 'Each old piece is now ' + k + ' pieces. So the top number grows ' + k + ' times too. ' + n + ' × ' + k + ' = ' + c], check: 'Check: ' + n + '/' + d + ' and ' + c + '/' + D + ' cover the same part of the bar.' };
+      return { meaning: ['Equivalent fractions name the same amount.', 'Cut every piece into the same number of parts. The amount stays the same.'], say: ['Look at the bottom numbers. ' + d + ' × ' + k + ' = ' + D + '. So each piece is cut into ' + k + ' smaller pieces.', 'Each old piece is now ' + k + ' pieces. So the top number grows ' + k + ' times too. ' + n + ' × ' + k + ' = ' + c], check: 'Check: ' + n + '/' + d + ' and ' + c + '/' + D + ' cover the same part of the bar.' };
     },
     F414(it) {
       const mm = /^Make the bottoms match: (\d+)\/(\d+) = \?\/(\d+)$/.exec(it.prompt);
@@ -1051,7 +1051,7 @@
       if (st.length !== 2) return null;
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
       if (d) return { meaning: ['A length can be measured in clips, when each clip is the same size.'], say: [st[0], 'How many longer asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
-      return { meaning: ['A length can be measured in clips, when each clip is the same size.', 'Put them end to end, with no gaps and no overlaps.'], say: [st[0], st[1]], check: 'Check: touch each clip as you count.' };
+      return { meaning: ['A length can be measured in clips, when each clip is the same size.', 'Put them end to end. Leave no gaps, and do not let them cover each other.'], say: [st[0], st[1]], check: 'Check: touch each clip as you count.' };
     },
     GE08(it) {
       const st = it.steps;
@@ -1100,7 +1100,7 @@
     GE03(it) {
       const x = /^Go across to (\d+)\.$/.exec(it.steps[1] || ''), y = /^Then go up to (\d+)\.$/.exec(it.steps[2] || '');
       if (!x || !y || it.steps.length !== 4) return null;
-      return { meaning: ['A point on a grid has two numbers: how far across, then how far up.'], say: ['Put your finger on 0, the corner where the lines start.', 'Move along the bottom first. Go across to ' + x[1] + '.', 'Now move straight up. Go up to ' + y[1] + '.', 'Across comes first, then up. ' + it.steps[3]], check: null };
+      return { meaning: ['A point on a grid has two numbers. First how far across, then how far up.'], say: ['Put your finger on 0, the corner where the lines start.', 'Move along the bottom first. Go across to ' + x[1] + '.', 'Now move straight up. Go up to ' + y[1] + '.', 'Across comes first, then up. ' + it.steps[3]], check: null };
     },
     FN01(it) {
       const x = /^(\d+) × (\d+) = (\d+)$/.exec(it.steps[1] || '');
@@ -1142,18 +1142,18 @@
       if (it.steps.length === 2) {
         const d = /^([\d.]+) ÷ (\d+) = ([\d.]+)$/.exec(it.steps[1]);
         if (!d || !/^One costs the pack price/.test(it.steps[0])) return null;
-        return { meaning: ['The unit price is the price for one item.'], say: ['The pack price pays for all ' + d[2] + ' items. To find one, share the price equally.', 'Divide the pack price by ' + d[2] + '. ' + d[0]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
+        return { meaning: ['The unit price is the price of one thing.'], say: ['The pack price pays for all ' + d[2] + ' things. To find one, share the price equally.', 'Divide the pack price by ' + d[2] + '. ' + d[0]], check: 'Check: ' + d[3] + ' × ' + d[2] + ' = ' + d[1] + '.' };
       }
       const a = /^Pack A: ([\d.]+) ÷ (\d+) = ([\d.]+)$/.exec(it.steps[0] || ''), b = /^Pack B: ([\d.]+) ÷ (\d+) = ([\d.]+)$/.exec(it.steps[1] || '');
       if (!a || !b || it.steps.length !== 3) return null;
-      return { meaning: ['To compare packs, find the price for one item in each pack.'], say: ['Find the price for one in Pack A. ' + a[1] + ' ÷ ' + a[2] + ' = ' + a[3], 'Now do the same for Pack B. ' + b[1] + ' ÷ ' + b[2] + ' = ' + b[3], 'Compare the two prices for one. The smaller price is the better buy.'], check: null };
+      return { meaning: ['To compare packs, find the price of one thing in each pack.'], say: ['Find the price for one in Pack A. ' + a[1] + ' ÷ ' + a[2] + ' = ' + a[3], 'Now do the same for Pack B. ' + b[1] + ' ÷ ' + b[2] + ' = ' + b[3], 'Compare the two prices for one. The smaller price is the better buy.'], check: null };
     },
     FN07(it) {
       const y1 = /^Year 1: one tenth of (\d+) is (\d+)\. (\d+) \+ (\d+) = (\d+)$/.exec(it.steps[0] || ''), y2 = /^Year 2: one tenth of (\d+) is (\d+)\. (\d+) \+ (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!y1 || !y2 || (it.steps.length !== 2 && it.steps.length !== 3)) return null;
       const say = ['Year 1: split ' + y1[1] + ' into 10 equal parts. One part is ' + y1[2] + '. Add it to the jar. ' + y1[3] + ' + ' + y1[4] + ' = ' + y1[5], 'Year 2: the jar now has ' + y2[1] + '. One tenth of ' + y2[1] + ' is ' + y2[2] + '. ' + y2[3] + ' + ' + y2[4] + ' = ' + y2[5]];
       if (it.steps.length === 3) { const g = /(\d+) − (\d+) = (\d+)$/.exec(it.steps[2]); if (!g) return null; say.push('The growth is how much the jar went up. ' + g[0]); }
-      return { meaning: ['One tenth of a number is one of 10 equal parts of it.', 'Each year the growth is added to the jar.'], say, check: 'Check: year 2 grows more than year 1, because the jar had more in it.' };
+      return { meaning: ['One tenth of a number is one of 10 equal parts of it.', 'Each year the growth is added to the jar.'], say, check: 'Check: year 2 grows more than year 1. The jar had more in it.' };
     },
     FN08(it) {
       const meaning = ['A price line shows the price each week.', 'Each point is one week. A higher point means a higher price.'];

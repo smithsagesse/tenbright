@@ -4,7 +4,7 @@
   // The topics on its discovery card come from the engine (skill names), the adventures or the games, never invented.
   const DEST_CATS = [
     { id: 'math', name: 'Mathematics', sub: 'Numbers, shapes, measuring and time' },
-    { id: 'money', name: 'Financial Intelligence', sub: 'Money smarts for real life' },
+    { id: 'money', name: 'Money Smarts', sub: 'Money smarts for real life' },
     { id: 'think', name: 'Thinking and Discovery', sub: 'Solve problems, play and reason' }
   ];
   const DEST = {
@@ -17,14 +17,14 @@
     shapelab: { cat: 'math', subject: 'Shapes, Hands On', desc: 'Find, sort, match, build and turn shapes with Zuri!', real: 'Spot shapes in signs, boxes, tiles and buildings.', guide: 'zuri', act: 'shapeLab' },
     workshop: { cat: 'math', subject: 'Measurement', desc: 'Measure lengths and find perimeter and area with Zuri!', real: 'Measure a room, a garden or a drawing.', guide: 'zuri' },
     clock: { cat: 'math', subject: 'Time', desc: 'Read clocks and find how much time has passed!', real: 'Know when lunch or the bus is coming.' },
-    village: { cat: 'math', subject: 'Early Algebra and Patterns', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and make both sides of = match.' },
+    village: { cat: 'math', subject: 'Patterns and Mystery Numbers', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and make both sides of = match.' },
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
     adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
     island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island and take on building challenges with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
     lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a dream house and a lemonade company with your math!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
-    games: { cat: 'think', subject: 'Logic and Mental Math', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
-    line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'Judge how big a number is at a glance.', act: 'lineStart' }
+    games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
+    line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'See how big a number is, fast.', act: 'lineStart' }
   };
   const DEST_NAME = { shapelab: 'Shape Lab', adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;

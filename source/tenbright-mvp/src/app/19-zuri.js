@@ -3,7 +3,7 @@
   // shapes in the air. The shapes are drawn here in code, so they stay sharp and can move (only when animation allows).
   // Like Pip she says she is a computer-made helper and never claims to be a friend (hard rule 6).
   const ZURI = { met: false };
-  const ZURI_HI = "Hi, I'm Zuri! I'm a helper the Tenbright team made with a computer, and my voice is made by a computer too. I draw shapes with light. Let's measure and build together!";
+  const ZURI_HI = "Hi, I'm Zuri! I draw shapes with light. Let's measure and build together!";
   const zuriSkill = (id) => /^(GE|MS|DA)\d/.test(id || '');
   // the guide on screen now: Zuri for her skills (a "Fix Pip's mistake" question stays Pip's), Pip everywhere else
   function guideId() {

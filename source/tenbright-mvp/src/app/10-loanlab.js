@@ -3,7 +3,7 @@
   const llGradeOk = (ch) => Number(ch.grade) >= 4;
   const llOpen = (ch) => advOn() && loansOn() && llGradeOk(ch) && !!ch.skills.FN07 && LIT.includes(ch.skills.FN07.status);
   const LL_SAY = 'A loan is money you get now and pay back later. Each year you pay interest on what you still owe. The rest of your payment makes the loan smaller.';
-  const LL_NOTE = 'The money is pretend. Real loans have their own rates and fees. A loan costs more than the money you get.';
+  const LL_NOTE = 'The money is pretend. Real loans have their own extra costs and can grow faster or slower. A loan costs more than the money you get.';
   const llSummary = (sim) => 'You pay back ' + usd(sim.paid) + ' in ' + sim.years + ' years: the ' + usd(sim.P * 100) + ' loan plus ' + usd(sim.interest) + ' of interest.';
   function openLoanLab() {
     const ch = child(); if (!llOpen(ch)) return;

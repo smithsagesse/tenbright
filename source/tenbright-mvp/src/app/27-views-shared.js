@@ -155,7 +155,7 @@
     const fn = VIEWS[view.name];
     // a new screen starts at the top (the same screen redrawing keeps its place)
     const newScreen = lastRendered !== view.name; lastRendered = view.name;
-    app.innerHTML = DATA.otherTab ? `<main class="paper"><section class="card" role="alert"><h1 style="font-size:24px">Tenbright is open in another window.</h1><p>Progress was saved there. Please use that window, or tap Reload to continue here with the newest progress.</p><div class="row"><button class="btn primary" data-act="reloadData">Reload</button></div></section></main>` : fn ? fn() : '';
+    app.innerHTML = DATA.otherTab ? `<main class="paper"><section class="card" role="alert"><h1 style="font-size:24px">Tenbright is open in another window.</h1><p>You played in another window. Go back to that window, or tap Start again here.</p><div class="row"><button class="btn primary" data-act="reloadData">Start again</button></div></section></main>` : fn ? fn() : '';
     document.documentElement.classList.toggle('big-text', !!(S.settings && S.settings.bigText));
     // the night sky behind stage screens is one kept layer (#sky), never repainted with the page
     const stage = app.querySelector('main.stage:not(.w2)');

@@ -4,14 +4,14 @@
   const GL_NAMES = { compound: ['Jar B', 'Jar A'], early: ['Maya', 'Kai'], each: ['All at once', 'A part each year'] };
   const GL_KEY = { compound: ['Jar B grows on its growth.', 'Jar A adds the same each year.'], early: ['Maya starts now.', 'Kai starts a year later.'], each: ['All the money goes in at the start.', 'A fifth goes in at the start of each year.'] };
   const GL_SAY = {
-    compound: 'Jar A adds the same amount each year. Jar B grows by a part of what is in it, so its growth grows too.',
+    compound: 'Jar A adds the same amount each year. Jar B grows by a part of what is in it. So its growth grows too.',
     early: 'Maya and Kai save the same amount. Maya starts a year earlier, so her money has one more year to grow.',
     each: 'Both put in the same money in all. Money put in sooner has more years to grow.'
   };
-  const GL_NOTE = 'The money is pretend. Real banks choose their own rates, and rates can change.';
+  const GL_NOTE = 'The money is pretend. Real banks choose how fast money grows. It can change.';
   const glSummary = (sim) => {
     const L = sim.rows[sim.rows.length - 1], a = usd(L.a.cents), b = usd(L.b.cents), y = sim.years;
-    if (sim.mode === 'each') return 'After 5 years, all at once gives ' + a + ' and a part each year gives ' + b + '.';
+    if (sim.mode === 'each') return 'After 5 years, all at once gives ' + a + '. A part each year gives ' + b + '.';
     return sim.mode === 'early' ? 'After ' + y + ' years, Maya has ' + a + ' and Kai has ' + b + '.' : 'After ' + y + ' years, Jar B has ' + a + ' and Jar A has ' + b + '.';
   };
   // ---------- Pip's Path (Real-World plan step 5, Dec 1, 2026): a route for Pip made of arrow blocks, then run ----------

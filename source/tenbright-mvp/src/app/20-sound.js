@@ -61,13 +61,13 @@
     const li = (ok, text) => `<li class="${ok ? 'ok' : 'warn'}"><span aria-hidden="true">${ok ? '✓' : '!'}</span> ${text}</li>`;
     if (r.busy) return '<li>Checking…</li>';
     return li(r.browser, r.browser ? 'Sound in this browser: on.' : 'Sound in this browser: blocked. Click anywhere on this page, then press Test the sound again.')
-      + li(r.clips, r.clips ? 'Pip’s recorded voice: ready.' : r.file ? 'Pip’s recorded voice: not available when the app is opened as a file. Pip uses the computer’s own voice.' : 'Pip’s recorded voice: could not load. Pip uses the computer’s own voice.')
+      + li(r.clips, r.clips ? 'Pip’s recorded voice: ready.' : r.file ? 'Pip’s recorded voice: not available when the app is opened as a file. Pip uses the voice built into this device.' : 'Pip’s recorded voice: could not load. Pip uses the voice built into this device.')
       + li(r.dv || r.lang === 'en', r.dv ? `<span>Device voice for this language:</span> <b data-notr>${esc(r.dv)}</b>` : r.lang === 'en' ? 'Device voice for this language: none (Pip’s recordings still play).' : 'This device has no voice for this language. The words stay on the screen.')
       + li(r.music, r.music ? 'Music for Pip and Zuri: ready.' : 'Music for Pip and Zuri: could not load.')
       + li(r.bg !== false, r.bg === 'off' ? 'Background music: off (turn it on below or from the Music button on the map).' : r.bg ? 'Background music: ready.' : 'Background music: could not load.')
       + li(r.voiceVol > 0, `Pip’s voice volume: ${r.voiceVol}%.`)
       + li(r.sfxVol > 0, r.sfxVol > 0 ? `Sound effects and music volume: ${r.sfxVol}%.` : 'Sound effects and music: off.')
-      + '<li class="tip">Everything says ready but you heard nothing? Then the sound is stopped outside the app. Check that the computer’s volume is up and not muted, that sound goes to the right speakers or headphones, and that this browser tab is not muted (in Chrome, right-click the tab and choose Unmute site).</li>';
+      + '<li class="tip">Everything says ready but you heard nothing? Then the sound is stopped outside the app. Check that this device’s volume is up and not muted, that sound goes to the right speakers or headphones, and that this browser tab is not muted (in Chrome, right-click the tab and choose Unmute site).</li>';
   }
   async function soundCheck() {
     SOUNDCHECK = { busy: true }; render();

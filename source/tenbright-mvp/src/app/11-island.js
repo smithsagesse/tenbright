@@ -28,7 +28,7 @@
     session = null; render();
     speak(I.quest ? questSay(I.quest) : ISLAND_HI);
   }
-  const ISLAND_HI = 'Welcome to Maker Island! Pick a material and tap the island to build. Tap Challenges when you want a building challenge.';
+  const ISLAND_HI = 'Welcome to Maker Island! Pick a block, then tap the island to build. Tap Challenges when you want a building challenge.';
   const questSay = (q) => E.ISLAND_QUESTS[q.id].name + '. ' + q.goal;
   function islandTap(r, c) {
     const ch = child(), I = islandData(ch), v = view.isl;

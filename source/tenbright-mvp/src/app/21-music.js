@@ -109,7 +109,7 @@
     explore: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#FFFFFF" stroke="#0052B5" stroke-width="2.5"></circle><path d="M20 8 L24 20 L20 32 L16 20 Z" fill="#0052B5"></path><path d="M20 8 L24 20 L16 20 Z" fill="#E5484D"></path></svg>',
     relax: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M27 6 A14 14 0 1 0 34 27 A11 11 0 1 1 27 6 Z" fill="#F4C542" stroke="#7E3A0E" stroke-width="1.5"></path><circle cx="12" cy="10" r="1.6" fill="#0052B5"></circle><circle cx="8" cy="22" r="1.3" fill="#0052B5"></circle></svg>'
   };
-  const MUSIC_CHOICES = [['auto', 'Match what I am doing', 'Thinking music in lessons, playful music in games, calm music on the map.'], ['focus', 'Focus', 'Soft piano for thinking.'], ['explore', 'Explore', 'Gentle rhythms for games.'], ['relax', 'Relax', 'Calm piano, rain and a stream.']];
+  const MUSIC_CHOICES = [['auto', 'Match what I am doing', 'Thinking music in lessons, playful music in games, calm music on the map.'], ['focus', 'Thinking', 'Soft piano for thinking.'], ['explore', 'Explore', 'Gentle rhythms for games.'], ['relax', 'Relax', 'Calm piano, rain and a stream.']];
   const musicBtn = () => `<button class="kbtn music-btn" data-act="musicOpen" aria-haspopup="dialog">${icoNote} ${musicOn() ? 'Music: on' : 'Music: off'}</button>`;
   function musicVolIndex() { const v = musicVol(); let best = 0; MUSIC_VOLS.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(MUSIC_VOLS[best] - v)) best = i; }); return best; }
   function musicCard() {
@@ -122,7 +122,7 @@
         <div class="music-onoff" role="group" aria-label="Music"><button class="kbtn" data-act="musicSet" data-on="1" aria-pressed="${on}" ${on ? '' : 'data-autofocus'}>Music on</button><button class="kbtn" data-act="musicSet" data-on="0" aria-pressed="${!on}" ${on ? 'data-autofocus' : ''}>Music off</button></div>
         <div class="music-envs" role="group" aria-label="Kind of music">${MUSIC_CHOICES.map(([k, name, desc]) => `<button class="music-env" data-act="musicEnv" data-env="${k}" aria-pressed="${on && env === k}">${MUSIC_ICON[k]}<span><b>${name}</b><span>${desc}</span></span></button>`).join('')}</div>
         <div class="music-vol" role="group" aria-label="Music volume"><button class="kbtn" data-act="musicVol" data-d="-1" ${vi === 0 ? 'disabled' : ''}>Quieter</button><span class="music-dots" aria-label="Volume ${vi + 1} of ${MUSIC_VOLS.length}">${MUSIC_VOLS.map((_, i) => `<i class="${i <= vi ? 'on' : ''}"></i>`).join('')}</span><button class="kbtn" data-act="musicVol" data-d="1" ${vi === MUSIC_VOLS.length - 1 ? 'disabled' : ''}>Louder</button></div>
-        ${blocked ? `<p class="hint-text">${location.protocol === 'file:' ? 'Music plays when Tenbright runs as a web app, not from a saved file.' : 'Music could not load on this device.'}</p>` : ''}
+        ${blocked ? `<p class="hint-text">${location.protocol === 'file:' ? 'Music can\u2019t play here. Ask a grown-up to open Tenbright in the web browser.' : 'The music didn\u2019t start. Try again later.'}</p>` : ''}
         <div class="dest-actions"><button class="kbtn" data-act="say" data-text="${esc(MUSIC_SAY)}">${icoSpeaker} Listen</button><button class="kbtn" data-act="musicClose">Close</button></div>
       </section>`;
   }

@@ -39,7 +39,7 @@
     builder: () => `<span class="sl-th">${SHP.svgCompose('hexRhombuses', 2, { size: 64 })}</span>`,
     explorer: () => `<span class="sl-th">${SHP.svg3d('cube', { size: 60, show: { vertices: true } })}${SHP.svg3d('cone', { size: 60 })}</span>`
   };
-  const PATH_REAL = 'Robots, games and delivery drones follow step-by-step instructions like these.';
+  const PATH_REAL = 'Robots, games and delivery drones follow steps like these.';
   function pathGrid(v) {
     const c = 44, x0 = 34, top = 10, N = E.PATH_SIZE, H = (N - 1) * c, X = (x) => x0 + x * c, Y = (y) => top + H - y * c;
     let g = '';

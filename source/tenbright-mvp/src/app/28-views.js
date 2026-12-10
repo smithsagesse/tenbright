@@ -34,7 +34,7 @@
         <div class="hero-media" aria-hidden="true" data-3d><picture class="hero-pic"><img class="hero-img" src="art/welcome.webp" srcset="art/welcome.webp 960w, art/welcome-1600.webp 1600w, art/welcome-2560.webp 2560w" sizes="(min-width: 721px) 640px, 100vw" width="960" height="1023" alt="" decoding="async" fetchpriority="high" data-depth="art/welcome-depth.webp" data-pos="50 30" data-amp="0.018 0.012" data-focus="0.45"></picture>
         <div class="hero-scrim"></div></div>
         <div class="hero-bar">
-          <div class="wordmark">${markSvg} Tenbright <small>MVP preview</small></div>
+          <div class="wordmark">${markSvg} Tenbright <small>Early version</small></div>
           <div class="row lang-pick" role="group" aria-label="Language" data-notr>${Object.entries(I.LANGS).map(([k, v]) => `<button class="btn ${lang() === k ? 'primary' : ''}" data-act="lang" data-l="${k}" lang="${I.HTML_LANG[k]}" aria-pressed="${lang() === k}">${v}</button>`).join('')}</div>
         </div>
         <div class="hero-copy">
@@ -48,7 +48,7 @@
           <div class="card"><span class="eyebrow">For grown-ups first</span><p>You set things up and give consent. Your child never sees a form, a price or an ad.</p><button class="btn primary" data-act="gate" data-next="consent">Set up as a parent</button></div>
           <div class="card"><span class="eyebrow">Just looking?</span><p>Open a sample learner with a week of made-up progress, including a common subtraction mix-up.</p><button class="btn" data-act="gate" data-next="sample">Try the sample learner</button></div>
         </div>
-        <p class="note">This preview keeps everything on this device, in this browser. Nothing is sent to a server, shared, or used to train AI. Clearing your browser data erases it.</p>
+        <p class="note">This preview keeps everything on this device, in this browser. Clearing your browser data erases it.</p>
         ${footerLinks()}
       </main>`;
     },
@@ -78,7 +78,7 @@
           <h2 style="font-size:20px">Voice answers (off unless you turn them on)</h2>
           <p>If you switch on voice answers on the grown-ups page, your child can tap the Talk button and say a number or a short command such as "next". Speech is turned into text by your browser on this device; Tenbright uses it only if the browser can promise this happens on the device. The words are used once to read the answer and are then discarded. No audio and no transcript is recorded, kept or sent to us or anyone else. The microphone is used only after a tap on Talk, for one short answer. Pip never asks your child to say their name or anything about themselves. You can switch voice answers off at any time.</p>
           <h2 style="font-size:20px">Where it is kept</h2>
-          <p>In this preview, everything stays in this browser on this device. Nothing is sent to us or to anyone else. The app loads no outside fonts, analytics, ads or trackers. Pip's voice is recorded audio made with an AI voice model and included in the app; if a sentence has no recording, a voice built into your device reads it. Speech recognition, if you turn it on, runs only on your device.</p>
+          <p>In this preview, everything stays in this browser on this device. Nothing is sent to us or to anyone else. The app loads no outside fonts, analytics, ads or trackers. Pip's and Zuri's voices are recordings included in the app. If a sentence has no recording, a voice built into your device reads it. Speech recognition, if you turn it on, runs only on your device.</p>
           <h2 style="font-size:20px">How we use it</h2>
           <p>Only to choose your child's next activity, to check that learning lasts, and to show you their progress. We do not sell or share children's information, show ads, build marketing profiles, or use it to train AI.</p>
           <h2 style="font-size:20px">How long we keep it</h2>
@@ -317,7 +317,7 @@
       }
       const mnote = mistake && session.mnote ? `<div class="feedback ${session.mnote.ok ? 'ok' : 'clue'} pop">${session.mnote.ok ? icoCheck : icoClue}<div>${esc(session.mnote.text)}</div></div>` : '';
       if (fb && !fb.ok) fbHtml = `<div class="feedback clue pop">${icoClue}<div>${escM(fb.text)}${fb.showSteps ? explainHtml(it) : ''}</div></div>`;
-      const modeLabel = { placement: 'Number adventure', learn: 'Guided practice', practice: 'Practice', check: 'Relighting a lantern', remediate: 'Looking closer', review: 'Mixed review' }[session.mode];
+      const modeLabel = { placement: 'Number adventure', learn: 'Guided practice', practice: 'Practice', check: 'Relighting a lantern', remediate: 'Looking closer', review: 'A little of everything' }[session.mode];
       const done = session.count, cap = session.cap;
       const actionBtn = mistake && session.mstage === 'why' ? ''
         : fb && (fb.ok || fb.final)
@@ -382,7 +382,7 @@
         <div class="panel line-panel">
           <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `Where does <span class="num big-target">${fracHtml(esc(li.label))}</span> go? Tap the line.`}</p></div></div>
           <svg class="nl line-svg" viewBox="0 0 ${W} 160" width="${W}" role="img" aria-label="Number line from ${li.lo} to ${li.hiLabel}${placed !== null ? ', marker at ' + (Math.round(placed / step) * step).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''}" data-act="linePlace" data-lo="${li.lo}" data-hi="${li.hi}" data-pad="${pad}" data-w="${W}">${g}</svg>
-          <label class="sr-only" for="line-range">Marker position</label>
+          <label class="sr-only" for="line-range">Your marker</label>
           <input id="line-range" class="line-range" type="range" min="${li.lo}" max="${li.hi}" step="${step}" value="${placed === null ? (li.lo + li.hi) / 2 : placed}" ${L.checked ? 'disabled' : ''}>
           <div class="walk-nav">${L.checked ? `<span></span><button class="kbtn big" data-act="lineNext" data-autofocus>${L.i + 1 >= L.items.length ? 'Finish' : 'Next'}</button>` : `<span class="hint-text">Or use the slider and arrow keys.</span><button class="kbtn big" data-act="lineCheck" ${placed === null ? 'disabled' : ''}>Check</button>`}</div>
         </div>
@@ -559,10 +559,10 @@
         <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Maker Island</h1><button class="kbtn" data-act="say" data-text="${esc(q ? questSay(q) : ISLAND_HI)}">${icoSpeaker} Listen</button></div>
         <div class="panel game-panel it-panel" style="width:100%">
           <div class="pip-say"><div class="pip-fig pose-point">${guideId() === 'zuri' ? zuriChar(90, 'point') : pipPose(90, 'point', { react: reactNow() })}</div><div class="bubble it-card">${card}</div></div>
-          <div class="it-pal" role="group" aria-label="Materials">${pal}</div>
+          <div class="it-pal" role="group" aria-label="Blocks">${pal}</div>
           ${lockedMats.length ? `<p class="hint-text it-lockhint">${lockedMats.map((M) => `<span>${esc(M.name)}</span> <span>opens with</span> <span>${esc(E.SKILLS[M.open || M.lit].name)}</span>`).join(' · ')}</p>` : ''}
           <div class="it-scroll"><div class="it-grid${mirror ? ' mirror' : ''}" role="group" aria-label="Island, 10 rows of 10 tiles. Use the arrow keys to move and Enter to build.">${tiles}</div></div>
-          ${noticeAtLeast(1.4) ? '<p class="hint-text">Your island is saved on this device.</p>' : '<p class="hint-text">Your island is not saved yet. A grown-up can turn on saving on the grown-ups page.</p>'}
+          ${noticeAtLeast(1.4) ? '<p class="hint-text">Your island is saved here.</p>' : '<p class="hint-text">Your island is not saved yet. A grown-up can turn on saving on the grown-ups page.</p>'}
           <section class="it-badges" aria-label="Maker badges"><h2 class="it-h2">Maker badges</h2><ul>${badges.map((b) => `<li class="${b.got ? 'got' : ''}"><span class="it-bico" aria-hidden="true">${b.got ? icoStar : ''}</span><b>${esc(b.name)}</b><span class="hint-text">${b.got ? 'Earned' : esc(b.how)}</span></li>`).join('')}</ul></section>
         </div>
       </div></main>`;
@@ -576,7 +576,7 @@
           const P = E.PROJECTS[id], open = E.projectOpen(ch.skills, id), plays = (ch.projects || {})[id] || [];
           const pic = projPic(id, PROJ_SAMPLE[id], 9, false);
           return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${pic}</div><h2>${P.name}</h2><p>${esc(P.idea)}</p>${open ? `<button class="kbtn big" data-act="projStart" data-id="${id}">${plays.length ? 'Build again' : 'Start building'}</button>` : `<p class="hint-text"><span>Opens when this is lit:</span> ${P.needs.map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`}</div>`;
-        }).join('')}${(() => { const open = pathOpenOk(ch); return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${PATH_ART}</div><h2>Pip’s Path</h2><p>Give Pip step-by-step instructions</p>${open ? '<button class="kbtn big" data-act="pathOpen">Start coding</button>' : `<p class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS.GE03.name)}</span></p>`}</div>`; })()}</div>
+        }).join('')}${(() => { const open = pathOpenOk(ch); return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${PATH_ART}</div><h2>Pip’s Path</h2><p>Tell Pip where to go, step by step</p>${open ? '<button class="kbtn big" data-act="pathOpen">Start coding</button>' : `<p class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS.GE03.name)}</span></p>`}</div>`; })()}</div>
       </div></main>`;
     },
 
@@ -730,7 +730,7 @@
       return `<main class="stage"><div class="end">
         <h1>Warm-up done!</h1>
         ${pipPose(150, 'dance', { react: reactNow() })}
-        <p class="speech">On average you were ${avg}% away from the true spot.${prev !== null ? (avg < prev ? ` That is sharper than your recent ${prev}%!` : avg === prev ? ' Just like last time. Steady!' : ` Your recent best average is ${prev}%. Every warm-up trains your number sense.`) : ' Next time, try to get even closer.'}</p>
+        <p class="speech">On average you were ${avg}% away from the true spot.${prev !== null ? (avg < prev ? ` That is sharper than your recent ${prev}%!` : avg === prev ? ' Just like last time. Steady!' : ` Your recent best average is ${prev}%. Every warm-up helps you get better at numbers.`) : ' Next time, try to get even closer.'}</p>
         ${badgeNews(session.lineBadges)}
         <div class="row" style="justify-content:center"><button class="kbtn big" data-act="pipIdea" data-autofocus>Pip's idea: keep going</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
       </div></main>`;
@@ -752,7 +752,7 @@
           ${canDoHtml(ch)}${journeyHtml(ch)}
           <div class="grid2">
             <section class="card"><span class="eyebrow">Things I can do now</span>${lit.length ? `<ol class="jlist">${lit.slice(0, 12).map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><span class="hint-text" data-notr>${new Date(ch.skills[id].masteredAt).toLocaleDateString(I.HTML_LANG[lang()], { month: 'short', day: 'numeric' })}</span></li>`).join('')}</ol>` : '<p>Nothing yet. Your first lantern is waiting!</p>'}${placed ? `<p class="hint-text">Plus ${placed} skill${placed > 1 ? 's' : ''} I already knew when I started.</p>` : ''}</section>
-            <section class="card"><span class="eyebrow">My number sense</span>${spark || '<p>Play a Lantern Line warm-up to start your number-sense line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. Lower is sharper.</p>` : ''}</section>
+            <section class="card"><span class="eyebrow">My number line</span>${spark || '<p>Play a Lantern Line warm-up to start your number line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. A lower line means you got closer.</p>` : ''}</section>
             <section class="card"><span class="eyebrow">Detective work</span><p>Pip's mistakes I found: <b class="num">${st.mistakesSpotted || 0}</b></p><p>Pip's mistakes I fixed: <b class="num">${st.mistakesFixed || 0}</b></p><p>Times I explained why: <b class="num">${st.whyRight || 0}</b></p></section>
           </div>
           <div class="grid2">

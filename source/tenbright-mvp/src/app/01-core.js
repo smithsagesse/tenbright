@@ -8,7 +8,7 @@
   const NOTICE_VERSION = 'Privacy notice v1.5, December 4, 2026';
   // Discovery Adventure (Tenbright 2.0): Pip's words for the starting walk
   const ADV = {
-    intro: "Hi, I'm Pip! I'm a helper made by the Tenbright team using a computer, and my voice is made by a computer too. Welcome, Math Explorer! Let's go on a number adventure. I'll give you some puzzles. Some will be easy. Some may be tricky. That's okay! Every puzzle helps me learn how to help you.",
+    intro: "Hi, I'm Pip! Welcome, Math Explorer! Let's go on a number adventure. I'll give you some puzzles. Some will be easy. Some may be tricky. That's okay! Every puzzle helps me learn how to help you.",
     back: "Welcome back, Math Explorer! I saved your place in the adventure. Let's keep going.",
     rest: 'You can keep going, or take a break. I will save your place.',
     found: 'We also found some skills to practice. Let\'s build them together!'

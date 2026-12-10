@@ -5,11 +5,11 @@
   // Reached from the end of a lesson or practice ("Paper practice"), from the grown-ups page (suggested sheets for the skills in
   // progress, and every sheet by grade and place). Children see the sheet and "Ask a grown-up to print it"; the answer key is
   // offered only on the grown-ups route.
-  const WB_LEVEL_NAME = { foundation: 'Foundation', practice: 'Practice', challenge: 'Challenge' };
+  const WB_LEVEL_NAME = { foundation: 'Getting started', practice: 'Practice', challenge: 'Challenge' };
   const WB_LEVEL_WHY = {
-    foundation: 'Foundation: a worked example, questions with a hint, then a few on your own.',
+    foundation: 'Getting started: one worked example, questions with a hint, then a few on your own.',
     practice: 'Practice: a worked example, then questions on your own and a story.',
-    challenge: 'Challenge: fewer plain questions, more thinking: find a mistake, a missing step, a new story.'
+    challenge: 'Challenge: fewer plain questions and more thinking. Find a mistake, a missing step, a new story.'
   };
   const WB_REFLECT = {
     foundation: 'Which problem was easiest? Draw or write how you did it.',
@@ -155,7 +155,7 @@
         <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
         <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
         ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}
-        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button>${wbChild() && noticeAtLeast(1.5) ? `<button class="kbtn" data-act="wbSave" ${wbIsSaved(wbChild(), w) ? 'disabled' : ''}>${wbIsSaved(wbChild(), w) ? 'Saved' : 'Save for later'}</button>` : ''}<button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice in the app</button></div>
+        <div class="row"><button class="kbtn big" data-act="wbPrint">Print or save as PDF</button>${wbChild() && noticeAtLeast(1.5) ? `<button class="kbtn" data-act="wbSave" ${wbIsSaved(wbChild(), w) ? 'disabled' : ''}>${wbIsSaved(wbChild(), w) ? 'Saved' : 'Save for later'}</button>` : ''}<button class="kbtn" data-act="wbNew">A new sheet</button><button class="kbtn" data-act="wbApp">Practice with Pip</button></div>
         ${w.note === 'file' ? '<p class="wb-note">The sheet was saved as a file. Open it to print it, or to save it as a PDF.</p>' : w.note === 'nofile' ? '<p class="wb-note">The sheet could not be saved here. Open Tenbright in a web browser to print it.</p>' : w.note === 'saved' ? '<p class="wb-note">Saved for later. Find it under Saved for later.</p>' : ''}
         ${w.adult && !noticeAtLeast(1.5) ? '<p class="hint-text">To save sheets for later, agree to the updated privacy notice on the grown-ups page.</p>' : ''}
       </section>

@@ -105,7 +105,7 @@
     MM5: { name: 'Used 100 for every unit', parent: 'Converts as if every big unit held 100 small units.', clue: 'A clue! Not every unit has 100 parts. Check how many small units make one big unit.' },
     DG6: { name: 'Length, not the count', parent: 'Gives the number on the line plot instead of counting the X marks above it.', clue: 'A clue! The number on the line is the length. Count the X marks above it.' },
     DG7: { name: 'The total, not each share', parent: 'Gives the total amount when the question asks how much each one gets after sharing equally.', clue: 'A clue! That is all of it together. Share it equally: divide by how many there are.' },
-    MG3: { name: 'Read the other scale', parent: 'Reads the protractor row that starts at the wrong side.', clue: 'A clue! Start at the 0 where the first side lies, and read that row of numbers.' },
+    MG3: { name: 'Read the other scale', parent: 'Reads the protractor row that starts at the wrong side.', clue: 'A clue! Start at the 0 where the first side lies. Read that row of numbers.' },
     MG4: { name: 'Read the end, not the angle', parent: 'Gives the number where the second side points when the first side is not on 0.', clue: 'A clue! The first side is not on 0. Take the start from the end.' },
     SH1: { name: 'Counted only what shows', parent: 'Counts only the faces, edges or corners in front, and forgets the ones at the back.', clue: 'A clue! Some faces hide at the back. Think of turning the shape around.' },
     SH2: { name: 'Edges and corners mixed up', parent: 'Counts the corners when the question asks for edges, or the edges when it asks for corners.', clue: 'A clue! An edge is a line where two faces meet. A corner is a point.' },
@@ -142,22 +142,22 @@
     PV05: S('Expanded form', 'meadows', ['PV04'], '2.NBT.A.3'),
     PV06: S('Number names to 1,000', 'meadows', ['PV03'], '2.NBT.A.3'),
     PV07: S('Count and skip-count by 5, 10, 100', 'meadows', ['PV03'], '2.NBT.A.2'),
-    PV08: S('Zero as a placeholder', 'meadows', ['PV04'], '2.NBT.A.1'),
-    PV09: S('Flexible tens and ones', 'meadows', ['PV05'], '2.NBT.A.1'),
+    PV08: S('Zero holds a place', 'meadows', ['PV04'], '2.NBT.A.1'),
+    PV09: S('Tens and ones, many ways', 'meadows', ['PV05'], '2.NBT.A.1'),
     PV10: S('Compare 3-digit numbers', 'meadows', ['PV04'], '2.NBT.A.4'),
     PV11: S('Numbers on a number line', 'meadows', ['PV07'], '2.MD.B.6'),
     PV12: S('Add or subtract 10 or 100', 'meadows', ['PV04', 'PV07'], '2.NBT.B.8'),
     PV13: S('Round to the nearest 10', 'meadows', ['PV11'], '3.NBT.A.1'),
     PV14: S('Round to the nearest 100', 'meadows', ['PV13'], '3.NBT.A.1'),
     AS01: S('Add and subtract within 20', 'river', [], '2.OA.B.2'),
-    AS02: S('Make-ten strategy', 'river', ['AS01'], '2.OA.B.2'),
+    AS02: S('Make a ten', 'river', ['AS01'], '2.OA.B.2'),
     AS03: S('Fact families', 'river', ['AS01'], '2.OA.B.2'),
     AS04: S('Add 2-digit numbers, no regrouping', 'river', ['PV04', 'AS01'], '2.NBT.B.5'),
     AS05: S('Add 2-digit numbers by making a ten', 'river', ['AS04', 'PV01', 'AS02'], '2.NBT.B.5'),
     AS06: S('Subtract 2-digit numbers, no regrouping', 'river', ['PV04', 'AS03'], '2.NBT.B.5'),
     AS07: S('Subtract 2-digit numbers by breaking a ten', 'river', ['AS06', 'PV09'], '2.NBT.B.5'),
     AS08: S('Add up to four 2-digit numbers', 'river', ['AS05'], '2.NBT.B.6'),
-    AS09: S('Compensation: use a friendly number', 'river', ['AS05'], '2.NBT.B.9'),
+    AS09: S('Make a friendly number', 'river', ['AS05'], '2.NBT.B.9'),
     AS10: S('Count up to find a difference', 'river', ['AS07', 'PV11'], '2.NBT.B.9'),
     AS11: S('Add 3-digit numbers with regrouping', 'river', ['AS05', 'PV02'], '2.NBT.B.7'),
     AS12: S('Subtract 3-digit numbers with regrouping', 'river', ['AS07', 'PV09'], '2.NBT.B.7'),
@@ -165,7 +165,7 @@
     AS14: S('Standard algorithm for addition', 'river', ['AS11'], '3.NBT.A.2'),
     AS15: S('Standard algorithm for subtraction', 'river', ['AS12', 'AS13'], '3.NBT.A.2'),
     AS16: S('Estimate and check', 'river', ['PV13', 'PV14', 'AS14'], '3.OA.D.8'),
-    AS17: S('Explain why a strategy works', 'river', ['AS09', 'AS14'], '2.NBT.B.9'),
+    AS17: S('Tell why a way works', 'river', ['AS09', 'AS14'], '2.NBT.B.9'),
     MU01: S('Odd and even by pairing', 'orchard', ['AS01'], '2.OA.C.3'),
     MU02: S('Arrays as repeated addition', 'orchard', ['AS08'], '2.OA.C.4'),
     MU03: S('Multiply as equal groups', 'orchard', ['MU02'], '3.OA.A.1'),
@@ -182,7 +182,7 @@
     MU14: S('Multiply by multiples of 10', 'orchard', ['MU06', 'PV04'], '3.NBT.A.3'),
     MU15: S('Patterns in the times table', 'orchard', ['MU12'], '3.OA.D.9'),
     MU16: S('All facts to 10 × 10', 'orchard', ['MU12'], '3.OA.C.7'),
-    WP01: S('Join and separate stories', 'bridge', ['AS04', 'AS06'], '2.OA.A.1'),
+    WP01: S('Put-together and take-apart stories', 'bridge', ['AS04', 'AS06'], '2.OA.A.1'),
     WP02: S('Part-part-whole stories', 'bridge', ['AS03'], '2.OA.A.1'),
     WP03: S('Compare stories', 'bridge', ['AS10'], '2.OA.A.1'),
     WP04: S('Equal-groups stories', 'bridge', ['MU03'], '3.OA.A.3'),
@@ -255,8 +255,8 @@
     GE02: S('Angles that fit together', 'shapes', ['GE01', 'AS10'], '4.MD.C.7'),
     GE03: S('Points on a grid', 'shapes', ['GE01', 'PV07'], '5.G.A.2'),
     // Money & Wealth Adventures (owner approved Nov 26, 2026): the math of money, with pretend money only
-    FN01: S('Price times quantity', 'market', ['MU06', 'MY03'], '3.OA.A.3'),
-    FN02: S('Revenue, cost and profit', 'market', ['FN01', 'WP05'], '3.OA.D.8'),
+    FN01: S('Price times how many', 'market', ['MU06', 'MY03'], '3.OA.A.3'),
+    FN02: S('Money in, money out and profit', 'market', ['FN01', 'WP05'], '3.OA.D.8'),
     FN04: S('Saving plan: weeks to a goal', 'market', ['FN01', 'F408'], '4.OA.A.3'),
     FN03: S('Dollars and cents', 'market', ['F418', 'MY04'], '4.MD.A.2'),
     FN05: S('Share of a company', 'market', ['F417'], '4.NF.B.4'),
@@ -488,7 +488,7 @@
   const QUAD_FACTS = [
     ['Is every square a rectangle?', 'Yes', 'A square has 4 right angles, so it is a rectangle too.'],
     ['Is every rectangle a square?', 'No', 'Some rectangles have sides that are not all the same length.'],
-    ['Is every square a rhombus?', 'Yes', 'A square has 4 sides of the same length, so it is a rhombus too.'],
+    ['Is every square a rhombus?', 'Yes', 'A square has 4 sides of the same length. So it is a rhombus too.'],
     ['Is a trapezoid a quadrilateral?', 'Yes', 'It has 4 sides, so it is a quadrilateral.'],
     ['Is every quadrilateral a rectangle?', 'No', 'Some quadrilaterals have no right angles.']
   ];
@@ -509,7 +509,7 @@
     return [look, 'So it is ' + aName(D.name) + '.'];
   }
   function solidSteps(id) {
-    const look = { cube: 'Every face is a square.', cuboid: 'Its faces are rectangles.', sphere: 'It is round all over, like a ball. It has no flat faces.', cylinder: 'It has 2 flat circle faces and a curved side.', cone: 'It has 1 flat circle face and a curved side that comes to a point.', squarepyramid: 'It has a square at the bottom and triangles that meet at a point.' }[id];
+    const look = { cube: 'Every face is a square.', cuboid: 'Its faces are rectangles.', sphere: 'It is round all over, like a ball. It has no flat faces.', cylinder: 'It has 2 flat circle faces and a curved side.', cone: 'It has 1 flat circle face. Its curved side comes to a point.', squarepyramid: 'It has a square at the bottom and triangles that meet at a point.' }[id];
     return [look, 'So it is a ' + SH.SHAPES_3D[id].name + '.'];
   }
   // what makes a shape its shape (1.G.A.1: defining, not color, size or which way it turns)
@@ -523,9 +523,9 @@
   ];
   const FAMILY = {
     square: { clue: 'A shape has 4 sides of the same length and 4 right angles.', has: 'It has 4 equal sides and 4 right angles.', why: 'So it is a square, the most exact name.', names: ['quadrilateral', 'parallelogram', 'rectangle', 'rhombus'] },
-    rectangle: { clue: 'A shape has 4 right angles, but its sides are not all the same length.', has: 'It has 4 right angles.', why: 'Its sides are not all equal, so it is a rectangle, not a square.', names: ['quadrilateral', 'parallelogram', 'rectangle'] },
+    rectangle: { clue: 'A shape has 4 right angles. But its sides are not all the same length.', has: 'It has 4 right angles.', why: 'Its sides are not all equal, so it is a rectangle, not a square.', names: ['quadrilateral', 'parallelogram', 'rectangle'] },
     rhombus: { clue: 'A shape has 4 sides of the same length, but no right angles.', has: 'It has 4 equal sides.', why: 'It has no right angles, so it is a rhombus, not a square.', names: ['quadrilateral', 'parallelogram', 'rhombus'] },
-    parallelogram: { clue: 'A shape has 2 pairs of parallel sides, no right angles, and its sides are not all the same length.', has: 'It has 2 pairs of parallel sides.', why: 'No right angles and no 4 equal sides, so it is a parallelogram.', names: ['quadrilateral', 'parallelogram'] }
+    parallelogram: { clue: 'A shape has 2 pairs of parallel sides. It has no right angles. Its sides are not all the same length.', has: 'It has 2 pairs of parallel sides.', why: 'No right angles and no 4 equal sides, so it is a parallelogram.', names: ['quadrilateral', 'parallelogram'] }
   };
   const FAMILY_FACTS = [
     ['Is every square a parallelogram?', 'Yes', 'A square has 2 pairs of parallel sides, so it is a parallelogram.'],
@@ -1123,7 +1123,7 @@
     F413(r) {
       const d = r.pick([2, 3, 4, 5, 6, 8, 10]), n = r.int(1, d - 1), k = r.int(2, 5);
       if (gcd(n, d) !== 1) return GEN.F413(r);
-      return num('F413', n + '/' + d + ' = ?/' + d * k, n * k, { MF1: n + d * k - d }, [d + ' × ' + k + ' = ' + d * k + ', so each piece is cut into ' + k + ' smaller pieces, and the top is multiplied by ' + k + ' too.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: [{ n, d }, { n: n * k, d: d * k, ask: true }] }, { a: n, b: k, op: '×' });
+      return num('F413', n + '/' + d + ' = ?/' + d * k, n * k, { MF1: n + d * k - d }, [d + ' × ' + k + ' = ' + d * k + '. So each piece is cut into ' + k + ' smaller pieces. The top is multiplied by ' + k + ' too.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: [{ n, d }, { n: n * k, d: d * k, ask: true }] }, { a: n, b: k, op: '×' });
     },
     F414(r) {
       const pairs = [[2, 3], [2, 4], [3, 4], [2, 5], [4, 5], [3, 6], [4, 8], [2, 6], [5, 10], [3, 5], [4, 6], [6, 8]];
@@ -1158,7 +1158,7 @@
       if (v === 0) { const t = r.int(1, 9); return num('F418', 'Write ' + t + '/10 as hundredths: ?/100', 10 * t, { MD4: t }, ['1 tenth is 10 hundredths.', t + ' × 10 = ' + 10 * t], { type: 'decgrid', hundredths: 10 * t }, { a: t, b: 10, op: '×' }); }
       if (v === 1) { const t = r.int(1, 8), h = r.int(1, 9); return num('F418', t + '/10 + ' + h + '/100 = ?/100', 10 * t + h, { MF6: t + h }, [t + '/10 = ' + 10 * t + '/100.', 10 * t + ' + ' + h + ' = ' + (10 * t + h)], { type: 'decgrid', hundredths: 10 * t + h }, { a: 10 * t, b: h, op: '+' }); }
       const n = r.int(1, 99), ans = dec(n, 2);
-      return num('F418', 'Write ' + n + '/100 as a decimal.', ans, { MD1: n < 10 ? '0.' + n : null }, [n + ' hundredths: the last digit goes in the hundredths place, two places after the point.', n + '/100 = ' + ans], { type: 'decgrid', hundredths: n }, { decimal: true, decVal: [n, 2] });
+      return num('F418', 'Write ' + n + '/100 as a decimal.', ans, { MD1: n < 10 ? '0.' + n : null }, [n + ' hundredths: the last digit is in the hundredths place. That is two places after the point.', n + '/100 = ' + ans], { type: 'decgrid', hundredths: n }, { decimal: true, decVal: [n, 2] });
     },
     F419(r) {
       const x = r.int(1, 9), y = r.int(10, 99); // x tenths vs y hundredths
@@ -1414,8 +1414,8 @@
       const prices = priceWeeks(r), w = (k) => prices[k - 1];
       const ups = [1, 2, 3].filter((k) => w(k + 1) > w(k)), downs = [1, 2, 3].filter((k) => w(k + 1) < w(k));
       const model = { type: 'priceline', prices };
-      if (ups.length && r.next() < 0.5) { const k = r.pick(ups); return num('FN08', 'How many dollars did the price go up from week ' + k + ' to week ' + (k + 1) + '?', w(k + 1) - w(k), { MW6: w(k + 1) }, ['Week ' + k + ': ' + w(k) + '. Week ' + (k + 1) + ': ' + w(k + 1) + '.', w(k + 1) + ' − ' + w(k) + ' = ' + (w(k + 1) - w(k))], model); }
-      if (downs.length && r.next() < 0.6) { const k = r.pick(downs); return num('FN08', 'How many dollars did the price go down from week ' + k + ' to week ' + (k + 1) + '?', w(k) - w(k + 1), { MW6: w(k + 1) }, ['Week ' + k + ': ' + w(k) + '. Week ' + (k + 1) + ': ' + w(k + 1) + '.', w(k) + ' − ' + w(k + 1) + ' = ' + (w(k) - w(k + 1))], model); }
+      if (ups.length && r.next() < 0.5) { const k = r.pick(ups); return num('FN08', 'Look at week ' + k + ' and week ' + (k + 1) + '. How many dollars did the price go up?', w(k + 1) - w(k), { MW6: w(k + 1) }, ['Week ' + k + ': ' + w(k) + '. Week ' + (k + 1) + ': ' + w(k + 1) + '.', w(k + 1) + ' − ' + w(k) + ' = ' + (w(k + 1) - w(k))], model); }
+      if (downs.length && r.next() < 0.6) { const k = r.pick(downs); return num('FN08', 'Look at week ' + k + ' and week ' + (k + 1) + '. How many dollars did the price go down?', w(k) - w(k + 1), { MW6: w(k + 1) }, ['Week ' + k + ': ' + w(k) + '. Week ' + (k + 1) + ': ' + w(k + 1) + '.', w(k) + ' − ' + w(k + 1) + ' = ' + (w(k) - w(k + 1))], model); }
       const hi = Math.max(...prices), wk = prices.indexOf(hi) + 1;
       return num('FN08', 'In which week was the price highest?', wk, { MW7: hi }, ['The highest point is ' + hi + ' dollars.', 'That point is above week ' + wk + '. So the week is ' + wk + '.'], model);
     },
@@ -1520,7 +1520,7 @@
         const T = counts.reduce((a, c, i) => a + c * (i + 1), 0);
         if (n < 4 || n > 10 || T % n || !counts[0] && !counts[2]) continue;
         const parts = counts.map((c, i) => [c, i + 1]).filter(([c]) => c), A = T / n, model = { type: 'lineplot', lo: 1, hi: 4, counts, unit: 'liters', t: 'jars', q: 4 };
-        return num('DA07', 'Zuri filled ' + n + ' jars with water. The line plot shows how much each jar holds. If she shares all the water equally among the ' + n + ' jars, how much will each jar hold? ?/4 liter', A, { DG7: T },
+        return num('DA07', 'Zuri filled ' + n + ' jars with water. The line plot shows how much each jar holds. She shares all the water equally among the ' + n + ' jars. How much does each jar hold? ?/4 liter', A, { DG7: T },
           ['Write each amount in quarters: ' + parts.map(([c, v]) => c + ' × ' + v + ' = ' + c * v).join(', ') + '.', parts.map(([c, v]) => c * v).join(' + ') + ' = ' + T, T + ' ÷ ' + n + ' = ' + A], model);
       }
       return GEN.DA07(r);
@@ -1648,7 +1648,7 @@
       if (k < 0.65) return num('GE13', 'How many sides does ' + aName(name) + ' have?', n, {}, ['The name tells the number of sides.', 'A' + aName(name).slice(1) + ' has ' + n + ' sides and ' + n + ' corners.'], { type: 'flat', id: name, color: r.pick(SHAPE_COLORS), marks: { vertices: true } });
       if (k < 0.85) {
         const m = r.next() < 0.5 ? n : r.pick([n - 1, n + 1].filter((x) => x >= 5 && x <= 10)), shown = 'irregular' + m;
-        return textChoice('GE13', 'Is this shape ' + aName(name) + '?', m === n ? 'Yes' : 'No', [m === n ? 'No' : 'Yes'], ['Count the straight sides: ' + countTo(m) + '.', m === n ? 'It has ' + n + ' sides, so it is ' + aName(name) + ', even with sides of different lengths.' : 'It has ' + m + ' sides, so it is not ' + aName(name) + '.'], { type: 'flat', id: shown, color: r.pick(SHAPE_COLORS), variant: r.int(0, 2), marks: { vertices: true } }, r);
+        return textChoice('GE13', 'Is this shape ' + aName(name) + '?', m === n ? 'Yes' : 'No', [m === n ? 'No' : 'Yes'], ['Count the straight sides: ' + countTo(m) + '.', m === n ? 'It has ' + n + ' sides, so it is ' + aName(name) + '. The sides can be different lengths.' : 'It has ' + m + ' sides, so it is not ' + aName(name) + '.'], { type: 'flat', id: shown, color: r.pick(SHAPE_COLORS), variant: r.int(0, 2), marks: { vertices: true } }, r);
       }
       return num('GE13', 'A stop sign is an octagon. How many corners does it have?', 8, {}, ['An octagon has 8 sides.', 'It has 8 corners, one where each pair of sides meets.'], { type: 'thing', id: 'stopsign' });
     },
@@ -1815,13 +1815,13 @@
     M04: 'Pip wrote the bottom digit when the top digit was zero.',
     M05: 'Pip wrote a two-digit sum in one place instead of making a ten.',
     M06: 'Pip made a ten but forgot to add it to the tens.',
-    M07: 'Pip used the digit on its own instead of what its place makes it worth.',
+    M07: 'Pip used the digit by itself. He forgot what its place makes it worth.',
     M08: 'Pip left out a zero that holds an empty place.',
     M09: 'Pip wrote the parts side by side instead of putting them together.',
     M11: 'Pip chopped off the end instead of finding the closer number.',
     M12: 'Pip counted the starting number too, so the answer is one off.',
     M13: 'Pip took away in the wrong order.',
-    M14: 'Pip picked the operation from one word instead of the whole story.',
+    M14: 'Pip picked plus or minus from one word. He did not read the whole story.',
     M15: 'Pip added the numbers instead of multiplying.',
     M16: 'Pip mixed up the rules for times 0 and times 1.',
     M18: 'Pip used a fact next door: one group too many or too few.',
@@ -1855,7 +1855,7 @@
     MX1: 'Pip wrote the parts side by side instead of adding them.',
     MX2: 'Pip found only two of the four parts.',
     MR1: 'Pip left a remainder big enough for one more group.',
-    MO1: 'Pip worked left to right and ignored the order rules.',
+    MO1: 'Pip worked left to right. He forgot the order rules.',
     DG1: 'Pip read the number for the wrong group.',
     DG2: 'Pip counted the pictures instead of using the key.',
     DG3: 'Pip left out one group.',
@@ -1956,12 +1956,12 @@
   const USE_REAL = {
     C101: 'People count when they check how many tickets, seats or steps there are.',
     C102: 'You add when you put two groups of toys or snacks together.',
-    C103: 'You take away when some cookies get eaten and you want to know what is left.',
+    C103: 'Some cookies get eaten. You take away to find what is left.',
     C104: 'Pairs that make 10 help you count money and points fast.',
     C105: 'Doubles help when you buy two of the same thing.',
     C106: 'You add three numbers to find a score over three turns.',
     C107: 'A missing number tells you how many more you need for a game.',
-    C108: 'The equal sign means fair: both sides are worth the same, like a fair trade.',
+    C108: 'The equal sign means fair. Both sides are worth the same, like a fair trade.',
     C109: 'Shops pack things in tens, like eggs in cartons and pencils in packs.',
     C110: 'You compare numbers to see which team has more points.',
     C111: 'Counting by tens helps you count dimes and stacks of 10.',
@@ -1971,7 +1971,7 @@
     PV01: 'Ten pennies make a dime, just like 10 ones make 1 ten.',
     PV02: 'Ten dimes make a dollar, just like 10 tens make 100.',
     PV03: 'Shops count big amounts in boxes of 100, packs of 10 and ones.',
-    PV04: 'The place of a digit tells you if a price is 5 dollars or 500 dollars.',
+    PV04: 'The place of a digit tells you the price. Is it 5 dollars or 500 dollars?',
     PV05: 'Builders and shops break numbers into hundreds, tens and ones to count fast.',
     PV06: 'Checks and tickets write numbers in words.',
     PV07: 'Skip-counting helps you count nickels, dimes and boxes fast.',
@@ -1979,7 +1979,7 @@
     PV09: 'A cashier can swap 1 ten for 10 ones to make change.',
     PV10: 'You compare big numbers to find the cheaper price or the bigger crowd.',
     PV11: 'A number line works like a road map or a ruler.',
-    PV12: 'Adding 10 or 100 helps with prices that go up by 10 or 100 dollars.',
+    PV12: 'Prices can go up by 10 or 100 dollars. Adding 10 or 100 helps then.',
     PV13: 'People round to the nearest 10 to make a quick plan.',
     PV14: 'People round to the nearest 100 when they guess crowds or costs.',
     AS01: 'You add and take away to keep score in a game.',
@@ -1990,24 +1990,24 @@
     AS06: 'You take away to find how much money is left after you buy something.',
     AS07: 'Breaking a ten is like trading a dime for 10 pennies to pay.',
     AS08: 'You add a list of numbers to find the total on a receipt.',
-    AS09: 'A friendly number makes a sum easy to do in your head at the shop.',
+    AS09: 'A friendly number makes a sum easy. You can do it in your head at the shop.',
     AS10: 'Counting up is how a cashier counts out your change.',
     AS11: 'You add 3-digit numbers to plan a trip or a big shopping list.',
-    AS12: 'You take away 3-digit numbers to see how far is left on a trip.',
+    AS12: 'On a trip, you take away 3-digit numbers. Then you know how far is left.',
     AS13: 'Taking away from 100 or 1,000 helps you find change from a big bill.',
     AS14: 'Adding in columns is how people check a bill line by line.',
     AS15: 'Taking away in columns helps you check a budget.',
     AS16: 'An estimate tells you if you have enough money before you pay.',
-    AS17: 'Knowing why a method works helps you catch mistakes in a bill.',
+    AS17: 'Knowing why a way works helps you catch mistakes in a bill.',
     MU01: 'Odd and even tells you if everyone can have a partner.',
-    MU02: 'Arrays are rows and columns, like seats in a theater or eggs in a carton.',
+    MU02: 'Arrays are rows and columns. Think of seats in a theater or eggs in a carton.',
     MU03: 'Equal groups help you count packs of juice or boxes of crayons.',
-    MU04: 'Skip-counting helps you find the cost of several things with the same price.',
-    MU05: 'Turn-around facts mean 3 rows of 5 is the same as 5 rows of 3.',
+    MU04: 'Skip-counting helps you find the cost of many things with the same price.',
+    MU05: 'Turn-around facts: 3 rows of 5 is the same as 5 rows of 3.',
     MU06: 'Facts with 2, 5 and 10 help you count coins and pairs of socks.',
     MU07: 'Times 0 and times 1 help you check costs fast.',
     MU08: 'Doubling helps you scale a recipe for more people.',
-    MU09: 'Facts with 3 and 6 help with packs of 3 and 6, like juice boxes.',
+    MU09: 'Facts with 3 and 6 help with packs of 3 and 6. Think of juice boxes.',
     MU10: 'Facts with 9 help you find the cost of 9 things fast.',
     MU11: 'Facts with 7 help you count days in weeks.',
     MU12: 'Square facts help you find the tiles in a square floor.',
@@ -2032,7 +2032,7 @@
     F407: 'A remainder tells you how many are left over when you make teams.',
     F408: 'Dividing helps you share costs or snacks equally.',
     F409: 'Factors help you arrange chairs in equal rows.',
-    F410: 'Prime numbers can only make 1 row, so they are hard to arrange in rows.',
+    F410: 'Prime numbers can only make 1 row. So they are hard to put in rows.',
     F411: 'Times as many helps you compare prices and sizes.',
     F412: 'Patterns help you plan savings that grow the same each week.',
     F413: 'Equal fractions help you swap measuring cups in a recipe.',
@@ -2046,15 +2046,15 @@
     F502: 'Times 10, 100 and 1,000 helps you change dollars into dimes or pennies.',
     F503: 'Scientists and builders measure to the thousandths.',
     F504: 'Comparing decimals helps you find the faster race time.',
-    F505: 'People round decimals to say a price or a weight simply.',
+    F505: 'People round decimals to say a price or a weight in an easy way.',
     F506: 'Big multiplying helps a business find the cost of a big order.',
     F507: 'Dividing by 2-digit numbers helps you share a cost among many people.',
     F508: 'You add and take away decimals with prices and measures.',
-    F509: 'Multiplying decimals helps you find the cost of several things.',
+    F509: 'Multiplying decimals helps you find the cost of many things.',
     F510: 'Dividing decimals helps you split a bill or a ribbon.',
     F511: 'Adding unlike fractions helps when a recipe uses different cups.',
     F512: 'A fraction can show how much each person gets when you share.',
-    F513: 'Multiplying fractions helps you take part of a part, like half of a half garden.',
+    F513: 'Multiplying fractions helps you take part of a part. Think of half of half a garden.',
     F514: 'Dividing by a fraction tells you how many pieces you can cut.',
     F515: 'Volume tells you how much a box or a tank can hold.',
     MY01: 'Knowing coins helps you pay at a shop.',
@@ -2163,7 +2163,7 @@
     GE03: () => 'A map uses a grid to show where places are.',
     DA01: () => 'After a nature walk, the class sorted what they found.',
     DA02: () => 'The class made a graph of what they collected.',
-    DA03: () => 'A museum shows its big collection on a graph.',
+    DA03: () => 'A museum shows how many things it has on a graph.',
     MS06: () => 'Zuri is building a bookshelf and checks her measurements.',
     DA04: () => 'The class measured what they found and marked each length.',
     DA05: () => 'The class measured to the nearest quarter inch.',
@@ -2598,21 +2598,21 @@
     jar: { name: 'Count the Jar', needs: ['MY02'], skills: ['MY02', 'AS10'], idea: 'What money is worth', real: 'Cashiers count coins starting with the ones worth the most.', home: 'Empty a coin jar together and count it, biggest coins first.' },
     change: { name: 'Check Your Change', needs: ['MY04'], skills: ['MY04', 'AS05'], idea: 'Making and checking change', real: 'Shoppers count up from the price to check their change.', home: 'At a store, guess the change before the cashier gives it.' },
     twenty: { name: 'The $20 Challenge', needs: ['FN04'], skills: ['AS01', 'AS10', 'FN04'], idea: 'Spend, save or set aside for a goal', real: 'People decide what to spend now and what to save for later.', home: 'Talk about one thing your family needs and one thing someone wants, and which comes first.' },
-    stall: { name: 'Market Stall Prices', needs: ['FN01'], skills: ['FN01', 'AS05', 'AS07'], idea: 'Price times quantity', real: 'Shops multiply the price by how many to find a total.', home: 'At the market, pick one item and work out the cost of several.' },
-    lemonade: { name: 'Build a Lemonade Stand', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'Revenue, cost and profit', real: 'Shops and businesses take their costs away from the money that comes in to know if they made money.', home: 'Ask: if the lemonade cost more to make, what would happen to the profit?', explainer: true },
-    company: { name: 'Become a Company Owner', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share means you own a part', real: 'People who own shares own part of a company and get part of its profit.', home: 'Ask: if a company makes less profit next year, what happens to each owner’s part?', investing: true, explainer: true },
+    stall: { name: 'Market Stall Prices', needs: ['FN01'], skills: ['FN01', 'AS05', 'AS07'], idea: 'Price times how many', real: 'Shops multiply the price by how many to find a total.', home: 'At the market, pick one item and work out the cost of several.' },
+    lemonade: { name: 'Build a Lemonade Stand', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'Money in, money out and profit', real: 'Shops take their costs away from the money that comes in. That shows if they made money.', home: 'Ask: if the lemonade cost more to make, what would happen to the profit?', explainer: true },
+    company: { name: 'Become a Company Owner', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share means you own a part', real: 'People who own shares own part of a company. They get part of its profit.', home: 'Ask: if a company makes less profit next year, what happens to each owner’s part?', investing: true, explainer: true },
     pricetest: { name: 'Lemonade Price Test', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A higher price can mean fewer sales', real: 'Shops try different prices: a higher price can mean fewer sales.', home: 'Ask: if a toy cost twice as much, would as many people buy it?' },
     rainy: { name: 'A Rainy Day', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A loss', real: 'When costs are bigger than sales, a business has a loss that day.', home: 'Talk about a time plans changed because of the weather, and what it cost.' },
-    shopping: { name: 'Shopping List', needs: ['PV13', 'AS08'], skills: ['PV13', 'AS08', 'AS12'], idea: 'Budgeting with an estimate', real: 'Shoppers round prices to check quickly whether a list fits their money.', home: 'Before checkout, round each item on a short list and estimate the total together.' },
+    shopping: { name: 'Shopping List', needs: ['PV13', 'AS08'], skills: ['PV13', 'AS08', 'AS12'], idea: 'Budgeting with an estimate', real: 'Shoppers round prices. It is a quick check that the list fits their money.', home: 'Before checkout, round each item on a short list and estimate the total together.' },
     cents: { name: 'Dollars and Cents', needs: ['FN03'], skills: ['FN03'], idea: 'Money as decimals', real: 'Prices use a decimal point: dollars on the left, cents on the right.', home: 'Read prices on a receipt together and say the dollars and the cents.' },
     better: { name: 'The Better Buy', needs: ['FN06'], skills: ['FN06'], idea: 'Unit price', real: 'Shelf labels often show the price for one, so shoppers can compare packs.', home: 'At the store, find two pack sizes of the same thing and work out the price for one.' },
     split: { name: 'Split the Bill', needs: ['F408'], skills: ['F408', 'AS05'], idea: 'Sharing a cost fairly', real: 'Friends who share a meal often divide the bill so each pays the same.', home: 'Share a pretend bill for a family meal and work out each person\u2019s part.' },
-    twoshops: { name: 'Two Shops', needs: ['FN05'], skills: ['FN05', 'AS05'], idea: 'Spreading money makes ups and downs smaller', real: 'People who own parts of different companies are less hurt when one company has a bad year. It does not promise more money.', home: 'Ask: if it rained all summer, which shop would sell more? What if it was sunny?', investing: true },
+    twoshops: { name: 'Two Shops', needs: ['FN05'], skills: ['FN05', 'AS05'], idea: 'Spreading money makes ups and downs smaller', real: 'Some people own parts of different companies. A bad year for one company hurts them less. It does not mean more money for sure.', home: 'Ask: if it rained all summer, which shop would sell more? What if it was sunny?', investing: true },
     dividend: { name: 'Dividend Day', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'Dividends', real: 'Some companies pay part of their profit to the people who own shares.', home: 'Ask: if a company makes more profit, what happens to each owner\u2019s part? And if it makes less?', investing: true },
-    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one item costs a business', real: 'Businesses compare the cost of one item in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
+    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one thing costs a business', real: 'Businesses compare the cost of one thing in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
     early: { name: 'Start a Year Early', needs: ['FN07'], skills: ['FN07'], idea: 'Time helps growth', real: 'Money saved earlier has more years to grow.', home: 'Look at how a savings jar would grow if you started this year or next year.', investing: true },
     prices: { name: 'Prices Then and Now', needs: ['FN03'], skills: ['F408', 'FN03', 'F508'], idea: 'Prices can go up over time', real: 'Prices often go up over the years. This is called inflation, so the same money can buy less later.', home: 'Ask a grown-up what a treat cost when they were your age, and compare it with today.' },
-    updown: { name: 'Up and Down Prices', needs: ['FN08'], skills: ['FN08'], idea: 'Prices go up and down, with no promises', real: 'The price of a share goes up and down; going up last week does not mean it will next week.', home: 'Track the price of one thing, like bananas, for four weeks and draw it as a line.', investing: true },
+    updown: { name: 'Up and Down Prices', needs: ['FN08'], skills: ['FN08'], idea: 'Prices go up and down. Nobody knows for sure.', real: 'The price of a share goes up and down. Going up last week does not mean it goes up next week.', home: 'Track the price of one thing, like bananas, for four weeks and draw it as a line.', investing: true },
     growth: { name: 'The Money-Growing Mystery', needs: ['FN07'], skills: ['FN07'], idea: 'Interest and compound growth', real: 'Banks add interest to savings, and the interest can grow on itself.', home: 'Look at a bank savings rate together and talk about how it can change.', investing: true, explainer: true }
   };
   const litStatus = (st) => ['mastered', 'certified', 'placed'].includes(st.status);
@@ -2693,7 +2693,7 @@
         advStep('FN01', 'Notebooks cost ' + D(p2) + ' each. How many dollars do ' + n2 + ' notebooks cost?', b, n2 + ' × ' + p2 + ' = ' + b, [['Notebooks', n2], ['Price', D(p2)]], { M15: n2 + p2 }),
         advStep('AS05', 'How many dollars for the melons and the notebooks together?', tot, a + ' + ' + b + ' = ' + tot, [['Melons', D(a)], ['Notebooks', D(b)]], {}),
         advStep('AS07', 'Pip pays with ' + D(pay) + '. How many dollars of change?', ch, pay + ' − ' + tot + ' = ' + ch, [['Total', D(tot)], ['Paid', D(pay)]], { M14: pay + tot }),
-        idea('When every item costs the same, which finds the total?', 'Multiply', ['Multiply', 'Subtract'], 'The number of items times the price is the total.', [['Total', D(tot)]])
+        idea('When every thing costs the same, which finds the total?', 'Multiply', ['Multiply', 'Subtract'], 'How many things times the price is the total.', [['Total', D(tot)]])
       ] };
     },
     lemonade(r) {
@@ -2712,7 +2712,7 @@
         advStep('F408', 'The company makes ' + D(P) + ' profit. How many dollars does each share get?', m, P + ' ÷ ' + T + ' = ' + m, [['Shares', T], ['You own', k], ['Profit', D(P)]], {}),
         advStep('FN05', 'You own ' + k + ' shares. How many dollars is your part?', k * m, k + ' × ' + m + ' = ' + k * m, [['You own', k], ['Each share', D(m)]], { MW5: P, M15: k + m }),
         advStep('FN05', 'Next year the profit is only ' + D(P2) + '. How many dollars is your part now?', k * m2, P2 + ' ÷ ' + T + ' = ' + m2 + ', and ' + k + ' × ' + m2 + ' = ' + k * m2, [['You own', k], ['Profit', D(P2)]], { MW5: P2 }),
-        idea('Is owning a share a promise of money every year?', 'No', ['Yes', 'No'], 'Profit can go up or down, so a share is not a promise.', [['Your part', D(k * m2)]])
+        idea('Does owning a share mean sure money every year?', 'No', ['Yes', 'No'], 'Profit can go up or down. So a share does not mean sure money.', [['Your part', D(k * m2)]])
       ] };
     },
     growth(r) {
@@ -2721,7 +2721,7 @@
         advStep('FN07', 'Jar A adds ' + D(a) + ' each year. How many dollars after 2 years?', flat2, A + ' + ' + a + ' + ' + a + ' = ' + flat2, [['Jar A', D(A)]], {}),
         advStep('FN07', 'Jar B grows by one tenth of what is in it. How many dollars after 1 year?', A1, 'One tenth of ' + A + ' is ' + a + '. ' + A + ' + ' + a + ' = ' + A1, [['Jar B', D(A)]], {}),
         advStep('FN07', 'How many dollars are in Jar B after 2 years?', A2, 'One tenth of ' + A1 + ' is ' + b + '. ' + A1 + ' + ' + b + ' = ' + A2, [['Jar B', D(A1)]], { MW4: A1 + a }),
-        advStep('FN07', 'How many more dollars does Jar B have than Jar A after 2 years?', diff, A2 + ' − ' + flat2 + ' = ' + diff, [['Jar A', D(flat2)], ['Jar B', D(A2)]], {}),
+        advStep('FN07', 'Look at the jars after 2 years. How many more dollars does Jar B have than Jar A?', diff, A2 + ' − ' + flat2 + ' = ' + diff, [['Jar A', D(flat2)], ['Jar B', D(A2)]], {}),
         idea('Why does Jar B grow more?', 'It grows on its growth', ['It grows on its growth', 'It started with more'], 'Both started the same. Jar B adds a tenth of a bigger amount each year.', [['Jar B', D(A2)]])
       ] };
     }
@@ -2731,7 +2731,7 @@
     if (id === 'lemonade') {
       const n = r.pick([10, 12, 15, 20]), p = r.int(2, 4), e = r.int(4, 9), R = n * p, C = n, N = R - C - e;
       return [
-        { say: 'I am Pip, a helper made by a computer. Let\u2019s run a lemonade stand.', pic: { type: 'stand' } },
+        { say: 'I\u2019m Pip! Let\u2019s run a lemonade stand.', pic: { type: 'stand' } },
         { say: 'We sold ' + n + ' cups. Each cup sells for $' + p + '.', pic: { type: 'cups', n } },
         { say: 'Money in is called revenue. ' + n + ' × ' + p + ' = ' + R, pic: { type: 'bars', bars: [['Revenue', R]] } },
         { say: 'Each cup costs $1 to make. ' + n + ' × 1 = ' + C, pic: { type: 'bars', bars: [['Revenue', R], ['Costs', C]] } },
@@ -2745,7 +2745,7 @@
         { say: 'Jar A adds $' + a + ' each year. Jar B adds one tenth of what it holds.', pic: { type: 'bars', bars: [['Jar A', A], ['Jar B', A]] } },
         { say: 'After one year, both jars have $' + A1 + '. ' + A + ' + ' + a + ' = ' + A1, pic: { type: 'bars', bars: [['Jar A', A1], ['Jar B', A1]] } },
         { say: 'Now one tenth of ' + A1 + ' is ' + b + '. ' + A1 + ' + ' + b + ' = ' + A2 + '. Jar A has ' + flat2 + '.', pic: { type: 'bars', bars: [['Jar A', flat2], ['Jar B', A2]] } },
-        { say: 'Growth on growth is called compound growth. Banks use it for interest. A bank tells you its rate first, and the rate can change.', pic: { type: 'bars', bars: [['Jar A', flat2], ['Jar B', A2]] } }
+        { say: 'Growth on growth is called compound growth. Banks use it for interest. A bank tells you how fast your money grows. That can change.', pic: { type: 'bars', bars: [['Jar A', flat2], ['Jar B', A2]] } }
       ];
     }
     if (id === 'company') {
@@ -2755,7 +2755,7 @@
         { say: 'You own ' + k + ' of the 10 shares. You own ' + k + ' tenths of the company.', pic: { type: 'pie', n: 10, own: k } },
         { say: 'The company made $' + P + ' profit. Each share gets ' + P + ' ÷ 10 = ' + m, pic: { type: 'pie', n: 10, own: k } },
         { say: 'Your ' + k + ' shares get ' + k + ' × ' + m + ' = ' + k * m, pic: { type: 'bars', bars: [['Profit', P], ['Your part', k * m]] } },
-        { say: 'Next year the profit is $' + P2 + '. Your part is ' + k + ' × ' + m2 + ' = ' + k * m2 + '. Profit can be smaller, so a share is not a promise.', pic: { type: 'bars', bars: [['Profit', P2], ['Your part', k * m2]] } }
+        { say: 'Next year the profit is $' + P2 + '. Your part is ' + k + ' × ' + m2 + ' = ' + k * m2 + '. Profit can be smaller. So a share does not mean sure money.', pic: { type: 'bars', bars: [['Profit', P2], ['Your part', k * m2]] } }
       ];
     }
     return null;
@@ -2779,7 +2779,7 @@
         advStep('FN01', 'You made ' + m + ' cups. Each cup cost $1 to make. How many dollars did they cost?', m, m + ' × 1 = ' + m, [['Cups made', m]], {}),
         advStep('FN01', 'Only ' + s2 + ' cups sold, at $3 each. How many dollars came in?', R, s2 + ' × 3 = ' + R, [['Costs', D(m)], ['Cups sold', s2]], { M15: s2 + 3 }),
         advStep('FN02', 'How many dollars bigger are the costs than the sales?', L2, m + ' − ' + R + ' = ' + L2, [['Sales', D(R)], ['Costs', D(m)]], { M14: m + R }),
-        idea('What is it called when costs are bigger than sales?', 'A loss', ['A loss', 'A profit'], 'The costs were ' + L2 + ' dollars more than the sales, so the stand had a loss.', [['Loss', D(L2)]])
+        idea('What is it called when costs are bigger than sales?', 'A loss', ['A loss', 'A profit'], 'The costs were ' + L2 + ' dollars more than the sales. So the stand had a loss.', [['Loss', D(L2)]])
       ] };
     },
     shopping(r) {
@@ -2830,7 +2830,7 @@
         advStep('F408', 'The company pays out ' + D(P) + ' of its profit to its owners. How many dollars does each share get?', m, P + ' ÷ ' + T + ' = ' + m, [['Shares', T], ['Paid out', D(P)]], {}),
         advStep('FN05', 'You own ' + k + ' shares. How many dollars is your dividend?', k * m, k + ' × ' + m + ' = ' + k * m, [['You own', k], ['Each share', D(m)]], { MW5: P, M15: k + m }),
         advStep('FN05', 'Next year it pays out ' + D(P2) + '. How many dollars is your dividend now?', k * m2, P2 + ' ÷ ' + T + ' = ' + m2 + ', and ' + k + ' × ' + m2 + ' = ' + k * m2, [['You own', k], ['Paid out', D(P2)]], { MW5: P2 }),
-        idea('Where does a dividend come from?', 'The company\u2019s profit', ['The company\u2019s profit', 'A promise from a bank'], 'A dividend is part of the profit. If the profit is smaller, the dividend can be smaller or nothing.', [['Your dividend', D(k * m2)]])
+        idea('Where does a dividend come from?', 'The company\u2019s profit', ['The company\u2019s profit', 'A bank says it first'], 'A dividend is part of the profit. If the profit is smaller, the dividend can be smaller or nothing.', [['Your dividend', D(k * m2)]])
       ] };
     },
     twoshops(r) {
@@ -2842,7 +2842,7 @@
         advStep('FN05', 'In a sunny year each umbrella share pays only ' + D(lo) + '. How many dollars do your ' + n + ' shares get?', aSun, n + ' × ' + lo + ' = ' + aSun, [['Umbrella shares', n], ['Each pays', D(lo)]], { M15: n + lo }),
         advStep('FN05', 'Now you own ' + h + ' umbrella shares and ' + h + ' sunscreen shares. In the rainy year umbrella shares pay ' + D(hi) + ' and sunscreen shares pay ' + D(lo) + '. How many dollars in all?', bRain, h + ' × ' + hi + ' + ' + h + ' × ' + lo + ' = ' + bRain, [['Umbrella', h], ['Sunscreen', h]], {}),
         advStep('AS05', 'In the sunny year it flips: sunscreen pays ' + D(hi) + ' and umbrella pays ' + D(lo) + '. Both years together, how many dollars does owning both shops get?', bAll, bRain + ' + ' + bRain + ' = ' + bAll, [['Rainy year', D(bRain)], ['Sunny year', D(bRain)]], { MN6: bRain }),
-        idea('Owning only umbrella shares got ' + D(aRain) + ' and then ' + D(aSun) + '. Owning both got ' + D(bRain) + ' each year. Which has smaller ups and downs?', 'Owning both shops', ['Owning both shops', 'Owning only one shop'], 'Spreading money over different shops makes the ups and downs smaller. It does not promise more money.', [['One shop', D(aAll)], ['Both shops', D(bAll)]])
+        idea('Owning only umbrella shares got ' + D(aRain) + ' and then ' + D(aSun) + '. Owning both got ' + D(bRain) + ' each year. Which has smaller ups and downs?', 'Owning both shops', ['Owning both shops', 'Owning only one shop'], 'Spreading money over different shops makes the ups and downs smaller. It does not mean more money for sure.', [['One shop', D(aAll)], ['Both shops', D(bAll)]])
       ] };
     },
     bulk(r) {
@@ -2867,7 +2867,7 @@
     },
     early(r) {
       const A = r.int(1, 9) * 100, a = A / 10, A1 = A + a, b = A1 / 10, A2 = A1 + b, diff = A2 - A1;
-      return { intro: 'Maya and Kai each put ' + D(A) + ' in a savings jar that grows by one tenth each year. Maya starts a year earlier. The money is pretend.', steps: [
+      return { intro: 'Maya and Kai each put ' + D(A) + ' in a savings jar. The jar grows by one tenth each year. Maya starts a year earlier. The money is pretend.', steps: [
         advStep('FN07', 'How many dollars does Maya have after 1 year?', A1, 'One tenth of ' + A + ' is ' + a + '. ' + A + ' + ' + a + ' = ' + A1, [['Maya', D(A)]], {}),
         advStep('FN07', 'How many dollars does Maya have after 2 years?', A2, 'One tenth of ' + A1 + ' is ' + b + '. ' + A1 + ' + ' + b + ' = ' + A2, [['Maya', D(A1)]], { MW4: A1 + a }),
         advStep('FN07', 'Kai started a year later, so Kai has had 1 year. How many dollars does Kai have?', A1, A + ' + ' + a + ' = ' + A1, [['Kai', D(A)]], {}),
@@ -2878,10 +2878,10 @@
     updown(r) {
       const p = priceWeeks(r), ups = [0, 1, 2].filter((i) => p[i + 1] > p[i]), downs = [0, 1, 2].filter((i) => p[i + 1] < p[i]), u = r.pick(ups), d = r.pick(downs), model = { type: 'priceline', prices: p };
       return { intro: 'A pretend company\u2019s share price, week by week.', steps: [
-        advStep('FN08', 'How many dollars did the price go up from week ' + (u + 1) + ' to week ' + (u + 2) + '?', p[u + 1] - p[u], p[u + 1] + ' − ' + p[u] + ' = ' + (p[u + 1] - p[u]), [['Week ' + (u + 1), D(p[u])], ['Week ' + (u + 2), D(p[u + 1])]], { MW6: p[u + 1] }, { model }),
-        advStep('FN08', 'How many dollars did the price go down from week ' + (d + 1) + ' to week ' + (d + 2) + '?', p[d] - p[d + 1], p[d] + ' − ' + p[d + 1] + ' = ' + (p[d] - p[d + 1]), [['Week ' + (d + 1), D(p[d])], ['Week ' + (d + 2), D(p[d + 1])]], { MW6: p[d + 1] }, { model }),
+        advStep('FN08', 'Look at week ' + (u + 1) + ' and week ' + (u + 2) + '. How many dollars did the price go up?', p[u + 1] - p[u], p[u + 1] + ' − ' + p[u] + ' = ' + (p[u + 1] - p[u]), [['Week ' + (u + 1), D(p[u])], ['Week ' + (u + 2), D(p[u + 1])]], { MW6: p[u + 1] }, { model }),
+        advStep('FN08', 'Look at week ' + (d + 1) + ' and week ' + (d + 2) + '. How many dollars did the price go down?', p[d] - p[d + 1], p[d] + ' − ' + p[d + 1] + ' = ' + (p[d] - p[d + 1]), [['Week ' + (d + 1), D(p[d])], ['Week ' + (d + 2), D(p[d + 1])]], { MW6: p[d + 1] }, { model }),
         advStep('FN08', 'In which week was the price highest?', p.indexOf(Math.max(...p)) + 1, 'The highest point is ' + Math.max(...p) + ' dollars. It is above week ' + (p.indexOf(Math.max(...p)) + 1) + '.', [['Highest', D(Math.max(...p))]], { MW7: Math.max(...p) }, { model }),
-        idea('If the price went up last week, will it surely go up next week?', 'No', ['No', 'Yes'], 'Prices go up and down. Going up before does not mean it will go up again.', [['Week 4', D(p[3])]])
+        idea('The price went up last week. Will it go up again for sure next week?', 'No', ['No', 'Yes'], 'Prices go up and down. Going up before does not mean it will go up again.', [['Week 4', D(p[3])]])
       ] };
     }
   });
@@ -2890,10 +2890,10 @@
   // drawn in code from the project's own numbers (`plan`). Same rules as adventures: the first answer to a math step is
   // story evidence for its skill, a project never lights a lantern by itself, any money is pretend and is not kept.
   const PROJECTS = {
-    bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges because a triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
-    house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy flooring and perimeter to buy fencing, and they keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
-    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Rows of equal plants are quick to count', real: 'Farmers and gardeners plant in rows so they can count, water and pick quickly.', home: 'Plan a small garden on paper: how many rows, how many plants in each row, and how many in all?' },
-    company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Break even, then grow by reinvesting', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'Ask: if a lemonade stand cost $12 to start, how many cups must it sell to earn that back?' }
+    bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges. A triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
+    house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy floors and perimeter to buy fences. They keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
+    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Rows of equal plants are quick to count', real: 'Farmers and gardeners plant in rows so they can count, water and pick quickly.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
+    company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Break even, then grow by reinvesting', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'A lemonade stand cost $12 to start. How many cups must it sell to earn that back?' }
   };
   const PROJ_BUILD = {
     bridge(r) {
@@ -3025,7 +3025,7 @@
     }
     if (mode === 'each') {
       const part = start / 5, p1 = part * r / 10;
-      return { intro: 'Two ways to save ' + DC(start) + ': all at once, or ' + DC(part) + ' each year for 5 years. The money is pretend.', steps: [
+      return { intro: 'Two ways to save ' + DC(start) + '. All at once, or ' + DC(part) + ' each year for 5 years. The money is pretend.', steps: [
         advStep('FN07', 'All at once: ' + DC(start) + ' grows by ' + grow + ' in a year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['All at once', DC(start)]], {}),
         advStep('FN07', 'Each year: the first ' + DC(part) + ' grows by ' + grow + '. How many dollars after 1 year?', p1, G + ' of ' + part + ' is ' + (p1 - part) + '. ' + part + ' + ' + (p1 - part) + ' = ' + p1, [['Each year', DC(part)]], {}),
         advStep('FN07', 'Then the next ' + DC(part) + ' goes in. How many dollars does each year have now?', p1 + part, p1 + ' + ' + part + ' = ' + (p1 + part), [['Each year', DC(p1)], ['Goes in', DC(part)]], {}),
@@ -3036,7 +3036,7 @@
       advStep('FN07', 'Jar A adds ' + DC(g1) + ' each year. How many dollars after 2 years?', flat2, start + ' + ' + g1 + ' + ' + g1 + ' = ' + flat2, [['Jar A', DC(start)]], {}),
       advStep('FN07', 'Jar B grows by ' + grow + ' of what is in it each year. How many dollars after 1 year?', y1, G + ' of ' + start + ' is ' + g1 + '. ' + start + ' + ' + g1 + ' = ' + y1, [['Jar B', DC(start)]], {}),
       advStep('FN07', 'How many dollars are in Jar B after 2 years?', y2, G + ' of ' + y1 + ' is ' + (y2 - y1) + '. ' + y1 + ' + ' + (y2 - y1) + ' = ' + y2, [['Jar B', DC(y1)]], { MW4: y1 + g1 }),
-      advStep('FN07', 'How many more dollars does Jar B have than Jar A after 2 years?', y2 - flat2, y2 + ' − ' + flat2 + ' = ' + (y2 - flat2), [['Jar A', DC(flat2)], ['Jar B', DC(y2)]], {}),
+      advStep('FN07', 'Look at the jars after 2 years. How many more dollars does Jar B have than Jar A?', y2 - flat2, y2 + ' − ' + flat2 + ' = ' + (y2 - flat2), [['Jar A', DC(flat2)], ['Jar B', DC(y2)]], {}),
       idea('Why does Jar B grow more?', 'It grows on its growth', ['It grows on its growth', 'It started with more'], 'Both started the same. Jar B adds a part of a bigger amount each year.', [['Jar B', DC(y2)]])
     ] };
   }
@@ -3141,7 +3141,7 @@
   const ISLAND_QUESTS = {
     tower: { name: 'Lookout Tower', guide: 'zuri', open: 'C101', real: 'Builders count the floors of a building as they stack them.', make: (r) => ({ n: r.int(3, 5), m: 0 }) },
     row: { name: 'Two-Wood Wall', guide: 'zuri', open: 'C102', real: 'Builders add up the blocks of each kind to know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
-    field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows so they can count a field fast: rows times plants in each row.', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
+    field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows to count a field fast. Rows times plants in each row!', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
     floor: { name: 'Town Hall Floor', guide: 'zuri', open: 'MS04', real: 'Builders choose the shape of a floor. Many shapes can have the same area.', make: (r) => ({ n: r.pick(FLOOR_SIZES) }) },
     pen: { name: 'Fenced Garden', guide: 'zuri', open: 'MS03', real: 'Fence goes around the edge of a garden, so you need its perimeter.', make: (r) => ({ a: r.int(2, 4), b: r.int(3, 5) }) },
     mirror: { name: 'Mirror Garden', guide: 'zuri', open: 'MU01', real: 'Artists and architects use symmetry: the same on both sides of a line.', make: () => ({}) },
@@ -3152,12 +3152,12 @@
   function islandQuest(id, r) { const Q = ISLAND_QUESTS[id]; const p = Q.make(r); if (id === 'tower') p.m = p.n + r.int(2, 4); return { id, p, goal: questGoal(id, p) }; }
   function questGoal(id, p) {
     if (id === 'tower') return 'Build a tower ' + p.n + ' blocks tall. Tap the same wood or stone tile ' + p.n + ' times.';
-    if (id === 'row') return 'Build a straight wall of ' + p.a + ' wood blocks and ' + p.b + ' stone blocks, all in one line.';
+    if (id === 'row') return 'Build a straight wall in one line. Use ' + p.a + ' wood blocks and ' + p.b + ' stone blocks.';
     if (id === 'field') return 'Plant a crop field with ' + p.rows + ' rows and ' + p.cols + ' plants in each row.';
     if (id === 'floor') return 'Make a rectangle floor of exactly ' + p.n + ' stone tiles. Any rectangle works.';
     if (id === 'pen') return 'Make a grass garden ' + p.a + ' tiles by ' + p.b + ' tiles. Put a fence tile next to every side of it.';
     if (id === 'mirror') return 'Plant flowers so both sides of the gold line match, like a mirror. Use at least 4 flowers.';
-    return 'Make a path of ' + p.len + ' tiles in a line: wood, stone, wood, stone, and so on.';
+    return 'Make a path of ' + p.len + ' tiles in a line. Go wood, stone, wood, stone, and so on.';
   }
   // does the build meet the goal? { ok, clue, found } — clue is a kind next step, never a "wrong"
   function islandCheck(q, g) {
@@ -3210,7 +3210,7 @@
     // the longest stretch where no two tiles next to each other are the same
     const best = Math.max(0, ...rs.map((x) => { let run = 1, top = 1; for (let i = 1; i < x.length; i++) { run = x[i] !== x[i - 1] ? run + 1 : 1; top = Math.max(top, run); } return top; }));
     if (best >= p.len) return { ok: true, found: { len: p.len } };
-    return { ok: false, clue: 'Make a line of ' + p.len + ' tiles that goes wood, stone, wood, stone, with no two the same next to each other.' };
+    return { ok: false, clue: 'Make a line of ' + p.len + ' tiles: wood, stone, wood, stone. No two the same side by side.' };
   }
   // one question about the child's own build (engine math, plain "how")
   function islandFollow(q, f) {
@@ -3227,8 +3227,8 @@
   const MAKER_BADGES = [
     { id: 'explorer', name: 'Young Explorer', how: 'Finish 1 island challenge.', test: (I) => Object.keys(I.done || {}).length >= 1 },
     { id: 'creator', name: 'Young Creator', how: 'Finish 3 different island challenges.', test: (I) => Object.keys(I.done || {}).length >= 3 },
-    { id: 'entrepreneur', name: 'Young Entrepreneur', how: 'Grow the Lemonade Company in the Build Lab.', test: (I, ch) => !!((ch.projects || {}).company || []).length },
-    { id: 'innovator', name: 'Young Innovator', how: 'Find 2 different rectangles for the same floor.', test: (I) => Object.values(I.ways || {}).some((w) => w.length >= 2) },
+    { id: 'entrepreneur', name: 'Young Business Builder', how: 'Grow the Lemonade Company in the Build Lab.', test: (I, ch) => !!((ch.projects || {}).company || []).length },
+    { id: 'innovator', name: 'Young Inventor', how: 'Find 2 different rectangles for the same floor.', test: (I) => Object.values(I.ways || {}).some((w) => w.length >= 2) },
     { id: 'builder', name: 'Future Builder', how: 'Finish all 7 island challenges.', test: (I) => QUEST_ORDER.every((q) => (I.done || {})[q]) }
   ];
   function project(id, r) { const b = PROJ_BUILD[id]; return b ? Object.assign({ id }, b(r)) : null; }
