@@ -1,0 +1,54 @@
+# Tenbright content inventory and language audit (Dec 10, 2026)
+
+Owner's directive: "Complete application script extraction, language audit and child-friendly communication overhaul"
+(phase 1: extract and inventory everything, propose corrections, change nothing until approved).
+
+**Status: phase 1 delivered. Nothing in the app has been changed.** Waiting for the owner's approval of the proposals and
+decisions below before any edit (phase 2 and 3).
+
+## Files
+
+- `tenbright-content-inventory-2026-12-10.xlsx`: the full inventory (sheets: Read me, Summary, Inventory, Proposed
+  corrections, AI and team references, Untranslated text, Requires verification, Strategy library, Media and other content,
+  Languages and devices). Every row has a content ID (`TB-C-####` phrase templates, `TB-U-####` untranslated sentences,
+  `TB-S-####` strategy library text), its places in the app, audience, speaker, written/spoken, the English wording, all six
+  translations, the automated checks, the recommended correction and a review status.
+- `tools/run_audit.sh`: re-runs the whole extraction from the source (about 70 seconds). Repeatable process for section 10.
+- `tools/proposals.py`: every proposed correction, written by hand, with its reason.
+
+## Numbers (main b27b514)
+
+| Measure | Count |
+| --- | --- |
+| Content items in the inventory | 8,251 (7,665 phrase templates + 286 untranslated sentences + 300 strategy library texts) |
+| Phrase templates for children / children and grown-ups / grown-ups only / not reached | 5,614 / 251 / 727 / 1,073 |
+| Written / spoken templates | 6,386 / 4,400 |
+| Lines Pip and Zuri can say, generated from the templates | about 179,000 |
+| Lessons, screens, games, adventures, Build Lab projects, worksheets | 149, 37, 5, 22, 4, 894 |
+| AI / computer / team references in child-facing content | 4 (critical) |
+| AI / software references on grown-ups pages | 4 (accurate disclosure, allowed) |
+| Child-facing items proposed for age-level simplification | 146 (3 are owner decisions) |
+| Worksheet sentences printed in English when another language is chosen | 226 (+ 2 screen labels) |
+| Requires verification | 1,073 templates not reached by any sampled screen or line (424 found in the source, 649 with no source text: probably retired) |
+
+## Decisions for the owner
+
+1. **Hard rule 6 and standards item 13 conflict with the directive.** Since Nov 2026 Pip and Zuri tell the child they are
+   "a helper made by the Tenbright team using a computer". The directive forbids this. Recommendation: remove the sentence
+   from the child's script (3 lines), keep an honest disclosure for grown-ups (the privacy notice already says Pip's voice is
+   made with an AI voice model; add one line that Pip and Zuri are characters whose lines are written in advance), keep the
+   rest of rule 6 (never "friend", never guilt, never "don't tell your parents"), and change `test/zuri_test.py` and
+   `test/discovery_test.py`, which currently require the computer line. Tenbright generates no replies at run time, so the
+   characters are scripted, not a chatbot; whether any law requires a disclosure to the child is a question for the privacy
+   attorney.
+2. **The 5–6-year-old standard and Grades 1–5 content.** The app teaches up to Grade 5 (age 10–11). Recommendation: apply the
+   standard fully to how Pip and Zuri talk and to every screen, button and message; keep the curriculum's math words
+   (perimeter, equivalent, regroup, total, value, estimate…) with their plain explanations, as section 6 asks.
+3. **Names you chose:** "Financial Intelligence" (proposed: "Money Smarts"), "Young Entrepreneur" (proposed: "Young Business
+   Builder"), "Young Innovator" (proposed: "Young Inventor").
+
+## Cost of phase 3 (for planning)
+
+Each changed English line needs new drafts in 6 languages and new recordings for Pip and/or Zuri in English, Spanish, French,
+Kreyòl and Chinese (on the device, no spend), then the four family links rebuilt. Tests that check exact wording are updated in
+the same change, never weakened.
