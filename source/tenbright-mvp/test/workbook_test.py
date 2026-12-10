@@ -165,6 +165,21 @@ try:
         es = ph.locator('main').inner_text()
         ok('Práctica en papel' in es and 'Paper practice' not in es and 'Imprimir' in es, 'workbook not in Spanish: ' + es[:300])
         report.append('375 px: no sideways scroll, buttons at least 64 px; Spanish reads in Spanish')
+        # 8. every sheet in every language: no sentence left in English (sheet and answer key, every skill and level). Until
+        # Dec 10, 2026 the answer key joined steps into one sentence, Pip's mistake joined two lines, a missing step's blank
+        # hid its pattern, and 54 home activities had no translation, so 226+ lines printed in English (content audit).
+        # Chinese: no English full stop before Chinese text.
+        for lg in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
+            ph.evaluate("(l) => window.__tbSetLang(l)", lg); ph.wait_for_timeout(300)
+            res = ph.evaluate("""() => { const I = window.TBi18n, miss = {}; let n = 0, stops = [];
+              for (const id of Object.keys(window.TBEngine.SKILLS)) for (const lv of ['foundation', 'practice', 'challenge']) for (const adult of [false, true]) {
+                I.misses.clear(); window.__tbWorkbook(id, adult, lv, 4242); if (adult) { const k = document.getElementById('wb-key'); if (k && !k.checked) k.click(); } n++;
+                for (const m of I.misses) miss[m] = id;
+                if (I.getLang() === 'zh') { const t = document.querySelector('.wb-sheets').innerText; const m = t.match(/[\\d_]\\.[\\u3400-\\u9fff]/); if (m) stops.push(id + ': ' + m[0]); } }
+              return { n, miss: Object.entries(miss).slice(0, 8), count: Object.keys(miss).length, stops: stops.slice(0, 5) }; }""")
+            ok(res['count'] == 0, '%s: %d worksheet sentences print in English: %s' % (lg, res['count'], res['miss']))
+            ok(not res['stops'], '%s: English full stop before Chinese text: %s' % (lg, res['stops']))
+        report.append('every sheet and answer key (%d per language) in es, fr, ht, zh, ar, ko: no sentence left in English' % res['n'])
         b.close()
 finally:
     server.terminate()

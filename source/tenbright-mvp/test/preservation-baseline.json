@@ -26,7 +26,7 @@
   "island_test.py": 30,
   "journey_test.py": 18,
   "keyboard_test.py": 5,
-  "language_test.py": 3,
+  "language_test.py": 4,
   "living_test.py": 57,
   "loanlab.test.js": 25,
   "loanlab_test.py": 31,
@@ -63,7 +63,7 @@
   "ways_test.py": 36,
   "who_test.py": 30,
   "workbook.test.js": 30,
-  "workbook_test.py": 38,
+  "workbook_test.py": 40,
   "zuri_test.py": 32
  },
  "features": [
