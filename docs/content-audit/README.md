@@ -35,8 +35,12 @@ decisions below before any edit (phase 2 and 3).
 
 1. **Hard rule 6 and standards item 13 conflict with the directive.** Since Nov 2026 Pip and Zuri tell the child they are
    "a helper made by the Tenbright team using a computer". The directive forbids this. Recommendation: remove the sentence
-   from the child's script (3 lines), keep an honest disclosure for grown-ups (the privacy notice already says Pip's voice is
-   made with an AI voice model; add one line that Pip and Zuri are characters whose lines are written in advance), keep the
+   from the child's script (3 lines); on grown-ups pages say only that Pip and Zuri are characters whose lines are written in
+   advance. **Owner, Dec 10, 2026: "I don't want the app to use the verbiage computer generated"**, so no such wording on any
+   page, grown-ups pages included: the privacy notice line about an AI voice model and the Sound check's "computer's own voice"
+   and "computer's volume" are reworded (sheet Proposed corrections). Ask the privacy attorney before release whether dropping
+   the note on how the voices are made is acceptable. "…used to train AI" in the privacy notice and consent is a promise about
+   the child's data, not about how the app is made: recommended to keep (owner's decision). Keep the
    rest of rule 6 (never "friend", never guilt, never "don't tell your parents"), and change `test/zuri_test.py` and
    `test/discovery_test.py`, which currently require the computer line. Tenbright generates no replies at run time, so the
    characters are scripted, not a chatbot; whether any law requires a disclosure to the child is a question for the privacy

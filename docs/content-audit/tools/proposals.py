@@ -1,7 +1,7 @@
 # Proposed corrections, written by hand after reading each flagged line in context (Dec 10, 2026).
 # Every {N}, {P}, {T}, {Q}, {S}, {W} slot is kept, so the engine's numbers, names and answers do not change.
 # kind: change | keep (no change, with the reason) | grown-ups (shown to grown-ups, child standard does not apply) | decision (owner)
-R_AI = 'Removes the computer / team / AI reference from what the child hears and reads (directive section 1). The honest disclosure moves to the grown-ups pages.'
+R_AI = 'Removes the computer / team / AI reference from what the child hears and reads (directive section 1). Owner, Dec 10, 2026: no "computer generated" wording anywhere in the app.'
 R_SPLIT = 'One idea per sentence, under 14 words (directive section 4). Same math, same numbers.'
 R_WORD = 'Plain word a 5–6-year-old knows instead of an adult or technical word (directive section 4).'
 R_LIST = 'No change: the length is a list of numbers or names the child is counting along with, not a hard sentence.'
@@ -197,3 +197,14 @@ EXTRA = {
  'TB-C-2926': ('change', 'Rounding finds the closer 100.', 'Your language rule (Nov 28, 2026): "Round to the closer 100".'),
  'TB-C-2987': ('change', 'The tens digit tells which 100 is closer.', 'Your language rule (Nov 28, 2026): "100", not "hundred", for the amount.'),
 }
+
+# owner, Dec 10, 2026: "I don't want the app to use the verbiage computer generated" (grown-ups pages too)
+R_OWN = 'Owner, Dec 10, 2026: no "computer generated" wording anywhere in the app, grown-ups pages included.'
+GU = {
+ 'TB-C-0461': ('change', "Pip's and Zuri's voices are recordings included in the app. If a sentence has no recording, a voice built into your device reads it.", R_OWN + ' Check with your privacy attorney before release that dropping the note on how the voices are made is acceptable.'),
+ 'TB-C-5113': ('change', 'Pip uses the voice built into this device.', R_OWN + ' (Sound check)'),
+ 'TB-C-5122': ('change', "Check that this device's volume is up and not muted, that sound goes to the right speakers or headphones, and that this browser tab is not muted (in Chrome, right-click the tab and choose Unmute site).", R_OWN + ' (Sound check; only "computer" changes)'),
+ 'TB-C-0572': ('decision', 'Keep as is.', 'A promise about your child\'s data ("…or use it to train AI"), not a description of how the app is made. Recommend keeping it for parents; or drop "or use it to train AI". Your decision.'),
+ 'TB-C-0617': ('decision', 'Keep as is.', 'A promise about your child\'s data ("no AI training on your child\'s data"). Recommend keeping it for parents; or drop that phrase. Your decision.'),
+}
+EXTRA.update(GU)
