@@ -48,7 +48,7 @@
           <div class="card"><span class="eyebrow">For grown-ups first</span><p>You set things up and give consent. Your child never sees a form, a price or an ad.</p><button class="btn primary" data-act="gate" data-next="consent">Set up as a parent</button></div>
           <div class="card"><span class="eyebrow">Just looking?</span><p>Open a sample learner with a week of made-up progress, including a common subtraction mix-up.</p><button class="btn" data-act="gate" data-next="sample">Try the sample learner</button></div>
         </div>
-        <p class="note">This preview keeps everything on this device, in this browser. Clearing your browser data erases it.</p>
+        <p class="note">This preview keeps everything on this device, in this browser. Nothing is sent to a server, shared, or used to train AI. Clearing your browser data erases it.</p>
         ${footerLinks()}
       </main>`;
     },

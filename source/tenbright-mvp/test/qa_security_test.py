@@ -29,6 +29,11 @@ src = subprocess.run(['node', str(ROOT / 'src' / 'assemble.js')], capture_output
 assert not re.search(r'\beval\(|new Function\(|document\.write\(', src), 'eval, new Function or document.write in the source'
 assert 'type="file"' not in src and "type='file'" not in src, 'a file upload exists'
 findings.append('release page: no hooks, no outside URL, CSP self-only, no eval, no uploads')
+# the two promises about the child's data stay word for word (owner, Dec 10, 2026: keep both "train AI" promises): the welcome
+# note and the privacy notice. A wording pass on Dec 10 dropped the welcome one by mistake; this check keeps it from happening again.
+for promise in ['Nothing is sent to a server, shared, or used to train AI.', "We do not sell or share children's information, show ads, build marketing profiles, or use it to train AI."]:
+    assert promise in src, ('a data promise is missing from the app', promise)
+findings.append('both data promises ("…used to train AI") are in the app')
 
 PAYLOAD = '<img src=x onerror=window.__pwn=1>'  # longer than the 16-character limit: the field must cut it, the page must escape it
 with sync_playwright() as p:

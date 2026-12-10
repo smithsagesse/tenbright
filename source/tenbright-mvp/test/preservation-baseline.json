@@ -46,7 +46,7 @@
   "qa_perf_test.py": 7,
   "qa_reading.test.js": 6,
   "qa_scenarios_test.py": 21,
-  "qa_security_test.py": 22,
+  "qa_security_test.py": 23,
   "qa_visual_test.py": 3,
   "race_test.py": 24,
   "readability_test.py": 17,
