@@ -7563,5 +7563,20 @@ TBi18n.add("ar", {
 "Count by groups": "عُدّ بالمجموعات",
 "Count by the number until you reach the total.": "عُدّ بالعدد حتى تصل إلى المجموع.",
 "Count your jumps.": "عُدّ قفزاتك.",
-"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "إذا كان {N} × {N} = {N}، فإن {N} ÷ {N} = {N}"
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "إذا كان {N} × {N} = {N}، فإن {N} ÷ {N} = {N}",
+"Find the friend that makes {N}.": "جد الصديق الذي يكوّن {N}.",
+"Think adding to take away.": "فكّر في الجمع لتطرح.",
+"Find the missing friend.": "جد الصديق المفقود.",
+"Which way works for {N} + {N}?": "أي طريقة تناسب {N} + {N}؟",
+"Count on works here.": "العدّ إلى الأمام يناسب هنا.",
+"Doubles works here.": "الضعف يناسب هنا.",
+"Make a ten works here.": "تكوين عشرة يناسب هنا.",
+"Near doubles works here.": "قريب من الضعف يناسب هنا.",
+"Use the fact you know.": "استخدم الحقيقة التي تعرفها.",
+"{N} × {N} = {N}, so {N} × {N} = {Q}": "{N} × {N} = {N}، إذن {N} × {N} = {Q}",
+"Double it.": "ضاعفه.",
+"Number Friends Challenge": "تحدّي الأعداد الأصدقاء",
+"Find number friends and use them to add, take away, multiply and divide.": "جد أعدادًا أصدقاء واستخدمها لتجمع وتطرح وتضرب وتقسم.",
+"You found every number friend!": "وجدت كل الأعداد الأصدقاء!",
+"Which two numbers are friends here?": "أي عددين صديقان هنا؟"
 });

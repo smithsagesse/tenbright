@@ -7563,5 +7563,20 @@ TBi18n.add("es", {
 "Count by groups": "Cuenta por grupos",
 "Count by the number until you reach the total.": "Cuenta con el número hasta llegar al total.",
 "Count your jumps.": "Cuenta tus saltos.",
-"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, entonces {N} ÷ {N} = {N}"
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, entonces {N} ÷ {N} = {N}",
+"Find the friend that makes {N}.": "Encuentra el amigo que forma {N}.",
+"Think adding to take away.": "Piensa en sumar para restar.",
+"Find the missing friend.": "Encuentra el amigo que falta.",
+"Which way works for {N} + {N}?": "¿Qué forma sirve para {N} + {N}?",
+"Count on works here.": "Contar hacia adelante sirve aquí.",
+"Doubles works here.": "Los dobles sirven aquí.",
+"Make a ten works here.": "Formar una decena sirve aquí.",
+"Near doubles works here.": "Casi dobles sirve aquí.",
+"Use the fact you know.": "Usa el dato que ya sabes.",
+"{N} × {N} = {N}, so {N} × {N} = {Q}": "{N} × {N} = {N}, así que {N} × {N} = {Q}",
+"Double it.": "Duplícalo.",
+"Number Friends Challenge": "Desafío de los números amigos",
+"Find number friends and use them to add, take away, multiply and divide.": "Encuentra números amigos y úsalos para sumar, restar, multiplicar y dividir.",
+"You found every number friend!": "¡Encontraste todos los números amigos!",
+"Which two numbers are friends here?": "¿Qué dos números son amigos aquí?"
 });

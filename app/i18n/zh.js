@@ -7563,5 +7563,20 @@ TBi18n.add("zh", {
 "Count by groups": "按組數",
 "Count by the number until you reach the total.": "一組一組地數，數到總數為止。",
 "Count your jumps.": "數一數跳了幾次。",
-"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "如果{N} × {N} = {N}，那麼{N} ÷ {N} = {N}"
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "如果{N} × {N} = {N}，那麼{N} ÷ {N} = {N}",
+"Find the friend that makes {N}.": "找出和它合起來是{N}的好朋友。",
+"Think adding to take away.": "想加法來做減法。",
+"Find the missing friend.": "找出不見的好朋友。",
+"Which way works for {N} + {N}?": "哪一種方法適合{N} + {N}？",
+"Count on works here.": "往上數在這裡適用。",
+"Doubles works here.": "雙倍在這裡適用。",
+"Make a ten works here.": "湊十在這裡適用。",
+"Near doubles works here.": "接近雙倍在這裡適用。",
+"Use the fact you know.": "用你已經會的算式。",
+"{N} × {N} = {N}, so {N} × {N} = {Q}": "{N} × {N} = {N}，所以{N} × {N} = {Q}",
+"Double it.": "把它加倍。",
+"Number Friends Challenge": "數字好朋友挑戰",
+"Find number friends and use them to add, take away, multiply and divide.": "找出數字好朋友，用它們來做加法、減法、乘法和除法。",
+"You found every number friend!": "你找到了所有的數字好朋友！",
+"Which two numbers are friends here?": "這裡哪兩個數是好朋友？"
 });
