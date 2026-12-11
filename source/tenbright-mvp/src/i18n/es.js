@@ -7509,5 +7509,20 @@ TBi18n.add("es", {
 "Take away a round number, then give back the extra.": "Resta un número redondo y luego devuelve lo que sobra.",
 "Round numbers (compensation)": "Números redondos (compensación)",
 "Give some from one number to the other to make it round.": "Pasa un poco de un número al otro para hacerlo redondo.",
-"Draw a number bond to show it.": "Dibuja una pareja de números para mostrarlo."
+"Draw a number bond to show it.": "Dibuja una pareja de números para mostrarlo.",
+"{N} and {N} are friends.": "{N} y {N} son amigos.",
+"Together they make {N}.": "Juntos forman {N}.",
+"{N} can split into {N} and {N}.": "{N} se puede separar en {N} y {N}.",
+"Put {N} and {N} back together, and you have {N} again.": "Vuelve a juntar {N} y {N}, y tienes {N} otra vez.",
+"To take away, think adding.": "Para restar, piensa en sumar.",
+"{N} and what make {N}?": "¿{N} y cuánto forman {N}?",
+"{N} + {N}: {N} needs {N} to make {N}.": "{N} + {N}: al {N} le faltan {N} para formar {N}.",
+"Move {N} over.": "Pasa {N}.",
+"Zuri says a double is like a mirror.": "Zuri dice que un doble es como un espejo.",
+"{N} on this side, {N} on that side.": "{N} de este lado, {N} del otro lado.",
+"{N} × {N}: make {N} rows of {N}.": "{N} × {N}: haz {N} filas de {N}.",
+"Take one row away.": "Quita una fila.",
+"{N} ÷ {N} asks: {N} times what makes {N}?": "{N} ÷ {N} pregunta: ¿{N} por cuánto da {N}?",
+"Fill rows of {N}.": "Llena filas de {N}.",
+"{N} × {N} = {N}, so {N} ÷ {N} = {N}.": "{N} × {N} = {N}, así que {N} ÷ {N} = {N}."
 });

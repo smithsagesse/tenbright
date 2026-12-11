@@ -1,0 +1,29 @@
+/* ---------- Every Number Has a Friend: Number Friends pictures (Phase 2, Dec 11, 2026) ----------
+   Each piece is drawn in its final place; animations use fill "backwards" (never "both"), so Still, reduced motion and a
+   paused lesson all show the finished picture. One play only, no loops, nothing flashes. */
+.nf-card { margin: 0 auto; max-width: 440px; text-align: center; }
+.nf-title { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
+.nf-pic { width: min(360px, 84vw); height: auto; }
+.nf-cap { margin: 8px 0 0; font-size: 24px; font-weight: 800; }
+.nf-zuri { width: 64px; height: 64px; border-radius: 50%; vertical-align: middle; margin-right: 8px; }
+.nf-pic .nf-pop, .nf-pic .nf-hop, .nf-pic .nf-left, .nf-pic .nf-right, .nf-pic .nf-mirror { transform-box: fill-box; transform-origin: center; }
+.nf-pic .nf-gone { opacity: 0; }
+.nf-anim .nf-pop { animation: nfPop .45s ease-out backwards; }
+.nf-anim .nf-hop { animation: nfHop .8s ease-in-out backwards; }
+.nf-anim .nf-left { animation: nfLeft .7s ease-out backwards; }
+.nf-anim .nf-right { animation: nfRight .7s ease-out backwards; }
+.nf-anim .nf-reveal { animation: nfIn .5s ease-out backwards; }
+.nf-anim .nf-gone { animation: nfOut .3s ease-in backwards; }
+.nf-anim .nf-draw { stroke-dasharray: 200; animation: nfDraw .5s ease-out backwards; }
+.nf-anim .nf-mirror { animation: nfMirror .5s ease-out backwards; }
+.nf-anim .nf-fade { animation: nfFade .6s ease-out backwards; }
+@keyframes nfPop { from { opacity: 0; transform: scale(.3); } }
+@keyframes nfHop { from { transform: translate(192px, -36px); } }
+@keyframes nfLeft { from { opacity: 0; transform: translate(74px, -98px) scale(.5); } }
+@keyframes nfRight { from { opacity: 0; transform: translate(-74px, -98px) scale(.5); } }
+@keyframes nfIn { from { opacity: 0; } }
+@keyframes nfOut { from { opacity: 1; } }
+@keyframes nfDraw { from { stroke-dashoffset: 200; } }
+@keyframes nfMirror { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes nfFade { from { fill: #F4B400; } }
+@media (prefers-reduced-motion: reduce) { .nf-anim * { animation: none !important; } }

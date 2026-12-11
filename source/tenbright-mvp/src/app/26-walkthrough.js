@@ -282,6 +282,8 @@
   function lessonFrames(id, demo) {
     const c = C[id];
     const frames = [{ pose: 'wave', text: c.hook, idea: c.teach, visual: stepVisual(demo, -1) }];
+    // Every Number Has a Friend (Phase 2): the skill's Number Friends picture, once, right after the hook
+    if (NF_SKILL[id]) frames.push({ pose: 'point', text: NF_LINE[NF_SKILL[id]], visual: numberFriendsHtml(NF_SKILL[id], animLevel() === 'still'), friends: NF_SKILL[id] });
     frames.push({ pose: 'think', text: 'Let’s solve one together: ' + demo.prompt + (/[.?!]$/.test(demo.prompt) ? '' : '.') + ' Get your paper and pencil and write it down. Then we’ll work it out step by step.', visual: stepVisual(demo, -1) });
     const x = X && X.explain(demo), steps = x ? x.say : (demo.steps || []);
     // what the numbers mean, before any step

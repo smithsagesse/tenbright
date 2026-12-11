@@ -7509,5 +7509,20 @@ TBi18n.add("ar", {
 "Take away a round number, then give back the extra.": "اطرح عددًا مُدوَّرًا، ثم أعِد الزيادة.",
 "Round numbers (compensation)": "الأعداد المُدوَّرة (التعويض)",
 "Give some from one number to the other to make it round.": "انقل قليلًا من عدد إلى الآخر لتجعله مُدوَّرًا.",
-"Draw a number bond to show it.": "ارسم رابط أعداد لتوضّحه."
+"Draw a number bond to show it.": "ارسم رابط أعداد لتوضّحه.",
+"{N} and {N} are friends.": "{N} و{N} صديقان.",
+"Together they make {N}.": "معًا يكوّنان {N}.",
+"{N} can split into {N} and {N}.": "يمكن أن ينقسم {N} إلى {N} و{N}.",
+"Put {N} and {N} back together, and you have {N} again.": "اجمع {N} و{N} من جديد، فتحصل على {N} مرة أخرى.",
+"To take away, think adding.": "لتطرح، فكّر في الجمع.",
+"{N} and what make {N}?": "{N} وكم يساويان {N}؟",
+"{N} + {N}: {N} needs {N} to make {N}.": "{N} + {N}: يحتاج {N} إلى {N} ليصبح {N}.",
+"Move {N} over.": "انقل {N}.",
+"Zuri says a double is like a mirror.": "تقول زوري إن الضعف مثل المرآة.",
+"{N} on this side, {N} on that side.": "{N} في هذا الجانب، و{N} في ذلك الجانب.",
+"{N} × {N}: make {N} rows of {N}.": "{N} × {N}: كوّن {N} صفوف من {N}.",
+"Take one row away.": "أزل صفًا واحدًا.",
+"{N} ÷ {N} asks: {N} times what makes {N}?": "{N} ÷ {N} يسأل: {N} في كم يساوي {N}؟",
+"Fill rows of {N}.": "املأ صفوفًا من {N}.",
+"{N} × {N} = {N}, so {N} ÷ {N} = {N}.": "{N} × {N} = {N}، إذن {N} ÷ {N} = {N}."
 });
