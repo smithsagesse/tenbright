@@ -72,7 +72,7 @@ The live private link (updated Dec 6, 2026 at the owner's request: version 43 ke
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 151 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1, and number bonds since Dec 11), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 152 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1, and number bonds and division facts since Dec 11), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -242,6 +242,11 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   (`src/app/26a-number-friends.js`, `19d-number-friends.css`), the second frame of 12 lessons (`NF_SKILL`, `NF_LINE`), fixed
   example numbers, one-time animation with fill `backwards` (finished picture under Still, reduced motion and pause), Zuri's
   face on the doubles mirror. 15 sentences in 6 languages (7,510 per language), clips in 5 languages.
+- **Phase 3 (built Dec 11, 2026, under the owner's go-ahead to keep working):** DV01 Division facts within 100 (Grade 3, new
+  leaf after MU13; think multiplying, sharing, groups, fact families; `divgroups` picture); 7 ways to multiply and divide in
+  `E.WAYS` (double-double, ten-less-one, five-and-more, skip-count, think-multiply, halve, count-groups); `WAYS_PILOT` now 20
+  skills; `sentenceTrue`/Teach Pip read × and ÷. Totals 22, 43, 36, 29, 22 (152 skills). 38 sentences in 6 languages (7,548).
+  The math specialist review for this phase is still the owner's to arrange.
 
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
 

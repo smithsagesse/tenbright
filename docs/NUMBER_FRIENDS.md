@@ -18,7 +18,7 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 | --- | --- | --- |
 | 1 | Number bonds to 10 (NB01, Grade 1, 1.OA.C.6) and to 20 (NB02, Grade 2, 2.OA.B.2); bond picture taught (was a trial strategy); think adding first for taking away within 20; round number rename | Built Dec 11, 2026 |
 | 2 | Number Friends pictures and animations (7, each with a still version); Pip's lines | Built Dec 11, 2026 (owner approved the pictures: "Approve as recommended") |
-| 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | |
+| 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | Built Dec 11, 2026 (owner's go-ahead to continue; math specialist review still open) |
 | 4 | Number Friends Challenge (7 stages, harder through reasoning, no clock, no score, never changes mastery) | |
 | 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | |
 | 6 | Specialist and native-speaker review, baseline, pilot (owner-led) | |
@@ -54,3 +54,20 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 - 15 sentences machine-drafted in 6 languages (7,510 per language); clips recorded in English, Kreyòl, Spanish, French, Chinese.
 - Tests: `test/number_friends_test.py` (each picture on frame 2 of its lessons only, still under reduced motion, plays once with
   motion on, recorded clips, no English left in es, ar, ko, no sideways scroll on a phone).
+
+## Phase 3 as built
+
+- **DV01 Division facts within 100** (Grade 3, 3.OA.C.7 with 3.OA.A.2 and 3.OA.B.6), a new leaf in Multiplication Mountain
+  after MU13. Four kinds: 56 ÷ 7 by thinking 7 × ? = 56, sharing equally, making groups of a size, and fact families. Every
+  answer is a true fact within 100 with divisor and quotient 2 to 10; the picture is the existing groups model (`divgroups`).
+  Clues reuse MN4 (took away instead of grouping), M15 (added) and M18 (a neighbour fact). Grade totals 22, 43, 36, 29, 22.
+- **Ways to multiply and divide** (`E.WAYS`): double then double again (× 4, × 8), ten groups take away one (× 9), split into
+  5 and the rest (× 6 to 9), skip-count (a factor of 2 to 5); think multiplying, halve then halve again (÷ 4, ÷ 8), count by
+  groups (quotient up to 5). Each is offered only where it fits; every step is a true number sentence ending at the answer.
+  Lesson ways: MU08 double again, MU10 ten less one, MU11 five and more, MU13 and DV01 think multiplying.
+- **Pilot list** (`E.WAYS_PILOT`) grows from 13 to 20 skills (MU08, MU10, MU11, MU12, MU16, MU13, DV01), so Another way, Teach
+  Pip and the worksheets' two-ways section now include multiplying and dividing. `sentenceTrue` and Teach Pip read × and ÷.
+- The DV01 lesson shows the dividing Number Friends picture. 38 sentences machine-drafted in 6 languages (7,548 per language).
+- Tests: engine.test.js (20,000 division questions), ways.test.js (every way of the 20 pilot skills), explain.test.js,
+  number_friends_test.py (DV01 kinds, clue, lesson; Another way on MU10; Teach Pip with × cards).
+- **Open:** the math specialist review the plan names for this phase is the owner's to arrange.
