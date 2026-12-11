@@ -247,7 +247,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   English sentences.
 - **Unreached phrases checked (Dec 10, 2026; `docs/content-audit/reachability-2026-12-10.csv`):** of 1,232, 673 are live (shown by
   current code on screens the audit crawl does not drive), 238 retired phrases were removed from all 6 language files (7,702
-  each), 321 kept unconfirmed; on Dec 11, 79 of those (older versions of current sentences, old names) were removed too (7,623 per language), 242 kept. The welcome note's "Nothing is sent to a server, shared, or used to train AI." (dropped by the
+  each), 321 kept unconfirmed; on Dec 11, 79 of those (older versions of current sentences, old names) were removed too (7,623 per language); tracing the other 242 to the code they were written for removed 161 more (7,462 per language), 81 kept. The welcome note's "Nothing is sent to a server, shared, or used to train AI." (dropped by the
   morning's wording pass) is restored; `qa_security_test.py` requires both "train AI" promises word for word.
 
 ## Release audit rules (Nov 26, 2026; report: https://claude.ai/artifact/ApwqaLXDvYgev5PwtMUJzv)

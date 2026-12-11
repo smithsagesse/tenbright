@@ -26,6 +26,11 @@ checked, and they are removed (7,702 to 7,623 phrases per language). 242 stay: a
 "Talk to Pip/Zuri" microphone label, Shape Builder outlines, the greeting with the child's nickname), the rest are probably old
 but not proven, so they cost reviewer time rather than risk English on a rare screen.
 
+**The 242 traced (Dec 11, 2026).** For each phrase: the commit that added its translation, the line of app code it was written
+for, and whether that line still exists. 172 trace to lines later rewritten or deleted; 11 of those still have their text in
+today's code (or, for the "Talk to Pip" label, a template that builds it) and stay; 161 are removed (7,623 to 7,462 phrases per
+language). 81 stay: 61 that could not be traced (names, short labels, phrases built from parts) and 20 confirmed live.
+
 ## Files
 
 - `tenbright-content-inventory-2026-12-10.xlsx`: the full inventory (sheets: Read me, Summary, Inventory, Proposed
