@@ -55,6 +55,7 @@
       <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
       <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
       ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${p.hack ? sec('Number Hack', `<p class="ws-hack-name"><b>${esc(p.hack.name)}</b></p><p>${esc(p.hack.why)}</p><div class="ws-q"><p class="ws-prompt">${escM(p.hack.it.prompt)}</p><ol class="ws-steps">${p.hack.steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>${p.level === 'foundation' ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}<p class="ws-instr">Try the hack.</p><ul class="ws-list ws-grid ws-hack">${p.hack.tries.map((t) => `<li class="ws-q"><p class="ws-prompt">${escM(t.prompt)}</p>${wbBox()}</li>`).join('')}</ul>`, 'ws-hack') : ''}
       ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
       ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
       ${wbDrawHtml(p, sec)}
@@ -82,6 +83,7 @@
       <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Answer key for grown-ups</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
       <h2 class="ws-title">${esc(p.name)}</h2>
       <ol class="ws-keylist">${list.map(row).join('')}${think}</ol>
+      ${p.hack ? `<p class="ws-k-hack"><b>Number Hack</b>: <span class="num">${p.hack.tries.map((t) => escM(String(t.answer))).join(', ')}</span></p>` : ''}
       <p class="ws-note">Look at how your child worked, not only the answer. If an answer is off, ask them to explain one step. A mistake is a clue to what to practice next.</p>
       <footer class="ws-foot"><span><span data-notr>Tenbright</span> · <span>Answer key</span></span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
     </article>`;

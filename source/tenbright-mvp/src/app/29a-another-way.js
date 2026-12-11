@@ -112,6 +112,17 @@
     if (!have.length) return '';
     return `<section class="card can-do"><span class="eyebrow">Things I can do</span><ul class="can-list">${have.map(([, t]) => `<li>${icoStar} <span>${esc(t)}</span></li>`).join('')}</ul><button class="kbtn" data-act="say" data-text="${esc(have.map(([, t]) => t).join(' '))}">${icoSpeaker} Listen</button></section>`;
   }
+  // ---- grown-ups page: Number Friends (Phase 5, Dec 11, 2026), built only from what is already kept ----
+  function friendsParentHtml(ch) {
+    const met = [], seenWay = new Set();
+    E.WAYS_PILOT.forEach((id) => { const st = ch.skills[id], wid = E.SKILL_WAY[id]; if (wid && st && (st.attempts || []).length && !seenWay.has(wid)) { seenWay.add(wid); met.push(E.WAYS[wid].name); } });
+    const plays = (((ch.games || {}).friends || {}).plays || []).length;
+    return `<section class="card nf-parent"><span class="eyebrow">Number Friends</span>
+      <p>Pip teaches number friends: two numbers that make a whole, like 7 and 3 make 10. Fingers are welcome.</p>
+      ${met.length ? `<p><b>Ways your child has met</b>:</p><ul class="why-list">${met.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '<p>The ways appear here after some practice in adding, taking away, multiplying or dividing.</p>'}
+      ${plays ? `<p><b>Number Friends Challenge</b>: ${esc(plays === 1 ? 'Played once.' : 'Played ' + plays + ' times.')}</p>` : ''}
+      <p><b>Try at home</b>: ${esc(C.NB01.home)}</p></section>`;
+  }
   // ---- grown-ups page: what the pilot has seen so far ----
   function flexHtml(ch) {
     const tally = (k) => { let n = 0, r = 0; E.SKILL_ORDER.forEach((id) => (ch.skills[id].attempts || []).forEach((a) => { if (a.kind === k) { n++; if (a.correct) r++; } })); return { n, r }; };

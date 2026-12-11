@@ -299,6 +299,19 @@ for (const [id, lo, hi] of [['NB01', 5, 10], ['NB02', 11, 20]]) {
   ok(stages.size === 6, 'all six stages');
   ok(E.gameLevel({ C104: { status: 'mastered' } }, 'friends') === 1 && E.gameLevel({}, 'friends') === 0, 'the Challenge opens with its first skill');
 }
+// worksheet Number Hack box (Phase 5, Dec 11, 2026): the way fits all three problems, its steps are true, and sheets made
+// before keep every question (the box draws from its own random stream)
+{
+  const calc = (x, o, y) => (o === '+' ? x + y : o === '−' ? x - y : o === '×' ? x * y : x / y);
+  for (const id of E.WAYS_PILOT) for (const lv of E.WB_LEVELS) for (let seed = 1; seed <= 40; seed++) {
+    const p = E.worksheetPlan(id, lv, seed), h = p.hack, tag = 'hack ' + id + '-' + seed;
+    ok(h && h.tries.length === 3 && h.steps.every(E.sentenceTrue), tag + ': three problems and true steps');
+    h.tries.forEach((t) => { const W = E.WAYS[h.id], last = W.steps(Number(t.a), Number(t.b)); ok(W.ok(Number(t.a), Number(t.b)) && last.every(E.sentenceTrue) && last[last.length - 1].endsWith('= ' + t.answer), tag + ': the way fits ' + t.prompt); });
+    const m = /(\d+) ([+−×÷]) (\d+) = (\d+)$/.exec(h.steps[h.steps.length - 1]); ok(m && String(+m[4]) === String(h.it.answer), tag + ': steps end at the answer');
+  }
+  ok(E.worksheetPlan('C102', 'practice', 77).hack, 'C102 sheets have a hack');
+  ok(!E.worksheetPlan('PV03', 'practice', 77).hack, 'a skill without ways has no hack box');
+}
 // think adding comes first for taking away within 20 (Dec 11, 2026): the first other way offered is think adding
 {
   const RG = E.makeRng(5);

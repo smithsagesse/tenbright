@@ -7578,5 +7578,16 @@ TBi18n.add("fr", {
 "Number Friends Challenge": "Le défi des nombres amis",
 "Find number friends and use them to add, take away, multiply and divide.": "Trouve des nombres amis et utilise-les pour additionner, soustraire, multiplier et diviser.",
 "You found every number friend!": "Tu as trouvé tous les nombres amis !",
-"Which two numbers are friends here?": "Quels deux nombres sont amis ici ?"
+"Which two numbers are friends here?": "Quels deux nombres sont amis ici ?",
+"Number Hack": "Astuce de calcul",
+"Fingers and beans are good helpers.": "Les doigts et les haricots sont de bons aides.",
+"Try the hack.": "Essaie l’astuce.",
+"Number Friends": "Nombres amis",
+"Pip teaches number friends: two numbers that make a whole, like {N} and {N} make {N}.": "Pip enseigne les nombres amis : deux nombres qui font un tout, comme {N} et {N} font {N}.",
+"Fingers are welcome.": "Les doigts sont les bienvenus.",
+"Ways your child has met": "Façons que votre enfant a vues",
+"The ways appear here after some practice in adding, taking away, multiplying or dividing.": "Les façons s’affichent ici après un peu de pratique de l’addition, de la soustraction, de la multiplication ou de la division.",
+"Played once.": "Joué une fois.",
+"Played {N} times.": "Joué {N} fois.",
+"Try at home": "À essayer à la maison"
 });

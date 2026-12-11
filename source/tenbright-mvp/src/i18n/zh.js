@@ -7578,5 +7578,16 @@ TBi18n.add("zh", {
 "Number Friends Challenge": "數字好朋友挑戰",
 "Find number friends and use them to add, take away, multiply and divide.": "找出數字好朋友，用它們來做加法、減法、乘法和除法。",
 "You found every number friend!": "你找到了所有的數字好朋友！",
-"Which two numbers are friends here?": "這裡哪兩個數是好朋友？"
+"Which two numbers are friends here?": "這裡哪兩個數是好朋友？",
+"Number Hack": "數字妙招",
+"Fingers and beans are good helpers.": "手指和豆子都是好幫手。",
+"Try the hack.": "試試這個妙招。",
+"Number Friends": "數字好朋友",
+"Pip teaches number friends: two numbers that make a whole, like {N} and {N} make {N}.": "Pip教數字好朋友：兩個數合起來是一個整體，例如{N}和{N}合起來是{N}。",
+"Fingers are welcome.": "歡迎用手指幫忙。",
+"Ways your child has met": "孩子已經學過的方法",
+"The ways appear here after some practice in adding, taking away, multiplying or dividing.": "練習一些加法、減法、乘法或除法後，方法會顯示在這裡。",
+"Played once.": "玩過一次。",
+"Played {N} times.": "玩過{N}次。",
+"Try at home": "在家試試"
 });

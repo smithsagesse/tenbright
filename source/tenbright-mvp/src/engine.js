@@ -2517,8 +2517,24 @@
       for (let i = 0; i < 20; i++) { const it = GEN[skill](r), w = ways(it); if (w) { think.push({ kind: 'twoways', it, ways: [w.taught].concat(w.others) }); break; } }
       const nm = makeNames(skill, r, {}); if (nm) think.push({ kind: 'names', it: nm });
     }
+    // Every Number Has a Friend, Phase 5 (Dec 11, 2026): a Number Hack box for the skills that have ways. It draws from its own
+    // random stream, so every sheet code made before still prints the same questions.
+    let hack = null;
+    if (WAYS_PILOT.includes(skill)) {
+      const h = makeRng((((seed >>> 0) ^ 0x2f6b9d) >>> 0) || 7);
+      for (let i = 0; i < 40 && !hack; i++) {
+        const it = GEN[skill](h), w = ways(it);
+        if (!w) continue;
+        const way = w.taught, tries = [];
+        for (let k = 0; k < 300 && tries.length < 3; k++) {
+          const t = GEN[skill](h), q = waysProblem(t);
+          if (q && q.op === w.op && WAYS[way.id].ok(q.a, q.b) && t.prompt !== it.prompt && !tries.some((x) => x.prompt === t.prompt)) tries.push(t);
+        }
+        if (tries.length === 3) hack = { id: way.id, name: way.name, why: way.why, it, steps: way.steps, tries };
+      }
+    }
     return { skill, level, seed: seed >>> 0, grade: gradeOf(skill), name: SKILLS[skill].name, ccss: SKILLS[skill].ccss, region: SKILLS[skill].region,
-      example, guided, own, real, think, draw: take(1)[0] || example };
+      example, guided, own, real, think, hack, draw: take(1)[0] || example };
   }
 
   // ---------- Tenbright 2.0 Phase 5: games ----------

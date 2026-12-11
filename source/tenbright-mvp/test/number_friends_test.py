@@ -11,6 +11,7 @@ Phase 3: DV01 Division facts within 100 (Grade 3, four kinds, the groups picture
 grouping) and ways to multiply and divide in Another way and Teach Pip (Ten groups take away one on MU10, × steps on MU08).
 Phase 4: the Number Friends Challenge (games list, locked until C104 is lit, six stages, a "which way" round with choices,
 a clue then "here is how", the end screen, no clock or score).
+Phase 5: the worksheet Number Hack box and the grown-ups Number Friends card (built from saved data only).
 Run after build: python3 test/number_friends_test.py"""
 import pathlib, re
 from playwright.sync_api import sync_playwright
@@ -176,6 +177,19 @@ with sync_playwright() as pw:
                 ses = pg.evaluate("() => window.__tbGame('friends', 4)")
                 if any(r.get('choices') for r in ses['rounds']): seen_choice = True; break
         assert seen_choice, 'a which-way round with choices'
+        # 5d. Phase 5: the grown-ups Number Friends card, from what is already kept (nothing new stored)
+        before = pg.evaluate("() => Object.keys(window.__tbChild()).sort().join()")
+        pg.evaluate("() => window.__tbView('dashboard')")
+        nfc = pg.locator('.nf-parent')
+        assert nfc.count() == 1, 'Number Friends card on the grown-ups page'
+        ntxt = nfc.inner_text()
+        assert 'Fingers are welcome.' in ntxt and 'Try at home' in ntxt and 'Ways your child has met' in ntxt, ntxt[:300]
+        assert 'Played' in ntxt, 'the Challenge plays show after playing'
+        assert pg.evaluate("() => Object.keys(window.__tbChild()).sort().join()") == before, 'opening the card stores nothing new'
+        # the worksheet's Number Hack box
+        pg.evaluate("() => window.__tbWorkbook('MU10', true, 'foundation', 4242)")
+        wt = pg.locator('main').inner_text()
+        assert 'Number Hack' in wt and 'Try the hack.' in wt and 'Fingers and beans are good helpers.' in wt, wt[:400]
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
         dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what|divid|bag|share|halve|groups|skip-count|works here|fact you know|missing friend|makes 10', m, re.I)]

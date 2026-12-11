@@ -7578,5 +7578,16 @@ TBi18n.add("ht", {
 "Number Friends Challenge": "Defi nonb zanmi yo",
 "Find number friends and use them to add, take away, multiply and divide.": "Jwenn nonb zanmi epi sèvi ak yo pou adisyone, retire, miltipliye ak divize.",
 "You found every number friend!": "Ou jwenn tout nonb zanmi yo!",
-"Which two numbers are friends here?": "Ki de nonb ki zanmi isit la?"
+"Which two numbers are friends here?": "Ki de nonb ki zanmi isit la?",
+"Number Hack": "Ti trik nonb",
+"Fingers and beans are good helpers.": "Dwèt ak grenn pwa se bon èd.",
+"Try the hack.": "Eseye ti trik la.",
+"Number Friends": "Nonb zanmi",
+"Pip teaches number friends: two numbers that make a whole, like {N} and {N} make {N}.": "Pip anseye nonb zanmi: de nonb ki fè yon tout, tankou {N} ak {N} fè {N}.",
+"Fingers are welcome.": "Dwèt yo byen resevwa.",
+"Ways your child has met": "Fason pitit ou deja konnen",
+"The ways appear here after some practice in adding, taking away, multiplying or dividing.": "Fason yo parèt isit la apre yon ti pratik nan adisyon, soustraksyon, miltiplikasyon oswa divizyon.",
+"Played once.": "Jwe yon fwa.",
+"Played {N} times.": "Jwe {N} fwa.",
+"Try at home": "Eseye lakay"
 });

@@ -20,7 +20,7 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 | 2 | Number Friends pictures and animations (7, each with a still version); Pip's lines | Built Dec 11, 2026 (owner approved the pictures: "Approve as recommended") |
 | 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | Built Dec 11, 2026 (owner's go-ahead to continue; math specialist review still open) |
 | 4 | Number Friends Challenge (6 stages, harder through reasoning, no clock, no score, never changes mastery) | Built Dec 11, 2026 |
-| 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | |
+| 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | Built Dec 11, 2026 (no new stored data); the v1.6 decision is still the owner's |
 | 6 | Specialist and native-speaker review, baseline, pilot (owner-led) | |
 
 ## Phase 1 as built
@@ -88,3 +88,16 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 - Tests: engine.test.js (24,000 rounds: right answers, exactly one fitting way, true steps, no clock or score words),
   qa_nostreaks_test.py (the game screen), number_friends_test.py (locked state, five rounds, a which-way round with clue and
   "here is how", end screen).
+
+## Phase 5 as built
+
+- **Worksheet Number Hack box** (`hack` in `E.worksheetPlan`; `29b-workbook.js`): on every sheet of the 20 skills that have ways,
+  after the worked example: the lesson's way (name and one-line reason), a worked problem with its true steps, "Fingers and beans
+  are good helpers." on Getting started sheets, and three problems the same way fits; their answers are on the answer key. The box
+  draws from its own random stream, so every sheet code made before prints the same questions.
+- **Grown-ups card "Number Friends"** (`friendsParentHtml`): what number friends are, "Fingers are welcome.", the ways the child
+  has met (the lesson ways of pilot skills the child has practised), how often the Number Friends Challenge was played, and a home
+  activity. Built only from data already kept; nothing new is stored (checked by `number_friends_test.py`).
+- **Not built, by design:** a per-strategy or per-fact record ("which way the child picks", fact-by-fact fluency). That needs privacy
+  notice v1.6, which is the owner's decision.
+- 11 phrases machine-drafted in 6 languages (7,575 per language); printed or on the grown-ups page, so no recordings.

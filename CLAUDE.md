@@ -251,6 +251,9 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   C104, NB01/AS03, NB02, AS01/AS02, MU08/MU10, MU13/DV01; the newest stage about half the rounds; the which-way stage offers three
   way names with exactly one that fits (text choices in the game view). No clock, best or score; never changes mastery.
   15 sentences in 6 languages (7,564 per language).
+- **Phase 5 (built Dec 11, 2026; nothing new stored):** worksheet Number Hack box (`worksheetPlan().hack`, own random stream so old
+  sheet codes print the same questions; answers on the key) and the grown-ups card "Number Friends" (`friendsParentHtml`, from saved
+  data only). Per-strategy or per-fact records need notice v1.6: the owner's decision, not built. 11 phrases in 6 languages (7,575).
 
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
 
