@@ -245,7 +245,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Phase 3 (built Dec 11, 2026, under the owner's go-ahead to keep working):** DV01 Division facts within 100 (Grade 3, new
   leaf after MU13; think multiplying, sharing, groups, fact families; `divgroups` picture); 7 ways to multiply and divide in
   `E.WAYS` (double-double, ten-less-one, five-and-more, skip-count, think-multiply, halve, count-groups); `WAYS_PILOT` now 20
-  skills; `sentenceTrue`/Teach Pip read × and ÷. Totals 22, 43, 36, 29, 22 (152 skills). 38 sentences in 6 languages (7,548).
+  skills; `sentenceTrue`/Teach Pip read × and ÷. Totals 22, 43, 36, 29, 22 (152 skills). 39 sentences in 6 languages (7,549).
   The math specialist review for this phase is still the owner's to arrange.
 
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)

@@ -67,7 +67,7 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
   Lesson ways: MU08 double again, MU10 ten less one, MU11 five and more, MU13 and DV01 think multiplying.
 - **Pilot list** (`E.WAYS_PILOT`) grows from 13 to 20 skills (MU08, MU10, MU11, MU12, MU16, MU13, DV01), so Another way, Teach
   Pip and the worksheets' two-ways section now include multiplying and dividing. `sentenceTrue` and Teach Pip read × and ÷.
-- The DV01 lesson shows the dividing Number Friends picture. 38 sentences machine-drafted in 6 languages (7,548 per language).
+- The DV01 lesson shows the dividing Number Friends picture. 39 sentences machine-drafted in 6 languages (7,549 per language).
 - Tests: engine.test.js (20,000 division questions), ways.test.js (every way of the 20 pilot skills), explain.test.js,
   number_friends_test.py (DV01 kinds, clue, lesson; Another way on MU10; Teach Pip with × cards).
 - **Open:** the math specialist review the plan names for this phase is the owner's to arrange.
