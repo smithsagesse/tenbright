@@ -19,7 +19,7 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 | 1 | Number bonds to 10 (NB01, Grade 1, 1.OA.C.6) and to 20 (NB02, Grade 2, 2.OA.B.2); bond picture taught (was a trial strategy); think adding first for taking away within 20; round number rename | Built Dec 11, 2026 |
 | 2 | Number Friends pictures and animations (7, each with a still version); Pip's lines | Built Dec 11, 2026 (owner approved the pictures: "Approve as recommended") |
 | 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | Built Dec 11, 2026 (owner's go-ahead to continue; math specialist review still open) |
-| 4 | Number Friends Challenge (7 stages, harder through reasoning, no clock, no score, never changes mastery) | |
+| 4 | Number Friends Challenge (6 stages, harder through reasoning, no clock, no score, never changes mastery) | Built Dec 11, 2026 |
 | 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | |
 | 6 | Specialist and native-speaker review, baseline, pilot (owner-led) | |
 
@@ -71,3 +71,20 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 - Tests: engine.test.js (20,000 division questions), ways.test.js (every way of the 20 pilot skills), explain.test.js,
   number_friends_test.py (DV01 kinds, clue, lesson; Another way on MU10; Teach Pip with × cards).
 - **Open:** the math specialist review the plan names for this phase is the owner's to arrange.
+
+## Phase 4 as built
+
+- **Number Friends Challenge** (`E.GAMES.friends`, `friendsRound` in engine.js), a game in the Math games list, locked until
+  C104 is lit. Six stages, each opened by its skills (`gameLevel`): 1 the friend that makes 10 (C104), 2 take away by thinking
+  adding (NB01, AS03), 3 the missing friend within 20 (NB02), 4 which way works for this sum, from three way names of which
+  exactly one fits (AS01, AS02), 5 use the times fact you know (10 × x for 9 × x, 2 × x for 4 × x; MU08, MU10), 6 dividing as a
+  friend of multiplying (MU13, DV01). A round comes from the newest open stage about half the time, otherwise from an earlier
+  one, so harder means more kinds of reasoning, never a clock.
+- The plan named seven stages; Teach Pip and Many names, planned as stages 4 and 5, already run inside lessons, so they were
+  not copied into the game. "Fix Pip's hack" is left for later (it needs a way shown where it does not fit, with a reason).
+- Same game rules as the others: a miss gets a clue, a second miss shows how, five rounds, no time, no best, no score; the
+  game never changes mastery; plays are kept as for every game (already in the notice and the 13-month clean-up).
+- 15 sentences machine-drafted in 6 languages (7,564 per language); clips recorded in 5 languages.
+- Tests: engine.test.js (24,000 rounds: right answers, exactly one fitting way, true steps, no clock or score words),
+  qa_nostreaks_test.py (the game screen), number_friends_test.py (locked state, five rounds, a which-way round with clue and
+  "here is how", end screen).
