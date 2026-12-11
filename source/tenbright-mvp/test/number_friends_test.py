@@ -7,6 +7,8 @@ left in Spanish, Arabic and Korean, axe in light and dark, and no sideways scrol
 Phase 2 (owner approved the pictures Dec 11, 2026): the seven Number Friends pictures appear once in their lessons, right
 after the hook, with Pip's line; animated with motion on, the finished picture under Still and reduced motion; never in
 other lessons; recorded clips and no English left in other languages.
+Phase 3: DV01 Division facts within 100 (Grade 3, four kinds, the groups picture, a clue for taking away instead of
+grouping) and ways to multiply and divide in Another way and Teach Pip (Ten groups take away one on MU10, × steps on MU08).
 Run after build: python3 test/number_friends_test.py"""
 import pathlib, re
 from playwright.sync_api import sync_playwright
@@ -108,9 +110,42 @@ with sync_playwright() as pw:
         n = pg.evaluate("() => window.__tbLesson('AS09')"); seen = ''
         for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f); seen += pg.locator('main').inner_text()
         assert 'round number' in seen.lower() and 'friendly' not in seen.lower(), seen[:300]
+        # 5b. Phase 3: division facts and ways to multiply and divide
+        assert pg.evaluate("() => [window.TBEngine.SKILLS.DV01.region, window.TBEngine.gradeOf('DV01')]") == ['orchard', 3]
+        kinds = set()
+        for _ in range(80):
+            pg.evaluate("() => window.__tbShow('DV01', 0)"); it = pg.evaluate("() => window.__tbSession().item")
+            kinds.add('share' if 'shared equally' in it['prompt'] else 'bags' if 'each bag' in it['prompt'] else 'family' if it['prompt'].startswith('If ') else 'think')
+            assert not re.search(r'undefined|NaN', pg.locator('main').inner_text()), it['prompt']
+        assert len(kinds) == 4, kinds
+        for _ in range(100):
+            pg.evaluate("() => window.__tbShow('DV01', 0)"); it = pg.evaluate("() => window.__tbSession().item")
+            if 'MN4' in it['predicted']: break
+        for ch in it['predicted']['MN4']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); assert 'How many groups of that number make the total?' in pg.locator('.feedback').inner_text()
+        pg.evaluate("() => window.__tbShow('DV01', 0)"); it = pg.evaluate("() => window.__tbSession().item")
+        for ch in it['answer']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); assert pg.locator('.feedback.ok').count() == 1
+        n = pg.evaluate("() => window.__tbLesson('DV01')")
+        for f in range(n):
+            pg.evaluate("(f) => window.__tbFrame(f)", f); assert not re.search(r'undefined|NaN|\[object', pg.locator('main').inner_text()), f
+        pg.evaluate("() => window.__tbFrame(1)"); assert pg.locator('.nf-card').count() == 1, 'DV01 shows the dividing picture'
+        pg.evaluate("() => window.__tbUseIt('DV01')"); assert 'Where will I use this?' in pg.locator('main').inner_text()
+        # Another way on MU10: the lesson's way is Ten groups take away one, and another way to multiply is offered
+        pg.evaluate("() => { window.__tbWaysItem('MU10'); const st = window.__tbChild().skills.MU10; for (let i = 0; i < 3; i++) st.attempts.push({ correct: true, format: 'number', hint: 0, mis: null, at: Date.now(), kind: 'plain' }); const s = window.__tbSession(); s.whyDone = true; s.whyCount = 2; s.waysDone = false; }")
+        it = pg.evaluate("() => window.__tbSession().item")
+        for d in str(it['answer']): pg.keyboard.press(d)
+        pg.click('[data-act=check]'); pg.wait_for_timeout(200)
+        assert pg.locator('.ways').count() == 1, 'Another way offered on a times fact'
+        wtxt = pg.locator('.ways').inner_text()
+        assert 'Ten groups take away one' in wtxt and '×' in wtxt, wtxt[:300]
+        # Teach Pip with a times fact: the cards are multiplying steps
+        t = pg.evaluate("() => window.__tbExtra('teach', 'MU08')")
+        assert t and any('×' in c for c in t['cards']), t and t['cards']
+        assert not re.search(r'undefined|NaN', pg.locator('main').inner_text())
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
-        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what|divid|bag|share|halve|groups|skip-count', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish, Arabic and Korean: nothing left in English
         for lang in ['es', 'ar', 'ko']:
@@ -123,6 +158,10 @@ with sync_playwright() as pw:
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             n = pg.evaluate("() => window.__tbLesson('AS09')")
             for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            for _ in range(24): pg.evaluate("() => window.__tbShow('DV01', 0)")
+            n = pg.evaluate("() => window.__tbLesson('DV01')")
+            for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            for _ in range(4): pg.evaluate("() => window.__tbExtra('teach', 'MU10')"); pg.evaluate("() => window.__tbExtra('teach', 'DV01')")
             for sid in ['C104', 'C107', 'C103', 'AS02', 'C105', 'MU10', 'MU13']:
                 pg.evaluate("(id) => window.__tbLesson(id)", sid); pg.evaluate("() => window.__tbFrame(1)")
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])

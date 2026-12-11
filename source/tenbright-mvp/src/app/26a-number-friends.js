@@ -3,7 +3,7 @@
   // Fixed example numbers (never the lesson's own example), so a picture never gives away the worked answer. Every
   // element is drawn in its final place; with motion on, a CSS animation (fill "backwards") plays it in once, so under
   // Still or reduced motion the child sees the finished picture. Nothing flashes. Decorative: the frame's words carry it.
-  const NF_SKILL = { C104: 'ten', NB01: 'ten', NB02: 'split', C107: 'split', C103: 'take', AS01: 'take', AS03: 'take', AS02: 'maketen', AS05: 'maketen', C105: 'double', MU10: 'nines', MU13: 'divide' };
+  const NF_SKILL = { C104: 'ten', NB01: 'ten', NB02: 'split', C107: 'split', C103: 'take', AS01: 'take', AS03: 'take', AS02: 'maketen', AS05: 'maketen', C105: 'double', MU10: 'nines', MU13: 'divide', DV01: 'divide' };
   const NF_LINE = {
     ten: 'Every number has a friend! 7 and 3 are friends. Together they make 10.',
     split: '7 can split into 3 and 4. Put 3 and 4 back together, and you have 7 again.',

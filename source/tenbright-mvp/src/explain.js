@@ -148,6 +148,15 @@
     // number bonds (Every Number Has a Friend, Dec 11, 2026): the bond picture's whole and parts
     NB01(it) { return bondWords(it); },
     NB02(it) { return bondWords(it); },
+    // division facts (Phase 3): dividing is a friend of multiplying
+    DV01(it) {
+      const st = it.steps || [], b = it.b, q = Number(it.answer), a = it.a;
+      if (st.length !== 2 || a !== b * q) return null;
+      const meaning = /shared equally/.test(it.prompt) ? ['Sharing equally means every child gets the same number.', a + ' ÷ ' + b + ' tells how many each child gets.']
+        : /in each bag/.test(it.prompt) ? ['Each bag holds ' + b + '.', a + ' ÷ ' + b + ' tells how many bags.']
+        : ['Dividing is a friend of multiplying.', a + ' ÷ ' + b + ' asks: ' + b + ' times what makes ' + a + '?'];
+      return { meaning, say: ['Think: ' + b + ' times what makes ' + a + '?' + (/=/.test(st[0]) ? ' ' + b + ' × ? = ' + a + '.' : ''), 'Count by ' + b + ' or use a fact you know. ' + st[1]], check: 'Check: ' + q + ' groups of ' + b + ' make ' + a + '.' };
+    },
     C105(it) {
       const { a, b } = it, c = a + b, s = Math.min(a, b);
       if (a === b) return { meaning: [a + ' + ' + a + ' is a double: the same number two times.'], say: ['Doubles are like twins. Picture ' + a + ' and ' + a + ' more.', 'Put the twins together. ' + a + ' + ' + a + ' = ' + c], check: 'Check: ' + c + ' − ' + a + ' = ' + a + '.' };

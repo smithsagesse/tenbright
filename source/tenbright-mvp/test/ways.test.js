@@ -12,7 +12,9 @@ const E = require('../src/engine.js');
 let fails = 0; const fail = (m) => { if (fails++ < 40) console.error('FAIL ' + m); };
 const N = Number(process.env.WAYS_N || 20000);
 const r = E.makeRng(20261204);
-const val = (s) => { const m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(s); return m ? { l: m[2] === '+' ? +m[1] + +m[3] : +m[1] - +m[3], r: +m[4] } : null; };
+// Phase 3 (Dec 11, 2026): multiplying and dividing ways too
+const calc = (x, o, y) => (o === '+' ? x + y : o === '−' ? x - y : o === '×' ? x * y : x / y);
+const val = (s) => { const m = /^(\d+) ([+−×÷]) (\d+) = (\d+)$/.exec(s); return m ? { l: calc(+m[1], m[2], +m[3]), r: +m[4] } : null; };
 const cover = {};
 let ways = 0, steps = 0;
 for (const sk of E.WAYS_PILOT) {
@@ -53,7 +55,7 @@ for (let a = 0; a <= 99; a++) for (let b = 0; b <= 99; b++) {
     const W = E.WAYS[id];
     if (!W.ok(a, b)) continue;
     if (W.op === '−' && a < b) fail(id + ' takes away more than there is: ' + a + ' − ' + b);
-    const s = W.steps(a, b), last = val(s[s.length - 1]), want = W.op === '+' ? a + b : a - b;
+    const s = W.steps(a, b), last = val(s[s.length - 1]), want = calc(a, W.op, b);
     if (!s.every(E.sentenceTrue) || last.r !== want) fail(id + ' wrong at ' + a + ', ' + b + ': ' + s.join('; '));
   }
 }

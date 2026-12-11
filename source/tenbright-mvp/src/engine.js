@@ -305,7 +305,9 @@
     // number bonds as skills of their own, taught before facts are memorized. New leaves appended last, like the data
     // skills: no existing skill lists them, so saved progress and the Discovery Adventure do not change.
     NB01: S('Number bonds to 10', 'river', ['C102'], '1.OA.C.6'),
-    NB02: S('Number bonds to 20', 'river', ['NB01', 'C104'], '2.OA.B.2')
+    NB02: S('Number bonds to 20', 'river', ['NB01', 'C104'], '2.OA.B.2'),
+    // Phase 3 (Dec 11, 2026): division facts as a friend of multiplying (3.OA.A.2, 3.OA.B.6, 3.OA.C.7); a new leaf
+    DV01: S('Division facts within 100', 'orchard', ['MU13'], '3.OA.C.7')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -951,6 +953,15 @@
       return num('C104', a + ' + ? = 10', 10 - a, { MP1: 10 + a }, ['What do you add to ' + a + ' to make 10? Count the empty boxes.', '10 − ' + a + ' = ' + (10 - a)], { type: 'tenframe', a, b: 0 }, { a: 10, b: a, op: '−' });
     },
     NB01(r) { return bondItem('NB01', r, 5, 10); },
+    // division facts: think multiplying (56 ÷ 7: 7 × ? = 56), sharing equally, making groups, and fact families
+    DV01(r) {
+      const b = r.int(2, 10), q = r.int(2, 10), a = b * q, k = r.next(), t = r.pick(THINGS);
+      const last = b + ' × ' + q + ' = ' + a + ', so ' + a + ' ÷ ' + b + ' = ' + q, model = { type: 'divgroups', groups: q, each: b, left: 0 }, x = { a, b, op: '÷' };
+      if (k < 0.4) return num('DV01', a + ' ÷ ' + b + ' = ?', q, { MN4: a - b, M18: q + 1 }, ['Think: ' + b + ' × ? = ' + a + '.', last], model, x);
+      if (k < 0.6) return num('DV01', a + ' ' + t + ' are shared equally by ' + b + ' children. How many does each child get?', q, { MN4: a - b, M15: a + b }, ['Share ' + a + ' into ' + b + ' equal groups.', last], model, x);
+      if (k < 0.8) return num('DV01', 'There are ' + a + ' ' + t + '. Put ' + b + ' in each bag. How many bags?', q, { MN4: a - b, M15: a + b }, ['How many groups of ' + b + ' make ' + a + '?', last], model, x);
+      return num('DV01', 'If ' + b + ' × ' + q + ' = ' + a + ', then ' + a + ' ÷ ' + b + ' = ?', q, { M18: b }, ['Multiplying and dividing are a family.', last], model, x);
+    },
     NB02(r) { return bondItem('NB02', r, 11, 20); },
     C105(r) {
       const a = r.int(2, 9), near = r.next() < 0.5;
@@ -2119,6 +2130,7 @@
     GE14: 'Floor tiles and quilts fit small shapes together to make bigger ones.',
     NB01: 'Two parts make a whole, like 10 grapes shared between two bowls.',
     NB02: 'Knowing the parts of a number helps you share things and count change.',
+    DV01: 'You divide to share snacks fairly or to put things in equal bags.',
     GE12: 'Box makers need to know how many faces and edges a box has.',
     GE13: 'Stop signs are octagons, and honeycomb cells are hexagons.',
     MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
@@ -2202,6 +2214,7 @@
     GE14: () => 'Zuri makes a picture from pattern blocks.',
     NB01: () => 'Pip puts beads in two cups.',
     NB02: () => 'Pip puts shells in two baskets.',
+    DV01: () => 'Pip packs things into equal bags for a picnic.',
     GE12: () => 'Zuri builds shapes with sticks and clay.',
     GE13: () => 'Zuri draws shapes for a mosaic.',
     MS09: () => 'Zuri picks ribbons for a present.',
@@ -2286,7 +2299,8 @@
   // ends at the engine's answer. A way is offered only when its condition holds (near doubles only when the numbers are
   // 1 or 2 apart, make a ten only when the sum passes a ten, and so on), so no "trick" is shown where it does not work.
   // Pilot: Grades 1-2 adding and taking away. docs/MATH_TRICKS_ASSESSMENT.md.
-  const WAYS_PILOT = ['C102', 'C103', 'C104', 'C105', 'C107', 'C114', 'AS01', 'AS02', 'AS04', 'AS05', 'AS06', 'AS07', 'AS10'];
+  // Phase 3 (Dec 11, 2026): the multiplication facts and division facts join, with ways to multiply and divide
+  const WAYS_PILOT = ['C102', 'C103', 'C104', 'C105', 'C107', 'C114', 'AS01', 'AS02', 'AS04', 'AS05', 'AS06', 'AS07', 'AS10', 'MU08', 'MU10', 'MU11', 'MU12', 'MU16', 'MU13', 'DV01'];
   const AN = (a, op, b, c) => a + ' ' + op + ' ' + b + ' = ' + c;
   const WAYS = {
     'count-on': { name: 'Count on', why: 'Start at the bigger number and count on the smaller one.', op: '+',
@@ -2335,19 +2349,43 @@
       steps: (a, b) => { const t = b - (b % 10); return [AN(a, '−', t, a - t), AN(a - t, '−', b % 10, a - b)]; } },
     'friendly-sub': { name: 'Round number', why: 'Take away a round number, then give back the extra.', op: '−',
       ok: (a, b) => { const k = 10 - (b % 10); return b % 10 >= 8 && a > b + k; },
-      steps: (a, b) => { const k = 10 - (b % 10); return [AN(a, '−', b + k, a - b - k), AN(a - b - k, '+', k, a - b)]; } }
+      steps: (a, b) => { const k = 10 - (b % 10); return [AN(a, '−', b + k, a - b - k), AN(a - b - k, '+', k, a - b)]; } },
+    // Phase 3 (Dec 11, 2026): ways to multiply and divide, each offered only where it fits. For × the numbers are the two
+    // factors; for ÷ they are the number shared and the number in each group (or of groups).
+    'double-double': { name: 'Double, then double again', why: 'Times 4 is a double of a double. Times 8 doubles once more.', op: '×',
+      ok: (a, b) => { const f = [4, 8].includes(a) ? a : [4, 8].includes(b) ? b : 0, x = f === a ? b : a; return f > 0 && x >= 2 && x <= 10; },
+      steps: (a, b) => { const f = [4, 8].includes(a) ? a : b, x = f === a ? b : a, out = [AN(2, '×', x, 2 * x), AN(2 * x, '+', 2 * x, 4 * x)]; if (f === 8) out.push(AN(4 * x, '+', 4 * x, 8 * x)); return out; } },
+    'ten-less-one': { name: 'Ten groups take away one', why: '9 groups is 10 groups take away one group.', op: '×',
+      ok: (a, b) => { const x = a === 9 ? b : b === 9 ? a : 0; return x >= 2 && x <= 10; },
+      steps: (a, b) => { const x = a === 9 ? b : a; return [AN(10, '×', x, 10 * x), AN(10 * x, '−', x, 9 * x)]; } },
+    'five-and-more': { name: 'Split into 5 and the rest', why: 'Times 5 is easy. Then add the groups that are left.', op: '×',
+      ok: (a, b) => { const f = a >= 6 && a <= 9 ? a : b >= 6 && b <= 9 ? b : 0, x = f === a ? b : a; return f > 0 && x >= 2 && x <= 10; },
+      steps: (a, b) => { const f = a >= 6 && a <= 9 ? a : b, x = f === a ? b : a; return [AN(5, '×', x, 5 * x), AN(f - 5, '×', x, (f - 5) * x), AN(5 * x, '+', (f - 5) * x, f * x)]; } },
+    'skip-count': { name: 'Skip-count', why: 'Count by the same number again and again.', op: '×',
+      ok: (a, b) => { const n = Math.min(a, b), x = Math.max(a, b); return n >= 2 && n <= 5 && x >= 2 && x <= 10; },
+      steps: (a, b) => { const n = Math.min(a, b), x = Math.max(a, b), out = []; for (let k = 1; k < n; k++) out.push(AN(k * x, '+', x, (k + 1) * x)); return out; } },
+    'think-multiply': { name: 'Think multiplying', why: 'Dividing and multiplying undo each other.', op: '÷',
+      ok: (a, b) => b >= 2 && a % b === 0 && a / b >= 2 && a <= 100,
+      steps: (a, b) => [AN(b, '×', a / b, a), AN(a, '÷', b, a / b)] },
+    halve: { name: 'Halve, then halve again', why: 'Dividing by 4 is halving two times.', op: '÷',
+      ok: (a, b) => (b === 4 || b === 8) && a % b === 0 && a / b >= 2,
+      steps: (a, b) => { const out = [AN(a, '÷', 2, a / 2), AN(a / 2, '÷', 2, a / 4)]; if (b === 8) out.push(AN(a / 4, '÷', 2, a / 8)); return out; } },
+    'count-groups': { name: 'Count by groups', why: 'Count by the number until you reach the total. Count your jumps.', op: '÷',
+      ok: (a, b) => b >= 2 && a % b === 0 && a / b >= 2 && a / b <= 5,
+      steps: (a, b) => { const q = a / b, out = []; for (let k = 1; k < q; k++) out.push(AN(k * b, '+', b, (k + 1) * b)); out.push(AN(a, '÷', b, q)); return out; } }
   };
   // the way each skill's lesson teaches, when it fits the problem (else the first way that fits)
-  const SKILL_WAY = { C102: 'count-on', C103: 'count-back', C104: 'think-add', C105: 'doubles', C107: 'count-up', C112: 'jump', C113: 'tens-ones-sub', AS01: 'make-ten', AS02: 'make-ten', AS04: 'tens-ones', AS05: 'make-ten', AS06: 'tens-ones-sub', AS07: 'back-to-ten', AS10: 'count-up' };
+  const SKILL_WAY = { C102: 'count-on', C103: 'count-back', C104: 'think-add', C105: 'doubles', C107: 'count-up', C112: 'jump', C113: 'tens-ones-sub', AS01: 'make-ten', AS02: 'make-ten', AS04: 'tens-ones', AS05: 'make-ten', AS06: 'tens-ones-sub', AS07: 'back-to-ten', AS10: 'count-up', MU08: 'double-double', MU10: 'ten-less-one', MU11: 'five-and-more', MU13: 'think-multiply', DV01: 'think-multiply' };
   // Every Number Has a Friend (Dec 11, 2026): to take away, think adding comes first wherever it fits (within 20), so
   // 9 − 4 is seen as 4 + 5 = 9 before counting.
-  const WAY_ORDER = { '+': ['make-ten', 'doubles', 'near-doubles', 'double-down', 'count-on', 'tens-ones', 'jump', 'friendly'], '−': ['think-add', 'count-up', 'back-to-ten', 'count-back', 'tens-ones-sub', 'jump-back', 'friendly-sub'] };
+  const WAY_ORDER = { '+': ['make-ten', 'doubles', 'near-doubles', 'double-down', 'count-on', 'tens-ones', 'jump', 'friendly'], '−': ['think-add', 'count-up', 'back-to-ten', 'count-back', 'tens-ones-sub', 'jump-back', 'friendly-sub'], '×': ['double-double', 'ten-less-one', 'five-and-more', 'skip-count'], '÷': ['think-multiply', 'halve', 'count-groups'] };
   function wayOf(id, a, b) { const W = WAYS[id], steps = W.steps(a, b); return { id, name: W.name, why: W.why, steps, n: steps.length }; }
   // the problem's two numbers and its sign, for the plain adding and taking-away questions of the pilot
   function waysProblem(item) {
     if (!item || !WAYS_PILOT.includes(item.skill) || !['number', 'choice'].includes(item.format)) return null;
     const a = Number(item.a), b = Number(item.b);
-    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || !['+', '−'].includes(item.op)) return null;
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0 || !['+', '−', '×', '÷'].includes(item.op)) return null;
+    if (item.op === '÷' && (b < 1 || a % b !== 0)) return null;
     if (item.op === '−' && a < b) return null;
     return { a, b, op: item.op };
   }
@@ -2361,8 +2399,10 @@
   }
   // the evaluator the tests and Teach Pip use: is "a + b = c" true?
   function sentenceTrue(s) {
-    const m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(s);
-    return !!m && (m[2] === '+' ? +m[1] + +m[3] : +m[1] - +m[3]) === +m[4];
+    const m = /^(\d+) ([+−×÷]) (\d+) = (\d+)$/.exec(s);
+    if (!m) return false;
+    const x = +m[1], y = +m[3];
+    return (m[2] === '+' ? x + y : m[2] === '−' ? x - y : m[2] === '×' ? x * y : y && x % y === 0 ? x / y : NaN) === +m[4];
   }
   // Teach Pip: Pip needs help with a problem; the child taps Pip's steps in order, leaving out one card that is not true,
   // then picks why the way works. Built from a way of two or more steps.
@@ -2374,7 +2414,7 @@
       if (!pool.length) continue;
       const way = r.pick(pool);
       // a card that is not true: one step with its result off by one (or by ten for a tens step)
-      const j = Math.floor(r.next() * way.n), m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(way.steps[j]);
+      const j = Math.floor(r.next() * way.n), m = /^(\d+) ([+−×÷]) (\d+) = (\d+)$/.exec(way.steps[j]);
       const off = +m[4] >= 20 && +m[4] % 10 === 0 ? 10 : 1, bad = AN(m[1], m[2], m[3], +m[4] + (r.next() < 0.5 && +m[4] - off >= 0 ? -off : off));
       if (way.steps.includes(bad)) continue;
       const cards = way.steps.concat([bad]);
