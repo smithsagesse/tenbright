@@ -4487,8 +4487,24 @@ textarea { font-size: var(--fs-min); }
       for (let i = 0; i < 20; i++) { const it = GEN[skill](r), w = ways(it); if (w) { think.push({ kind: 'twoways', it, ways: [w.taught].concat(w.others) }); break; } }
       const nm = makeNames(skill, r, {}); if (nm) think.push({ kind: 'names', it: nm });
     }
+    // Every Number Has a Friend, Phase 5 (Dec 11, 2026): a Number Hack box for the skills that have ways. It draws from its own
+    // random stream, so every sheet code made before still prints the same questions.
+    let hack = null;
+    if (WAYS_PILOT.includes(skill)) {
+      const h = makeRng((((seed >>> 0) ^ 0x2f6b9d) >>> 0) || 7);
+      for (let i = 0; i < 40 && !hack; i++) {
+        const it = GEN[skill](h), w = ways(it);
+        if (!w) continue;
+        const way = w.taught, tries = [];
+        for (let k = 0; k < 300 && tries.length < 3; k++) {
+          const t = GEN[skill](h), q = waysProblem(t);
+          if (q && q.op === w.op && WAYS[way.id].ok(q.a, q.b) && t.prompt !== it.prompt && !tries.some((x) => x.prompt === t.prompt)) tries.push(t);
+        }
+        if (tries.length === 3) hack = { id: way.id, name: way.name, why: way.why, it, steps: way.steps, tries };
+      }
+    }
     return { skill, level, seed: seed >>> 0, grade: gradeOf(skill), name: SKILLS[skill].name, ccss: SKILLS[skill].ccss, region: SKILLS[skill].region,
-      example, guided, own, real, think, draw: take(1)[0] || example };
+      example, guided, own, real, think, hack, draw: take(1)[0] || example };
   }
 
   // ---------- Tenbright 2.0 Phase 5: games ----------
@@ -12630,7 +12646,7 @@ textarea { font-size: var(--fs-min); }
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
         </div>
         ${workingOnHtml(ch, working)}
-        ${workbookCardHtml(ch)}${flexHtml(ch)}${mathRealLifeHtml(ch)}
+        ${workbookCardHtml(ch)}${flexHtml(ch)}${friendsParentHtml(ch)}${mathRealLifeHtml(ch)}
         <section class="card"><span class="eyebrow">Why it may be hard</span><p>${why ? `${why.n > 1 ? `${why.n} times recently` : 'Recently'}, an answer matched a common pattern in <b>${esc(E.SKILLS[whySkill].name.toLowerCase())}</b>: ${esc(E.MISCONCEPTIONS[why.mis].parent)} This is a normal step on the way, and Tenbright is practicing it with the model.` : 'No repeated mistake patterns in the last 10 answers per skill.'}</p></section>
         <section class="card home-activity"><span class="eyebrow">Next home activity · about 10 minutes</span><p style="font-size:17px;font-weight:700">${esc(C[focus].home)}</p></section>
         <section class="card"><span class="eyebrow">How we'll know</span><p>A skill counts as mastered after at least 10 answers without big hints, 9 of the last 10 right, in two kinds of question, and a mastery estimate of 95%. It is certified only after it is still right 7 and 30 days later, and checked again at 90 days.</p><p class="hint-text">Next on the map: ${esc(E.SKILLS[na.skill].name)}. ${esc(na.reason)}</p></section>
@@ -13080,6 +13096,17 @@ textarea { font-size: var(--fs-min); }
     if (!have.length) return '';
     return `<section class="card can-do"><span class="eyebrow">Things I can do</span><ul class="can-list">${have.map(([, t]) => `<li>${icoStar} <span>${esc(t)}</span></li>`).join('')}</ul><button class="kbtn" data-act="say" data-text="${esc(have.map(([, t]) => t).join(' '))}">${icoSpeaker} Listen</button></section>`;
   }
+  // ---- grown-ups page: Number Friends (Phase 5, Dec 11, 2026), built only from what is already kept ----
+  function friendsParentHtml(ch) {
+    const met = [], seenWay = new Set();
+    E.WAYS_PILOT.forEach((id) => { const st = ch.skills[id], wid = E.SKILL_WAY[id]; if (wid && st && (st.attempts || []).length && !seenWay.has(wid)) { seenWay.add(wid); met.push(E.WAYS[wid].name); } });
+    const plays = (((ch.games || {}).friends || {}).plays || []).length;
+    return `<section class="card nf-parent"><span class="eyebrow">Number Friends</span>
+      <p>Pip teaches number friends: two numbers that make a whole, like 7 and 3 make 10. Fingers are welcome.</p>
+      ${met.length ? `<p><b>Ways your child has met</b>:</p><ul class="why-list">${met.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '<p>The ways appear here after some practice in adding, taking away, multiplying or dividing.</p>'}
+      ${plays ? `<p><b>Number Friends Challenge</b>: ${esc(plays === 1 ? 'Played once.' : 'Played ' + plays + ' times.')}</p>` : ''}
+      <p><b>Try at home</b>: ${esc(C.NB01.home)}</p></section>`;
+  }
   // ---- grown-ups page: what the pilot has seen so far ----
   function flexHtml(ch) {
     const tally = (k) => { let n = 0, r = 0; E.SKILL_ORDER.forEach((id) => (ch.skills[id].attempts || []).forEach((a) => { if (a.kind === k) { n++; if (a.correct) r++; } })); return { n, r }; };
@@ -13145,6 +13172,7 @@ textarea { font-size: var(--fs-min); }
       <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
       <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
       ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${p.hack ? sec('Number Hack', `<p class="ws-hack-name"><b>${esc(p.hack.name)}</b></p><p>${esc(p.hack.why)}</p><div class="ws-q"><p class="ws-prompt">${escM(p.hack.it.prompt)}</p><ol class="ws-steps">${p.hack.steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>${p.level === 'foundation' ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}<p class="ws-instr">Try the hack.</p><ul class="ws-list ws-grid ws-hack">${p.hack.tries.map((t) => `<li class="ws-q"><p class="ws-prompt">${escM(t.prompt)}</p>${wbBox()}</li>`).join('')}</ul>`, 'ws-hack') : ''}
       ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
       ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
       ${wbDrawHtml(p, sec)}
@@ -13172,6 +13200,7 @@ textarea { font-size: var(--fs-min); }
       <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Answer key for grown-ups</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
       <h2 class="ws-title">${esc(p.name)}</h2>
       <ol class="ws-keylist">${list.map(row).join('')}${think}</ol>
+      ${p.hack ? `<p class="ws-k-hack"><b>Number Hack</b>: <span class="num">${p.hack.tries.map((t) => escM(String(t.answer))).join(', ')}</span></p>` : ''}
       <p class="ws-note">Look at how your child worked, not only the answer. If an answer is off, ask them to explain one step. A mistake is a clue to what to practice next.</p>
       <footer class="ws-foot"><span><span data-notr>Tenbright</span> · <span>Answer key</span></span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
     </article>`;

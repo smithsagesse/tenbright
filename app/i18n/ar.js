@@ -7578,5 +7578,16 @@ TBi18n.add("ar", {
 "Number Friends Challenge": "تحدّي الأعداد الأصدقاء",
 "Find number friends and use them to add, take away, multiply and divide.": "جد أعدادًا أصدقاء واستخدمها لتجمع وتطرح وتضرب وتقسم.",
 "You found every number friend!": "وجدت كل الأعداد الأصدقاء!",
-"Which two numbers are friends here?": "أي عددين صديقان هنا؟"
+"Which two numbers are friends here?": "أي عددين صديقان هنا؟",
+"Number Hack": "حيلة الأعداد",
+"Fingers and beans are good helpers.": "الأصابع وحبات الفول مساعدون جيدون.",
+"Try the hack.": "جرّب الحيلة.",
+"Number Friends": "الأعداد الأصدقاء",
+"Pip teaches number friends: two numbers that make a whole, like {N} and {N} make {N}.": "يعلّم Pip الأعداد الأصدقاء: عددان يكوّنان كلًّا، مثل {N} و{N} يكوّنان {N}.",
+"Fingers are welcome.": "استخدام الأصابع مرحّب به.",
+"Ways your child has met": "الطرق التي تعرّف عليها طفلك",
+"The ways appear here after some practice in adding, taking away, multiplying or dividing.": "تظهر الطرق هنا بعد بعض التدريب على الجمع أو الطرح أو الضرب أو القسمة.",
+"Played once.": "لعب مرة واحدة.",
+"Played {N} times.": "لعب {N} مرات.",
+"Try at home": "جرّبوا في البيت"
 });

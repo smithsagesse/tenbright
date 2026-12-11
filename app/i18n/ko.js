@@ -7563,5 +7563,16 @@ TBi18n.add("ko", {"Count to {N}":"{N}까지 세기",
 "Number Friends Challenge": "수 짝꿍 도전",
 "Find number friends and use them to add, take away, multiply and divide.": "수 짝꿍을 찾아서 더하기, 빼기, 곱하기, 나누기에 써요.",
 "You found every number friend!": "수 짝꿍을 모두 찾았어요!",
-"Which two numbers are friends here?": "여기서 어떤 두 수가 짝꿍일까요?"
+"Which two numbers are friends here?": "여기서 어떤 두 수가 짝꿍일까요?",
+"Number Hack": "숫자 꿀팁",
+"Fingers and beans are good helpers.": "손가락과 콩은 좋은 도우미예요.",
+"Try the hack.": "꿀팁을 써 봐요.",
+"Number Friends": "수 짝꿍",
+"Pip teaches number friends: two numbers that make a whole, like {N} and {N} make {N}.": "Pip은 수 짝꿍을 가르쳐요: 두 수가 모여 전체가 돼요. 예를 들어 {N}과 {N}이 모여 {N}이 돼요.",
+"Fingers are welcome.": "손가락을 써도 좋아요.",
+"Ways your child has met": "아이가 만난 방법",
+"The ways appear here after some practice in adding, taking away, multiplying or dividing.": "덧셈, 뺄셈, 곱셈, 나눗셈을 조금 연습하면 방법이 여기에 나와요.",
+"Played once.": "한 번 했어요.",
+"Played {N} times.": "{N}번 했어요.",
+"Try at home": "집에서 해 보기"
 });
