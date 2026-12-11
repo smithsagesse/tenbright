@@ -7563,5 +7563,20 @@ TBi18n.add("fr", {
 "Count by groups": "Compte par groupes",
 "Count by the number until you reach the total.": "Compte avec le nombre jusqu’à atteindre le total.",
 "Count your jumps.": "Compte tes sauts.",
-"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, alors {N} ÷ {N} = {N}"
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, alors {N} ÷ {N} = {N}",
+"Find the friend that makes {N}.": "Trouve l’ami qui fait {N}.",
+"Think adding to take away.": "Pense à l’addition pour soustraire.",
+"Find the missing friend.": "Trouve l’ami qui manque.",
+"Which way works for {N} + {N}?": "Quelle façon marche pour {N} + {N} ?",
+"Count on works here.": "Compter en avançant marche ici.",
+"Doubles works here.": "Les doubles marchent ici.",
+"Make a ten works here.": "Faire une dizaine marche ici.",
+"Near doubles works here.": "Les presque doubles marchent ici.",
+"Use the fact you know.": "Utilise le résultat que tu connais.",
+"{N} × {N} = {N}, so {N} × {N} = {Q}": "{N} × {N} = {N}, donc {N} × {N} = {Q}",
+"Double it.": "Double-le.",
+"Number Friends Challenge": "Le défi des nombres amis",
+"Find number friends and use them to add, take away, multiply and divide.": "Trouve des nombres amis et utilise-les pour additionner, soustraire, multiplier et diviser.",
+"You found every number friend!": "Tu as trouvé tous les nombres amis !",
+"Which two numbers are friends here?": "Quels deux nombres sont amis ici ?"
 });

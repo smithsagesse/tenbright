@@ -38,7 +38,7 @@ with sync_playwright() as p:
     pg.evaluate("() => window.__tbView('map')")
     for i in pg.evaluate("() => [...document.querySelectorAll('[data-act=dest]')].map((b) => b.dataset.id)"):
         pg.locator('[data-act="dest"][data-id="%s"]' % i).click(); scan(pg, 'card ' + i); pg.keyboard.press('Escape')
-    for g in ['bridge', 'pizza', 'detective', 'race', 'zrace']:
+    for g in ['bridge', 'pizza', 'detective', 'friends', 'race', 'zrace']:
         pg.evaluate("(g) => window.__tbGame(g, 1)", g); scan(pg, 'game ' + g)
     for a in ['lemonade', 'piggy']:
         pg.evaluate("(a) => window.__tbAdventure(a)", a); scan(pg, 'adventure ' + a)

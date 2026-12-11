@@ -7563,5 +7563,20 @@ TBi18n.add("ht", {
 "Count by groups": "Konte pa gwoup",
 "Count by the number until you reach the total.": "Konte ak nonb lan jiskaske ou rive nan total la.",
 "Count your jumps.": "Konte sote ou yo.",
-"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, alò {N} ÷ {N} = {N}"
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, alò {N} ÷ {N} = {N}",
+"Find the friend that makes {N}.": "Jwenn zanmi ki fè {N}.",
+"Think adding to take away.": "Panse adisyon pou retire.",
+"Find the missing friend.": "Jwenn zanmi ki manke a.",
+"Which way works for {N} + {N}?": "Ki fason ki mache pou {N} + {N}?",
+"Count on works here.": "Konte devan mache isit la.",
+"Doubles works here.": "Doub mache isit la.",
+"Make a ten works here.": "Fè yon dizèn mache isit la.",
+"Near doubles works here.": "Prèske doub mache isit la.",
+"Use the fact you know.": "Sèvi ak faktè ou konnen an.",
+"{N} × {N} = {N}, so {N} × {N} = {Q}": "{N} × {N} = {N}, kidonk {N} × {N} = {Q}",
+"Double it.": "Double li.",
+"Number Friends Challenge": "Defi nonb zanmi yo",
+"Find number friends and use them to add, take away, multiply and divide.": "Jwenn nonb zanmi epi sèvi ak yo pou adisyone, retire, miltipliye ak divize.",
+"You found every number friend!": "Ou jwenn tout nonb zanmi yo!",
+"Which two numbers are friends here?": "Ki de nonb ki zanmi isit la?"
 });

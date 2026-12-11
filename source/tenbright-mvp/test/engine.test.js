@@ -183,7 +183,7 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
 // ---------- Phase 5: games ----------
 {
   const R5 = E.makeRng(505);
-  ok(E.GAME_ROUNDS === 5 && Object.keys(E.GAMES).join() === 'bridge,pizza,detective,race,zrace', 'three games and two races');
+  ok(E.GAME_ROUNDS === 5 && Object.keys(E.GAMES).join() === 'bridge,pizza,detective,friends,race,zrace', 'four games (with the Number Friends Challenge) and two races');
   // the races: Pip's pool is every skill but Zuri's (GE, MS); hers is exactly those; rounds come only from lit skills
   ok(E.GAMES.race.levels.length === 1 && E.GAMES.zrace.levels.length === 1, 'one level per race');
   ok(E.GAMES.zrace.levels[0].length > 0 && E.GAMES.zrace.levels[0].every((id) => /^(GE|MS|DA)\d/.test(id)), 'Zuri race: her skills');
@@ -213,7 +213,7 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
       ok(E.gameLevel(L.skills, g) === 0, g + ': a skill that is not lit opens nothing');
       for (let k = 0; k < 3000; k++) {
         const rd = E.gameRound(g, i + 1, R5);
-        ok(rd.game === g && rd.level === i + 1 && /^\d+$/.test(rd.answer), g + ': round shape');
+        ok(rd.game === g && rd.level === i + 1 && (/^\d+$/.test(rd.answer) || (g === 'friends' && rd.choices && rd.choices.includes(rd.answer) && new Set(rd.choices).size === 3)), g + ': round shape');
         ok(!/undefined|NaN|null/.test(rd.prompt + rd.how), g + ': bad text ' + rd.prompt);
         // every number sentence in the "how" line is true
         const m = /(\d+) ([+−×]) (\d+) = (\d+)/.exec(rd.how);
@@ -277,6 +277,27 @@ for (const [id, lo, hi] of [['NB01', 5, 10], ['NB02', 11, 20]]) {
     seen.add(/shared equally/.test(it.prompt) ? 'share' : /in each bag/.test(it.prompt) ? 'groups' : /^If /.test(it.prompt) ? 'family' : 'think');
   }
   ok(seen.size === 4, 'all four kinds of division question: ' + [...seen]);
+}
+// Number Friends Challenge (Phase 4, Dec 11, 2026): every round's answer is right, and a "which way" round has one fitting way
+{
+  const RG = E.makeRng(404), stages = new Set();
+  const calc = (x, o, y) => (o === '+' ? x + y : o === '−' ? x - y : o === '×' ? x * y : x / y);
+  for (let lv = 1; lv <= 6; lv++) for (let i = 0; i < 4000; i++) {
+    const rd = E.gameRound('friends', lv, RG), tag = 'friends L' + lv + ' ' + rd.clue;
+    stages.add(rd.stage); ok(rd.stage >= 1 && rd.stage <= lv, 'stage within the open level ' + tag);
+    if (rd.choices) {
+      const [a, b] = rd.clue.match(/\d+/g).map(Number), fits = rd.choices.filter((n) => Object.values(E.WAYS).some((W) => W.name === n && W.op === '+' && W.ok(a, b)));
+      ok(fits.length === 1 && fits[0] === rd.answer && rd.choices.length === 3, 'exactly one way fits ' + tag + ' ' + rd.choices);
+    } else {
+      const m = /^(\d+) ([+−×÷]) (\d+|\?) = (\d+|\?)$/.exec(rd.clue), m2 = /^(\d+) = (\d+) \+ \?$/.exec(rd.clue), m3 = /, so (\d+) × (\d+) = \?$/.exec(rd.clue);
+      const want = m3 ? +m3[1] * +m3[2] : m2 ? +m2[1] - +m2[2] : m[3] === '?' ? +m[4] - +m[1] : calc(+m[1], m[2], +m[3]);
+      ok(String(want) === rd.answer, 'answer is right ' + tag + ' = ' + rd.answer);
+    }
+    (rd.how.match(/\d+ [+−×÷] \d+ = \d+/g) || []).forEach((x) => ok(E.sentenceTrue(x), 'true step in how ' + x + ' ' + tag));
+    ok(!/\b(clock|time|seconds?|score|points?|fast|quick)\b/i.test(rd.prompt + rd.how), 'no clock or score words ' + tag);
+  }
+  ok(stages.size === 6, 'all six stages');
+  ok(E.gameLevel({ C104: { status: 'mastered' } }, 'friends') === 1 && E.gameLevel({}, 'friends') === 0, 'the Challenge opens with its first skill');
 }
 // think adding comes first for taking away within 20 (Dec 11, 2026): the first other way offered is think adding
 {

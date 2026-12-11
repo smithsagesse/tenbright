@@ -2529,6 +2529,8 @@
     bridge: { name: 'Build the Bridge', levels: [['C107', 'C103'], ['AS10', 'AS07'], ['AS13', 'AS15']] },
     pizza: { name: 'Pizza Shop', levels: [['F301'], ['F413'], ['F415']] },
     detective: { name: 'Number Detective', levels: [['PV07', 'C107'], ['F412', 'MU13']] },
+    // Number Friends Challenge (Phase 4, Dec 11, 2026): harder by reasoning, not by speed; six stages, each opened by its skills
+    friends: { name: 'Number Friends Challenge', levels: [['C104'], ['NB01', 'AS03'], ['NB02'], ['AS01', 'AS02'], ['MU08', 'MU10'], ['MU13', 'DV01']] },
     // races (owner, Nov 27, 2026): each answer moves the racer one stop. Pip's race uses the child's lit number skills
     // (every region but Zuri's); Zuri's race uses her lit shapes and measuring skills. Levels are filled in below.
     race: { name: 'Pip’s Lantern Race', levels: [] },
@@ -3373,7 +3375,35 @@
     }
     return out;
   }
-  function gameRound(game, level, r) { return game === 'bridge' ? bridgeRound(level, r) : game === 'pizza' ? pizzaRound(level, r) : detectiveRound(level, r); }
+  // Number Friends Challenge: each round comes from one open stage (the newest stage half the time): 1 the friend that makes
+  // 10, 2 take away by thinking adding, 3 the missing friend within 20, 4 which way works for this sum (exactly one choice
+  // fits), 5 use the times fact you know, 6 dividing as a friend of multiplying. No clock and no score.
+  const FRIEND_WAYS = ['make-ten', 'doubles', 'near-doubles', 'count-on'];
+  function friendsRound(level, r) {
+    const stage = level === 1 || r.next() < 0.5 ? level : r.int(1, level), R = (o) => Object.assign({ game: 'friends', level, stage }, o);
+    if (stage === 1) { const a = r.int(1, 9); return R({ clue: a + ' + ? = 10', answer: String(10 - a), prompt: 'Find the friend that makes 10.', how: a + ' + ' + (10 - a) + ' = 10.' }); }
+    if (stage === 2) { const w = r.int(5, 10), p = r.int(1, w - 1); return R({ clue: w + ' − ' + p + ' = ?', answer: String(w - p), prompt: 'Think adding to take away.', how: p + ' + ' + (w - p) + ' = ' + w + ', so ' + w + ' − ' + p + ' = ' + (w - p) + '.' }); }
+    if (stage === 3) { const w = r.int(11, 20), p = r.int(2, w - 2); return R({ clue: w + ' = ' + p + ' + ?', answer: String(w - p), prompt: 'Find the missing friend.', how: p + ' + ' + (w - p) + ' = ' + w + '.' }); }
+    if (stage === 4) {
+      for (let k = 0; k < 200; k++) {
+        const a = r.int(2, 9), b = r.int(2, 9), fit = FRIEND_WAYS.filter((id) => WAYS[id].ok(a, b)), no = FRIEND_WAYS.filter((id) => !WAYS[id].ok(a, b));
+        if (fit.length !== 1 || no.length < 2) continue;
+        const pick = fit[0], wrong = [];
+        while (wrong.length < 2) { const x = r.pick(no); if (!wrong.includes(x)) wrong.push(x); }
+        const choices = [pick].concat(wrong).map((id) => WAYS[id].name);
+        for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
+        return R({ clue: a + ' + ' + b + ' = ?', answer: WAYS[pick].name, choices, prompt: 'Which way works for ' + a + ' + ' + b + '?', how: WAYS[pick].name + ' works here. ' + WAYS[pick].steps(a, b).join('. ') + '.' });
+      }
+    }
+    if (stage === 5) {
+      const x = r.int(2, 10);
+      if (r.next() < 0.5) return R({ clue: '10 × ' + x + ' = ' + 10 * x + ', so 9 × ' + x + ' = ?', answer: String(9 * x), prompt: 'Use the fact you know.', how: '9 groups is 10 groups take away one group. ' + 10 * x + ' − ' + x + ' = ' + 9 * x + '.' });
+      return R({ clue: '2 × ' + x + ' = ' + 2 * x + ', so 4 × ' + x + ' = ?', answer: String(4 * x), prompt: 'Use the fact you know.', how: 'Double it. ' + 2 * x + ' + ' + 2 * x + ' = ' + 4 * x + '.' });
+    }
+    const b = r.int(2, 10), q = r.int(2, 10), a = b * q;
+    return R({ clue: a + ' ÷ ' + b + ' = ?', answer: String(q), prompt: 'Think: ' + b + ' times what makes ' + a + '?', how: b + ' × ' + q + ' = ' + a + ', so ' + a + ' ÷ ' + b + ' = ' + q + '.' });
+  }
+  function gameRound(game, level, r) { return game === 'bridge' ? bridgeRound(level, r) : game === 'pizza' ? pizzaRound(level, r) : game === 'friends' ? friendsRound(level, r) : detectiveRound(level, r); }
 
   // ---------- Lantern Line: number-line estimation warm-up ----------
   // Placing numbers on an empty number line trains the sense of how big numbers are, which strongly predicts later math.

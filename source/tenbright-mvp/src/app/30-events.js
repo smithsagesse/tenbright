@@ -137,7 +137,7 @@
       case 'gdigit': if (session.fb && (session.fb.ok || session.fb.final)) break; if (session.entry.length < 9 && !(b.dataset.d === '.' && session.entry.includes('.')) && !(b.dataset.d === '/' && session.entry.includes('/'))) session.entry += b.dataset.d; session.fb = null; render(); break;
       case 'gdel': session.entry = session.entry.slice(0, -1); render(); break;
       case 'gclear': session.entry = ''; render(); break;
-      case 'gameCheck': { const g = session.game, rd = session.rounds[session.i]; gameCheck(g === 'bridge' || (g === 'adventure' && rd.choices) || (rd.item && rd.item.format === 'choice') ? session.picked : g === 'pizza' ? session.slices.length : session.entry); break; }
+      case 'gameCheck': { const g = session.game, rd = session.rounds[session.i]; gameCheck(g === 'bridge' || ((g === 'adventure' || g === 'friends') && rd.choices) || (rd.item && rd.item.format === 'choice') ? session.picked : g === 'pizza' ? session.slices.length : session.entry); break; }
       case 'achoose': if (session.fb && (session.fb.ok || session.fb.final)) break; session.picked = b.dataset.v; session.fb = null; render(); break;
       case 'advStart': startAdventure(b.dataset.id); break;
       case 'projStart': startProject(b.dataset.id); break;

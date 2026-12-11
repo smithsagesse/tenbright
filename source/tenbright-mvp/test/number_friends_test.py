@@ -9,6 +9,8 @@ after the hook, with Pip's line; animated with motion on, the finished picture u
 other lessons; recorded clips and no English left in other languages.
 Phase 3: DV01 Division facts within 100 (Grade 3, four kinds, the groups picture, a clue for taking away instead of
 grouping) and ways to multiply and divide in Another way and Teach Pip (Ten groups take away one on MU10, × steps on MU08).
+Phase 4: the Number Friends Challenge (games list, locked until C104 is lit, six stages, a "which way" round with choices,
+a clue then "here is how", the end screen, no clock or score).
 Run after build: python3 test/number_friends_test.py"""
 import pathlib, re
 from playwright.sync_api import sync_playwright
@@ -144,9 +146,39 @@ with sync_playwright() as pw:
         assert t and pg.evaluate("(id) => window.TBEngine.WAYS[id].op", t['way']['id']) == '×', t and t['way']
         assert all(re.match(r'^\d+ [+−×÷] \d+ = \d+$', c) for c in t['cards']), t['cards']
         assert not re.search(r'undefined|NaN', pg.locator('main').inner_text())
+        # 5c. Phase 4: the Number Friends Challenge
+        pg.evaluate("() => window.__tbView('games')")
+        card = pg.locator('.game-card', has_text='Number Friends Challenge')
+        assert card.count() == 1, 'the Challenge is in the games list'
+        lit = pg.evaluate("() => ['mastered', 'certified', 'placed'].includes(window.__tbChild().skills.C104.status)")
+        assert ('locked' in card.get_attribute('class')) == (not lit), 'locked until its first skill is lit'
+        ses = pg.evaluate("() => window.__tbGame('friends', 6)")
+        assert ses['level'] == 6 and len(ses['rounds']) == 5
+        seen_choice = False
+        for i in range(5):
+            rd = pg.evaluate("() => { const s = window.__tbSession(); return s.rounds[s.i]; }")
+            t = pg.locator('main').inner_text()
+            assert not re.search(r'undefined|NaN|score|seconds|timer', t, re.I), t[:200]
+            if rd.get('choices'):
+                seen_choice = True
+                wrong = [c for c in rd['choices'] if c != rd['answer']][0]
+                pg.locator('[data-act="achoose"][data-v="%s"]' % wrong).click(); pg.click('[data-act=gameCheck]')
+                assert 'A clue!' in pg.locator('.feedback').inner_text()
+                pg.locator('[data-act="achoose"][data-v="%s"]' % wrong).click(); pg.click('[data-act=gameCheck]')
+                assert 'Here is how.' in pg.locator('.feedback').inner_text() and 'works here' in pg.locator('.feedback').inner_text()
+            else:
+                for d in rd['answer']: pg.locator('[data-act="gdigit"][data-d="%s"]' % d).click()
+                pg.click('[data-act=gameCheck]'); assert pg.locator('.feedback.ok').count() == 1, rd
+            pg.click('[data-act=gameNext]')
+        if not seen_choice:
+            for _ in range(30):
+                ses = pg.evaluate("() => window.__tbGame('friends', 4)")
+                if any(r.get('choices') for r in ses['rounds']): seen_choice = True; break
+        assert seen_choice, 'a which-way round with choices'
+        assert 'You found every number friend!' in pg.locator('main').inner_text()
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
-        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what|divid|bag|share|halve|groups|skip-count', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what|divid|bag|share|halve|groups|skip-count|works here|fact you know|missing friend|makes 10', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish, Arabic and Korean: nothing left in English
         for lang in ['es', 'ar', 'ko']:
@@ -163,6 +195,8 @@ with sync_playwright() as pw:
             n = pg.evaluate("() => window.__tbLesson('DV01')")
             for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             for _ in range(4): pg.evaluate("() => window.__tbExtra('teach', 'MU10')"); pg.evaluate("() => window.__tbExtra('teach', 'DV01')")
+            pg.evaluate("() => window.__tbView('games')")
+            for lv in range(1, 7): pg.evaluate("(l) => window.__tbGame('friends', l)", lv)
             for sid in ['C104', 'C107', 'C103', 'AS02', 'C105', 'MU10', 'MU13']:
                 pg.evaluate("(id) => window.__tbLesson(id)", sid); pg.evaluate("() => window.__tbFrame(1)")
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
