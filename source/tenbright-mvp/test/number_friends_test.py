@@ -170,12 +170,12 @@ with sync_playwright() as pw:
                 for d in rd['answer']: pg.locator('[data-act="gdigit"][data-d="%s"]' % d).click()
                 pg.click('[data-act=gameCheck]'); assert pg.locator('.feedback.ok').count() == 1, rd
             pg.click('[data-act=gameNext]')
+        assert 'You found every number friend!' in pg.locator('main').inner_text()
         if not seen_choice:
             for _ in range(30):
                 ses = pg.evaluate("() => window.__tbGame('friends', 4)")
                 if any(r.get('choices') for r in ses['rounds']): seen_choice = True; break
         assert seen_choice, 'a which-way round with choices'
-        assert 'You found every number friend!' in pg.locator('main').inner_text()
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
         dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what|divid|bag|share|halve|groups|skip-count|works here|fact you know|missing friend|makes 10', m, re.I)]
