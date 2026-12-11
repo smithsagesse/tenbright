@@ -141,7 +141,8 @@ with sync_playwright() as pw:
         assert 'Ten groups take away one' in wtxt and '×' in wtxt, wtxt[:300]
         # Teach Pip with a times fact: the cards are multiplying steps
         t = pg.evaluate("() => window.__tbExtra('teach', 'MU08')")
-        assert t and any('×' in c for c in t['cards']), t and t['cards']
+        assert t and pg.evaluate("(id) => window.TBEngine.WAYS[id].op", t['way']['id']) == '×', t and t['way']
+        assert all(re.match(r'^\d+ [+−×÷] \d+ = \d+$', c) for c in t['cards']), t['cards']
         assert not re.search(r'undefined|NaN', pg.locator('main').inner_text())
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
