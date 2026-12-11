@@ -4,6 +4,9 @@ way to take away within 20, and "round number" in place of "friendly number". Ch
 description for all three kinds of question, the lesson revealing the hidden circle only at the last step, the clue for
 adding instead of finding the part, lessons, Fix Pip's mistake and Where will I use this?, Pip's recorded clips, no English
 left in Spanish, Arabic and Korean, axe in light and dark, and no sideways scroll on a phone.
+Phase 2 (owner approved the pictures Dec 11, 2026): the seven Number Friends pictures appear once in their lessons, right
+after the hook, with Pip's line; animated with motion on, the finished picture under Still and reduced motion; never in
+other lessons; recorded clips and no English left in other languages.
 Run after build: python3 test/number_friends_test.py"""
 import pathlib, re
 from playwright.sync_api import sync_playwright
@@ -86,13 +89,28 @@ with sync_playwright() as pw:
                 if not pg.evaluate("(s) => { try { window.__tbShowMistake(s); return true; } catch (e) { return false; } }", sid): continue
                 t = pg.locator('main').inner_text(); assert 'Pip' in t and not re.search(r'undefined|NaN', t), sid
             pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
+        # 4b. Phase 2: each Number Friends picture is frame 2 of its lessons, with Pip's line; other lessons have none
+        NF = {'C104': 'ten', 'NB01': 'ten', 'NB02': 'split', 'C107': 'split', 'C103': 'take', 'AS01': 'take', 'AS03': 'take', 'AS02': 'maketen', 'AS05': 'maketen', 'C105': 'double', 'MU10': 'nines', 'MU13': 'divide'}
+        for sid, kind in NF.items():
+            pg.evaluate("(id) => window.__tbLesson(id)", sid); pg.evaluate("() => window.__tbFrame(1)")
+            card = pg.locator('.nf-card')
+            assert card.count() == 1, (sid, 'Number Friends picture on frame 2')
+            assert pg.locator('svg.nf-pic[aria-hidden="true"]').count() == 1, sid
+            t = pg.locator('main').inner_text()
+            assert 'Every number has a friend!' in t, sid
+            assert (kind == 'double') == (pg.locator('.nf-zuri').count() == 1), sid
+            assert not pg.locator('svg.nf-pic.nf-anim').count(), (sid, 'reduced motion shows the finished picture')
+            pg.evaluate("() => window.__tbFrame(0)"); assert pg.locator('.nf-card').count() == 0, sid
+        for sid in ['PV03', 'C102', 'MU06', 'F301']:
+            n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
+            for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f); assert pg.locator('.nf-card').count() == 0, (sid, f)
         # 5. "round number" replaces "friendly number" in the lesson that teaches it
         n = pg.evaluate("() => window.__tbLesson('AS09')"); seen = ''
         for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f); seen += pg.locator('main').inner_text()
         assert 'round number' in seen.lower() and 'friendly' not in seen.lower(), seen[:300]
         # 6. every sentence Pip can say about number bonds has a recorded clip
         miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
-        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets', m, re.I)]
+        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets|mirror|rows of|split into|needs \d+ to make|times what', m, re.I)]
         assert not dm, dm[:5]
         # 7. Spanish, Arabic and Korean: nothing left in English
         for lang in ['es', 'ar', 'ko']:
@@ -105,9 +123,19 @@ with sync_playwright() as pw:
                 for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
             n = pg.evaluate("() => window.__tbLesson('AS09')")
             for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            for sid in ['C104', 'C107', 'C103', 'AS02', 'C105', 'MU10', 'MU13']:
+                pg.evaluate("(id) => window.__tbLesson(id)", sid); pg.evaluate("() => window.__tbFrame(1)")
             miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
         pg.evaluate("() => window.__tbSetLang('en')")
         ctx.close()
+    # 7b. with motion on, the picture animates (once) and ends complete
+    mctx = b.new_context(viewport={'width': 1100, 'height': 900}, reduced_motion='no-preference'); mp = mctx.new_page()
+    mp.on('pageerror', lambda e: errors.append(str(e))); setup(mp)
+    mp.evaluate("() => { window.__tbLesson('AS02'); window.__tbFrame(1); }")
+    assert mp.locator('svg.nf-pic.nf-anim').count() == 1, 'animated with motion on'
+    mp.wait_for_function("() => document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.nf-pic')).every(a => a.playState === 'finished')", timeout=8000)
+    assert mp.evaluate("() => document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.nf-pic')).every(a => a.effect.getComputedTiming().iterations === 1)"), 'plays once, never loops'
+    mctx.close()
     # 8. a phone: the bond fits, no sideways scroll
     ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
     setup(ph, '1')
@@ -116,6 +144,9 @@ with sync_playwright() as pw:
             show(ph, sid, kind); ph.wait_for_timeout(100)
             assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
             box = ph.locator('svg.bond-svg').bounding_box(); assert box and box['width'] >= 200, box
+    for sid in ['C104', 'AS02', 'MU10', 'MU13', 'C105']:
+        ph.evaluate("(id) => { window.__tbLesson(id); window.__tbFrame(1); }", sid); ph.wait_for_timeout(100)
+        assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid)
     b.close()
 assert not errors, errors
 assert not outside, outside[:3]

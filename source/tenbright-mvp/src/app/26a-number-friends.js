@@ -52,5 +52,5 @@
       for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) g += `<circle class="nf-pop" cx="${68 + c * 32}" cy="${24 + r * 22}" r="8" fill="${NF_TEAL}"${nfAt(0.3 + r * 0.3)}></circle>`;
       cap = '7 × 8 = 56 → 56 ÷ 7 = 8';
     }
-    return `<figure class="nf-card"><p class="nf-title">${kind === 'double' ? '<img class="nf-zuri" src="art/zuri-face.webp" alt="" decoding="async">' : ''}${esc(T('Every number has a friend!'))}</p><svg class="mpic nf-pic${still ? '' : ' nf-anim'}" viewBox="0 0 ${kind === 'maketen' ? 380 : 360} ${({ ten: 110, maketen: 110, double: 190, divide: 180 })[kind] || 200}" aria-hidden="true" data-notr>${g}</svg><p class="nf-cap num" data-notr>${cap}</p></figure>`;
+    return `<figure class="nf-card"><p class="nf-title" data-notr>${kind === 'double' ? '<img class="nf-zuri" src="art/zuri-face.webp" alt="" decoding="async">' : ''}${esc(T('Every number has a friend!'))}</p><svg class="mpic nf-pic${still ? '' : ' nf-anim'}" viewBox="0 0 ${kind === 'maketen' ? 380 : 360} ${({ ten: 110, maketen: 110, double: 190, divide: 180 })[kind] || 200}" aria-hidden="true" data-notr>${g}</svg><p class="nf-cap num" data-notr>${cap}</p></figure>`;
   }
