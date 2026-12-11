@@ -255,6 +255,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   sheet codes print the same questions; answers on the key) and the grown-ups card "Number Friends" (`friendsParentHtml`, from saved
   data only). Per-strategy or per-fact records need notice v1.6: the owner's decision, not built. 11 phrases in 6 languages (7,575).
 
+## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
+
+- One printable sheet per subject (the 11 places on the map) and grade (`src/app/29c-cheatsheet.js`, `19e-cheatsheet.css`, view
+  `cheat`): the subject's Number Hacks (lesson ways, with "Fingers and beans are good helpers." for Grades 1-2) and, for every
+  skill, its hack (the skill's `strategy` line in content.js) and an engine example with up to three steps (fixed seed, so a
+  sheet prints the same each time). Reached from a "Cheat sheet" button on each subject's map card (child, "Ask a grown-up to
+  print") and the grown-ups card "Cheat sheets" (all 11). Printed like a worksheet: the print window, or one HTML file through
+  the `downloads` capability on the family link (`csPrint`). Nothing stored; nothing about the child printed. 16 phrases in 6
+  languages. Test: `test/cheatsheet_test.py` (every subject and grade, print layout, file hand-over, es/ar/ko, phone).
+
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
 
 - Every written and spoken line is inventoried (`docs/content-audit/tenbright-content-inventory-2026-12-10.xlsx`, 8,251 items) and

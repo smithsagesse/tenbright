@@ -7589,5 +7589,20 @@ TBi18n.add("es", {
 "The ways appear here after some practice in adding, taking away, multiplying or dividing.": "Las formas aparecen aquí después de practicar un poco sumas, restas, multiplicaciones o divisiones.",
 "Played once.": "Jugó una vez.",
 "Played {N} times.": "Jugó {N} veces.",
-"Try at home": "Prueben en casa"
+"Try at home": "Prueben en casa",
+"Cheat sheet": "Hoja de trucos",
+"Cheat sheets": "Hojas de trucos",
+"Print this page, or choose Save as PDF in the print window.": "Imprima esta página o elija Guardar como PDF en la ventana de impresión.",
+"Keep it next to you while you practice.": "Tenla a tu lado mientras practicas.",
+"A hack for every skill": "Un truco para cada habilidad",
+"Example": "Ejemplo",
+"Tenbright · Cheat sheet · Grade {N}": "Tenbright · Hoja de trucos · Grado {N}",
+"Grade": "Grado",
+"Print one and keep it next to your child.": "Imprima una y déjela junto a su hijo.",
+"The cheat sheet is saved as a file.": "La hoja de trucos se guardó como archivo.",
+"Open it to print.": "Ábralo para imprimir.",
+"This page cannot print here.": "Esta página no puede imprimir aquí.",
+"Open Tenbright in a browser to print.": "Abra Tenbright en un navegador para imprimir.",
+"Number Hacks": "Trucos numéricos",
+"A printable reminder of the hacks for each subject, by grade.": "Un recordatorio para imprimir con los trucos de cada materia, por grado."
 });

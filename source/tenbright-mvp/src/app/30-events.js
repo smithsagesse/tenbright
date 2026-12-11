@@ -226,6 +226,10 @@
       case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbPrint': wbPrint(); break;
+      case 'csOpen': stopSpeaking(); csOpen(b.dataset.region, null, b.dataset.adult === '1'); break;
+      case 'csGrade': view.cs.grade = +b.dataset.g; view.cs.note = null; render(); break;
+      case 'csPrint': csPrint(); break;
+      case 'csBack': view = { name: view.cs.adult ? 'dashboard' : 'map' }; render(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
       case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;

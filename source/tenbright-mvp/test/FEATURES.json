@@ -605,6 +605,19 @@
         "PA",
         "UX"
       ]
+    },
+    {
+      "id": "cheat-sheets",
+      "name": "Cheat sheets: a printable hack sheet for each of the 11 subjects by grade (every skill's hack, an engine example, the subject's Number Hacks), from each subject's map card and the grown-ups page",
+      "since": "2026-12-11",
+      "suites": [
+        "cheatsheet_test.py"
+      ],
+      "score": [
+        "PV",
+        "UX",
+        "EE"
+      ]
     }
   ],
   "retired": []

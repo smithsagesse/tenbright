@@ -125,6 +125,6 @@
         <p class="dest-real"><b>In real life:</b> <span>${d.real}</span></p>
         <h3>What you will learn</h3>
         ${destTopics(id, ch, fg)}
-        <div class="dest-actions">${go}<button class="kbtn" data-act="say" data-text="${esc(destSay(id))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
+        <div class="dest-actions">${go}${REGIONS.some((r) => r.id === id) && csGrades(id).length ? `<button class="kbtn" data-act="csOpen" data-region="${id}">Cheat sheet</button>` : ''}<button class="kbtn" data-act="say" data-text="${esc(destSay(id))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
       </section>`;
   }
