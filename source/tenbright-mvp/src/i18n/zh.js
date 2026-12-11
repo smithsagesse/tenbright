@@ -7562,5 +7562,6 @@ TBi18n.add("zh", {
 "Dividing by {N} is halving two times.": "除以{N}就是減半兩次。",
 "Count by groups": "按組數",
 "Count by the number until you reach the total.": "一組一組地數，數到總數為止。",
-"Count your jumps.": "數一數跳了幾次。"
+"Count your jumps.": "數一數跳了幾次。",
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "如果{N} × {N} = {N}，那麼{N} ÷ {N} = {N}"
 });

@@ -7547,5 +7547,6 @@ TBi18n.add("ko", {"Count to {N}":"{N}까지 세기",
 "Dividing by {N} is halving two times.": "{N}으로 나누는 것은 두 번 반으로 나누는 거예요.",
 "Count by groups": "묶음으로 세기",
 "Count by the number until you reach the total.": "전체가 될 때까지 그 수씩 뛰어 세요.",
-"Count your jumps.": "몇 번 뛰었는지 세어요."
+"Count your jumps.": "몇 번 뛰었는지 세어요.",
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "{N} × {N} = {N}이면 {N} ÷ {N} = {N}"
 });

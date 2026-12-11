@@ -7562,5 +7562,6 @@ TBi18n.add("ht", {
 "Dividing by {N} is halving two times.": "Divize pa {N} se pran mwatye de fwa.",
 "Count by groups": "Konte pa gwoup",
 "Count by the number until you reach the total.": "Konte ak nonb lan jiskaske ou rive nan total la.",
-"Count your jumps.": "Konte sote ou yo."
+"Count your jumps.": "Konte sote ou yo.",
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, alò {N} ÷ {N} = {N}"
 });

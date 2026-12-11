@@ -7562,5 +7562,6 @@ TBi18n.add("ar", {
 "Dividing by {N} is halving two times.": "القسمة على {N} هي أخذ النصف مرتين.",
 "Count by groups": "عُدّ بالمجموعات",
 "Count by the number until you reach the total.": "عُدّ بالعدد حتى تصل إلى المجموع.",
-"Count your jumps.": "عُدّ قفزاتك."
+"Count your jumps.": "عُدّ قفزاتك.",
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "إذا كان {N} × {N} = {N}، فإن {N} ÷ {N} = {N}"
 });

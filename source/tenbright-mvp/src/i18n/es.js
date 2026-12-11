@@ -7562,5 +7562,6 @@ TBi18n.add("es", {
 "Dividing by {N} is halving two times.": "Dividir entre {N} es sacar la mitad dos veces.",
 "Count by groups": "Cuenta por grupos",
 "Count by the number until you reach the total.": "Cuenta con el número hasta llegar al total.",
-"Count your jumps.": "Cuenta tus saltos."
+"Count your jumps.": "Cuenta tus saltos.",
+"If {N} × {N} = {N}, then {N} ÷ {N} = {N}": "Si {N} × {N} = {N}, entonces {N} ÷ {N} = {N}"
 });
