@@ -157,7 +157,7 @@
     AS06: S('Subtract 2-digit numbers, no regrouping', 'river', ['PV04', 'AS03'], '2.NBT.B.5'),
     AS07: S('Subtract 2-digit numbers by breaking a ten', 'river', ['AS06', 'PV09'], '2.NBT.B.5'),
     AS08: S('Add up to four 2-digit numbers', 'river', ['AS05'], '2.NBT.B.6'),
-    AS09: S('Make a friendly number', 'river', ['AS05'], '2.NBT.B.9'),
+    AS09: S('Make a round number', 'river', ['AS05'], '2.NBT.B.9'),
     AS10: S('Count up to find a difference', 'river', ['AS07', 'PV11'], '2.NBT.B.9'),
     AS11: S('Add 3-digit numbers with regrouping', 'river', ['AS05', 'PV02'], '2.NBT.B.7'),
     AS12: S('Subtract 3-digit numbers with regrouping', 'river', ['AS07', 'PV09'], '2.NBT.B.7'),
@@ -300,7 +300,12 @@
     GE11: S('Solid shapes', 'shapes', ['GE10'], '1.G.A.2'),
     GE14: S('Make shapes from shapes', 'shapes', ['GE10'], '1.G.A.2'),
     GE12: S('Faces, edges and corners', 'shapes', ['GE11', 'GE01'], '2.G.A.1'),
-    GE13: S('Shapes with up to 10 sides', 'shapes', ['GE01'], '3.G.A.1')
+    GE13: S('Shapes with up to 10 sides', 'shapes', ['GE01'], '3.G.A.1'),
+    // Every Number Has a Friend (owner approved Dec 11, 2026, "Approve as recommended"; docs/NUMBER_FRIENDS.md):
+    // number bonds as skills of their own, taught before facts are memorized. New leaves appended last, like the data
+    // skills: no existing skill lists them, so saved progress and the Discovery Adventure do not change.
+    NB01: S('Number bonds to 10', 'river', ['C102'], '1.OA.C.6'),
+    NB02: S('Number bonds to 20', 'river', ['NB01', 'C104'], '2.OA.B.2')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -452,6 +457,19 @@
     Object.keys(predicted || {}).forEach((k) => { if (predicted[k] === null || predicted[k] === undefined) return; const v = normalize(String(predicted[k])); if (v !== String(answer) && !Object.values(p).includes(v)) p[k] = v; });
     return Object.assign({ skill, format: 'number', prompt, answer: String(answer), predicted: p, steps, model }, extra || {});
   };
+  // Number bonds (Every Number Has a Friend): a whole and two parts. Three kinds: a missing part, a missing whole, and
+  // taking away as a friend question (9 − 4: think 4 + ? = 9). Model { type: 'bond', whole, parts, hide } draws the bond
+  // (hide: 1 = the second part is unknown, 'w' = the whole is unknown).
+  function bondItem(skill, r, lo, hi) {
+    const w = r.int(lo, hi);
+    let p = r.int(1, w - 1);
+    if (w > 10 && r.next() < 0.3) p = 10;
+    if (w > 10 && p < 2) p = 2;
+    const o = w - p, k = r.next();
+    if (k < 0.4) return num(skill, 'The whole is ' + w + '. One part is ' + p + '. What is the other part?', o, { MP1: w + p }, ['Think: ' + p + ' and what make ' + w + '?', p + ' + ' + o + ' = ' + w + ', so ' + w + ' − ' + p + ' = ' + o], { type: 'bond', whole: w, parts: [p, o], hide: 1 }, { a: w, b: p, op: '−' });
+    if (k < 0.65) return num(skill, 'The parts are ' + p + ' and ' + o + '. What is the whole?', w, { M12: w - 1 }, ['Put the two parts together.', p + ' + ' + o + ' = ' + w], { type: 'bond', whole: w, parts: [p, o], hide: 'w' }, { a: p, b: o, op: '+' });
+    return num(skill, w + ' − ' + p + ' = ?', o, { MP1: w + p }, ['Think adding: ' + p + ' + ? = ' + w + '.', p + ' + ' + o + ' = ' + w + ', so ' + w + ' − ' + p + ' = ' + o], { type: 'bond', whole: w, parts: [p, o], hide: 1 }, { a: w, b: p, op: '−' });
+  }
   const textChoice = (skill, prompt, answer, wrong, steps, model, r) => {
     const choices = [answer].concat(wrong);
     for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
@@ -642,7 +660,7 @@
         return textChoice('AS09', a + ' + ' + b + ' is the same as which?', (a + up) + ' + ' + (b - up), [(a + up) + ' + ' + (b + up), (a - (a % 10)) + ' + ' + b, (a + up) + ' + ' + b], ['Give ' + up + ' from ' + b + ' to ' + a + '.', a + ' + ' + up + ' = ' + (a + up) + ' and ' + b + ' − ' + up + ' = ' + (b - up) + '.'], { type: 'numberline', from: a - (a % 10), step: 1, marks: 11, arrowAt: a % 10 }, r);
       }
       const it = addItem('AS09', a, b, 2);
-      it.steps = ['Make ' + a + ' a friendly number: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'Take ' + up + ' from ' + b + ': ' + (b - up) + '.', (a + up) + ' + ' + (b - up) + ' = ' + (a + b)];
+      it.steps = ['Make ' + a + ' a round number: ' + a + ' + ' + up + ' = ' + (a + up) + '.', 'Take ' + up + ' from ' + b + ': ' + (b - up) + '.', (a + up) + ' + ' + (b - up) + ' = ' + (a + b)];
       return it;
     },
     AS10(r) {
@@ -932,6 +950,8 @@
       const a = r.int(1, 9);
       return num('C104', a + ' + ? = 10', 10 - a, { MP1: 10 + a }, ['What do you add to ' + a + ' to make 10? Count the empty boxes.', '10 − ' + a + ' = ' + (10 - a)], { type: 'tenframe', a, b: 0 }, { a: 10, b: a, op: '−' });
     },
+    NB01(r) { return bondItem('NB01', r, 5, 10); },
+    NB02(r) { return bondItem('NB02', r, 11, 20); },
     C105(r) {
       const a = r.int(2, 9), near = r.next() < 0.5;
       const b = near ? a + 1 : a;
@@ -1990,7 +2010,7 @@
     AS06: 'You take away to find how much money is left after you buy something.',
     AS07: 'Breaking a ten is like trading a dime for 10 pennies to pay.',
     AS08: 'You add a list of numbers to find the total on a receipt.',
-    AS09: 'A friendly number makes a sum easy. Do it in your head at the shop.',
+    AS09: 'A round number makes a sum easy. Do it in your head at the shop.',
     AS10: 'Counting up is how a cashier counts out your change.',
     AS11: 'You add 3-digit numbers to plan a trip or a big shopping list.',
     AS12: 'On a trip, you take away 3-digit numbers. Then you know how far is left.',
@@ -2097,6 +2117,8 @@
     GE10: 'Clocks are circles, doors are rectangles and many windows are squares.',
     GE11: 'Balls are spheres, boxes are rectangular prisms and cans are cylinders.',
     GE14: 'Floor tiles and quilts fit small shapes together to make bigger ones.',
+    NB01: 'Two parts make a whole, like 10 grapes shared between two bowls.',
+    NB02: 'Knowing the parts of a number helps you share things and count change.',
     GE12: 'Box makers need to know how many faces and edges a box has.',
     GE13: 'Stop signs are octagons, and honeycomb cells are hexagons.',
     MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
@@ -2178,6 +2200,8 @@
     GE10: () => 'Zuri looks for shapes on a walk.',
     GE11: () => 'Zuri sorts the toys in the playroom.',
     GE14: () => 'Zuri makes a picture from pattern blocks.',
+    NB01: () => 'Pip puts beads in two cups.',
+    NB02: () => 'Pip puts shells in two baskets.',
     GE12: () => 'Zuri builds shapes with sticks and clay.',
     GE13: () => 'Zuri draws shapes for a mosaic.',
     MS09: () => 'Zuri picks ribbons for a present.',
@@ -2287,7 +2311,7 @@
     jump: { name: 'Jump tens, then ones', why: 'Jump the tens first, then the ones.', op: '+',
       ok: (a, b) => Math.min(a, b) >= 10 && Math.min(a, b) % 10 > 0 && Math.max(a, b) % 10 > 0,
       steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), t = small - (small % 10); return [AN(big, '+', t, big + t), AN(big + t, '+', small % 10, a + b)]; } },
-    friendly: { name: 'Friendly number', why: 'Add a friendly number that is easy, then take off the extra.', op: '+',
+    friendly: { name: 'Round number', why: 'Add a round number that is easy, then take off the extra.', op: '+',
       ok: (a, b) => { const small = Math.min(a, b); return small % 10 >= 8 && Math.max(a, b) >= 2; },
       steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), k = 10 - (small % 10); return [AN(big, '+', small + k, big + small + k), AN(big + small + k, '−', k, a + b)]; } },
     'count-back': { name: 'Count back', why: 'Start at the bigger number and count back.', op: '−',
@@ -2309,13 +2333,15 @@
     'jump-back': { name: 'Jump back tens, then ones', why: 'Jump back the tens first, then the ones.', op: '−',
       ok: (a, b) => b >= 10 && b % 10 > 0 && a - b >= 0,
       steps: (a, b) => { const t = b - (b % 10); return [AN(a, '−', t, a - t), AN(a - t, '−', b % 10, a - b)]; } },
-    'friendly-sub': { name: 'Friendly number', why: 'Take away a friendly number, then give back the extra.', op: '−',
+    'friendly-sub': { name: 'Round number', why: 'Take away a round number, then give back the extra.', op: '−',
       ok: (a, b) => { const k = 10 - (b % 10); return b % 10 >= 8 && a > b + k; },
       steps: (a, b) => { const k = 10 - (b % 10); return [AN(a, '−', b + k, a - b - k), AN(a - b - k, '+', k, a - b)]; } }
   };
   // the way each skill's lesson teaches, when it fits the problem (else the first way that fits)
   const SKILL_WAY = { C102: 'count-on', C103: 'count-back', C104: 'think-add', C105: 'doubles', C107: 'count-up', C112: 'jump', C113: 'tens-ones-sub', AS01: 'make-ten', AS02: 'make-ten', AS04: 'tens-ones', AS05: 'make-ten', AS06: 'tens-ones-sub', AS07: 'back-to-ten', AS10: 'count-up' };
-  const WAY_ORDER = { '+': ['make-ten', 'doubles', 'near-doubles', 'double-down', 'count-on', 'tens-ones', 'jump', 'friendly'], '−': ['count-up', 'think-add', 'back-to-ten', 'count-back', 'tens-ones-sub', 'jump-back', 'friendly-sub'] };
+  // Every Number Has a Friend (Dec 11, 2026): to take away, think adding comes first wherever it fits (within 20), so
+  // 9 − 4 is seen as 4 + 5 = 9 before counting.
+  const WAY_ORDER = { '+': ['make-ten', 'doubles', 'near-doubles', 'double-down', 'count-on', 'tens-ones', 'jump', 'friendly'], '−': ['think-add', 'count-up', 'back-to-ten', 'count-back', 'tens-ones-sub', 'jump-back', 'friendly-sub'] };
   function wayOf(id, a, b) { const W = WAYS[id], steps = W.steps(a, b); return { id, name: W.name, why: W.why, steps, n: steps.length }; }
   // the problem's two numbers and its sign, for the plain adding and taking-away questions of the pilot
   function waysProblem(item) {

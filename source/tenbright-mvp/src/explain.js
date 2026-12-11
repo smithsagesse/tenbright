@@ -110,6 +110,17 @@
     return { meaning, say: [read, why + st[1]], check: 'Check: ' + d[4] + ' + ' + d[3] + ' = ' + d[1] + '.' };
   }
 
+  // number bonds: a whole and two parts (the engine's model), asked three ways
+  function bondWords(it) {
+    const m = it.model, st = it.steps || [];
+    if (!m || m.type !== 'bond' || st.length !== 2) return null;
+    const w = m.whole, p = m.parts[0], o = m.parts[1];
+    const meaning = ['A number bond has a whole and two parts.', 'The two parts make the whole.'];
+    if (m.hide === 'w') return { meaning, say: ['The parts are ' + p + ' and ' + o + '. Put them together.', st[1]], check: 'Check: ' + w + ' − ' + p + ' = ' + o + '.' };
+    if (/^Think adding/.test(st[0])) return { meaning: ['Taking away and adding are friends.', w + ' − ' + p + ' asks: ' + p + ' and what make ' + w + '?'], say: ['Think adding. ' + p + ' + ? = ' + w + '.', 'Count on from ' + p + ' to ' + w + '. ' + st[1]], check: 'Check: ' + w + ' − ' + o + ' = ' + p + '.' };
+    return { meaning, say: ['The whole is ' + w + '. One part is ' + p + '. What is its friend?', 'Count on from ' + p + ' to ' + w + '. ' + st[1]], check: 'Check: ' + p + ' + ' + o + ' = ' + w + '.' };
+  }
+
   // ---------- Grade 1 ----------
   const B = {
     C101(it) {
@@ -134,6 +145,9 @@
       const x = it.b, c = 10 - x;
       return { meaning: ['We have ' + x + '. We want to make 10.', 'How many more do we need?'], say: ['A ten-frame has 10 boxes. ' + x + ' boxes are full. Count the empty boxes.', 'The empty boxes are what 10 still needs. 10 − ' + x + ' = ' + c], check: 'Check: ' + x + ' + ' + c + ' = 10.' };
     },
+    // number bonds (Every Number Has a Friend, Dec 11, 2026): the bond picture's whole and parts
+    NB01(it) { return bondWords(it); },
+    NB02(it) { return bondWords(it); },
     C105(it) {
       const { a, b } = it, c = a + b, s = Math.min(a, b);
       if (a === b) return { meaning: [a + ' + ' + a + ' is a double: the same number two times.'], say: ['Doubles are like twins. Picture ' + a + ' and ' + a + ' more.', 'Put the twins together. ' + a + ' + ' + a + ' = ' + c], check: 'Check: ' + c + ' − ' + a + ' = ' + a + '.' };
@@ -287,15 +301,15 @@
     },
     AS09(it) {
       const c = Number(it.answer);
-      const mk = /Make (\d+) a friendly number: \d+ \+ (\d+) = (\d+)/.exec(it.steps[0] || '');
+      const mk = /Make (\d+) a round number: \d+ \+ (\d+) = (\d+)/.exec(it.steps[0] || '');
       if (mk && it.steps.length === 3) {
         const x = +mk[1], k = +mk[2], f = +mk[3], y = it.a === x ? it.b : it.a;
-        return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + f + '. Give it ' + k + ' to make the friendly number ' + f + '. ' + x + ' + ' + k + ' = ' + f + '.', 'That ' + k + ' comes from ' + y + '. Now it is ' + (y - k) + '.', 'Add the new numbers. ' + f + ' + ' + (y - k) + ' = ' + c], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
+        return { meaning: ['A round number ends in 0. Round numbers are easy to add.'], say: [x + ' is close to ' + f + '. Give it ' + k + ' to make the round number ' + f + '. ' + x + ' + ' + k + ' = ' + f + '.', 'That ' + k + ' comes from ' + y + '. Now it is ' + (y - k) + '.', 'Add the new numbers. ' + f + ' + ' + (y - k) + ' = ' + c], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
       }
       const g = /Give (\d+) from (\d+) to (\d+)/.exec(it.steps[0] || '');
       if (!g || it.steps.length !== 2) return null;
       const k = +g[1], y = +g[2], x = +g[3];
-      return { meaning: ['A friendly number ends in 0. Friendly numbers are easy to add.'], say: [x + ' is close to ' + (x + k) + '. Give ' + k + ' from ' + y + ' to ' + x + '.', 'Now ' + x + ' + ' + k + ' = ' + (x + k) + ' and ' + y + ' − ' + k + ' = ' + (y - k) + '.'], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
+      return { meaning: ['A round number ends in 0. Round numbers are easy to add.'], say: [x + ' is close to ' + (x + k) + '. Give ' + k + ' from ' + y + ' to ' + x + '.', 'Now ' + x + ' + ' + k + ' = ' + (x + k) + ' and ' + y + ' − ' + k + ' = ' + (y - k) + '.'], check: 'The total stays the same. We only moved ' + k + ' from one number to the other.' };
     },
     AS10(it) {
       const hops = (it.model && it.model.hops) || [], c = Number(it.answer);

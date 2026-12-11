@@ -205,7 +205,7 @@
     for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
-  const NEW_MODELS = new Set(['flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
@@ -306,6 +306,14 @@
   }
   // ---------- Shapes and measuring, Dec 1, 2026 (fourth slice) ----------
   // a circle or rectangle cut into 2, 3 or 4 parts; unequal cuts are clearly unequal
+  // the number bond (Every Number Has a Friend, Dec 11, 2026): the whole above, two parts below; the unknown circle shows
+  // "?" until the last step of a worked example. The question carries the numbers; the label says the same for screen readers.
+  function bondHtml(m, reveal) {
+    const [p, o] = m.parts, hideW = m.hide === 'w' && !reveal, hideO = m.hide === 1 && !reveal;
+    const label = hideW ? T('A number bond. The parts are ' + p + ' and ' + o + '. The whole is missing.') : hideO ? T('A number bond. The whole is ' + m.whole + '. One part is ' + p + '. The other part is missing.') : T('A number bond. The whole is ' + m.whole + '. The parts are ' + p + ' and ' + o + '.');
+    const circ = (cx, cy, r, fill, v, fs) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"></circle><text x="${cx}" y="${cy + fs / 3}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${INK}">${v}</text>`;
+    return `<svg class="mpic bond-svg" viewBox="0 0 260 200" role="img" aria-label="${esc(label)}" data-notr><line x1="130" y1="58" x2="62" y2="140" stroke="${INK}" stroke-width="4"></line><line x1="130" y1="58" x2="198" y2="140" stroke="${INK}" stroke-width="4"></line>${circ(130, 50, 40, '#FFF3D6', hideW ? '?' : m.whole, 32)}${circ(62, 150, 36, '#E6F2FF', p, 30)}${circ(198, 150, 36, '#E6F2FF', hideO ? '?' : o, 30)}</svg>`;
+  }
   function sharesHtml(m) {
     const cut = m.equal ? Array.from({ length: m.n }, () => 1 / m.n) : ({ 2: [0.32, 0.68], 3: [0.18, 0.32, 0.5], 4: [0.12, 0.2, 0.3, 0.38] })[m.n];
     const fill = ['#FFE7A8', '#CFE6FF', '#CDEBDD', '#F7C6D4'];

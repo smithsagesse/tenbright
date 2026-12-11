@@ -22,7 +22,8 @@ function sentencesTrue(text, tag) {
   }
 }
 ok(T.LIST.length >= 20, 'the library has the strategies taught today and the trials');
-ok(T.LIST.filter((s) => s.status === 'trial').map((s) => s.id).sort().join() === 'crosswise,mental-abacus,near-100,number-bonds', 'the four approved trial additions');
+ok(T.LIST.filter((s) => s.status === 'trial').map((s) => s.id).sort().join() === 'crosswise,mental-abacus,near-100', 'the three trial additions still in the pilot');
+ok(T.byId['number-bonds'].status === 'core' && T.byId['number-bonds'].skills[0] === 'NB01', 'number bonds are taught in NB01 and NB02 (Dec 11, 2026)');
 const ids = new Set();
 T.LIST.forEach((s) => {
   ok(!ids.has(s.id), 'unique id ' + s.id); ids.add(s.id);
@@ -46,9 +47,9 @@ T.LIST.forEach((s) => {
       ok(q.steps[q.steps.length - 1].endsWith('= ' + q.answer), s.id + ': last step reaches the answer');
       if (s.trial === 'near100') { const [a, b] = q.prompt.match(/\d+/g).map(Number); ok(a >= 91 && b >= 91 && a * b === +q.answer, 'near 100'); }
       if (s.trial === 'crosswise') { const [a, b] = q.prompt.match(/\d+/g).map(Number); ok(a * b === +q.answer && a < 50 && b < 50, 'crosswise'); }
-      if (s.trial === 'bond') ok(q.bond.whole - q.bond.part === +q.answer && +q.answer > 0, 'bond');
       if (s.trial === 'abacus') ok(+q.answer < 100, 'abacus stays within two rods');
     } else ok(s.skills.includes(q.skill), s.id + ': question from a linked skill');
+    if (s.id === 'number-bonds' && /^NB/.test(q.skill)) ok(q.model.type === 'bond' && q.model.parts[0] + q.model.parts[1] === q.model.whole && q.model.parts[0] > 0 && q.model.parts[1] > 0, 'bond');
   }
 });
 // search

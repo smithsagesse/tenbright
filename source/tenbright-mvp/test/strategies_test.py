@@ -35,7 +35,8 @@ with sync_playwright() as p:
         assert pg.locator('h1', has_text='Strategy library').count() == 1
         n = pg.locator('details.lib-entry').count()
         assert n == pg.evaluate('() => window.TBStrategies.LIST.length') and n >= 20, n
-        assert pg.locator('.lib-tag.trial').count() == 4, 'four trial methods are marked'
+        assert pg.locator('.lib-tag.trial').count() == 3, 'three trial methods are marked'
+        assert pg.locator('details.lib-entry', has_text='Number bonds picture').locator('.lib-tag.core').count() == 1, 'number bonds are taught in the lessons'
         # every entry has the 14 parts (plus origin and research)
         pg.locator('details.lib-entry').first.locator('summary').click()
         dts = pg.locator('details.lib-entry').first.locator('dt').all_inner_texts()
@@ -62,12 +63,13 @@ with sync_playwright() as p:
         pg.evaluate("() => window.__tbView('map')")
         pg.locator('[data-act="go"][data-to="trials"]').click()
         txt = pg.locator('main').inner_text()
-        for name in ['Number bonds picture', 'Mental abacus', 'Numbers near 100 (Nikhilam)', 'Vertically and crosswise']: assert name in txt, name
+        for name in ['Mental abacus', 'Numbers near 100 (Nikhilam)', 'Vertically and crosswise']: assert name in txt, name
+        assert 'Number bonds picture' not in txt, 'number bonds are taught in the lessons now (Dec 11, 2026), not a trial'
         axe(pg, 'extra ways ' + scheme)
         # 4. a trial lesson with its picture, then 4 questions on the child's own
-        pg.locator('[data-act="trialLesson"][data-id="number-bonds"]').click()
-        assert pg.locator('.bond-svg').count() == 1 and "Pip's steps" in pg.locator('main').inner_text()
-        axe(pg, 'number bond lesson ' + scheme)
+        pg.locator('[data-act="trialLesson"][data-id="mental-abacus"]').click()
+        assert pg.locator('.soroban').count() >= 1 and "Pip's steps" in pg.locator('main').inner_text()
+        axe(pg, 'mental abacus lesson ' + scheme)
         pg.locator('[data-act="trialTest"]').click()
         for i in range(4):
             ans = pg.evaluate('() => { const s = window.__tbSession(); return s.rounds[s.i].answer; }')
@@ -81,16 +83,16 @@ with sync_playwright() as p:
                 pg.locator('[data-act="gameCheck"]').click()
             pg.locator('[data-act="gameNext"]').click()
         assert 'You got 3 of 4 on the first try.' in pg.locator('main').inner_text()
-        tr = pg.evaluate("() => window.__tbChild().trials['number-bonds']")
+        tr = pg.evaluate("() => window.__tbChild().trials['mental-abacus']")
         assert tr and tr[-1]['right'] == 3 and tr[-1]['n'] == 4, tr
-        # the mental abacus lesson shows the beads
+        # the crosswise lesson shows Pip's steps
         pg.evaluate("() => window.__tbView('trials')")
-        pg.locator('[data-act="trialLesson"][data-id="mental-abacus"]').click()
-        assert pg.locator('.soroban').count() >= 1, 'abacus picture'
+        pg.locator('[data-act="trialLesson"][data-id="crosswise"]').click()
+        assert "Pip's steps" in pg.locator('main').inner_text(), 'crosswise lesson'
         # 5. the parent sees what was tried
         pg.evaluate("() => window.__tbView('dashboard')")
         main = pg.locator('main').inner_text()
-        assert 'Extra ways tried, latest result:' in main and 'Number bonds picture: 3 of 4 on the first try' in main, main[:400]
+        assert 'Extra ways tried, latest result:' in main and 'Mental abacus: 3 of 4 on the first try' in main, main[:400]
         ctx.close()
     b.close()
 print('outside requests:', outside or 'none')

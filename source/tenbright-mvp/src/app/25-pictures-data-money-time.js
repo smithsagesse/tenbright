@@ -154,6 +154,7 @@
       case 'compose': return composeHtml(m);
       case 'sym': return symHtml(m);
       case 'shares': return sharesHtml(m);
+      case 'bond': return bondHtml(m, k >= 0 && last);
       case 'jug': return jugHtml(m);
       case 'angle1': return angle1Html(m);
       case 'lines': return linesHtml(m);

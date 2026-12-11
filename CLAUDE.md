@@ -72,7 +72,7 @@ The live private link (updated Dec 6, 2026 at the owner's request: version 43 ke
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 149 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, and data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 151 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1, and number bonds since Dec 11), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -225,6 +225,19 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   ElevenLabs images made on the free plan (Zuri concept, `art-source/objects/sheet-1.png`) have no commercial licence: not in the app.
 - **PWA:** installable and offline, using `sw.js` and `manifest.webmanifest`. The service worker registers only over http(s).
 - **Art:** the welcome, celebrate and journal scenes in `art/` have depth maps for mouse and device-tilt parallax.
+
+## Every Number Has a Friend (Number Intelligence System; owner, Dec 11, 2026: "Approve as recommended"; `docs/NUMBER_FRIENDS.md`)
+
+- Assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V. Six phases, each merged only at 0 failed; Phase 6 (review,
+  baseline, pilot) and every release are the owner's. Approved rules: no percentages or ratios; no times recorded (fluency =
+  spaced rechecks right first time, no hint, on 3 different days); "explain your thinking" only by choices, ordering steps or
+  a worksheet prompt to a grown-up; Phases 1-4 store nothing new (a per-strategy or per-fact record needs notice v1.6, decided
+  before Phase 5); baseline before any claim; "friendly number" is now **"round number"** so "friend" means a number bond only.
+- **Phase 1 (built Dec 11, 2026):** NB01 Number bonds to 10 (Grade 1) and NB02 Number bonds to 20 (Grade 2), new leaves in the
+  Addition Adventure appended last (no older skill needs them; placement unchanged); `bondItem` asks a missing part, a missing
+  whole, or taking away as a friend question ("Think adding: 4 + ? = 9."); picture model `bond` (`bondHtml`, "?" until the last
+  step); `WAY_ORDER['−']` puts `think-add` first (fits within 20); the number-bonds strategy is taught (was a trial; 3 trials
+  remain); fingers are welcome in the home activity. Grade totals 22, 43, 35, 29, 22. 47 phrases machine-drafted in all 6 languages, 14 replaced (7,495 per language). Test: `test/number_friends_test.py`.
 
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
 

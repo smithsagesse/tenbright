@@ -23,7 +23,7 @@
   // than two numbers (the facts are in the picture: "What fraction is shaded?", "What number do the blocks show?")
   const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'fracline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);
   const WB_DRAW = {
-    tenframe: 'Draw a ten-frame to show it.', numberline: 'Draw a number line. Show your jumps.', bar: 'Draw a bar model for it.', compareBar: 'Draw a bar model for it.',
+    tenframe: 'Draw a ten-frame to show it.', bond: 'Draw a number bond to show it.', numberline: 'Draw a number line. Show your jumps.', bar: 'Draw a bar model for it.', compareBar: 'Draw a bar model for it.',
     array: 'Draw an array to show it.', groups: 'Draw equal groups to show it.', timesbar: 'Draw equal groups to show it.', area: 'Draw the rectangle and its rows.',
     blocks: 'Draw tens and ones (sticks and dots) to show it.', add: 'Draw tens and ones (sticks and dots) to show it.', sub: 'Draw tens and ones (sticks and dots) to show it.', addlist: 'Draw tens and ones (sticks and dots) to show it.',
     fracbar: 'Draw a picture of the fraction.', fracarea: 'Draw a picture of the fraction.', fracline: 'Draw a number line with the fraction on it.', clock: 'Draw a clock that shows the time.', coins: 'Draw the coins.'

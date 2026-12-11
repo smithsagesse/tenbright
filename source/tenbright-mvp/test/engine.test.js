@@ -233,10 +233,10 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
 // graph integrity: every prerequisite exists and appears earlier in the order or in another strand without cycles
 E.SKILL_ORDER.forEach((id) => E.SKILLS[id].prereqs.forEach((p) => ok(E.SKILLS[p], id + ' has unknown prereq ' + p)));
 E.SKILL_ORDER.forEach((id) => ok(!E.ancestors(id).has(id), 'cycle at ' + id));
-ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 148, '148 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs + unit conversion and line plots + 5 shape skills)');
+ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 150, '150 core skills (102 + 8 money and time + 7 measurement and geometry + 8 money math + 3 data and graphs + unit conversion and line plots + 5 shape skills + 2 number bonds)');
 // data and graphs (Dec 1, 2026) are new leaves: no older skill needs them, and a child saved before them keeps every status
 {
-  const DA = ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09', 'MS10', 'GE10', 'GE11', 'GE14', 'GE12', 'GE13'];
+  const DA = ['DA01', 'DA02', 'DA03', 'MS06', 'DA04', 'DA05', 'DA06', 'DA07', 'GE04', 'MS07', 'GE07', 'GE05', 'GE08', 'GE06', 'MS09', 'MS08', 'GE09', 'MS10', 'GE10', 'GE11', 'GE14', 'GE12', 'GE13', 'NB01', 'NB02'];
   E.SKILL_ORDER.filter((id) => !DA.includes(id)).forEach((id) => ok(!E.SKILLS[id].prereqs.some((p) => DA.includes(p)), id + ' must not need a data skill'));
   ok(E.SKILL_ORDER.slice(-DA.length).join() === DA.join(), 'the Dec 1 skills come last in the order');
   for (const lit of [[], ['C102', 'C103', 'C114'], E.SKILL_ORDER.filter((id) => !DA.includes(id))]) {
@@ -251,7 +251,28 @@ ok(E.SKILL_ORDER.filter((id) => !E.SKILLS[id].strategy).length === 148, '148 cor
     ok((old.skills.DA01.status === 'learning') === (lit.length > 0), 'DA01 opens only when its prerequisites are lit');
   }
   for (const id of DA) { const RG = E.makeRng(41); for (let i = 0; i < 4000; i++) { const it = E.generate(id, RG); ok(!/undefined|NaN/.test(it.prompt + it.steps.join(' ')) && (/^\d+$/.test(it.answer) || it.format === 'choice'), id + ': a whole-number answer and no gaps: ' + it.prompt); } }
-  [['DA01', 1], ['DA02', 2], ['DA03', 3], ['MS06', 4], ['DA04', 2], ['DA05', 3], ['DA06', 4], ['DA07', 5], ['GE04', 2], ['MS07', 3], ['GE07', 4], ['GE05', 3], ['GE08', 4], ['GE06', 5], ['MS09', 1], ['MS08', 1], ['GE09', 4], ['MS10', 5], ['GE10', 1], ['GE11', 1], ['GE14', 1], ['GE12', 2], ['GE13', 3]].forEach(([id, g]) => ok(E.gradeOf(id) === g, id + ' grade'));
+  [['DA01', 1], ['DA02', 2], ['DA03', 3], ['MS06', 4], ['DA04', 2], ['DA05', 3], ['DA06', 4], ['DA07', 5], ['GE04', 2], ['MS07', 3], ['GE07', 4], ['GE05', 3], ['GE08', 4], ['GE06', 5], ['MS09', 1], ['MS08', 1], ['GE09', 4], ['MS10', 5], ['GE10', 1], ['GE11', 1], ['GE14', 1], ['GE12', 2], ['GE13', 3], ['NB01', 1], ['NB02', 2]].forEach(([id, g]) => ok(E.gradeOf(id) === g, id + ' grade'));
+}
+// number bonds (Every Number Has a Friend, Dec 11, 2026): the picture, the question and the steps agree
+for (const [id, lo, hi] of [['NB01', 5, 10], ['NB02', 11, 20]]) {
+  const RG = E.makeRng(77), seen = { part: 0, whole: 0, take: 0 };
+  for (let i = 0; i < 20000; i++) {
+    const it = E.generate(id, RG), m = it.model, [p, o] = m.parts, tag = id + ' ' + it.prompt;
+    ok(m.type === 'bond' && p + o === m.whole && p >= 1 && o >= 1 && m.whole >= lo && m.whole <= hi, 'bond parts make the whole ' + tag);
+    ok(Number(it.answer) === (m.hide === 'w' ? m.whole : o), 'bond answer is the hidden circle ' + tag);
+    it.steps.forEach((st) => (st.match(/\d+ [+−] \d+ = \d+/g) || []).forEach((sn) => ok(E.sentenceTrue(sn), 'true step ' + sn + ' ' + tag)));
+    if (/What is the other part/.test(it.prompt)) seen.part++; else if (/What is the whole/.test(it.prompt)) seen.whole++; else { seen.take++; ok(it.prompt === m.whole + ' − ' + p + ' = ?' && /^Think adding: /.test(it.steps[0]), 'take away is asked as a friend question ' + tag); }
+    if (id === 'NB02') ok(p >= 2, 'no part of 1 above 10 ' + tag);
+  }
+  ok(seen.part > 5000 && seen.whole > 3000 && seen.take > 5000, id + ': all three kinds of bond question ' + JSON.stringify(seen));
+}
+// think adding comes first for taking away within 20 (Dec 11, 2026): the first other way offered is think adding
+{
+  const RG = E.makeRng(5);
+  for (let i = 0; i < 3000; i++) {
+    const it = E.generate('AS01', RG), w = E.ways(it);
+    if (it.op === '−' && w && w.taught.id !== 'think-add') ok(w.others[0].id === 'think-add', 'think adding is offered first: ' + it.prompt);
+  }
 }
 // every clue code is defined once: a repeated key in an object literal silently replaces the earlier one
 {
@@ -429,7 +450,7 @@ ok(E.numberName(406) === 'four hundred six' && E.numberName(570) === 'five hundr
 // grade levels: every skill has grade 2 or 3; a grade focus picks on-grade work first, never locks anything
 const per = [1, 2, 3, 4, 5].map((g) => E.SKILL_ORDER.filter((id) => E.gradeOf(id) === g).length);
 ok(E.SKILL_ORDER.every((id) => [1, 2, 3, 4, 5].includes(E.gradeOf(id))), 'every skill has a grade 1-5');
-ok(per.join() === '21,42,35,29,22', 'grade split (with money, time, measurement, geometry, money math and data) ' + per.join());
+ok(per.join() === '22,43,35,29,22', 'grade split (with money, time, measurement, geometry, money math, data and number bonds) ' + per.join());
 ok(E.defaultFocus('1') === 1 && E.defaultFocus('2') === 2 && E.defaultFocus('3') === 3 && E.defaultFocus('5') === 5 && E.defaultFocus('other') === 'all', 'default focus');
 const LG = E.newLearner('G', 2017, 'pv', '3');
 ok(LG.grade === '3' && LG.focus === 3, 'grade stored with default focus');
@@ -451,7 +472,7 @@ ok(nAll.skill, 'all still works');
 mid.skills.PV01.activeMis = 'M09';
 ok(E.nextActivity(mid.skills, now, 3).kind === 'remediate', 'remediation beats grade focus');
 const gp = E.gradeProgress(mid.skills);
-ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 42 && gp[2].total === 35, 'grade progress (with money, time, measurement, geometry and money math)');
+ok(gp.length === 5 && gp[1].grade === 2 && gp[1].total === 43 && gp[2].total === 35, 'grade progress (with money, time, measurement, geometry, money math and number bonds)');
 const oldL = { skills: {} }; E.migrateLearner(oldL); ok(oldL.grade === null && oldL.focus === 'all', 'migration adds grade fields');
 
 // grade-aware placement

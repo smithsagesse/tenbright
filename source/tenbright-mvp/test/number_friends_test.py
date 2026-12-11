@@ -1,0 +1,122 @@
+"""Every Number Has a Friend, Phase 1 (owner approved Dec 11, 2026: "Approve as recommended"): number bonds as skills of
+their own (NB01 bonds to 10, Grade 1; NB02 bonds to 20, Grade 2) with the bond picture, think adding as the first other
+way to take away within 20, and "round number" in place of "friendly number". Checks the bond picture and its
+description for all three kinds of question, the lesson revealing the hidden circle only at the last step, the clue for
+adding instead of finding the part, lessons, Fix Pip's mistake and Where will I use this?, Pip's recorded clips, no English
+left in Spanish, Arabic and Korean, axe in light and dark, and no sideways scroll on a phone.
+Run after build: python3 test/number_friends_test.py"""
+import pathlib, re
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = (ROOT / 'dist' / 'test.html').as_uri() + '#selftest'
+AXE = (ROOT / 'test' / 'axe.min.js').read_text()
+errors, outside = [], []
+
+def axe(pg, name):
+    pg.wait_for_function("() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity)", timeout=8000)
+    if not pg.evaluate('!!window.axe'): pg.add_script_tag(content=AXE)
+    v = pg.evaluate("async () => (await axe.run(document, { runOnly: ['wcag2a','wcag2aa','wcag21aa','wcag22aa'] })).violations.map(v => v.id + ':' + v.nodes.length + ' ' + v.nodes.slice(0, 2).map(n => n.html.slice(0, 80)).join(' | '))")
+    assert not v, (name, v)
+
+def setup(pg, grade='1'):
+    pg.goto(URL); pg.evaluate('localStorage.clear()'); pg.reload()
+    pg.get_by_text('Set up as a parent').click(); pg.fill('#gate-year', '1980'); pg.get_by_role('button', name='Continue').click()
+    pg.check('#c-guardian'); pg.check('#c-record'); pg.fill('#pin', '2580'); pg.get_by_role('button', name='Agree and continue').click()
+    pg.fill('#nick', 'Ana'); pg.select_option('#sgrade', grade); pg.uncheck('#pic-lock'); pg.get_by_role('button', name='Add child').click()
+    pg.evaluate("() => { const c = window.__tbChild(); c.placementDone = true; c.focus = 'all'; }")
+
+KINDS = {'part': lambda it: 'other part' in it['prompt'], 'whole': lambda it: 'What is the whole' in it['prompt'], 'take': lambda it: '−' in it['prompt']}
+
+def show(pg, sid, kind, extra=None):
+    for _ in range(300):
+        pg.evaluate("(s) => window.__tbShow(s, 0)", sid)
+        it = pg.evaluate("() => window.__tbSession().item")
+        if KINDS[kind](it) and (extra is None or extra(it)): return it
+    raise AssertionError('no %s %s' % (sid, kind))
+
+def want_label(m):
+    p, o = m['parts']
+    if m['hide'] == 'w': return 'A number bond. The parts are %d and %d. The whole is missing.' % (p, o)
+    return 'A number bond. The whole is %d. One part is %d. The other part is missing.' % (m['whole'], p)
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    for scheme in ['light', 'dark']:
+        ctx = b.new_context(viewport={'width': 1100, 'height': 900}, color_scheme=scheme, reduced_motion='reduce')
+        pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.on('request', lambda r: outside.append(r.url) if r.url.startswith('http') else None)
+        setup(pg)
+        # 1. the skills: Addition Adventure (river), Grades 1 and 2, guided by Pip; new leaves no older skill needs
+        info = pg.evaluate("() => ['NB01', 'NB02'].map((id) => [window.TBEngine.SKILLS[id].region, window.TBEngine.gradeOf(id)])")
+        assert info == [['river', 1], ['river', 2]], info
+        # 2. every kind of bond question draws the bond with "?" in the unknown circle and says exactly what it shows
+        for sid in ['NB01', 'NB02']:
+            for kind in ['part', 'whole', 'take']:
+                for _ in range(3 if scheme == 'light' else 1):
+                    it = show(pg, sid, kind)
+                    svg = pg.locator('svg.bond-svg[role="img"]')
+                    assert svg.count() == 1, (sid, kind)
+                    assert svg.get_attribute('aria-label') == want_label(it['model']), (svg.get_attribute('aria-label'), it['model'])
+                    txt = svg.locator('text').evaluate_all('els => els.map(e => e.textContent)')
+                    assert txt.count('?') == 1, txt
+                    assert pg.evaluate("() => window.__tbGuide()") == 'pip', sid
+                axe(pg, '%s %s %s' % (sid, kind, scheme))
+        if scheme == 'dark': ctx.close(); continue
+        # 3. adding the numbers shown instead of finding the part gets the clue; the right answer is accepted
+        it = show(pg, 'NB01', 'part', lambda it: it['format'] == 'number' and 'MP1' in it['predicted'])
+        for ch in it['predicted']['MP1']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); fb = pg.locator('.feedback').inner_text()
+        assert 'The total is already there' in fb, fb
+        it = show(pg, 'NB02', 'take', lambda it: it['format'] == 'number')
+        for ch in it['answer']: pg.locator('.pad button[data-d="%s"]' % ch).click()
+        pg.locator('.checkbtn').click(); assert pg.locator('.feedback.ok').count() == 1
+        # 4. lessons: the hidden circle shows "?" until the last step, then the number; Fix Pip's mistake and Where will I use this?
+        for sid in ['NB01', 'NB02']:
+            n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
+            saw_q = saw_full = False
+            for f in range(n):
+                pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text()
+                assert not re.search(r'undefined|NaN|\[object', t), (sid, f)
+                if pg.locator('svg.bond-svg').count():
+                    q = pg.locator('svg.bond-svg text').evaluate_all('els => els.map(e => e.textContent)').count('?')
+                    saw_q = saw_q or q == 1
+                    saw_full = saw_full or q == 0
+            assert saw_q and saw_full, (sid, 'the lesson shows the bond with "?" and then complete')
+            for _ in range(5):
+                if not pg.evaluate("(s) => { try { window.__tbShowMistake(s); return true; } catch (e) { return false; } }", sid): continue
+                t = pg.locator('main').inner_text(); assert 'Pip' in t and not re.search(r'undefined|NaN', t), sid
+            pg.evaluate("(s) => window.__tbUseIt(s)", sid); assert 'Where will I use this?' in pg.locator('main').inner_text()
+        # 5. "round number" replaces "friendly number" in the lesson that teaches it
+        n = pg.evaluate("() => window.__tbLesson('AS09')"); seen = ''
+        for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f); seen += pg.locator('main').inner_text()
+        assert 'round number' in seen.lower() and 'friendly' not in seen.lower(), seen[:300]
+        # 6. every sentence Pip can say about number bonds has a recorded clip
+        miss = pg.evaluate("() => window.__tbSpeechMisses ? window.__tbSpeechMisses('pip') : []")
+        dm = [m for m in (miss or []) if re.search(r'bond|friend|whole|part|round number|think adding|fingers|beans|cups|baskets', m, re.I)]
+        assert not dm, dm[:5]
+        # 7. Spanish, Arabic and Korean: nothing left in English
+        for lang in ['es', 'ar', 'ko']:
+            pg.evaluate("(l) => window.__tbSetLang(l)", lang); pg.wait_for_function("(l) => window.TBi18n.hasLang(l)", arg=lang, timeout=8000)
+            pg.evaluate("() => window.TBi18n.misses.clear()")
+            for sid in ['NB01', 'NB02']:
+                for kind in ['part', 'whole', 'take']:
+                    for _ in range(3): show(pg, sid, kind)
+                n = pg.evaluate("(id) => window.__tbLesson(id)", sid)
+                for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            n = pg.evaluate("() => window.__tbLesson('AS09')")
+            for f in range(n): pg.evaluate("(f) => window.__tbFrame(f)", f)
+            miss = pg.evaluate("() => [...window.TBi18n.misses]"); assert not miss, (lang, miss[:6])
+        pg.evaluate("() => window.__tbSetLang('en')")
+        ctx.close()
+    # 8. a phone: the bond fits, no sideways scroll
+    ph = b.new_page(viewport={'width': 360, 'height': 740}); ph.on('pageerror', lambda e: errors.append(str(e)))
+    setup(ph, '1')
+    for sid in ['NB01', 'NB02']:
+        for kind in ['part', 'whole', 'take']:
+            show(ph, sid, kind); ph.wait_for_timeout(100)
+            assert ph.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 1"), ('sideways scroll', sid, kind)
+            box = ph.locator('svg.bond-svg').bounding_box(); assert box and box['width'] >= 200, box
+    b.close()
+assert not errors, errors
+assert not outside, outside[:3]
+print('All number friends checks passed')

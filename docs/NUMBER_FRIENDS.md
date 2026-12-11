@@ -1,0 +1,42 @@
+# Every Number Has a Friend (Number Intelligence System)
+
+Owner's directive: "Integrate a comprehensive, research-informed Number Intelligence System" (Dec 11, 2026).
+Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
+**Owner's decision (Dec 11, 2026): "Approve as recommended".** That approves the six recommendations and the six-phase plan:
+
+1. No percentages or ratios (the no-percent rule for Grades 1-5 stands).
+2. No times recorded for children. Fluency = spaced rechecks right on the first try, without a hint, on 3 different days.
+3. "Explain your thinking" by choosing a reason, putting steps in order (Teach Pip) or telling a grown-up from a worksheet
+   prompt. Children never type; nothing about their words is stored.
+4. Phases 1-4 store nothing new. A per-strategy or per-fact record would need privacy notice v1.6 (decision before Phase 5).
+5. Baseline on held-out items before the hacks; no outcome claim until the pilot reports (scorecard EE5, EE6).
+6. "Friendly number" (a number ending in 0) is renamed "round number", so "friend" means only a number bond.
+
+## Phases
+
+| Phase | Content | Status |
+| --- | --- | --- |
+| 1 | Number bonds to 10 (NB01, Grade 1, 1.OA.C.6) and to 20 (NB02, Grade 2, 2.OA.B.2); bond picture taught (was a trial strategy); think adding first for taking away within 20; round number rename | Built Dec 11, 2026 |
+| 2 | Number Friends pictures and animations (7, each with a still version); Pip's and Zuri's lines | Next |
+| 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | |
+| 4 | Number Friends Challenge (7 stages, harder through reasoning, no clock, no score, never changes mastery) | |
+| 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | |
+| 6 | Specialist and native-speaker review, baseline, pilot (owner-led) | |
+
+## Phase 1 as built
+
+- **Skills.** NB01 and NB02 are new leaves in the Addition Adventure (river), appended last like the data skills: no existing
+  skill lists them, so saved progress and the Discovery Adventure's 42 walks do not change. Three kinds of question
+  (`bondItem` in engine.js): a missing part, a missing whole, and taking away as a friend question (9 − 4 = ?, first step
+  "Think adding: 4 + ? = 9."). Clues reuse MP1 (added the numbers shown) and M12 (one short).
+- **Picture.** Model `{ type: 'bond', whole, parts, hide }`, drawn by `bondHtml` (24-pictures.js) on the light paper card;
+  the unknown circle shows "?" until the last step of a worked example. Its description is a translated sentence.
+- **Think adding first.** `WAY_ORDER['−']` starts with `think-add`, which only fits within 20, so the first other way
+  offered for a take-away fact to 20 is think adding. The lesson's own way is unchanged.
+- **Fingers.** NB01's home activity uses fingers ("Hold up 7 fingers on two hands"); nothing discourages them.
+- **Strategy library.** "Number bonds picture" is now a taught strategy (NB01, NB02, C104, C107, AS03); the three other
+  trials stay in the pilot.
+- **Rename.** AS09 "Make a round number", the round-number ways, lessons, library name; 14 phrases replaced in all 6 languages.
+- **Languages.** 47 phrases machine-drafted in es, fr, ht, zh, ar, ko (pending native-speaker review); 7,495 per language.
+- **Tests.** `test/number_friends_test.py`; engine.test.js (bonds: 40,000 questions; think adding first); explain,
+  strategies and use-it unit tests.

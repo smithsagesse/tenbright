@@ -19,12 +19,7 @@
     const found = ST.search(q);
     return found.length ? found.map((sg) => stratHtml(sg, ch)).join('') : '<p>No strategy matches that search.</p>';
   }
-  // the number-bond picture: the whole above, two parts below
-  function bondSvg(whole, part, other) {
-    return `<svg class="bond-svg" viewBox="0 0 260 200" role="img" aria-label="${esc('Number bond: the whole is ' + whole + ', the parts are ' + part + ' and ' + (other === null ? 'missing' : other) + '.')}"><line x1="130" y1="58" x2="62" y2="140" stroke="var(--ink)" stroke-width="4"></line><line x1="130" y1="58" x2="198" y2="140" stroke="var(--ink)" stroke-width="4"></line><circle cx="130" cy="50" r="40" fill="#FFF3D6" stroke="var(--ink)" stroke-width="4"></circle><circle cx="62" cy="150" r="36" fill="#E6F2FF" stroke="var(--ink)" stroke-width="4"></circle><circle cx="198" cy="150" r="36" fill="#E6F2FF" stroke="var(--ink)" stroke-width="4"></circle><text x="130" y="60" text-anchor="middle" font-size="30" font-weight="800" fill="#1E2A3B">${whole}</text><text x="62" y="160" text-anchor="middle" font-size="28" font-weight="800" fill="#1E2A3B">${part}</text><text x="198" y="160" text-anchor="middle" font-size="28" font-weight="800" fill="#1E2A3B">${other === null ? '?' : other}</text></svg>`;
-  }
   function trialVisual(q, reveal) {
-    if (q.bond) return bondSvg(q.bond.whole, q.bond.part, reveal ? Number(q.answer) : null);
     if (q.abacus) { const a = q.abacus.a; return `<div class="model">${sorobanHtml([0, Math.floor(a / 10), a % 10], false)}</div>`; }
     return '';
   }
