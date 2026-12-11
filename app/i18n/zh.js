@@ -7509,5 +7509,20 @@ TBi18n.add("zh", {
 "Take away a round number, then give back the extra.": "先減一個整十數，再把多減的加回來。",
 "Round numbers (compensation)": "整十數（補償法）",
 "Give some from one number to the other to make it round.": "從一個數拿一點給另一個數，湊成整十數。",
-"Draw a number bond to show it.": "畫一個數的組成圖來表示。"
+"Draw a number bond to show it.": "畫一個數的組成圖來表示。",
+"{N} and {N} are friends.": "{N}和{N}是好朋友。",
+"Together they make {N}.": "它們合起來是{N}。",
+"{N} can split into {N} and {N}.": "{N}可以分成{N}和{N}。",
+"Put {N} and {N} back together, and you have {N} again.": "把{N}和{N}再合起來，又變回{N}。",
+"To take away, think adding.": "要做減法，就想加法。",
+"{N} and what make {N}?": "{N}和多少合起來是{N}？",
+"{N} + {N}: {N} needs {N} to make {N}.": "{N} + {N}：{N1}還差{N4}才是{N5}。",
+"Move {N} over.": "移過去{N}個。",
+"Zuri says a double is like a mirror.": "Zuri說，雙倍就像一面鏡子。",
+"{N} on this side, {N} on that side.": "這邊{N}個，那邊{N}個。",
+"{N} × {N}: make {N} rows of {N}.": "{N} × {N}：排{N}行，每行{N}個。",
+"Take one row away.": "拿走一行。",
+"{N} ÷ {N} asks: {N} times what makes {N}?": "{N} ÷ {N}是在問：{N}乘多少是{N}？",
+"Fill rows of {N}.": "每行放{N}個，一行一行排滿。",
+"{N} × {N} = {N}, so {N} ÷ {N} = {N}.": "{N} × {N} = {N}，所以{N} ÷ {N} = {N}。"
 });

@@ -7509,5 +7509,20 @@ TBi18n.add("ht", {
 "Take away a round number, then give back the extra.": "Retire yon nonb won, epi remèt sa ki an plis.",
 "Round numbers (compensation)": "Nonb won (konpansasyon)",
 "Give some from one number to the other to make it round.": "Bay yon ti kras nan yon nonb pou lòt la pou fè l won.",
-"Draw a number bond to show it.": "Desinen yon nonb zanmi pou montre li."
+"Draw a number bond to show it.": "Desinen yon nonb zanmi pou montre li.",
+"{N} and {N} are friends.": "{N} ak {N} se zanmi.",
+"Together they make {N}.": "Ansanm yo fè {N}.",
+"{N} can split into {N} and {N}.": "{N} ka separe an {N} ak {N}.",
+"Put {N} and {N} back together, and you have {N} again.": "Mete {N} ak {N} ansanm ankò, epi ou gen {N} ankò.",
+"To take away, think adding.": "Pou retire, panse adisyon.",
+"{N} and what make {N}?": "{N} ak konbyen fè {N}?",
+"{N} + {N}: {N} needs {N} to make {N}.": "{N} + {N}: {N} bezwen {N} pou fè {N}.",
+"Move {N} over.": "Deplase {N}.",
+"Zuri says a double is like a mirror.": "Zuri di yon doub se tankou yon miwa.",
+"{N} on this side, {N} on that side.": "{N} sou bò sa a, {N} sou lòt bò a.",
+"{N} × {N}: make {N} rows of {N}.": "{N} × {N}: fè {N} ranje {N}.",
+"Take one row away.": "Retire yon ranje.",
+"{N} ÷ {N} asks: {N} times what makes {N}?": "{N} ÷ {N} mande: {N} fwa konbyen fè {N}?",
+"Fill rows of {N}.": "Ranpli ranje {N}.",
+"{N} × {N} = {N}, so {N} ÷ {N} = {N}.": "{N} × {N} = {N}, kidonk {N} ÷ {N} = {N}."
 });

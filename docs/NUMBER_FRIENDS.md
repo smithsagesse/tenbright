@@ -17,7 +17,7 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 | Phase | Content | Status |
 | --- | --- | --- |
 | 1 | Number bonds to 10 (NB01, Grade 1, 1.OA.C.6) and to 20 (NB02, Grade 2, 2.OA.B.2); bond picture taught (was a trial strategy); think adding first for taking away within 20; round number rename | Built Dec 11, 2026 |
-| 2 | Number Friends pictures and animations (7, each with a still version); Pip's and Zuri's lines | Next |
+| 2 | Number Friends pictures and animations (7, each with a still version); Pip's lines | Built Dec 11, 2026 (owner approved the pictures: "Approve as recommended") |
 | 3 | Ways for multiplying and dividing; Grade 3 division facts within 100 | |
 | 4 | Number Friends Challenge (7 stages, harder through reasoning, no clock, no score, never changes mastery) | |
 | 5 | Number Hack box on worksheets; parent card from answers already kept; notice v1.6 decision | |
@@ -40,3 +40,17 @@ Integration assessment: https://claude.ai/artifact/NQVCTfRanwbbKhwLuSBm9V
 - **Languages.** 47 phrases machine-drafted in es, fr, ht, zh, ar, ko (pending native-speaker review); 7,495 per language.
 - **Tests.** `test/number_friends_test.py`; engine.test.js (bonds: 40,000 questions; think adding first); explain,
   strategies and use-it unit tests.
+
+## Phase 2 as built
+
+- Seven pictures drawn in code (`src/app/26a-number-friends.js`, `src/styles/19d-number-friends.css`): friends of 10, a number
+  splits into friends, taking away as a friend question, make a ten, doubles (with Zuri's face), times 9 (ten rows take away
+  one), dividing as a friend of multiplying. Review page: https://claude.ai/artifact/JgVv6ExoRTSWKe1eXyVeyG
+- `NF_SKILL` maps 12 lessons to a picture (C104, NB01, NB02, C107, C103, AS01, AS03, AS02, AS05, C105, MU10, MU13); the
+  picture is the lesson's second frame, right after the hook, with Pip's line (`NF_LINE`). Fixed example numbers, so the
+  lesson's own answer is never shown early.
+- Every piece is drawn in its final place; with motion on, a one-time CSS animation (fill `backwards`) plays it in, under
+  3 seconds; Still, reduced motion and a paused lesson show the finished picture. Nothing flashes or loops.
+- 15 sentences machine-drafted in 6 languages (7,510 per language); clips recorded in English, Kreyòl, Spanish, French, Chinese.
+- Tests: `test/number_friends_test.py` (each picture on frame 2 of its lessons only, still under reduced motion, plays once with
+  motion on, recorded clips, no English left in es, ar, ko, no sideways scroll on a phone).

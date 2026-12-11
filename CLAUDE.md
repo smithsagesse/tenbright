@@ -238,6 +238,10 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   whole, or taking away as a friend question ("Think adding: 4 + ? = 9."); picture model `bond` (`bondHtml`, "?" until the last
   step); `WAY_ORDER['−']` puts `think-add` first (fits within 20); the number-bonds strategy is taught (was a trial; 3 trials
   remain); fingers are welcome in the home activity. Grade totals 22, 43, 35, 29, 22. 47 phrases machine-drafted in all 6 languages, 14 replaced (7,495 per language). Test: `test/number_friends_test.py`.
+- **Phase 2 (built Dec 11, 2026; owner approved the pictures):** seven Number Friends pictures drawn in code
+  (`src/app/26a-number-friends.js`, `19d-number-friends.css`), the second frame of 12 lessons (`NF_SKILL`, `NF_LINE`), fixed
+  example numbers, one-time animation with fill `backwards` (finished picture under Still, reduced motion and pause), Zuri's
+  face on the doubles mirror. 15 sentences in 6 languages (7,510 per language), clips in 5 languages.
 
 ## Content audit and child language (owner's directive, Dec 10, 2026; `docs/content-audit/README.md`)
 
