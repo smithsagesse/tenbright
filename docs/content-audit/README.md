@@ -18,6 +18,14 @@ current wording to call, 67 with no match anywhere). Found on the way and fixed:
 note's "Nothing is sent to a server, shared, or used to train AI."; restored, and `test/qa_security_test.py` now requires both
 "train AI" promises.
 
+**The 321 kept phrases checked (Dec 11, 2026).** None appeared in a deep browser run (40 lessons per skill with every frame,
+every question kind, games, all views, in Spanish). 79 are near-identical older versions of a current sentence (90% or more
+the same: "item" to "thing", "house" to "place", "several" to "many", "hundred" to "100") or old names no longer in the code
+(Bead Meadows, Clock Tower, Market maker, Young Entrepreneur…); each was read, the ones a run-time builder could make were
+checked, and they are removed (7,702 to 7,623 phrases per language). 242 stay: a few are live on screens no test drives (the
+"Talk to Pip/Zuri" microphone label, Shape Builder outlines, the greeting with the child's nickname), the rest are probably old
+but not proven, so they cost reviewer time rather than risk English on a rare screen.
+
 ## Files
 
 - `tenbright-content-inventory-2026-12-10.xlsx`: the full inventory (sheets: Read me, Summary, Inventory, Proposed
