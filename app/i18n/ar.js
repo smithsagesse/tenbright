@@ -7589,5 +7589,20 @@ TBi18n.add("ar", {
 "The ways appear here after some practice in adding, taking away, multiplying or dividing.": "تظهر الطرق هنا بعد بعض التدريب على الجمع أو الطرح أو الضرب أو القسمة.",
 "Played once.": "لعب مرة واحدة.",
 "Played {N} times.": "لعب {N} مرات.",
-"Try at home": "جرّبوا في البيت"
+"Try at home": "جرّبوا في البيت",
+"Cheat sheet": "ورقة الحيل",
+"Cheat sheets": "أوراق الحيل",
+"Print this page, or choose Save as PDF in the print window.": "اطبع هذه الصفحة، أو اختر الحفظ بصيغة PDF في نافذة الطباعة.",
+"Keep it next to you while you practice.": "احتفظ بها بجانبك وأنت تتدرّب.",
+"A hack for every skill": "حيلة لكل مهارة",
+"Example": "مثال",
+"Tenbright · Cheat sheet · Grade {N}": "Tenbright · ورقة الحيل · الصف {N}",
+"Grade": "الصف",
+"Print one and keep it next to your child.": "اطبع واحدة واتركها بجانب طفلك.",
+"The cheat sheet is saved as a file.": "حُفظت ورقة الحيل في ملف.",
+"Open it to print.": "افتحه للطباعة.",
+"This page cannot print here.": "لا يمكن الطباعة من هذه الصفحة هنا.",
+"Open Tenbright in a browser to print.": "افتح Tenbright في متصفح للطباعة.",
+"Number Hacks": "حيل الأعداد",
+"A printable reminder of the hacks for each subject, by grade.": "تذكير قابل للطباعة بحيل كل مادة، حسب الصف."
 });

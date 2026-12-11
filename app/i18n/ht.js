@@ -7589,5 +7589,20 @@ TBi18n.add("ht", {
 "The ways appear here after some practice in adding, taking away, multiplying or dividing.": "Fason yo parèt isit la apre yon ti pratik nan adisyon, soustraksyon, miltiplikasyon oswa divizyon.",
 "Played once.": "Jwe yon fwa.",
 "Played {N} times.": "Jwe {N} fwa.",
-"Try at home": "Eseye lakay"
+"Try at home": "Eseye lakay",
+"Cheat sheet": "Fèy ti trik",
+"Cheat sheets": "Fèy ti trik yo",
+"Print this page, or choose Save as PDF in the print window.": "Enprime paj sa a, oswa chwazi Sove kòm PDF nan fenèt enpresyon an.",
+"Keep it next to you while you practice.": "Kenbe l bò kote w pandan w ap pratike.",
+"A hack for every skill": "Yon ti trik pou chak konpetans",
+"Example": "Egzanp",
+"Tenbright · Cheat sheet · Grade {N}": "Tenbright · Fèy ti trik · Ane {N}",
+"Grade": "Ane",
+"Print one and keep it next to your child.": "Enprime youn epi kenbe l bò kote pitit ou.",
+"The cheat sheet is saved as a file.": "Fèy ti trik la sove kòm yon fichye.",
+"Open it to print.": "Louvri l pou enprime.",
+"This page cannot print here.": "Paj sa a pa ka enprime isit la.",
+"Open Tenbright in a browser to print.": "Louvri Tenbright nan yon navigatè pou enprime.",
+"Number Hacks": "Ti trik nonb",
+"A printable reminder of the hacks for each subject, by grade.": "Yon rapèl pou enprime ak ti trik chak matyè, pa ane."
 });

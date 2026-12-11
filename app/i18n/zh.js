@@ -7589,5 +7589,20 @@ TBi18n.add("zh", {
 "The ways appear here after some practice in adding, taking away, multiplying or dividing.": "練習一些加法、減法、乘法或除法後，方法會顯示在這裡。",
 "Played once.": "玩過一次。",
 "Played {N} times.": "玩過{N}次。",
-"Try at home": "在家試試"
+"Try at home": "在家試試",
+"Cheat sheet": "妙招小抄",
+"Cheat sheets": "妙招小抄",
+"Print this page, or choose Save as PDF in the print window.": "請列印這一頁，或在列印視窗選擇「另存為 PDF」。",
+"Keep it next to you while you practice.": "練習時把它放在旁邊。",
+"A hack for every skill": "每個技能都有一個妙招",
+"Example": "例子",
+"Tenbright · Cheat sheet · Grade {N}": "Tenbright · 妙招小抄 · {N}年級",
+"Grade": "年級",
+"Print one and keep it next to your child.": "印一張，放在孩子身邊。",
+"The cheat sheet is saved as a file.": "妙招小抄已存成檔案。",
+"Open it to print.": "打開檔案來列印。",
+"This page cannot print here.": "這一頁無法在這裡列印。",
+"Open Tenbright in a browser to print.": "請在瀏覽器中打開 Tenbright 來列印。",
+"Number Hacks": "數字妙招",
+"A printable reminder of the hacks for each subject, by grade.": "可列印的各科妙招提醒，依年級分。"
 });

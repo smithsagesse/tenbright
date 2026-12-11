@@ -1635,6 +1635,17 @@ html.sound-note-on body { padding-bottom: 150px; }
 @keyframes nfMirror { from { opacity: 0; transform: translateX(-40px); } }
 @keyframes nfFade { from { fill: #F4B400; } }
 @media (prefers-reduced-motion: reduce) { .nf-anim * { animation: none !important; } }
+/* ---------- Cheat sheets (Dec 11, 2026): one printable page per subject and grade, on the worksheet layout ---------- */
+.cs-list { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.cs-row { break-inside: avoid; page-break-inside: avoid; }
+.cs-row p { margin: 0; }
+.cs-name { font-size: 17px; }
+.cs-hack { font-size: 17px; }
+.cs-ex { font-size: 16px; }
+.cs-tag { font-weight: 700; }
+.cs-ways ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.cs-subjects { flex-wrap: wrap; gap: 8px; }
+@media print { .cs-page { font-size: 11pt; } .cs-list { gap: 6px; } .cs-name, .cs-hack, .cs-ex { font-size: 11pt; } }
 /* ---------- Tenbright readability standard (Dec 2, 2026) ----------
    One final layer that every screen inherits. Questions and answers are the largest, boldest text on a child screen;
    instructions and hints are never smaller than 17 px; letter spacing is never negative in child text; disabled
@@ -8646,7 +8657,7 @@ textarea { font-size: var(--fs-min); }
         <p class="dest-real"><b>In real life:</b> <span>${d.real}</span></p>
         <h3>What you will learn</h3>
         ${destTopics(id, ch, fg)}
-        <div class="dest-actions">${go}<button class="kbtn" data-act="say" data-text="${esc(destSay(id))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
+        <div class="dest-actions">${go}${REGIONS.some((r) => r.id === id) && csGrades(id).length ? `<button class="kbtn" data-act="csOpen" data-region="${id}">Cheat sheet</button>` : ''}<button class="kbtn" data-act="say" data-text="${esc(destSay(id))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
       </section>`;
   }
   // ---------- Tenbright 2.0 Phase 8: parent dashboard v2 ----------
@@ -12646,7 +12657,7 @@ textarea { font-size: var(--fs-min); }
           <section class="card"><span class="eyebrow" style="color:var(--clue)">Working on</span><p>${working.length ? esc(listNames(working.slice(0, 3))) + '.' : 'Everything open is mastered. New skills unlock on the map.'}</p></section>
         </div>
         ${workingOnHtml(ch, working)}
-        ${workbookCardHtml(ch)}${flexHtml(ch)}${friendsParentHtml(ch)}${mathRealLifeHtml(ch)}
+        ${workbookCardHtml(ch)}${cheatCardHtml()}${flexHtml(ch)}${friendsParentHtml(ch)}${mathRealLifeHtml(ch)}
         <section class="card"><span class="eyebrow">Why it may be hard</span><p>${why ? `${why.n > 1 ? `${why.n} times recently` : 'Recently'}, an answer matched a common pattern in <b>${esc(E.SKILLS[whySkill].name.toLowerCase())}</b>: ${esc(E.MISCONCEPTIONS[why.mis].parent)} This is a normal step on the way, and Tenbright is practicing it with the model.` : 'No repeated mistake patterns in the last 10 answers per skill.'}</p></section>
         <section class="card home-activity"><span class="eyebrow">Next home activity · about 10 minutes</span><p style="font-size:17px;font-weight:700">${esc(C[focus].home)}</p></section>
         <section class="card"><span class="eyebrow">How we'll know</span><p>A skill counts as mastered after at least 10 answers without big hints, 9 of the last 10 right, in two kinds of question, and a mastery estimate of 95%. It is certified only after it is still right 7 and 30 days later, and checked again at 90 days.</p><p class="hint-text">Next on the map: ${esc(E.SKILLS[na.skill].name)}. ${esc(na.reason)}</p></section>
@@ -13320,6 +13331,76 @@ textarea { font-size: var(--fs-min); }
       ${Object.keys(byRegion).map((rg) => `<section class="card"><h3>${esc(regionInfo(rg).name || rg)}</h3><ul class="why-list">${byRegion[rg].map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b> <span class="hint-text" data-notr>${esc(E.SKILLS[id].ccss)}</span><div class="row">${E.WB_LEVELS.map((l) => `<button class="kbtn" data-act="wbOpenAdult" data-skill="${id}" data-l="${l}"><span>${WB_LEVEL_NAME[l]}</span>${ch && E.workbookLevel(ch.skills[id]) === l ? ' ✓' : ''}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('')}
     </main>`;
   };
+  // ---------- Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and
+  // printable") ----------
+  // One printable page per subject (the 11 places on the map) and grade: every skill's hack (its strategy line from
+  // content.js, already in every language), a short worked example from the engine (fixed seed, so a sheet prints the same
+  // each time) and the Number Hacks that subject teaches. Opened from the subject's map card and from the grown-ups page;
+  // printed like a worksheet (the browser's print window, or a file on the family link). Nothing is stored.
+  const CS_SEED = 20261211;
+  const csSkills = (region, grade) => E.SKILL_ORDER.filter((id) => E.SKILLS[id].region === region && E.gradeOf(id) === grade && !E.SKILLS[id].strategy);
+  const csGrades = (region) => [1, 2, 3, 4, 5].filter((g) => csSkills(region, g).length);
+  function csExample(id) {
+    const r = E.makeRng(CS_SEED + id.split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 100000);
+    for (let k = 0; k < 40; k++) {
+      const it = E.generate(id, r);
+      if (it.format === 'build' || !(it.steps || []).length || it.prompt.length > 90) continue;
+      return { prompt: it.prompt, steps: it.steps.slice(-3) };
+    }
+    return null;
+  }
+  function cheatSheetPlan(region, grade) {
+    const ids = csSkills(region, grade), seen = new Set(), ways = [];
+    ids.forEach((id) => { const w = E.SKILL_WAY[id]; if (w && !seen.has(w)) { seen.add(w); ways.push({ name: E.WAYS[w].name, why: E.WAYS[w].why }); } });
+    return { region, grade, rows: ids.map((id) => ({ id, name: E.SKILLS[id].name, hack: (C[id] || {}).strategy || '', ex: csExample(id) })), ways };
+  }
+  function cheatSheetHtml(p) {
+    const R = regionInfo(p.region);
+    const rows = p.rows.map((x) => `<li class="cs-row"><p class="cs-name"><b>${esc(x.name)}</b></p><p class="cs-hack">${esc(x.hack)}</p>${x.ex ? `<p class="cs-ex"><span class="cs-tag">Example</span>: <span>${escM(x.ex.prompt)}</span> ${x.ex.steps.map((s) => ` <span aria-hidden="true">→</span> <span class="num">${escM(s)}</span>`).join('')}</p>` : ''}</li>`).join('');
+    const ways = p.ways.length ? `<section class="ws-sec cs-ways"><h3>Number Hacks</h3><ul>${p.ways.map((w) => `<li><b>${esc(w.name)}</b>: <span>${esc(w.why)}</span></li>`).join('')}</ul>${p.grade <= 2 ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}</section>` : '';
+    return `<article class="ws-page cs-page" aria-label="Cheat sheet">
+      <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Cheat sheet</span></div><div class="ws-meta"><span>Grade ${p.grade}</span></div></header>
+      <h2 class="ws-title">${esc(R.name || p.region)}</h2>
+      ${ways}
+      <section class="ws-sec"><h3>A hack for every skill</h3><ol class="cs-list">${rows}</ol></section>
+      <footer class="ws-foot"><span>Tenbright · Cheat sheet · Grade ${p.grade}</span></footer>
+    </article>`;
+  }
+  function csOpen(region, grade, adult) {
+    const gs = csGrades(region), ch = child(), want = grade || (ch && ch.grade) || gs[0];
+    view = { name: 'cheat', cs: { region, grade: gs.includes(+want) ? +want : gs.reduce((a, g) => (Math.abs(g - want) < Math.abs(a - want) ? g : a), gs[0]), adult: !!adult, from: view.name, note: null } };
+    render();
+  }
+  async function csPrint() {
+    const host = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
+    if (!host) { try { window.print(); } catch (err) { /* printing is not available here */ } return; }
+    const c = view.cs;
+    try {
+      const html = (await wbFileHtml()).replace('<title>Tenbright worksheet</title>', '<title>Tenbright cheat sheet</title>');
+      await host.save({ filename: 'tenbright-cheat-sheet-' + c.region + '-grade-' + c.grade + '.html', data: html });
+      c.note = 'file';
+    } catch (err) { c.note = err && err.code === 'declined' ? null : 'nofile'; }
+    render();
+  }
+  VIEWS.cheat = function () {
+    const c = view.cs, gs = csGrades(c.region);
+    const gb = gs.map((g) => `<button class="kbtn" data-act="csGrade" data-g="${g}" aria-pressed="${c.grade === g}">Grade ${g}</button>`).join('');
+    const note = c.note === 'file' ? '<p class="wb-note" role="status">The cheat sheet is saved as a file. Open it to print.</p>' : c.note === 'nofile' ? '<p class="wb-note" role="status">This page cannot print here. Open Tenbright in a browser to print.</p>' : '';
+    return `<main class="stage wb-main">
+      <div class="topbar wb-controls"><button class="kbtn" data-act="csBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Cheat sheet</h1><span style="width:64px"></span></div>
+      <section class="panel wb-controls wb-panel">
+        <p class="wb-lead">${c.adult ? 'Print this page, or choose Save as PDF in the print window.' : 'Ask a grown-up to print this page. Keep it next to you while you practice.'}</p>
+        ${gs.length > 1 ? `<div class="row wb-levels" role="group" aria-label="Grade">${gb}</div>` : ''}
+        <div class="row"><button class="kbtn big" data-act="csPrint">Print or save as PDF</button></div>${note}
+      </section>
+      <div class="wb-sheets">${wbZh(cheatSheetHtml(cheatSheetPlan(c.region, c.grade)))}</div>
+    </main>`;
+  };
+  // the grown-ups page: every subject's cheat sheet, one tap away
+  function cheatCardHtml() {
+    return `<section class="card cs-card"><span class="eyebrow">Cheat sheets</span><p>A printable reminder of the hacks for each subject, by grade. Print one and keep it next to your child.</p>
+      <div class="row cs-subjects">${REGIONS.filter((r) => csGrades(r.id).length).map((r) => `<button class="kbtn" data-act="csOpen" data-region="${r.id}" data-adult="1">${esc(r.name)}</button>`).join('')}</div></section>`;
+  }
   // ---------- events ----------
   // iOS Safari only shows :active press feedback when a touch listener exists; this one does nothing else
   try { document.addEventListener('touchstart', () => {}, { passive: true }); } catch (e) {}
@@ -13548,6 +13629,10 @@ textarea { font-size: var(--fs-min); }
       case 'wbLevel': view.wb.level = b.dataset.l; view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbNew': view.wb.seed = (Math.random() * 4294967295) >>> 0; render(); break;
       case 'wbPrint': wbPrint(); break;
+      case 'csOpen': stopSpeaking(); csOpen(b.dataset.region, null, b.dataset.adult === '1'); break;
+      case 'csGrade': view.cs.grade = +b.dataset.g; view.cs.note = null; render(); break;
+      case 'csPrint': csPrint(); break;
+      case 'csBack': view = { name: view.cs.adult ? 'dashboard' : 'map' }; render(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;
       case 'wbGrade': view = { name: 'workbookLib', wbGrade: +b.dataset.g }; render(); break;

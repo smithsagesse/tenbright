@@ -7589,5 +7589,20 @@ TBi18n.add("fr", {
 "The ways appear here after some practice in adding, taking away, multiplying or dividing.": "Les façons s’affichent ici après un peu de pratique de l’addition, de la soustraction, de la multiplication ou de la division.",
 "Played once.": "Joué une fois.",
 "Played {N} times.": "Joué {N} fois.",
-"Try at home": "À essayer à la maison"
+"Try at home": "À essayer à la maison",
+"Cheat sheet": "Aide-mémoire",
+"Cheat sheets": "Aide-mémoires",
+"Print this page, or choose Save as PDF in the print window.": "Imprimez cette page ou choisissez Enregistrer en PDF dans la fenêtre d’impression.",
+"Keep it next to you while you practice.": "Garde-la près de toi quand tu t’entraînes.",
+"A hack for every skill": "Une astuce pour chaque compétence",
+"Example": "Exemple",
+"Tenbright · Cheat sheet · Grade {N}": "Tenbright · Aide-mémoire · Niveau {N}",
+"Grade": "Niveau",
+"Print one and keep it next to your child.": "Imprimez-en un et gardez-le près de votre enfant.",
+"The cheat sheet is saved as a file.": "L’aide-mémoire est enregistré dans un fichier.",
+"Open it to print.": "Ouvrez-le pour imprimer.",
+"This page cannot print here.": "Cette page ne peut pas imprimer ici.",
+"Open Tenbright in a browser to print.": "Ouvrez Tenbright dans un navigateur pour imprimer.",
+"Number Hacks": "Astuces de calcul",
+"A printable reminder of the hacks for each subject, by grade.": "Un rappel à imprimer avec les astuces de chaque matière, par niveau."
 });
