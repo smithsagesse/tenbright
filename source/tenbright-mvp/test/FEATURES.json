@@ -71,7 +71,7 @@
       "suites": [
         "e2e.py",
         "features_test.py",
-        "qa_scenarios_test.py"
+        "mistake_test.py", "qa_scenarios_test.py"
       ],
       "score": [
         "SP",

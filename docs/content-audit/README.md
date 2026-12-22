@@ -86,5 +86,11 @@ the same change, never weakened.
 
 - `tenbright-page-scripts-2026-12-22.xlsx`: 1,368 pages and printed sheets, 84,543 lines (20,059 different wordings), exact wording, IDs, every page "Not reviewed". Viewer: https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo
 - Rebuild from `pages/` (about 2 minutes; needs `pip install wordfreq openpyxl`): `python3 extract.py <tenbright-mvp> full.json`, `node reconcile.js <tenbright-mvp> full.json rec.json`, `python3 build.py <tenbright-mvp> full.json rec.json out.xlsx viewer.json`.
-- Found, not fixed (stage 1 changes nothing in the app): "Fix Pip's mistake" for PV04 freezes when the child picks a reason, because `makeMistake` does not pass the question's `highlight` to the place-value picture; the Lantern Line tells children percentages ("Only 1% away").
-- Stages 2 to 7 wait for the owner's approval.
+- Found in stage 1: "Fix Pip's mistake" for PV04 froze when the child picked a reason (`makeMistake` did not pass the question's `highlight` to the place-value picture). Fixed Dec 22, 2026 at the owner's request; `test/mistake_test.py` covers every skill.
+
+## Stage 2 of 7: review, scores and proposals (Dec 22, 2026)
+
+- `tenbright-content-review-2026-12-22.xlsx`: summary counts, correction report (67 findings: 12 fix first, 27 should fix, 28 polish), 146 shorter-sentence proposals, a score out of 100 for each of the 1,368 pages, long lines kept and why, method and limits, child testing plan, language review needs, rules for made questions. Page: https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe
+- Nothing in the app's wording or pictures was changed. Approved: 0. Stage 5 starts only with the owner's approval.
+- Worst finding (W0): 64 of 456 worksheets print questions without the picture or numbers they need; every question on the PV11 and F302 sheets. Cause: `WB_PIC` / `WB_PIC_IF_NEEDED` in `src/app/29b-workbook.js` leave out `numberline`, `compare`, `compare2`, `pvbig2`, `pvdec2`, and story, missing-step and mistake questions print no picture.
+- Scripts in `review/`: `findings.py` and `rewrites.py` (the proposals), `review.py` (matches and scores), `report.py` (workbook), `worksheet_facts.js` (unanswerable worksheet questions).

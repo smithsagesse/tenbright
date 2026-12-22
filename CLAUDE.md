@@ -255,6 +255,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   sheet codes print the same questions; answers on the key) and the grown-ups card "Number Friends" (`friendsParentHtml`, from saved
   data only). Per-strategy or per-fact records need notice v1.6: the owner's decision, not built. 11 phrases in 6 languages (7,575).
 
+## Page-by-page content audit (owner's directive, Dec 22, 2026; `docs/content-audit/README.md`)
+
+- Stage 1 (extraction) done: 1,368 pages, 84,543 lines; viewer https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo. Stage 2 (review, scores, proposed rewrites)
+  changes nothing in the app; the owner approves the rewrites before stage 5 (implementation).
+- **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
+  `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
+  questions without the picture or numbers they need (all of PV11 and F302). Not fixed: no wording or picture changes before approval.
+- **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
+  `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
+
 ## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
 
 - One printable sheet per subject (the 11 places on the map) and grade (`src/app/29c-cheatsheet.js`, `19e-cheatsheet.css`, view
@@ -310,7 +320,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 62 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 67 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
