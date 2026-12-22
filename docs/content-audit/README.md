@@ -81,3 +81,10 @@ language). 81 stay: 61 that could not be traced (names, short labels, phrases bu
 Each changed English line needs new drafts in 6 languages and new recordings for Pip and/or Zuri in English, Spanish, French,
 Kreyòl and Chinese (on the device, no spend), then the four family links rebuilt. Tests that check exact wording are updated in
 the same change, never weakened.
+
+## Page-by-page script extraction (owner's directive, Dec 22, 2026): stage 1 of 7
+
+- `tenbright-page-scripts-2026-12-22.xlsx`: 1,368 pages and printed sheets, 84,543 lines (20,059 different wordings), exact wording, IDs, every page "Not reviewed". Viewer: https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo
+- Rebuild from `pages/` (about 2 minutes; needs `pip install wordfreq openpyxl`): `python3 extract.py <tenbright-mvp> full.json`, `node reconcile.js <tenbright-mvp> full.json rec.json`, `python3 build.py <tenbright-mvp> full.json rec.json out.xlsx viewer.json`.
+- Found, not fixed (stage 1 changes nothing in the app): "Fix Pip's mistake" for PV04 freezes when the child picks a reason, because `makeMistake` does not pass the question's `highlight` to the place-value picture; the Lantern Line tells children percentages ("Only 1% away").
+- Stages 2 to 7 wait for the owner's approval.
