@@ -26,6 +26,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bwrap.lit { background: color-mix(in srgb, var(--lantern-soft) 16%, transparent); } }
 .blabel { font-size: 15px; font-weight: 700; white-space: nowrap; }
 .empty-slot { width: 40px; height: 52px; border: 2px dashed var(--muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--font-num); font-weight: 700; color: var(--muted); }
+.gone-b { opacity: .45; background-image: linear-gradient(to top right, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px)) !important; background-color: transparent !important; outline: 1px dashed var(--ink); }
 .one.ringed, .ten.ringed { outline: 2px dashed var(--clue); outline-offset: 1px; }
 .nl .nl-hl { fill: #A9561A; }
 .nl .nl-arc { fill: var(--ink); font-weight: 800; }

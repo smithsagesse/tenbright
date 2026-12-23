@@ -13,7 +13,7 @@
   function guideSay() {
     const g = session.guide, it = session.item;
     if (!g) return '';
-    if (g.i < 0) return 'Get your paper and pencil. Write the problem: ' + endS(paperProblem(it)) + ' Tell me when you are ready.';
+    if (g.i < 0) { const kind = paperKind(it); return 'Get your paper and pencil. ' + (kind === 'math' ? 'Write the problem: ' + endS(paperProblem(it)) + ' ' : kind === 'story' ? 'Draw the story on your paper. ' : '') + 'Tell me when you are ready.'; }
     if (g.i >= g.steps.length) return 'Great work! Now write the answer to the whole problem and check it.';
     const st = g.steps[g.i];
     if (g.result === 'ok') return st.answer === null ? 'Yes!' : 'Yes! Write ' + st.answer + ' on your paper.';
@@ -52,13 +52,13 @@
     const sheet = paperHtml(Object.assign({}, it, { steps: g.steps.map((x, j) => (j < g.i || (j === g.i && (g.result === 'ok' || g.result === 'show')) ? x.full : x.ask)) }), Math.min(g.i, g.steps.length - 1));
     return `<div class="guide pop" aria-live="polite">
       <div class="pip-say"><div class="pip-fig pose-${pose}">${pipPose(110, pose, { react: reactNow() })}</div><div class="bubble"><p>${escM(guideSay())}</p></div></div>
-      ${g.i >= 0 ? sheet : `<div class="paper-sheet"><span class="paper-tag">Write it on your paper</span><ol><li class="ptitle">${escM(paperProblem(it))}</li></ol></div>`}
+      ${g.i >= 0 ? sheet : paperCard(it)}
       ${heardLine()}
       <div class="walk-nav">
         <button class="kbtn" data-act="guideBack" ${g.i < 0 ? 'disabled' : ''}>${icoBack} Back</button>
         <button class="kbtn" data-act="guideSay" aria-label="Hear Pip again">${icoSpeaker} Again</button>
         ${micBtn('Talk to ' + guideName())}
-        ${g.i < g.steps.length && !guideWaiting() ? `<button class="kbtn big" data-act="guideNext">${g.i < 0 ? 'I wrote it' : 'Next'}</button>` : ''}
+        ${g.i < g.steps.length && !guideWaiting() ? `<button class="kbtn big" data-act="guideNext">${g.i < 0 ? (paperKind(it) === 'math' ? 'I wrote it' : 'I am ready') : 'Next'}</button>` : ''}
       </div>
     </div>`;
   }

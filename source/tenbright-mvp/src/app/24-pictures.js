@@ -5,6 +5,11 @@
       <div class="bgroup">${'<span class="ten"></span>'.repeat(t)}</div>
       <div class="bgroup" style="max-width:60px">${'<span class="one"></span>'.repeat(o)}</div></div>`;
   }
+  // tens and ones with some crossed out (taken away) or ringed (just moved over)
+  function blocksTake(t, o, goneT, goneO, ringO) {
+    const row = (cls, n, gone, ring) => Array.from({ length: n }, (_, i) => `<span class="${cls}${i >= n - gone ? ' gone-b' : ring && i >= n - ring ? ' ringed' : ''}"></span>`).join('');
+    return `<div class="blocks" aria-label="0 hundreds, ${t - goneT} tens, ${o - goneO} ones"><div class="bgroup">${row('ten', t, goneT)}</div><div class="bgroup" style="max-width:60px">${row('one', o, goneO, ringO)}</div></div>`;
+  }
   // one heading over every digit; four-place tables show Th, H, T, O where the full words do not fit (style .pv4)
   const pvHeads = (names) => names.map((h) => (names.length > 3 ? `<span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true" data-notr>${h === 'THOUSANDS' ? 'Th' : h[0]}</span>` : h));
   function pvTable(rows, places, hlPos) {
@@ -76,8 +81,13 @@
     if (m.type === 'addlist') return pvTable(m.xs.map((x, i) => ({ n: x, op: i === m.xs.length - 1 ? '+' : '' })).concat([{ n: 0, total: true, blank: true }]), m.xs.reduce((s, x) => s + x, 0) > 99 ? 3 : 2);
     return '';
   }
+  // a picture's labels stay 15 px or more on a phone, where the narrowest picture is 308 px wide: a drawing W units wide gets
+  // letters of W x 0.049 units. A label near an edge moves inward, never outside the picture.
+  const picFs = (W, least) => Math.max(least || 15, Math.ceil(W * 0.049));
+  const txtW = (t, fs) => [...String(t)].reduce((a, c) => a + (/[.,:' ]/.test(c) ? .3 : c > '\u2e80' ? 1 : .6), 0) * fs;
+  const inX = (x, t, fs, W) => { const h = txtW(t, fs) / 2 + 2; return h * 2 >= W ? W / 2 : Math.min(W - h, Math.max(h, x)); };
   function numberLine(item, m) {
-    const W = 600, pad = 30, H = 96, span = m.step * (m.marks - 1);
+    const W = 400, pad = 30, H = 96, fs = picFs(W), span = m.step * (m.marks - 1);
     const X = (v) => pad + ((v - m.from) / span) * (W - 2 * pad);
     const labelFor = (i) => {
       const v = m.from + i * m.step;
@@ -89,10 +99,10 @@
       return v;
     };
     let g = `<line x1="${pad}" y1="50" x2="${W - pad}" y2="50" stroke="var(--ink)" stroke-width="3"></line>`;
-    for (let i = 0; i < m.marks; i++) { const x = X(m.from + i * m.step); g += `<line x1="${x}" y1="40" x2="${x}" y2="60" stroke="var(--ink)" stroke-width="2"></line>`; const l = labelFor(i); if (l !== '') g += `<text x="${x}" y="84" text-anchor="middle" font-size="16">${l}</text>`; }
+    for (let i = 0; i < m.marks; i++) { const x = X(m.from + i * m.step); g += `<line x1="${x}" y1="40" x2="${x}" y2="60" stroke="var(--ink)" stroke-width="2"></line>`; const l = labelFor(i); if (l !== '') g += `<text x="${inX(x, l, fs, W)}" y="84" text-anchor="middle" font-size="${fs}">${l}</text>`; }
     if (m.arrowAt !== null && m.arrowAt !== undefined) { const x = X(m.from + m.arrowAt * m.step); g += `<path d="M${x} 36 l-9 -16 h18 z" fill="var(--clue)"></path>`; }
-    if (m.hops) { let prev = item.skill === 'MU04' ? m.from : null; m.hops.forEach((v) => { if (prev !== null) { const x1 = X(prev), x2 = X(v); g += `<path d="M${x1} 46 Q ${(x1 + x2) / 2} ${item.skill === 'AS10' ? 6 : 14} ${x2} 46" fill="none" stroke="var(--river)" stroke-width="3"></path>`; } else if (item.skill === 'AS10') { g += `<circle cx="${X(v)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(v)}" y="30" text-anchor="middle" font-size="16" font-weight="700">${v}</text>`; } prev = v; }); if (item.skill === 'AS10') { const b = m.hops[m.hops.length - 1]; g += `<circle cx="${X(b)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${X(b)}" y="30" text-anchor="middle" font-size="14">${b}</text>`; } }
-    return `<svg class="nl" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Number line from ${m.from}">${g}</svg>`;
+    if (m.hops) { let prev = item.skill === 'MU04' ? m.from : null; m.hops.forEach((v) => { if (prev !== null) { const x1 = X(prev), x2 = X(v); g += `<path d="M${x1} 46 Q ${(x1 + x2) / 2} ${item.skill === 'AS10' ? 6 : 14} ${x2} 46" fill="none" stroke="var(--river)" stroke-width="3"></path>`; } else if (item.skill === 'AS10') { g += `<circle cx="${X(v)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${inX(X(v), v, fs, W)}" y="28" text-anchor="middle" font-size="${fs}" font-weight="700">${v}</text>`; } prev = v; }); if (item.skill === 'AS10') { const b = m.hops[m.hops.length - 1]; g += `<circle cx="${X(b)}" cy="50" r="6" fill="var(--lantern)"></circle><text x="${inX(X(b), b, fs, W)}" y="28" text-anchor="middle" font-size="${fs}">${b}</text>`; } }
+    return `<svg class="nl" viewBox="0 0 ${W} ${H}" width="560" role="img" aria-label="Number line from ${m.from}">${g}</svg>`;
   }
   function tenFrames(a, b, remove) {
     const total = a + b, frames = Math.max(1, Math.ceil(total / 10));
@@ -140,14 +150,14 @@
     }).join('')}</div>`;
   }
   function fracLineHtml(m, jumps, reveal) {
-    const W = 600, pad = 40, X = (i) => pad + (i / m.d) * (W - 2 * pad);
+    const W = 400, pad = 30, X = (i) => pad + (i / m.d) * (W - 2 * pad);
     let g = `<line x1="${pad}" y1="62" x2="${W - pad}" y2="62" stroke="var(--ink)" stroke-width="3"></line>`;
     for (let i = 0; i <= m.d; i++) g += `<line x1="${X(i)}" y1="50" x2="${X(i)}" y2="74" stroke="var(--ink)" stroke-width="2"></line>`;
     g += `<text x="${X(0)}" y="104" text-anchor="middle" font-size="22">0</text><text x="${X(m.d)}" y="104" text-anchor="middle" font-size="22">1</text>`;
-    for (let i = 0; i < jumps; i++) g += `<path d="M${X(i)} 58 Q ${(X(i) + X(i + 1)) / 2} 22 ${X(i + 1)} 58" fill="none" stroke="var(--river)" stroke-width="3"></path><text x="${(X(i) + X(i + 1)) / 2}" y="30" text-anchor="middle" font-size="16" class="nl-arc">${i + 1}</text>`;
+    for (let i = 0; i < jumps; i++) g += `<path d="M${X(i)} 58 Q ${(X(i) + X(i + 1)) / 2} 22 ${X(i + 1)} 58" fill="none" stroke="var(--river)" stroke-width="3"></path><text x="${(X(i) + X(i + 1)) / 2}" y="30" text-anchor="middle" font-size="20" class="nl-arc">${i + 1}</text>`;
     g += `<path d="M${X(m.at)} 46 l-9 -16 h18 z" fill="var(--clue)"></path>`;
     if (reveal) g += `<text x="${X(m.at)}" y="104" text-anchor="middle" font-size="22" class="nl-hl">${m.at}/${m.d}</text>`;
-    return `<svg class="nl" viewBox="0 0 ${W} 116" width="${W}" role="img" aria-label="Number line from 0 to 1 in ${m.d} equal jumps">${g}</svg>`;
+    return `<svg class="nl" viewBox="0 0 ${W} 116" width="560" role="img" aria-label="Number line from 0 to 1 in ${m.d} equal jumps">${g}</svg>`;
   }
   const BIG_PLACES = ['HUNDRED THOUSANDS', 'TEN THOUSANDS', 'THOUSANDS', 'HUNDREDS', 'TENS', 'ONES'];
   function pvBigHtml(rows, hlPos) {
@@ -169,6 +179,7 @@
   function divGroupsHtml(m, stage) {
     // stage 0: groups drawn; stage 1: leftovers lit
     const groups = Array.from({ length: m.groups }, () => `<div class="grp dg">${'<i></i>'.repeat(m.each)}</div>`).join('');
+    if (!m.left) return `<div class="groups" aria-label="${m.groups} groups of ${m.each}">${groups}</div>`; // nothing left over: no empty box
     return `<div class="groups" aria-label="${m.groups} groups of ${m.each}, ${m.left} left over">${groups}<div class="left ${stage >= 1 ? 'lit' : ''}">${'<i></i>'.repeat(m.left)}<span>left over</span></div></div>`;
   }
   function timesBarHtml(m) {
@@ -193,20 +204,36 @@
     return `<div class="farea-wrap"><div class="farea" style="grid-template-columns:repeat(${m.b},1fr);grid-template-rows:repeat(${m.d},1fr)" role="img" aria-label="Square split into ${m.b} columns and ${m.d} rows">${cells.join('')}</div>${stage >= 1 ? `<span class="cap">${m.a * m.c} of ${m.b * m.d} small pieces are in both</span>` : ''}</div>`;
   }
   const pairSumHtml = (m) => `<div class="balance" role="img" aria-label="Balance: ${m.a} + ${m.b} and ${m.c} + ${m.d}"><span class="pan num">${m.a} + ${m.b}</span><span class="eq">=</span><span class="pan num">${m.c} + ${m.d}</span></div>`;
-  // what the child writes on paper first
+  // What the child puts on paper first (content review V9, Dec 23, 2026). A question with a number sentence is written down.
+  // A story is drawn. A question about a picture (a clock, a graph, a shape) has nothing to copy, so it gets no card.
+  let onPaper = false; // true while a worksheet or cheat sheet is drawn: screen-only cards stay off the page
+  const NSENT = /(?:\(\s*)?(?:\$?\d[\d,]*(?:\.\d+)?(?:\/\d+)?|\?)(?:\s*\))?(?:\s*[+−×÷=]\s*(?:\(\s*)?(?:\$?\d[\d,]*(?:\.\d+)?(?:\/\d+)?|\?(?:\/\d+)?)(?:\s*\))?)+/;
+  const hasMath = (t) => { const m = NSENT.exec(String(t)); return !!m && /[+−×÷=]/.test(m[0]); };
   function paperProblem(item) {
     if (item.signs) return `${item.a}  ⬚  ${item.b}`;
-    const words = item.prompt.replace(/\d+|[+−×÷=?().,\/]/g, ' ').trim().split(/\s+/).filter((w) => w.length > 2).length;
-    const ns = item.prompt.match(/\d{1,2}:\d{2}|\d+(?:,\d{3})*(?:\.\d+)?/g) || [];
-    if (words > 6 && ns.length) return 'Story numbers: ' + ns.join(' · ');
-    return item.prompt.replace(/^(Type the number|Write|Round|What is the value of|Which digit is in|Which number is a factor of|Make the bottoms match):?\s*/i, (m0) => m0);
+    const p = String(item.prompt), m = hasMath(p) && NSENT.exec(p);
+    if (!m) return '';
+    const words = p.replace(/\d+|[+−×÷=?().,\/]/g, ' ').trim().split(/\s+/).filter((w) => w.length > 2).length;
+    return words > 6 ? m[0].trim() : p; // a long question: only its number sentence
   }
+  const isStory = (item) => !/^(GE|MS10|TM)/.test(item.skill) && !(item.model && WB_PIC.has(item.model.type)) && /[.!?]\s+\S/.test(item.prompt) && (item.prompt.match(/\d+/g) || []).length > 1;
+  const paperKind = (item) => (paperProblem(item) ? 'math' : isStory(item) ? 'story' : '');
+  function paperCard(item) {
+    const kind = onPaper ? '' : paperKind(item);
+    if (!kind) return '';
+    return kind === 'math' ? `<div class="paper-sheet"><span class="paper-tag">Write it on your paper</span><ol><li class="ptitle">${escM(paperProblem(item))}</li></ol></div>`
+      : '<div class="paper-sheet"><span class="paper-tag">On your paper</span><ol><li class="ptitle">Draw the story on your paper.</li></ol></div>';
+  }
+  // the number sentence and the steps with numbers to write; a step that is only words stays in Pip's bubble
   function paperHtml(item, k) {
-    const steps = item.steps || [];
-    const lines = [`<li class="ptitle">${escM(paperProblem(item))}</li>`];
-    for (let i = 0; i <= k && i < steps.length; i++) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
+    if (onPaper) return '';
+    const steps = item.steps || [], title = paperProblem(item), lines = title ? [`<li class="ptitle">${escM(title)}</li>`] : [];
+    for (let i = 0; i <= k && i < steps.length; i++) if (hasMath(steps[i])) lines.push(`<li class="${i === k ? 'now' : ''}">${escM(steps[i])}</li>`);
+    if (!lines.length) return '';
     return `<div class="paper-sheet" aria-label="What to write on paper"><span class="paper-tag">On your paper</span><ol>${lines.join('')}</ol></div>`;
   }
+  // a picture box, or nothing when the question has no picture
+  const modelBox = (html) => (html.trim() ? `<div class="model">${html}</div>` : '');
   const NEW_MODELS = new Set(['bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
@@ -333,8 +360,8 @@
   function jugHtml(m) {
     const top = 20, bot = 260, x0 = 80, w = 130, Y = (v) => bot - (v / m.max) * (bot - top);
     let g = `<rect x="${x0}" y="${Y(m.level)}" width="${w}" height="${bot - Y(m.level)}" fill="#7EC3FF"></rect><path d="M${x0} ${top - 6} V${bot} H${x0 + w} V${top - 6}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></path><path d="M${x0 + w} ${top + 30} q36 0 36 40 q0 40 -36 40" fill="none" stroke="${INK}" stroke-width="5"></path>`;
-    for (let v = 1; v <= m.max; v++) g += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + (v % 2 ? 18 : 30)}" y2="${Y(v)}" stroke="${INK}" stroke-width="3"></line>` + (v % 2 ? '' : svgT(x0 - 26, Y(v) + 6, v, 17));
-    g += svgT(x0 - 26, bot + 6, 0, 17) + svgT(x0 + w / 2, bot + 30, esc(T('liters')), 16);
+    for (let v = 1; v <= m.max; v++) g += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + (v % 2 ? 18 : 30)}" y2="${Y(v)}" stroke="${INK}" stroke-width="3"></line>` + (v % 2 ? '' : svgT(x0 - 26, Y(v) + 6, v, 18));
+    g += svgT(x0 - 26, bot + 6, 0, 18) + svgT(x0 + w / 2, bot + 30, esc(T('liters')), 18);
     return `<svg class="mpic sq" viewBox="0 0 260 300" role="img" data-notr aria-label="${esc(T('A jug marked from 0 to ' + m.max + ' liters. The water reaches the mark for ' + m.level + '.'))}">${g}</svg>`;
   }
   // one angle (its size is said only when the question gives it)

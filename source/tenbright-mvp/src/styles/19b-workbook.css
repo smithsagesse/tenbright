@@ -35,11 +35,20 @@
 .ws-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-left: 1.6em; }
 .ws-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .ws-pic { margin: 4px 0; max-width: 100%; overflow: hidden; }
+/* numbers in a printed picture are 9 pt or more (test/content_fixes_test.py measures them) */
 .ws-pic svg, .ws-pic img { max-width: 100%; max-height: 1.45in; width: auto; height: auto; }
+.ws-pic svg.mpic { width: 100%; max-width: 3.6in; max-height: 3in; margin: 0; }
+.ws-pic svg.mpic.sq { max-width: 2.6in; max-height: 2.7in; }
+.ws-pic svg.mpic.shp { max-width: 1.5in; max-height: 1.5in; }
+.ws-pic svg.mpic.prot { max-width: 4.6in; }
+.ws-grid > .ws-wide { grid-column: 1 / -1; }
+.ws-pic svg.clock-svg { width: 1.45in; }
+.ws-pic .clock-pair { display: flex; flex-wrap: nowrap; gap: 8px; } .ws-pic .clock-pair > div { flex: 1 1 0; min-width: 0; } .ws-pic .clock-pair p { margin: 0; }
+.ws-pic .clock-pair svg.clock-svg { width: 100%; max-width: 1.45in; }
 .ws-pic .model, .ws-pic .model > * { max-height: 1.6in; }
 .ws-pic .model { background: #fff; }
 .ws-pic :is(.hund, .ten, .one) { outline: 1px solid #000; outline-offset: -1px; }
-.ws-grid .ws-pic svg.nl { overflow: visible; max-width: 90%; margin: 0 5% 6px; } .ws-grid .ws-pic svg.nl text { font-size: 34px; transform: translateY(12px); } /* end numbers near 11 pt in a half-width column */
+.ws-pic svg.nl { overflow: visible; width: 100%; max-width: 3.4in; margin: 0 0 6px; }
 .ws-home { border-left: 4px solid #000; padding-left: 10px; }
 .ws-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #555; font-size: 10pt; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ws-keylist { padding-left: 1.6em; display: grid; gap: 6px; font-size: 12pt; }

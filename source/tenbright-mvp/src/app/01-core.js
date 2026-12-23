@@ -4,6 +4,8 @@
   // several steps read as one: each ends with a stop, joined by spaces (no doubled stops)
   const joinSteps = (arr) => arr.map((x) => (/[.?!]$/.test(String(x).trim()) ? String(x).trim() : String(x).trim() + '.')).join(' ');
   const plainSteps = (item) => { const src = item && item.format === 'stepfill' && item.base ? item.base : item; const x = X && X.explain(src); return x ? x.say : (src.steps || []); };
+  // the answer as a sentence: an answer that is a sentence itself (a reason) is said as it is, then tied to the question
+  const answerSay = (it) => (/[.!?]$/.test(String(it.answer)) ? it.answer + (it.because ? ' ' + it.because : '') : 'The answer is ' + it.answer + '.');
   const KEY = 'tenbright-mvp-v1';
   const NOTICE_VERSION = 'Privacy notice v1.5, December 4, 2026';
   // Discovery Adventure (Tenbright 2.0): Pip's words for the starting walk

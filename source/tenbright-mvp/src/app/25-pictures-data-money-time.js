@@ -12,14 +12,16 @@
     return `<div class="dg-tally" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true">${m.cats.map((c) => `<tr><th scope="row"><span class="dg-ico">${objImg(DATA_OBJ[c.t], 'oi', 30)}</span>${esc(capWord(c.t))}</th><td>${marks(c.n)}</td></tr>`).join('')}</table></div>`;
   }
   function barGraphHtml(m) {
-    const n = m.cats.length, x0 = 52, top = 14, ph = 240, bw = 56, gap = 30, W = x0 + n * (bw + gap) + 10, Y = (v) => top + ph - (v / m.max) * ph;
+    const n = m.cats.length, x0 = 52, top = 16, ph = 240, bw = 56, gap = 30, W = x0 + n * (bw + gap) + 10, fs = picFs(W), Y = (v) => top + ph - (v / m.max) * ph;
     let g = '';
-    for (let v = 0; v <= m.max; v += m.scale) g += `<line x1="${x0}" y1="${Y(v)}" x2="${W - 6}" y2="${Y(v)}" stroke="${v ? '#C9CED6' : INK}" stroke-width="${v ? 1 : 2.5}"></line>` + svgT(x0 - 22, Y(v) + 5, v, 14);
+    for (let v = 0; v <= m.max; v += m.scale) g += `<line x1="${x0}" y1="${Y(v)}" x2="${W - 6}" y2="${Y(v)}" stroke="${v ? '#C9CED6' : INK}" stroke-width="${v ? 1 : 2.5}"></line>` + svgT(x0 - 22, Y(v) + fs * .36, v, fs);
+    // words that would touch take turns on two rows
+    const words = m.cats.map((c) => capWord(c.t)), two = words.some((w, i) => i && (txtW(w, fs) + txtW(words[i - 1], fs)) / 2 > bw + gap - 4);
     g += `<line x1="${x0}" y1="${top}" x2="${x0}" y2="${top + ph}" stroke="${INK}" stroke-width="2.5"></line>`;
-    m.cats.forEach((c, i) => { const x = x0 + gap / 2 + i * (bw + gap); g += `<rect x="${x}" y="${Y(c.n)}" width="${bw}" height="${(c.n / m.max) * ph}" rx="4" fill="${DATA_COL[i % 4]}"></rect>` + svgT(x + bw / 2, top + ph + 24, esc(capWord(c.t)), 15); });
+    m.cats.forEach((c, i) => { const x = x0 + gap / 2 + i * (bw + gap); g += `<rect x="${x}" y="${Y(c.n)}" width="${bw}" height="${(c.n / m.max) * ph}" rx="4" fill="${DATA_COL[i % 4]}"></rect>` + svgT(inX(x + bw / 2, words[i], fs, W), top + ph + 10 + fs * (two && i % 2 ? 1.95 : .85), esc(words[i]), fs); });
     const head = m.scale === 1 ? 'A bar graph.' : 'A bar graph. The scale counts by ' + m.scale + '.';
     const label = dataLabel(head, m.cats.map((c) => c.n + ' ' + c.t + '.'));
-    return `<svg class="mpic" viewBox="0 0 ${W} ${top + ph + 36}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+    return `<svg class="mpic" viewBox="0 0 ${W} ${top + ph + 16 + Math.round(fs * (two ? 2.1 : 1))}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
   }
   function pictoHtml(m) {
     const k = (c) => (m.scale === 1 ? c.n : c.k), h = (c) => (m.scale === 1 ? 0 : c.h);
@@ -37,42 +39,43 @@
   }
   // a line plot: X marks stacked above each length on a number line
   function linePlotHtml(m) {
-    const n = m.hi - m.lo, x0 = 34, sp = m.q ? 56 : 52, W = x0 * 2 + n * sp, base = 190, X = (v) => x0 + (v - m.lo) * sp;
+    const n = m.hi - m.lo, x0 = 34, sp = Math.max(44, Math.ceil(240 / n)), W = x0 * 2 + n * sp, fs = picFs(W, 18), base = Math.max(82, 34 * Math.max(...m.counts) + 14), X = (v) => x0 + (v - m.lo) * sp;
     let g = `<line x1="${x0 - 16}" y1="${base}" x2="${W - x0 + 16}" y2="${base}" stroke="${INK}" stroke-width="3"></line>`;
     // quarters (m.q = 4): every mark is a quarter, whole numbers get a longer mark and bold labels
     const lab = (v) => (m.q ? (Math.floor(v / 4) && v % 4 ? Math.floor(v / 4) + ' ' : '') + (v % 4 ? (v % 4) + '/4' : String(v / 4)) : String(v));
+    const vals = Array.from({ length: n + 1 }, (_, i) => m.lo + i), two = vals.some((v) => txtW(lab(v), fs) > sp - 3), low = two ? fs * 1.15 : 0; // two rows when the labels would touch
     for (let v = m.lo; v <= m.hi; v++) {
       const whole = !m.q || v % 4 === 0;
-      g += `<line x1="${X(v)}" y1="${base - (whole ? 12 : 7)}" x2="${X(v)}" y2="${base + (whole ? 12 : 7)}" stroke="${INK}" stroke-width="${whole ? 3 : 2}"></line>` + svgT(X(v), base + 30, lab(v), whole ? 18 : 15);
+      g += `<line x1="${X(v)}" y1="${base - (whole ? 12 : 7)}" x2="${X(v)}" y2="${base + (whole ? 12 : 7)}" stroke="${INK}" stroke-width="${whole ? 3 : 2}"></line>` + svgT(X(v), base + 14 + fs * .85 + ((v - m.lo) % 2 ? low : 0), lab(v), fs);
       for (let j = 0; j < m.counts[v - m.lo]; j++) g += svgT(X(v), base - 18 - j * 34, '×', 34, 'fill="#1F5FBF"');
     }
-    g += svgT(W / 2, base + 56, esc(T(m.unit)), 15);
+    g += svgT(W / 2, base + 14 + fs * 2.05 + low, esc(T(m.unit)), fs);
     const label = [T('A line plot of the ' + m.t + ', in ' + m.unit + '.')].concat(m.counts.map((c, i) => T('Above ' + lab(m.lo + i) + ': ' + c + '.'))).join(dataSep());
-    return `<svg class="mpic" viewBox="0 0 ${W} ${base + 66}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+    return `<svg class="mpic" viewBox="0 0 ${W} ${Math.round(base + 20 + fs * 2.2 + low)}" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
   }
   // a price line: one point per week, joined; the description reads each week's price
   function priceLineHtml(m) {
-    const W = 420, H = 230, x0 = 60, y0 = 20, ph = 160, max = 14, X = (i) => x0 + 40 + i * ((W - x0 - 80) / (m.prices.length - 1)), Y = (v) => y0 + ph - (v / max) * ph;
+    const W = 400, H = 252, x0 = 50, y0 = 34, ph = 176, max = 14, fs = picFs(W), X = (i) => x0 + 40 + i * ((W - x0 - 80) / (m.prices.length - 1)), Y = (v) => y0 + ph - (v / max) * ph;
     let g = `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0 + ph}" stroke="${INK}" stroke-width="2"></line><line x1="${x0}" y1="${y0 + ph}" x2="${W - 10}" y2="${y0 + ph}" stroke="${INK}" stroke-width="2"></line>`;
-    for (let v = 0; v <= max; v += 2) g += `<line x1="${x0 - 5}" y1="${Y(v)}" x2="${W - 10}" y2="${Y(v)}" stroke="#C9CED6" stroke-width="1"></line>` + svgT(x0 - 22, Y(v) + 5, v, 13);
+    for (let v = 0; v <= max; v += 2) g += `<line x1="${x0 - 5}" y1="${Y(v)}" x2="${W - 10}" y2="${Y(v)}" stroke="#C9CED6" stroke-width="1"></line>` + svgT(x0 - 24, Y(v) + fs * .36, v, fs);
     g += `<polyline points="${m.prices.map((v, i) => X(i) + ',' + Y(v)).join(' ')}" fill="none" stroke="#2D6FD1" stroke-width="4"></polyline>`;
-    m.prices.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="7" fill="#2D6FD1" stroke="#FFFFFF" stroke-width="2"></circle>` + svgT(X(i), y0 + ph + 22, i + 1, 15) + svgT(X(i), Y(v) - 14, '$' + v, 14); });
+    m.prices.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="7" fill="#2D6FD1" stroke="#FFFFFF" stroke-width="2"></circle>` + svgT(X(i), y0 + ph + 26, i + 1, fs) + svgT(X(i), Y(v) - 14, '$' + v, fs); });
     const label = 'A price line. ' + m.prices.map((v, i) => 'Week ' + (i + 1) + ': ' + v + ' dollars.').join(' ');
     return `<svg class="mpic" viewBox="0 0 ${W} ${H + 10}" role="img" aria-label="${esc(label)}">${g}</svg>`;
   }
   function rulerHtml(m) {
-    const u = 30, x0 = 24, W = m.max * u + 48, rib = m.cm ? '#C0392B' : '#1F5FBF';
+    const u = m.max > 12 ? 26 : 30, x0 = 21, W = m.max * u + 42, fs = picFs(W), rib = m.cm ? '#C0392B' : '#1F5FBF';
     let g = `<rect x="${x0 + m.start * u}" y="14" width="${(m.end - m.start) * u}" height="26" rx="6" fill="${rib}"></rect>`;
     g += `<rect x="${x0 - 12}" y="52" width="${m.max * u + 24}" height="62" rx="6" fill="#FFE9A8" stroke="${INK}" stroke-width="2"></rect>`;
-    for (let i = 0; i <= m.max; i++) { const x = x0 + i * u; g += `<line x1="${x}" y1="52" x2="${x}" y2="76" stroke="${INK}" stroke-width="2.5"></line>` + svgT(x, 102, i, 17); if (i < m.max && !m.cm) g += `<line x1="${x + u / 2}" y1="52" x2="${x + u / 2}" y2="66" stroke="${INK}" stroke-width="1.5"></line>`; }
+    for (let i = 0; i <= m.max; i++) { const x = x0 + i * u; g += `<line x1="${x}" y1="52" x2="${x}" y2="76" stroke="${INK}" stroke-width="2.5"></line>` + svgT(x, 102, i, fs); if (i < m.max && !m.cm) g += `<line x1="${x + u / 2}" y1="52" x2="${x + u / 2}" y2="66" stroke="${INK}" stroke-width="1.5"></line>`; }
     g += `<line x1="${x0 + m.start * u}" y1="40" x2="${x0 + m.start * u}" y2="52" stroke="${INK}" stroke-width="2" stroke-dasharray="3 3"></line><line x1="${x0 + m.end * u}" y1="40" x2="${x0 + m.end * u}" y2="52" stroke="${INK}" stroke-width="2" stroke-dasharray="3 3"></line>`;
     const label = (m.cm ? 'A ruler in centimeters, from 0 to ' : 'A ruler in inches, from 0 to ') + m.max + '. The object starts at ' + m.start + ' and ends at ' + m.end + '.';
     return `<svg class="mpic" viewBox="0 0 ${W} 124" role="img" aria-label="${esc(label)}">${g}</svg>`;
   }
   function lengthsHtml(m) {
     const big = Math.max(m.a, m.b), full = 380, wa = Math.max(40, full * m.a / big), wb = Math.max(40, full * m.b / big), ua = unitAb(m.cm);
-    const g = `<rect x="10" y="10" width="${wa}" height="40" rx="8" fill="#B3261E"></rect><text x="${10 + wa / 2}" y="37" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">${m.a} ${ua}</text>`
-      + `<rect x="10" y="66" width="${wb}" height="40" rx="8" fill="#1F5FBF"></rect><text x="${10 + wb / 2}" y="93" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">${m.b} ${ua}</text>`;
+    const g = `<rect x="10" y="10" width="${wa}" height="40" rx="8" fill="#B3261E"></rect><text x="${10 + wa / 2}" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">${m.a} ${ua}</text>`
+      + `<rect x="10" y="66" width="${wb}" height="40" rx="8" fill="#1F5FBF"></rect><text x="${10 + wb / 2}" y="93" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">${m.b} ${ua}</text>`;
     return `<svg class="mpic" viewBox="0 0 400 116" role="img" aria-label="${esc('Two ribbons. The red ribbon is ' + m.a + ' long. The blue ribbon is ' + m.b + ' long.')}">${g}</svg>`;
   }
   function rectHtml(m) {
@@ -99,18 +102,18 @@
       const vx = 40, vy = 200, L = 170, ex = vx + L * Math.cos(rad(m.a)), ey = vy - L * Math.sin(rad(m.a));
       const g = `<line x1="${vx}" y1="${vy}" x2="${vx + L}" y2="${vy}" stroke="${INK}" stroke-width="5" stroke-linecap="round"></line><line x1="${vx}" y1="${vy}" x2="${vx}" y2="${vy - L}" stroke="${INK}" stroke-width="5" stroke-linecap="round"></line>`
         + `<line x1="${vx}" y1="${vy}" x2="${ex}" y2="${ey}" stroke="#1F5FBF" stroke-width="5" stroke-linecap="round"></line><rect x="${vx}" y="${vy - 18}" width="18" height="18" fill="none" stroke="${INK}" stroke-width="2"></rect>`
-        + svgT(vx + 95 * Math.cos(rad(m.a / 2)), vy - 95 * Math.sin(rad(m.a / 2)) + 7, m.a + '°', 18) + svgT(vx + 95 * Math.cos(rad((90 + m.a) / 2)), vy - 95 * Math.sin(rad((90 + m.a) / 2)) + 7, '?', 22);
+        + svgT(vx + 95 * Math.cos(rad(m.a / 2)), vy - 95 * Math.sin(rad(m.a / 2)) + 7, m.a + '°', 20) + svgT(vx + 95 * Math.cos(rad((90 + m.a) / 2)), vy - 95 * Math.sin(rad((90 + m.a) / 2)) + 7, '?', 22);
       return `<svg class="mpic sq" viewBox="0 0 230 214" role="img" aria-label="${esc('A right angle split into two parts. One part is ' + m.a + ' degrees. The other part is not known.')}">${g}</svg>`;
     }
     const vx = 200, vy = 170, L = 170, ex = vx + L * Math.cos(rad(m.a)), ey = vy - L * Math.sin(rad(m.a));
     const g = `<line x1="${vx - L}" y1="${vy}" x2="${vx + L}" y2="${vy}" stroke="${INK}" stroke-width="5" stroke-linecap="round"></line><line x1="${vx}" y1="${vy}" x2="${ex}" y2="${ey}" stroke="#1F5FBF" stroke-width="5" stroke-linecap="round"></line><circle cx="${vx}" cy="${vy}" r="6" fill="${INK}"></circle>`
-      + svgT(vx + 90 * Math.cos(rad(m.a / 2)), vy - 90 * Math.sin(rad(m.a / 2)) + 7, m.a + '°', 18) + svgT(vx + 90 * Math.cos(rad((180 + m.a) / 2)), vy - 90 * Math.sin(rad((180 + m.a) / 2)) + 7, '?', 22);
+      + svgT(vx + 90 * Math.cos(rad(m.a / 2)), vy - 90 * Math.sin(rad(m.a / 2)) + 7, m.a + '°', 20) + svgT(vx + 90 * Math.cos(rad((180 + m.a) / 2)), vy - 90 * Math.sin(rad((180 + m.a) / 2)) + 7, '?', 22);
     return `<svg class="mpic" viewBox="0 0 400 190" role="img" aria-label="${esc('A straight angle split into two parts. One part is ' + m.a + ' degrees. The other part is not known.')}">${g}</svg>`;
   }
   function gridHtml(m) {
     const c = 30, x0 = 34, top = 12, H = m.max * c;
     let g = '';
-    for (let i = 0; i <= m.max; i++) { g += `<line x1="${x0 + i * c}" y1="${top}" x2="${x0 + i * c}" y2="${top + H}" stroke="#7C8490" stroke-width="${i ? 1 : 3}"></line><line x1="${x0}" y1="${top + H - i * c}" x2="${x0 + H}" y2="${top + H - i * c}" stroke="#7C8490" stroke-width="${i ? 1 : 3}"></line>` + svgT(x0 + i * c, top + H + 22, i, 15) + svgT(x0 - 16, top + H - i * c + 5, i, 15); }
+    for (let i = 0; i <= m.max; i++) { g += `<line x1="${x0 + i * c}" y1="${top}" x2="${x0 + i * c}" y2="${top + H}" stroke="#7C8490" stroke-width="${i ? 1 : 3}"></line><line x1="${x0}" y1="${top + H - i * c}" x2="${x0 + H}" y2="${top + H - i * c}" stroke="#7C8490" stroke-width="${i ? 1 : 3}"></line>` + svgT(x0 + i * c, top + H + 22, i, 18) + svgT(x0 - 16, top + H - i * c + 6, i, 18); }
     const sx = x0 + m.x * c, sy = top + H - m.y * c, star = [];
     for (let k = 0; k < 10; k++) { const r = k % 2 ? 5.5 : 13, a = (k * 36 - 90) * Math.PI / 180; star.push((sx + r * Math.cos(a)).toFixed(1) + ',' + (sy + r * Math.sin(a)).toFixed(1)); }
     g += `<polygon points="${star.join(' ')}" fill="#E0A100" stroke="${INK}" stroke-width="2"></polygon>`;
@@ -190,7 +193,7 @@
       case 'deccol': return k < 0 ? '<p class="hint-text" style="font-size:16px">Line up the decimal points on your paper.</p>' : decColHtml(m, last);
       case 'fracarea': return fracAreaHtml(m, last ? 1 : k);
       case 'volume': return volumeHtml(m, k < 0 ? 0 : k === 0 ? 1 : m.h);
-      case 'paper': return k < 0 ? `<div class="paper-sheet"><span class="paper-tag">Write it on your paper</span><ol><li class="ptitle">${escM(paperProblem(item))}</li></ol></div>` : '';
+      case 'paper': return k < 0 ? paperCard(item) : '';
       default: return '';
     }
   }

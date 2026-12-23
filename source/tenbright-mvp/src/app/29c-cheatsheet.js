@@ -17,7 +17,7 @@
       if (!best || it.steps.length < best.steps.length) best = it;
       if (best.steps.length <= 4) break;
     }
-    return best && { prompt: best.prompt, sign: wbIsSign(best) ? [best.a, best.b] : null, steps: best.steps };
+    return best && { prompt: best.prompt, sign: wbIsSign(best) ? [best.a, best.b] : null, steps: best.steps, it: best };
   }
   function cheatSheetPlan(region, grade) {
     const ids = csSkills(region, grade), seen = new Set(), ways = [];
@@ -26,7 +26,7 @@
   }
   function cheatSheetHtml(p) {
     const R = regionInfo(p.region);
-    const rows = p.rows.map((x) => `<li class="cs-row"><p class="cs-name"><b>${esc(x.name)}</b></p><p class="cs-hack">${esc(x.hack)}</p>${x.ex ? `<p class="cs-ex"><span class="cs-tag">Example</span>: <span>${escM(x.ex.prompt)}</span>${x.ex.sign ? ` <span class="num">${escM(String(x.ex.sign[0]))} <span class="ws-ring" aria-label="missing sign"></span> ${escM(String(x.ex.sign[1]))}</span>` : ''} ${x.ex.steps.map((s) => ` <span aria-hidden="true">→</span> <span class="num">${escM(s)}</span>`).join('')}</p>` : ''}</li>`).join('');
+    const rows = p.rows.map((x) => `<li class="cs-row"><p class="cs-name"><b>${esc(x.name)}</b></p><p class="cs-hack">${esc(x.hack)}</p>${x.ex ? `<p class="cs-ex"><span class="cs-tag">Example</span>: <span>${escM(x.ex.prompt)}</span>${x.ex.sign ? ` <span class="num">${escM(String(x.ex.sign[0]))} <span class="ws-ring" aria-label="missing sign"></span> ${escM(String(x.ex.sign[1]))}</span>` : ''} ${wbNeedsPic(x.ex.it) ? '</p>' + wbPicBox(x.ex.it) + '<p class="cs-ex">' : ''}${x.ex.steps.map((s) => ` <span aria-hidden="true">→</span> <span class="num">${escM(s)}</span>`).join('')}</p>` : ''}</li>`).join('');
     const ways = p.ways.length ? `<section class="ws-sec cs-ways"><h3>Number Hacks</h3><ul>${p.ways.map((w) => `<li><b>${esc(w.name)}</b>: <span>${esc(w.why)}</span></li>`).join('')}</ul>${p.grade <= 2 ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}</section>` : '';
     return `<article class="ws-page cs-page" aria-label="Cheat sheet">
       <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Cheat sheet</span></div><div class="ws-meta"><span>Grade ${p.grade}</span></div></header>

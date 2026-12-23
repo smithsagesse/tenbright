@@ -190,7 +190,7 @@
     }
     if (res.correct) {
       if (it.format === 'mistake') { ch.stats = ch.stats || {}; ch.stats.mistakesFixed = (ch.stats.mistakesFixed || 0) + 1; save(); }
-      session.feedback = { ok: true, text: it.format === 'mistake' ? 'You fixed Pip’s mistake! The answer is ' + it.answer + '.' : (PRAISE[it.skill] || 'Nice thinking! ' + C[it.skill].strategy) + (first ? '' : ' You fixed it.') };
+      session.feedback = { ok: true, text: it.format === 'mistake' ? 'You fixed Pip’s mistake! ' + answerSay(it) : (PRAISE[it.skill] || 'Nice thinking! ' + C[it.skill].strategy) + (first ? '' : ' You fixed it.') };
       // once a session, after a first-try answer, ask why it worked (self-explanation)
       const needWhy = E.evidenceMissing(ch.skills[it.skill], it.skill).includes('reason');
       if (first && (!session.whyDone || (needWhy && (session.whyCount || 0) < 2)) && it.format !== 'mistake' && ['learn', 'practice', 'review'].includes(session.mode)) {
@@ -211,7 +211,7 @@
       session.tries++;
       react('tilt'); sfx('clue');
       const clue = res.misconception ? E.MISCONCEPTIONS[res.misconception].clue : 'A clue! ' + C[it.skill].nudge;
-      if (session.tries >= 2) { showExplanation(it); session.feedback = { ok: false, final: true, showSteps: true, text: 'Let\'s look at how it works together. The answer is ' + it.answer + '.' }; }
+      if (session.tries >= 2) { showExplanation(it); session.feedback = { ok: false, final: true, showSteps: true, text: 'Let\'s look at how it works together. ' + answerSay(it) }; }
       else session.feedback = { ok: false, text: clue + ' Try again.' };
       speak(session.feedback.text);
     }

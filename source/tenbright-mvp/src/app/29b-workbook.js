@@ -35,11 +35,12 @@
   const wbSign = (it) => (wbIsSign(it) ? `<p class="ws-prompt ws-sign num">${escM(String(it.a))} <span class="ws-ring" aria-label="missing sign"></span> ${escM(String(it.b))}</p>` : '');
   // a new story carries its facts in words, so it prints a picture only when the words lack the numbers; a question set in real
   // life (E.useIt) is the skill's own question, so it needs the same picture as on the rest of the sheet
-  const wbPic = (it, story) => ((story && it && it.kind === 'transfer' ? wbNeedsPic(it) && wbNums(it) < 2 : wbNeedsPic(it)) ? `<div class="ws-pic" aria-hidden="true">${modelHtml(it, 0)}</div>` : '');
+  const wbPicBox = (it) => { onPaper = true; let h; try { h = modelHtml(it, 0); } finally { onPaper = false; } return h.trim() ? `<div class="ws-pic" aria-hidden="true">${h}</div>` : ''; };
+  const wbPic = (it, story) => ((story && it && it.kind === 'transfer' ? wbNeedsPic(it) && wbNums(it) < 2 : wbNeedsPic(it)) ? wbPicBox(it) : '');
   const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
   function wbQuestion(it, n, opts) {
     const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
-    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${wbSign(it)}${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+    return `<li class="ws-q${it.model && it.model.type === 'protractor' ? ' ws-wide' : ''}"><p class="ws-prompt">${escM(it.prompt)}</p>${wbSign(it)}${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
   }
   function worksheetHtml(p, withKey) {
     const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
@@ -99,7 +100,8 @@
   const wbZh = (h) => (lang() === 'zh' ? h.replace(/([\d_])\.(?=[\u3400-\u9fff])/g, '$1。') : h);
   // the answer key's steps, one translated sentence at a time, joined the way the language writes a list
   function wbJoin(steps) {
-    if (lang() !== 'zh') return steps.map((s) => escM(s)).join(', ');
+    // a full sentence is followed by a space, a bare number sentence by a comma
+    if (lang() !== 'zh') return steps.map((s, i) => escM(s) + (i === steps.length - 1 ? '' : /[.!?؟]$/.test(lang() === 'en' ? s : T(s)) ? ' ' : (lang() === 'ar' ? '، ' : ', '))).join('');
     const out = steps.map((s) => T(s).replace(/(\d)\.$/, '$1。')).reduce((a, x, i) => (i ? a + (/[。！？]$/.test(a) ? '' : '，') + x : x), '');
     return `<span class="tr">${fracHtml(esc(out))}</span>`;
   }

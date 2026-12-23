@@ -633,6 +633,21 @@
         "CX",
         "UX"
       ]
+    },
+    {
+      "id": "content-should-fix",
+      "name": "Content review fixes (25 'should fix' findings): one thing named as one, choices without 'Because', no speed wording, child words for adventure ideas, one name for the Discovery Adventure, picture labels of 15 px or more, lesson pictures that match Pip, paper cards that hold a real problem, story boxes that wait for the answer, worksheets and cheat sheets that print whole",
+      "since": "2026-12-23",
+      "suites": [
+        "content_should.test.js",
+        "content_should_test.py"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "UX",
+        "PV"
+      ]
     }
   ],
   "retired": []

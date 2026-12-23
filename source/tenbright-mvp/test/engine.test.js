@@ -375,7 +375,9 @@ for (const [id, lo, hi] of [['NB01', 5, 10], ['NB02', 11, 20]]) {
       ok(a.intro && /pretend/.test(a.intro), id + ': the intro says the money is pretend');
       ok(a.steps.length >= 4 && last.idea && last.choices.includes(last.answer) && a.steps.filter((x) => x.idea).length === 1, id + ': one idea check, last');
       a.steps.forEach((st) => {
-        ok(Array.isArray(st.story) && st.story.every((x) => x.length === 2 && x[1] !== undefined && !/NaN|undefined/.test(String(x[1]))), id + ': story strip');
+        ok(Array.isArray(st.story) && st.story.every((x) => (x.length === 2 || (x.length === 3 && x[2] === 'after')) && x[1] !== undefined && !/NaN|undefined/.test(String(x[1]))), id + ': story strip');
+        // a box that names the answer stays hidden until the child has answered
+        if (st.idea) { const bare = (t) => String(t).toLowerCase().replace(/^(a|an|the) /, ''); ok(st.story.every((x) => x[2] === 'after' || bare(x[0]) !== bare(st.answer)), id + ': a story box gives the answer away: ' + st.answer); }
         ok(!/undefined|NaN/.test(st.prompt + st.how), id + ': text');
         trueSentences(st.how, id);
         if (st.idea) return;

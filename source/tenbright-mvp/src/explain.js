@@ -1159,7 +1159,7 @@
     FN05(it) {
       const e = /^Each share gets (\d+) ÷ (\d+) = (\d+)$/.exec(it.steps[0] || ''), k = /^(\d+) shares? gets? (\d+) × (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!e || !k || it.steps.length !== 2) return null;
-      return { meaning: ['A company can be split into equal shares.', 'Owning shares means owning that part of the profit.'], say: ['The profit is shared equally. Split ' + e[1] + ' into ' + e[2] + ' equal shares. ' + e[1] + ' ÷ ' + e[2] + ' = ' + e[3], 'Owning ' + k[1] + ' shares means ' + k[1] + ' of those parts. ' + k[2] + ' × ' + k[3] + ' = ' + k[4]], check: 'Check: the part is less than the whole profit.' };
+      return { meaning: ['A company can be split into equal shares.', 'Owning shares means owning that part of the profit.'], say: ['The profit is shared equally. Split ' + e[1] + ' into ' + e[2] + ' equal shares. ' + e[1] + ' ÷ ' + e[2] + ' = ' + e[3], 'Owning ' + k[1] + (k[1] === '1' ? ' share' : ' shares') + ' means ' + k[1] + ' of those parts. ' + k[2] + ' × ' + k[3] + ' = ' + k[4]], check: 'Check: the part is less than the whole profit.' };
     },
     FN06(it) {
       if (it.steps.length === 2) {

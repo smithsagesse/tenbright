@@ -192,7 +192,7 @@
           let it = E.generate(id, rng);
           if (it.format === 'build') it = E.generate(id, rng);
           D(it.prompt); plainSteps(it).forEach(D); if (it.steps) D(joinSteps(plainSteps(it)));
-          D("Let's look at how it works together. The answer is " + it.answer + '.');
+          D("Let's look at how it works together. " + answerSay(it));
           session = { soroban: [0, 0, 0] };
           const demo = Object.assign({}, it);
           if (demo.model.type === 'soroban') demo.model = { type: 'blocks', h: Math.floor(demo.target / 100), t: Math.floor(demo.target / 10) % 10, o: demo.target % 10 };
@@ -262,7 +262,7 @@
         }
       });
       for (const g of [1, 2, 3, 4, 5]) for (let i = 0; i < 300; i++) { const li = E.lineItem(g, rng); D('Where does ' + li.label + ' go on the line from ' + li.lo + ' to ' + li.hiLabel + '?'); D('Where does ' + li.label + ' go?'); }
-      SK.forEach((id) => { for (let i = 0; i < 40; i++) { const m = E.makeMistake(id, rng); if (!m) break; D(m.prompt); D('You fixed Pip’s mistake! The answer is ' + m.answer + '.'); } });
+      SK.forEach((id) => { for (let i = 0; i < 40; i++) { const m = E.makeMistake(id, rng); if (!m) break; D(m.prompt); D('You fixed Pip’s mistake! ' + answerSay(m)); } });
       session = null;
       return { fixed: [...fixed], dynamic: [...dyn] };
     };

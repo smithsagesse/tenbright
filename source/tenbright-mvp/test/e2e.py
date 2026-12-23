@@ -40,7 +40,7 @@ with sync_playwright() as p:
     page.fill('#nick', 'Ava')
     # school grade: Grade 1 shows an honest coverage note; we keep Grade 2 for the rest of the walk
     page.select_option('#sgrade', 'other')
-    assert 'placement walk' in page.locator('#sgrade-note').inner_text(), 'grade note missing'
+    assert 'Discovery Adventure' in page.locator('#sgrade-note').inner_text(), 'grade note missing'
     page.select_option('#sgrade', '2')
     page.get_by_role('button', name='Add child').click()
     page.locator('.kid', has_text='Ava').click()

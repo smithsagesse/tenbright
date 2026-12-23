@@ -23,8 +23,8 @@
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
     island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island and take on building challenges with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
     lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a dream house and a lemonade company with your math!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
-    games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'Think fast, spot patterns and find hidden numbers.', go: 'games' },
-    line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'See how big a number is, fast.', act: 'lineStart' }
+    games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'You look for patterns and work out what is missing.', go: 'games' },
+    line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'You see about how big a number is.', act: 'lineStart' }
   };
   const DEST_NAME = { shapelab: 'Shape Lab', adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;
@@ -110,7 +110,7 @@
     if (id === 'shapelab') return `<ul class="dest-topics">${E.SHAPE_ACT_ORDER.map((x) => `<li>${statusIco(E.slOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.SHAPE_ACTS[x].name)}</span></li>`).join('')}</ul>`;
     if (id === 'lab') return `<ul class="dest-topics">${Object.keys(E.PROJECTS).map((x) => `<li>${statusIco(E.projectOpen(ch.skills, x) ? 'open' : 'locked')}<span class="dt-name">${esc(E.PROJECTS[x].name)}</span><span class="dt-grade">${esc(E.PROJECTS[x].idea)}</span></li>`).join('')}</ul>`;
     if (id === 'games') return `<ul class="dest-topics">${Object.keys(E.GAMES).map((g) => `<li>${statusIco(E.gameLevel(ch.skills, g) ? 'open' : 'locked')}<span class="dt-name">${esc(E.GAMES[g].name)}</span><span class="dt-grade">${esc(GAME_PURPOSE[g])}</span></li>`).join('')}</ul>`;
-    return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Five numbers in about a minute.</span></li></ul>';
+    return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Find the place for 5 numbers.</span></li></ul>';
   }
   function destCard(id, ch, fg) {
     const d = DEST[id], st = destState(id, ch, fg), cat = DEST_CATS.find((c) => c.id === d.cat);

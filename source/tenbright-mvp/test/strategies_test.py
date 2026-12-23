@@ -47,9 +47,9 @@ with sync_playwright() as p:
         pg.locator('#strat-q').fill('vedic')
         assert pg.evaluate("() => document.activeElement && document.activeElement.id") == 'strat-q', 'search box keeps focus'
         names = pg.locator('details.lib-entry summary').all_inner_texts()
-        assert len(names) >= 3 and any('Numbers near 100' in x for x in names), names
-        pg.locator('details.lib-entry', has_text='Numbers near 100').locator('summary').click()
-        entry = pg.locator('details.lib-entry', has_text='Numbers near 100').inner_text()
+        assert len(names) >= 3 and any('Numbers close to 100' in x for x in names), names
+        pg.locator('details.lib-entry', has_text='Numbers close to 100').locator('summary').click()
+        entry = pg.locator('details.lib-entry', has_text='Numbers close to 100').inner_text()
         assert 'not found in the ancient Vedas' in entry and 'No rigorous study' in entry, 'honest origin and evidence notes'
         pg.locator('#strat-q').fill('zzzz')
         assert 'No strategy matches that search.' in pg.locator('#lib-list').inner_text()
@@ -63,7 +63,7 @@ with sync_playwright() as p:
         pg.evaluate("() => window.__tbView('map')")
         pg.locator('[data-act="go"][data-to="trials"]').click()
         txt = pg.locator('main').inner_text()
-        for name in ['Mental abacus', 'Numbers near 100 (Nikhilam)', 'Vertically and crosswise']: assert name in txt, name
+        for name in ['Mental abacus', 'Numbers close to 100', 'Vertically and crosswise']: assert name in txt, name
         assert 'Number bonds picture' not in txt, 'number bonds are taught in the lessons now (Dec 11, 2026), not a trial'
         axe(pg, 'extra ways ' + scheme)
         # 4. a trial lesson with its picture, then 4 questions on the child's own

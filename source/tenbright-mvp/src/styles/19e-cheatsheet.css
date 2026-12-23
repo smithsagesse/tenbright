@@ -8,4 +8,5 @@
 .cs-tag { font-weight: 700; }
 .cs-ways ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .cs-subjects { flex-wrap: wrap; gap: 8px; }
+.cs-row .ws-pic { margin: 4px 0; }
 @media print { .cs-page { font-size: 11pt; } .cs-list { gap: 6px; } .cs-name, .cs-hack, .cs-ex { font-size: 11pt; } }

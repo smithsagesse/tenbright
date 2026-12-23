@@ -17,7 +17,7 @@
       home: 'Write a 3-digit number and point at one digit. Ask: "How much is this one worth?" Then build it with coins to check.'
     },
     PV10: {
-      hook: 'Two ferries are racing. Which one carries more?',
+      hook: 'Which 3-digit number is bigger?',
       teach: ['Compare the hundreds first.', 'If the hundreds are the same, compare the tens.', 'If the tens are the same too, compare the ones.', 'The open side of > or < faces the bigger number.'],
       nudge: 'Look at the hundreds first.',
       strategy: 'The number with more hundreds is bigger. The tens and ones do not matter then.',
@@ -31,21 +31,21 @@
       home: 'Count by tens from a 3-digit number, like 347, 357, 367. Then try counting by hundreds.'
     },
     AS04: {
-      hook: 'The ferry carries two groups of beads across the river.',
+      hook: 'Let’s add tens and ones.',
       teach: ['Add the ones to the ones.', 'Add the tens to the tens.', 'Put them together.'],
       nudge: 'Start with the ones.',
       strategy: 'Ones add with ones, tens add with tens.',
       home: 'Add two ages or two prices under $1 by adding dimes to dimes and pennies to pennies.'
     },
     AS05: {
-      hook: 'Too many ones for one dock! Ten ones can ride together as one ten.',
+      hook: 'Too many ones! Trade 10 ones for 1 ten.',
       teach: ['Add the ones first.', 'If there are 10 or more ones, make a ten.', 'Move the new ten to the tens place.', 'Add the tens, and count the new ten too.'],
       nudge: 'Add the ones. Is the answer more than 9?',
       strategy: 'Ten ones make one ten. Move it to the tens.',
       home: 'Use 10 pennies and trade them for a dime whenever you have ten. Try 38¢ + 27¢.'
     },
     AS06: {
-      hook: 'Some beads hop off the ferry. How many stay?',
+      hook: 'Let’s take away tens and ones.',
       teach: ['Take the ones away from the ones.', 'Take the tens away from the tens.'],
       nudge: 'Start with the ones.',
       strategy: 'Ones from ones, tens from tens.',
@@ -109,7 +109,7 @@
     AS01: ['Quick adding and taking away.', ['To add, start with the bigger number and count on.', 'To take away, count back.', 'Or think of an adding fact you know.'], 'Start from the bigger number and count on.', 'Start with the bigger number and count on.', 'Play a quick "make 20" game with fingers or coins.'],
     AS02: ['Make a ten to add faster!', ['Ten is an easy number to add to.', 'Take some from one number to fill the other up to 10.', 'Then add what is left to 10.'], 'How many more does the first number need to make 10?', 'Fill the ten-frame first, then add what is left.', 'Use an egg carton cut to 10 cups. Fill it first, then count what is left.'],
     AS03: ['Adding and taking away are a family.', ['Adding and taking away are a family.', 'The same three numbers are in every fact of the family.', 'If you know one fact, you know the others.'], 'What adding fact uses these numbers?', 'Taking away undoes adding.', 'Write one fact like 7 + 8 = 15 and ask your child for the other three in the family.'],
-    AS08: ['The ferry carries three or four groups at once!', ['Add all the ones first.', 'Make tens from the ones if you can.', 'Then add all the tens, and the new tens too.'], 'Add the ones column first.', 'Ones first, make tens, then add the tens.', 'Add the ages of everyone at dinner, ones first.'],
+    AS08: ['Let’s add three or four numbers.', ['Add all the ones first.', 'Make tens from the ones if you can.', 'Then add all the tens, and the new tens too.'], 'Add the ones column first.', 'Ones first, make tens, then add the tens.', 'Add the ages of everyone at dinner, ones first.'],
     AS09: ['Use a round number!', ['A round number ends in 0.', 'Move a little from one number to the other.', 'Now one number is round, and adding is easy.', 'The total stays the same.'], 'Can you make one number end in 0?', 'Move a little from one number to the other. Make one of them end in 0.', 'At the store: $4.99 + $2.30 is $5.00 + $2.29.'],
     AS10: ['How far is it from one number to the other?', ['Start at the smaller number.', 'Hop to the next ten.', 'Then hop to the bigger number.', 'Add up your hops.'], 'Hop to the next ten first.', 'Count up from the small number to find how far apart they are.', 'Ask: "We are at page 38. How many pages to page 72?" Count up together.'],
     AS13: ['No tens to break? Break 100 into tens first.', ['Look at 400 − 167. There are 0 ones and 0 tens.', 'We cannot break a ten, because there are none.', 'So break 100 into 10 tens first.', 'Then break 1 ten into 10 ones.', 'Now 400 is 3 hundreds, 9 tens and 10 ones.'], 'There are no tens to break. What can you break instead?', 'Break 100 into 10 tens. Then break a ten into 10 ones.', 'Use $4 in dollar bills to pay $1.67. Trade a dollar for dimes, then a dime for pennies.'],
@@ -156,8 +156,8 @@
     C107: ['A number is hiding behind Pip!', ['Some problems have a missing number.', 'Ask: this number and how many more make the total?', 'Count on from the first number to the total.', 'The number of counts you made is the missing number.'], 'Count on from the first number to the total.', 'Find the missing part: total take away the part you know.', 'Hide some coins under a cup: "There were 12, now I see 7. How many are hiding?"'],
     C108: ['The equal sign is like a balance.', ['The = sign means both sides are worth the same.', 'Work out each side.', 'If both sides match, it is true.'], 'What does each side make?', 'Both sides of = must be the same amount.', 'Use a balance or a ruler on a pencil with coins on each side to show "the same".'],
     C109: ['Beads come in rods of ten.', ['Digits are 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9. We write numbers with them.', 'A rod has 10 beads. It is 1 ten.', 'A loose bead is 1 one.', 'Count the rods for the tens. Count the loose beads for the ones.'], 'Count the rods first, then the loose beads.', 'The left digit counts tens, the right digit counts ones.', 'Bundle straws or sticks into tens with rubber bands, then count tens and ones.'],
-    C110: ['Which ferry has more passengers?', ['Look at the tens first.', 'More tens means a bigger number.', 'If the tens are the same, look at the ones.', 'The open side of > or < faces the bigger number.'], 'Which number has more tens?', 'Tens first, then ones.', 'Pick two house numbers or page numbers and ask which is greater.'],
-    C111: ['A ten-rod jumps on or off the ferry.', ['10 more means one more ten.', '10 less means 1 fewer ten.', 'Only the tens digit changes. The ones stay the same.'], 'Does the tens digit go up or down?', 'Adding or taking away 10 only changes the tens.', 'Use dimes and pennies. Add or take a dime and say the new amount.'],
+    C110: ['Which number is bigger?', ['Look at the tens first.', 'More tens means a bigger number.', 'If the tens are the same, look at the ones.', 'The open side of > or < faces the bigger number.'], 'Which number has more tens?', 'Tens first, then ones.', 'Pick two house numbers or page numbers and ask which is greater.'],
+    C111: ['Let’s find 10 more and 10 less.', ['10 more means one more ten.', '10 less means 1 fewer ten.', 'Only the tens digit changes. The ones stay the same.'], 'Does the tens digit go up or down?', 'Adding or taking away 10 only changes the tens.', 'Use dimes and pennies. Add or take a dime and say the new amount.'],
     C112: ['Pip adds tens to tens and ones to ones.', ['Add the ones to the ones.', 'Add the tens to the tens.', 'Then put the tens and ones together.'], 'Are you adding tens or ones?', 'Tens go with tens and ones go with ones.', 'Add dimes to a pile of dimes and pennies, then count the total.'],
     C113: ['Pip takes away whole tens.', ['These numbers are whole tens, with 0 ones.', 'Take away the tens like you take away ones.', 'Then say how many tens are left.'], 'How many tens take away how many tens?', 'Subtract tens like ones, then say "tens".', 'Use dimes: start with 8 dimes, give away 3, and count what is left.'],
     C114: ['Something happens in a story. Will there be more or fewer?', ['Picture the story in your head.', 'If someone gets more, the group gets bigger. We add.', 'If some are given away or lost, the group gets smaller. We subtract.'], 'Does the story get bigger or smaller?', 'Draw the story first. Then choose plus or minus.', 'Make up stories at snack time and ask whether to add or take away.'],

@@ -480,10 +480,11 @@
     if (k < 0.65) return num(skill, 'The parts are ' + p + ' and ' + o + '. What is the whole?', w, { M12: w - 1 }, ['Put the two parts together.', p + ' + ' + o + ' = ' + w], { type: 'bond', whole: w, parts: [p, o], hide: 'w' }, { a: p, b: o, op: '+' });
     return num(skill, w + ' − ' + p + ' = ?', o, { MP1: w + p }, ['Think adding: ' + p + ' + ? = ' + w + '.', p + ' + ' + o + ' = ' + w + ', so ' + w + ' − ' + p + ' = ' + o], { type: 'bond', whole: w, parts: [p, o], hide: 1 }, { a: w, b: p, op: '−' });
   }
-  const textChoice = (skill, prompt, answer, wrong, steps, model, r) => {
+  // extra.because: the sentence that ties a sentence answer back to the question ("That is why we break a ten.")
+  const textChoice = (skill, prompt, answer, wrong, steps, model, r, extra) => {
     const choices = [answer].concat(wrong);
     for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
-    return { skill, format: 'choice', textChoices: true, prompt, answer, choices, predicted: {}, steps, model };
+    return Object.assign({ skill, format: 'choice', textChoices: true, prompt, answer, choices, predicted: {}, steps, model }, extra || {});
   };
   const NAMES_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   const NAMES_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -570,6 +571,7 @@
   const quarterName = (q) => { const w = Math.floor(q / 4), f = q % 4; return f ? (w ? w + ' ' : '') + f + '/4' : String(w); };
   // converting units: big unit, small unit, how many small in one big, the big unit's singular
   const UNIT_PAIRS = [['feet', 'inches', 12, 'foot'], ['yards', 'feet', 3, 'yard'], ['meters', 'centimeters', 100, 'meter'], ['kilograms', 'grams', 1000, 'kilogram'], ['hours', 'minutes', 60, 'hour'], ['minutes', 'seconds', 60, 'minute']];
+  const UNIT_ONE = { inches: 'inch', feet: 'foot', centimeters: 'centimeter', grams: 'gram', minutes: 'minute', seconds: 'second' };
   // two different groups, the bigger first
   function pickPair(r, cats) { const a = r.pick(cats); let b; do { b = r.pick(cats); } while (b === a); return a.n > b.n ? [a, b] : [b, a]; }
 
@@ -722,12 +724,12 @@
         let a, b;
         do { a = r.int(11, 79); b = r.int(11, 79); } while ((a % 10) + (b % 10) < 10 || a + b > 99);
         const s = (a % 10) + (b % 10);
-        return textChoice('AS17', 'In ' + a + ' + ' + b + ', the ones make ' + s + '. Why do we write a 1 in the tens?', 'Because ' + s + ' ones is 1 ten and ' + (s - 10) + ' ones', ['Because we always write a 1 there', 'Because ' + s + ' has a 1 at the front', 'Because the tens are bigger'], ['Ten ones are the same amount as one ten.', s + ' ones = 1 ten and ' + (s - 10) + ' ones.'], { type: 'add', a, b, places: 2 }, r);
+        return textChoice('AS17', 'In ' + a + ' + ' + b + ', the ones make ' + s + '. Why do we write a 1 in the tens?', s + ' ones make 1 ten' + (s === 10 ? '' : ' and ' + (s - 10) + (s === 11 ? ' one' : ' ones')) + '.', ['We always write a 1 there.', 'The number ' + s + ' starts with a 1.', 'The tens are bigger.'], ['Ten ones are the same amount as one ten.', s + ' ones = 1 ten and ' + (s - 10) + ' ones.'], { type: 'add', a, b, places: 2 }, r, { because: 'That is why we write a 1 in the tens.' });
       }
       if (k === 1) {
         let a, b;
         do { a = r.int(31, 99); b = r.int(11, a - 10); } while ((a % 10) >= (b % 10));
-        return textChoice('AS17', 'In ' + a + ' − ' + b + ', why do we break a ten?', 'Because ' + (a % 10) + ' ' + (a % 10 === 1 ? 'one is' : 'ones are') + ' not enough to take ' + (b % 10) + ' away', ['Because subtracting always needs it', 'Because ' + a + ' is bigger than ' + b, 'Because the answer must be even'], ['We need more ones, so we trade 1 ten for 10 ones.'], { type: 'sub', a, b, places: 2 }, r);
+        return textChoice('AS17', 'In ' + a + ' − ' + b + ', why do we break a ten?', (a % 10) + ' ' + (a % 10 === 1 ? 'one is' : 'ones are') + ' not enough to take ' + (b % 10) + ' away.', ['We always do it.', a + ' is bigger than ' + b + '.', 'The answer must be even.'], ['We need more ones, so we trade 1 ten for 10 ones.'], { type: 'sub', a, b, places: 2 }, r, { because: 'That is why we break a ten.' });
       }
       let a, b;
       do { a = r.int(31, 79); b = r.int(11, 49); } while ((a % 10) + (b % 10) < 10 || a + b > 99);
@@ -1422,7 +1424,7 @@
     FN05(r) {
       const T = r.pick([4, 5, 10]), k = r.int(1, T - 1), m = r.int(2, 9), P = T * m, name = r.pick(NAMES);
       const prompt = 'A lemonade company is split into ' + T + ' equal shares. ' + name + ' owns ' + k + ' of them. The company makes $' + P + ' profit. How many dollars is ' + name + '\u2019s part?';
-      const steps = ['Each share gets ' + P + ' ÷ ' + T + ' = ' + m, k + ' shares get ' + k + ' × ' + m + ' = ' + k * m];
+      const steps = ['Each share gets ' + P + ' ÷ ' + T + ' = ' + m, k + (k === 1 ? ' share gets ' : ' shares get ') + k + ' × ' + m + ' = ' + k * m];
       return num('FN05', prompt, k * m, { MW5: P, M15: k + m }, steps, { type: 'paper', scene: [{ obj: 'lemonade' }, { shares: T, mine: k }, { obj: 'money-bag', tag: '$' + P }] });
     },
     FN07(r) {
@@ -1599,7 +1601,7 @@
       if (k < 0.7) {
         const n = r.int(2, 6), extra = f === 1000 ? r.pick([100, 250, 500, 750]) : r.int(1, f - 1 > 9 ? 9 : f - 1), T = n * f + extra;
         if (f < 3) return GEN.MS10(r);
-        return num('MS10', 'How many ' + small + ' are ' + n + ' ' + big + ' and ' + extra + ' ' + small + '?', T, { MM4: n + f + extra, M15: n * f }, [n + ' × ' + f + ' = ' + n * f, n * f + ' + ' + extra + ' = ' + T], { type: 'paper' });
+        return num('MS10', 'How many ' + small + ' are ' + n + ' ' + big + ' and ' + extra + ' ' + (extra === 1 ? UNIT_ONE[small] : small) + '?', T, { MM4: n + f + extra, M15: n * f }, [n + ' × ' + f + ' = ' + n * f, n * f + ' + ' + extra + ' = ' + T], { type: 'paper' });
       }
       const PIECES = { inches: [3, 4, 6], centimeters: [20, 25, 50], grams: [100, 200, 250, 500], minutes: [15, 20, 30], seconds: [10, 15, 20, 30], feet: [] };
       const p = r.pick(PIECES[small] || []); if (!p) return GEN.MS10(r);
@@ -2192,7 +2194,7 @@
     AS08: (it) => it.list && it.list.length === 3 ? 'A team scores ' + it.list[0] + ', ' + it.list[1] + ' and ' + it.list[2] + ' points in three games.' : null,
     AS16: (it) => { const n = nums(it.prompt); return n.length >= 3 ? 'A family drives ' + n[1] + ' miles one day and ' + n[2] + ' miles the next day.' : null; },
     AS17: () => 'A cashier adds prices like this every day.',
-    MU07: (it) => 'Pip has ' + it.a + ' boxes with ' + it.b + ' toys in each box.',
+    MU07: (it) => (!it.a || !it.b) ? 'Pip counts toys in boxes.' : 'Pip has ' + it.a + (it.a === 1 ? ' box' : ' boxes') + '. Each box has ' + it.b + (it.b === 1 ? ' toy.' : ' toys.'),
     MU15: () => 'A baker packs muffins in rows.',
     F301: (it) => it.frac ? 'A sandwich is cut into ' + it.frac[1] + ' equal parts.' : null,
     F302: (it) => it.frac ? 'The path from home to the park is cut into ' + it.frac[1] + ' equal parts.' : null,
@@ -2219,7 +2221,7 @@
     F513: () => 'Zuri plants part of a garden bed.',
     F514: () => 'Zuri cuts ribbons into equal pieces.',
     MU01: (it) => /^Is \d+ odd or even\?$/.test(it.prompt) ? nums(it.prompt)[0] + ' children want to work in pairs.' : null,
-    F512: (it) => { const m = it.prompt.match(/^(\d+) ÷ (\d+) = \?\/\d+$/); return m ? m[1] + ' pizzas are shared equally by ' + m[2] + ' children.' : null; },
+    F512: (it) => { const m = it.prompt.match(/^(\d+) ÷ (\d+) = \?\/\d+$/); return m ? m[2] + ' children share ' + m[1] + (m[1] === '1' ? ' pizza' : ' pizzas') + ' equally.' : null; },
     MS04: (it) => /squares cover/.test(it.prompt) ? 'Zuri covers a floor with square tiles.' : null,
     TM01: () => 'Lunch starts at the time on this clock.',
     TM02: () => 'Lunch starts at the time on this clock.',
@@ -2664,7 +2666,8 @@
       how: 'The pattern repeats every ' + unit.length + ' shapes. So the missing shape is ' + aName(SH.SHAPES_2D[ans.id].name) + '.' };
   }
   function slReal(r) {
-    const obj = r.pick(Object.keys(SH.OBJECTS)), O = SH.OBJECTS[obj], solid = O.d === 3, cat = solid ? SH.SHAPES_3D : SH.SHAPES_2D, name = cat[O.shape].name;
+    // a thing whose name is its shape (a kite, a pyramid) would give the answer away
+    const obj = r.pick(Object.keys(SH.OBJECTS).filter((k) => { const o = SH.OBJECTS[k]; return !(o.d === 3 ? SH.SHAPES_3D : SH.SHAPES_2D)[o.shape].name.includes(o.name); })), O = SH.OBJECTS[obj], solid = O.d === 3, cat = solid ? SH.SHAPES_3D : SH.SHAPES_2D, name = cat[O.shape].name;
     const others = [...new Set((solid ? ['cube', 'cuboid', 'sphere', 'cylinder', 'cone', 'squarepyramid', 'triprism', 'hemisphere'] : ['circle', 'oval', 'triangle', 'square', 'rectangle', 'hexagon', 'octagon', 'kite']).map((id) => cat[id].name))].filter((n) => n !== name);
     return { act: 'real', skill: solid ? 'GE11' : 'GE10', obj, prompt: 'What shape is the ' + O.name + '?', answer: name, choices: shuf(r, [name].concat(shuf(r, others).slice(0, 2))), solid,
       how: 'The ' + O.name + ' is shaped like ' + aName(name) + '.' };
@@ -2719,13 +2722,13 @@
     company: { name: 'Become a Company Owner', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share means you own a part', real: 'People who own shares own part of a company. They get part of its profit.', home: 'Ask: if a company makes less profit next year, what happens to each owner’s part?', investing: true, explainer: true },
     pricetest: { name: 'Lemonade Price Test', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A higher price can mean fewer sales', real: 'Shops try different prices: a higher price can mean fewer sales.', home: 'Ask: if a toy cost twice as much, would as many people buy it?' },
     rainy: { name: 'A Rainy Day', needs: ['FN02'], skills: ['FN01', 'FN02'], idea: 'A loss', real: 'When costs are bigger than sales, a business has a loss that day.', home: 'Talk about a time plans changed because of the weather, and what it cost.' },
-    shopping: { name: 'Shopping List', needs: ['PV13', 'AS08'], skills: ['PV13', 'AS08', 'AS12'], idea: 'Budgeting with an estimate', real: 'Shoppers round prices. It is a quick check that the list fits their money.', home: 'Before checkout, round each item on a short list and estimate the total together.' },
+    shopping: { name: 'Shopping List', needs: ['PV13', 'AS08'], skills: ['PV13', 'AS08', 'AS12'], idea: 'Plan your shopping', real: 'Shoppers round prices. It is a quick check that the list fits their money.', home: 'Before checkout, round each item on a short list and estimate the total together.' },
     cents: { name: 'Dollars and Cents', needs: ['FN03'], skills: ['FN03'], idea: 'Money as decimals', real: 'Prices use a decimal point: dollars on the left, cents on the right.', home: 'Read prices on a receipt together and say the dollars and the cents.' },
     better: { name: 'The Better Buy', needs: ['FN06'], skills: ['FN06'], idea: 'Unit price', real: 'Shelf labels often show the price for one, so shoppers can compare packs.', home: 'At the store, find two pack sizes of the same thing and work out the price for one.' },
     split: { name: 'Split the Bill', needs: ['F408'], skills: ['F408', 'AS05'], idea: 'Sharing a cost fairly', real: 'Friends who share a meal often divide the bill so each pays the same.', home: 'Share a pretend bill for a family meal and work out each person\u2019s part.' },
-    twoshops: { name: 'Two Shops', needs: ['FN05'], skills: ['FN05', 'AS05'], idea: 'Spreading money makes ups and downs smaller', real: 'Some people own parts of different companies. A bad year for one company hurts them less. It does not mean more money for sure.', home: 'Ask: if it rained all summer, which shop would sell more? What if it was sunny?', investing: true },
-    dividend: { name: 'Dividend Day', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'Dividends', real: 'Some companies pay part of their profit to the people who own shares.', home: 'Ask: if a company makes more profit, what happens to each owner\u2019s part? And if it makes less?', investing: true },
-    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one thing costs a business', real: 'Businesses compare the cost of one thing in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
+    twoshops: { name: 'Two Shops', needs: ['FN05'], skills: ['FN05', 'AS05'], idea: 'Rainy days and sunny days', real: 'Some people own parts of different companies. A bad year for one company hurts them less. It does not mean more money for sure.', home: 'Ask: if it rained all summer, which shop would sell more? What if it was sunny?', investing: true },
+    dividend: { name: 'Dividend Day', needs: ['FN05'], skills: ['F408', 'FN05'], idea: 'A share of the profit', real: 'Some companies pay part of their profit to the people who own shares.', home: 'Ask: if a company makes more profit, what happens to each owner\u2019s part? And if it makes less?', investing: true },
+    bulk: { name: 'Lemons in Bulk', needs: ['FN06'], skills: ['FN06', 'MU06'], idea: 'What one lemon costs', real: 'Businesses compare the cost of one thing in small and big packs.', home: 'Compare the price for one in a small and a big pack of something you buy often.' },
     early: { name: 'Start a Year Early', needs: ['FN07'], skills: ['FN07'], idea: 'Time helps growth', real: 'Money saved earlier has more years to grow.', home: 'Look at how a savings jar would grow if you started this year or next year.', investing: true },
     prices: { name: 'Prices Then and Now', needs: ['FN03'], skills: ['F408', 'FN03', 'F508'], idea: 'Prices can go up over time', real: 'Prices often go up over the years. This is called inflation, so the same money can buy less later.', home: 'Ask a grown-up what a treat cost when they were your age, and compare it with today.' },
     updown: { name: 'Up and Down Prices', needs: ['FN08'], skills: ['FN08'], idea: 'Prices go up and down. Nobody knows for sure.', real: 'The price of a share goes up and down. Going up last week does not mean it goes up next week.', home: 'Track the price of one thing, like bananas, for four weeks and draw it as a line.', investing: true },
@@ -2743,6 +2746,7 @@
     Object.keys(predicted || {}).forEach((k) => { if (predicted[k] === null || predicted[k] === undefined) return; const v = String(predicted[k]); if (v !== String(answer) && !Object.values(pr).includes(v)) pr[k] = v; });
     return Object.assign({ game: 'adventure', skill, prompt, answer: String(answer), how, story, predicted: pr }, extra || {});
   }
+  // story: the boxes above the question, [label, value]; 'after' as a third entry hides a box that names the answer until it is given
   const idea = (prompt, answer, choices, how, story) => advStep(null, prompt, answer, how, story, {}, { choices, idea: true });
   const D = (n) => '$' + n, CT = (n) => n + '¢';
   const ADV_BUILD = {
@@ -2790,7 +2794,7 @@
         advStep('MY04', 'A juice costs ' + CT(p1) + '. Pip pays 100 cents. How many cents of change?', c1, 'Count up from ' + p1 + ' to 100: 100 − ' + p1 + ' = ' + c1, [['Paid', CT(100)], ['Price', CT(p1)]], { MY2: p1 % 10 ? String((10 - Math.floor(p1 / 10)) * 10 + (10 - p1 % 10)) : null }),
         advStep('MY04', 'A snack costs ' + CT(p2) + '. Pip pays 100 cents again. How many cents of change?', c2, 'Count up from ' + p2 + ' to 100: 100 − ' + p2 + ' = ' + c2, [['Paid', CT(100)], ['Price', CT(p2)]], { MY2: p2 % 10 ? String((10 - Math.floor(p2 / 10)) * 10 + (10 - p2 % 10)) : null }),
         advStep('AS05', 'How many cents of change did Pip get in all?', both, c1 + ' + ' + c2 + ' = ' + both, [['Change', CT(c1)], ['Change', CT(c2)]], { M14: Math.abs(c1 - c2) || null }),
-        idea('What does counting up from the price to the money paid find?', 'Change', ['Change', 'Price'], 'The jump from the price to the money paid is the change.', [['Change', CT(both)]])
+        idea('What does counting up from the price to the money paid find?', 'Change', ['Change', 'Price'], 'The jump from the price to the money paid is the change.', [['Change', CT(both), 'after']])
       ] };
     },
     twenty(r) {
@@ -2895,7 +2899,7 @@
         advStep('FN01', 'You made ' + m + ' cups. Each cup cost $1 to make. How many dollars did they cost?', m, m + ' × 1 = ' + m, [['Cups made', m]], {}),
         advStep('FN01', 'Only ' + s2 + ' cups sold, at $3 each. How many dollars came in?', R, s2 + ' × 3 = ' + R, [['Costs', D(m)], ['Cups sold', s2]], { M15: s2 + 3 }),
         advStep('FN02', 'How many dollars bigger are the costs than the sales?', L2, m + ' − ' + R + ' = ' + L2, [['Sales', D(R)], ['Costs', D(m)]], { M14: m + R }),
-        idea('What is it called when costs are bigger than sales?', 'A loss', ['A loss', 'A profit'], 'The costs were ' + L2 + ' dollars more than the sales. So the stand had a loss.', [['Loss', D(L2)]])
+        idea('What is it called when costs are bigger than sales?', 'A loss', ['A loss', 'A profit'], 'The costs were ' + L2 + ' dollars more than the sales. So the stand had a loss.', [['Loss', D(L2), 'after']])
       ] };
     },
     shopping(r) {
@@ -3009,7 +3013,7 @@
     bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges. A triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
     house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy floors and perimeter to buy fences. They keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
     garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Rows of equal plants are quick to count', real: 'Farmers and gardeners plant in rows so they can count, water and pick quickly.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
-    company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Break even, then grow by reinvesting', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'A lemonade stand cost $12 to start. How many cups must it sell to earn that back?' }
+    company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Make money, then build more', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'A lemonade stand cost $12 to start. How many cups must it sell to earn that back?' }
   };
   const PROJ_BUILD = {
     bridge(r) {
@@ -3598,7 +3602,7 @@
 
   function nextActivity(skills, now, focus) {
     for (const id of SKILL_ORDER) if (skills[id].activeMis) return { kind: 'remediate', skill: id, reason: 'A clue keeps coming up in this skill, so we practice it with the model.' };
-    for (const id of SKILL_ORDER) if (dueCheck(skills[id], now)) return { kind: 'check', skill: id, reason: 'A lantern dimmed: it is time for a retention check.' };
+    for (const id of SKILL_ORDER) if (dueCheck(skills[id], now)) return { kind: 'check', skill: id, reason: 'A lantern dimmed, so it is time to recheck this skill.' };
     const g = GRADE_LEVELS.includes(Number(focus)) ? Number(focus) : null;
     const active = SKILL_ORDER.filter((id) => ['learning', 'practiced'].includes(skills[id].status));
     if (active.length) {
@@ -3617,11 +3621,11 @@
       }
       pool = pool.slice().sort((x, y) => skills[x].p - skills[y].p);
       const id = pool[0];
-      return { kind: skills[id].learned ? 'practice' : 'learn', skill: id, reason: (skills[id].learned ? 'This skill has the lowest mastery estimate right now.' : 'All of its earlier skills are mastered, so it is ready to learn.') + note };
+      return { kind: skills[id].learned ? 'practice' : 'learn', skill: id, reason: (skills[id].learned ? 'This skill needs practice the most right now.' : 'All of its earlier skills are mastered, so it is ready to learn.') + note };
     }
     const lit = SKILL_ORDER.filter((id) => ['mastered', 'certified', 'placed'].includes(skills[id].status));
     const litOnGrade = g ? lit.filter((id) => gradeOf(id) === g) : [];
-    return { kind: 'review', skill: litOnGrade[0] || lit[0] || 'PV03', reason: 'Everything in this slice is mastered; mixing in review.' };
+    return { kind: 'review', skill: litOnGrade[0] || lit[0] || 'PV03', reason: 'Every skill shown here is mastered, so we mix in some review.' };
   }
 
   function newLearner(nickname, birthYear, startHint, schoolGrade) {

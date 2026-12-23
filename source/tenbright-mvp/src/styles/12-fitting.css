@@ -25,7 +25,8 @@
   .topbar .lanterns-lit { font-size: 16px; line-height: 1.2; }
   .progress { gap: 4px; flex-wrap: wrap; justify-content: center; }
   .progress i { width: 9px; height: 9px; }
-  .model { padding: 12px; }
+  /* the picture uses nearly the whole width of a phone, so its labels stay 15 px or more */
+  .model { padding: 12px 6px; margin-inline: -12px; align-self: stretch; }
   .region { min-height: 132px; padding: 18px; border-radius: 22px; }
   .region h2 { font-size: 23px; }
   .kids { grid-template-columns: repeat(auto-fit, minmax(140px, 175px)); gap: 12px; }

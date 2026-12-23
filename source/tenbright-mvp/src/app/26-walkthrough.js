@@ -39,7 +39,12 @@
     if (m.places === 2 && P === 2) {
       const regrouped = !add && changed.has(1);
       if (add) html += `<div class="row" style="gap:28px">${blocksHtml(0, top[0], top[1])}<span class="plus">+</span>${blocksHtml(0, bot[0], bot[1])}</div>`;
-      else html += `<div class="row" style="gap:12px">${regrouped ? blocksHtml(0, Math.max(0, tops[0]), tops[1]) : blocksHtml(0, top[0], top[1])}</div>${regrouped ? cap('One ten is broken into 10 ones.') : ''}`;
+      else {
+        // the blocks taken away are crossed out, one place at a time; the last step also shows what is left
+        const tt = regrouped ? Math.max(0, tops[0]) : top[0], oo = regrouped ? tops[1] : top[1];
+        html += `<div class="row" style="gap:12px">${blocksTake(tt, oo, shown.has(0) ? Math.min(bot[0], tt) : 0, shown.has(1) ? Math.min(bot[1], oo) : 0)}</div>${regrouped ? cap('One ten is broken into 10 ones.') : ''}`;
+        if (k >= steps.length - 1) html += cap('This is what is left:') + `<div class="row">${blocksHtml(0, ans[0], ans[1])}</div>`;
+      }
     }
     return html;
   }
@@ -57,19 +62,25 @@
 
   // Number line with hops, labels and highlighted points.
   function nlDraw(m, o) {
-    const W = 600, pad = 36, H = 124, span = m.step * (m.marks - 1);
+    const W = 400, pad = 30, H = 124, fs = picFs(W, 20), span = m.step * (m.marks - 1);
     const X = (v) => pad + ((v - m.from) / span) * (W - 2 * pad);
     let g = `<line x1="${pad}" y1="62" x2="${W - pad}" y2="62" stroke="var(--ink)" stroke-width="3"></line>`;
     for (let i = 0; i < m.marks; i++) {
       const v = m.from + i * m.step, x = X(v);
       g += `<line x1="${x}" y1="52" x2="${x}" y2="72" stroke="var(--ink)" stroke-width="2"></line>`;
       const l = o.label(i, v);
-      if (l !== '') g += `<text x="${x}" y="108" text-anchor="middle" font-size="22"${o.hlVals && o.hlVals.includes(v) ? ' class="nl-hl"' : ''}>${l}</text>`;
+      if (l !== '') g += `<text x="${inX(x, l, fs, W)}" y="104" text-anchor="middle" font-size="${fs}"${o.hlVals && o.hlVals.includes(v) ? ' class="nl-hl"' : ''}>${l}</text>`;
     }
-    (o.arcs || []).forEach((a) => { const x1 = X(a.from), x2 = X(a.to); const top = a.high ? 12 : 26; g += `<path d="M${x1} 58 Q ${(x1 + x2) / 2} ${top} ${x2} 58" fill="none" stroke="${a.hl ? 'var(--clue)' : 'var(--river)'}" stroke-width="${a.hl ? 4 : 3}"></path>`; if (a.label) g += `<text x="${(x1 + x2) / 2}" y="${top + 12}" text-anchor="middle" font-size="19" class="nl-arc">${a.label}</text>`; });
-    (o.dots || []).forEach((d) => { g += `<circle cx="${X(d.v)}" cy="62" r="${d.big ? 9 : 6}" fill="var(--lantern)" stroke="var(--ink)" stroke-width="1.5"></circle>`; if (d.label !== undefined) g += `<text x="${X(d.v)}" y="38" text-anchor="middle" font-size="21" class="nl-hl">${d.label}</text>`; });
+    // hop labels that would touch are thinned out: every second (or third) one, always the last
+    const arcs = o.arcs || [], gap = arcs.length > 1 ? X(arcs[1].to) - X(arcs[0].to) : W, skip = Math.max(1, Math.ceil((Math.max(0, ...arcs.map((a) => txtW(a.label || '', fs))) + 4) / Math.max(1, gap)));
+    if (skip > 1 && arcs.length > 2) arcs.forEach((a, i) => { if ((arcs.length - 1 - i) % skip) a.label = ''; });
+    // two dots close together: their numbers move apart, and a short hop's number goes above them
+    const named = (o.dots || []).filter((d) => d.label !== undefined).sort((p, q) => p.v - q.v), at = new Map(named.map((d) => [d, X(d.v)]));
+    named.forEach((d, i) => { if (!i) return; const p = named[i - 1], need = (txtW(p.label, fs) + txtW(d.label, fs)) / 2 + 6, over = need - (at.get(d) - at.get(p)); if (over > 0) { at.set(p, at.get(p) - over / 2); at.set(d, at.get(d) + over / 2); } });
+    arcs.forEach((a) => { const x1 = X(a.from), x2 = X(a.to); const top = a.high ? 12 : 26; g += `<path d="M${x1} 58 Q ${(x1 + x2) / 2} ${top} ${x2} 58" fill="none" stroke="${a.hl ? 'var(--clue)' : 'var(--river)'}" stroke-width="${a.hl ? 4 : 3}"></path>`; if (a.label) g += `<text x="${inX((x1 + x2) / 2, a.label, fs, W)}" y="${a.word || (named.length && x2 - x1 < fs * 4) ? 16 : top + 12}" text-anchor="middle" font-size="${fs}" class="nl-arc">${a.label}</text>`; });
+    (o.dots || []).forEach((d) => { g += `<circle cx="${X(d.v)}" cy="62" r="${d.big ? 9 : 6}" fill="var(--lantern)" stroke="var(--ink)" stroke-width="1.5"></circle>`; if (d.label !== undefined) g += `<text x="${inX(at.get(d), d.label, fs, W)}" y="${d.low ? 104 : 40}" text-anchor="middle" font-size="${fs}" class="nl-hl">${d.label}</text>`; });
     if (o.arrow !== undefined && o.arrow !== null) { const x = X(o.arrow); g += `<path d="M${x} 48 l-9 -16 h18 z" fill="var(--clue)"></path>`; }
-    return `<svg class="nl" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Number line from ${m.from} to ${m.from + span}">${g}</svg>`;
+    return `<svg class="nl" viewBox="0 0 ${W} ${H}" width="560" role="img" aria-label="Number line from ${m.from} to ${m.from + span}">${g}</svg>`;
   }
 
   function arrayStep(rows, cols, o = {}) {
@@ -103,6 +114,16 @@
     const m = item.model, steps = item.steps || [], n = steps.length, last = k >= n - 1, sk = item.skill, s = steps[k] || '';
     if (m.type === 'paper') return paperHtml(item, k);
     if (NEW_MODELS.has(m.type)) return newModel(item, 4, k) + (k >= 0 ? paperHtml(item, k) : '');
+    // make 10: the empty boxes fill up when the answer is known
+    if (sk === 'C104') return last ? tenFramesStep(m.a, 10 - m.a, 0) + cap(`${m.a} + ${10 - m.a} = 10`) : tenFramesStep(m.a, 0, 0);
+    // a round number first: the ones move over, then the two new numbers are added
+    if (sk === 'AS09' && m.type === 'add') {
+      const a = m.a, b = m.b, up = 10 - (a % 10), bt = Math.floor(b / 10), bo = b % 10, short = bo < up ? 1 : 0;
+      const pair = (x, y) => `<div class="row" style="gap:28px">${x}<span class="plus">+</span>${y}</div>`;
+      if (k < 0) return pair(blocksHtml(0, Math.floor(a / 10), a % 10), blocksHtml(0, bt, bo)) + cap(`${a} + ${b}`);
+      if (last) return pair(blocksHtml(0, (a + up) / 10, 0), blocksHtml(0, Math.floor((b - up) / 10), (b - up) % 10)) + cap(`${a + up} + ${b - up} = ${a + b}`);
+      return pair(k === 0 ? blocksTake(Math.floor(a / 10), 10, 0, 0, up) : blocksHtml(0, (a + up) / 10, 0), blocksTake(bt - short, bo + 10 * short, 0, up)) + cap(k === 0 ? `${a} + ${up} = ${a + up}` : `${b} − ${up} = ${b - up}`);
+    }
     if (m.type === 'tenframe' && m.remove) return tenFrames(m.a, 0, k >= 0 ? m.remove : 0) + (last ? cap(`${m.a} − ${m.remove} = ${m.a - m.remove}`) : k >= 0 ? cap(`Cross out ${m.remove}.`) : '');
     if (m.type === 'add' || m.type === 'sub') {
       if (sk === 'AS17') {
@@ -166,7 +187,7 @@
         const v = m.from + m.arrowAt * m.step, near = (v - m.from) < (end - v) ? m.from : end;
         const o = { label: base, arrow: k < 0 ? v : null, hlVals: k >= 0 ? [m.from, end] : [] };
         if (k >= 0) o.dots = [{ v, label: v.toLocaleString('en-US') }];
-        if (k >= 1) { o.arcs = [{ from: v, to: near, hl: true, label: 'closer' }]; o.hlVals = [near]; o.dots.push({ v: near, big: true }); }
+        if (k >= 1) { o.arcs = [{ from: v, to: near, hl: true, label: 'closer', word: true }]; o.hlVals = [near]; o.dots.push({ v: near, big: true }); }
         return nlDraw(m, o);
       }
       if (sk === 'AS09') {
@@ -262,9 +283,13 @@
       const hl = k === 0 ? P - 1 : k === 1 ? P - 2 : -1;
       const rows = m.xs.map((x, i) => ({ n: x, op: i === m.xs.length - 1 ? '+' : '', hl: true })).concat([{ n: total, total: true, blank: !last }]);
       const notes = [];
+      if (sk === 'C106') { // three one-digit numbers: make a ten first, no tens line
+        const z = total - 10;
+        return pvTable(rows, P, -1) + (k < 0 ? '' : cap('Make a ten first.') + cap(last ? `10 + ${z} = ${total}` : /\d+ \+ \d+ = 10/.exec(steps[0])[0]));
+      }
       if (k >= 0) notes.push(`Ones: ${onesSum}`);
-      if (k >= 1) notes.push(`Tens: ${tensSum} tens = ${tensSum * 10}`);
-      if (last) notes.push(`${tensSum * 10} + ${onesSum} = ${total}`);
+      if (k >= 1 && tensSum) notes.push(`Tens: ${tensSum} tens = ${tensSum * 10}`);
+      if (last && tensSum) notes.push(`${tensSum * 10} + ${onesSum} = ${total}`);
       return pvTable(rows, P, hl) + (notes.length ? cap(notes.join(' · ')) : '');
     }
     if (m.type === 'complement') {
@@ -292,6 +317,8 @@
     // check the answer another way
     if (x && x.check) frames.push({ pose: 'think', text: x.check, visual: stepVisual(demo, steps.length - 1) });
     frames.push({ pose: 'cheer', text: 'That’s how it works! Now it’s your turn.', visual: stepVisual(demo, steps.length - 1), history: c.history });
+    // a question with no picture and nothing to write yet still shows its words
+    frames.forEach((f) => { if (!String(f.visual || '').trim()) f.visual = `<p class="prompt">${escM(demo.prompt)}</p>`; });
     return frames;
   }
 

@@ -121,7 +121,7 @@
   const GRADE_LABEL = { '1': 'Grade 1', '2': 'Grade 2', '3': 'Grade 3', '4': 'Grade 4', '5': 'Grade 5', other: 'Homeschool or not sure' };
   const focusOf = (ch) => (ch && [1, 2, 3, 4, 5].includes(ch.focus) ? ch.focus : 'all');
   const gradeOptions = (sel, withUnset) => (withUnset ? `<option value="" ${!sel ? 'selected' : ''}>Not set</option>` : '') + E.SCHOOL_GRADES.map((g) => `<option value="${g}" ${String(sel) === g ? 'selected' : ''}>${GRADE_LABEL[g]}</option>`).join('');
-  const gradeNote = (g) => g === 'other' ? 'Pip will follow the learning path from wherever the placement walk shows your child is ready.' : '';
+  const gradeNote = (g) => g === 'other' ? 'Pip will follow the learning path from wherever the Discovery Adventure shows your child is ready.' : '';
   const REGIONS = [
     { id: 'meadows', name: 'Place Value Peaks', what: 'Place value' },
     { id: 'river', name: 'Addition Adventure', what: 'Adding and subtracting' },
