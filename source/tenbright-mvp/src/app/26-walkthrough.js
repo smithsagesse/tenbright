@@ -65,11 +65,14 @@
     const W = 400, pad = 30, H = 124, fs = picFs(W, 20), span = m.step * (m.marks - 1);
     const X = (v) => pad + ((v - m.from) / span) * (W - 2 * pad);
     let g = `<line x1="${pad}" y1="62" x2="${W - pad}" y2="62" stroke="var(--ink)" stroke-width="3"></line>`;
+    const labs = Array.from({ length: m.marks }, (_, i) => { const v = m.from + i * m.step, l = o.label(i, v); return { l, x: inX(X(v), l, fs, W) }; }), shown = labs.filter((t) => t.l !== '');
+    // two numbers side by side near the right end ("900", "1000"): the left one moves a little to the left
+    for (let i = shown.length - 2; i >= 0; i--) shown[i].x = Math.min(shown[i].x, shown[i + 1].x - (txtW(shown[i].l, fs) + txtW(shown[i + 1].l, fs)) / 2 - 5);
     for (let i = 0; i < m.marks; i++) {
       const v = m.from + i * m.step, x = X(v);
       g += `<line x1="${x}" y1="52" x2="${x}" y2="72" stroke="var(--ink)" stroke-width="2"></line>`;
-      const l = o.label(i, v);
-      if (l !== '') g += `<text x="${inX(x, l, fs, W)}" y="104" text-anchor="middle" font-size="${fs}"${o.hlVals && o.hlVals.includes(v) ? ' class="nl-hl"' : ''}>${l}</text>`;
+      const l = labs[i].l;
+      if (l !== '') g += `<text x="${labs[i].x}" y="104" text-anchor="middle" font-size="${fs}"${o.hlVals && o.hlVals.includes(v) ? ' class="nl-hl"' : ''}>${l}</text>`;
     }
     // hop labels that would touch are thinned out: every second (or third) one, always the last
     const arcs = o.arcs || [], gap = arcs.length > 1 ? X(arcs[1].to) - X(arcs[0].to) : W, skip = Math.max(1, Math.ceil((Math.max(0, ...arcs.map((a) => txtW(a.label || '', fs))) + 4) / Math.max(1, gap)));

@@ -152,7 +152,7 @@ with sync_playwright() as p:
             assert st[:6] == ['placed'] * 6 and st[6] != 'placed', 'strand credit: %s' % st
             pg.evaluate("() => window.__tbView('dashboard')"); pg.locator('[data-act="dashChild"]', has_text='Cy').click()
             found = pg.locator('section.card', has_text='What the Discovery Adventure found').inner_text()
-            assert 'time to the minute' in found and 'area of a rectangle' in found, found
+            assert 'Time to the minute' in found and 'Area of a rectangle' in found, found
         # 8. the privacy notice lists the new answers
         pg.evaluate("() => window.__tbView('privacy')")
         assert 'two optional answers about how the child feels about math' in pg.locator('main').inner_text()
