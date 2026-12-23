@@ -1010,7 +1010,7 @@
     GE05(it) {
       const st = it.steps;
       if (st.length !== 2) return null;
-      return { meaning: ['A quadrilateral is any shape with 4 straight sides.', 'Some have special names because of their sides and corners.'], say: [st[0], st[1]], check: 'Check: look at the sides, then the corners.' };
+      return { meaning: ['A quadrilateral is any shape with 4 straight sides.', /best name/.test(it.prompt) ? 'More than one name can fit. The best name is the most exact one.' : 'Some have special names because of their sides and corners.'], say: [st[0], st[1]], check: 'Check: look at the sides, then the corners.' };
     },
     GE06(it) {
       const st = it.steps;

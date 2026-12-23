@@ -262,7 +262,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
   questions without the picture or numbers they need (all of PV11 and F302).
-- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed, and so are the 28 "polish" findings (owner, Dec 23: "Yes, start on the 28 'polish' findings next"); the 146 shorter sentences are in too (owner, Dec 23: "Start on the 146 shorter sentences next").** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
+- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed, and so are the 28 "polish" findings (owner, Dec 23: "Yes, start on the 28 'polish' findings next"); the 146 shorter sentences are in too (owner, Dec 23: "Start on the 146 shorter sentences next").** M7 is decided (see Trapezoid below). One "should fix" finding is still the owner's: P2 (company name, address, email, phone).
   Rules to keep (`test/content_fixes.test.js`, `test/content_fixes_test.py`): a worksheet question prints the picture or the two
   numbers it needs in every section (`wbNeedsPic`, `wbSign`), and pictures print in colour (`print-color-adjust: exact`: blocks
   and shading are backgrounds, which browsers otherwise leave out); cheat sheets print every step; the asked digit appears once
@@ -287,6 +287,10 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   lines at 10; none of the old long sentences comes back. Wording adapted from the approved list where it would mislead: C101 says "Say 82. Then count 1 more." (never the
   answer in step 1), numbers of 100 or more say "Then do the next place.", stories use the name and never "he" for a child, "First come tenths. Next come hundredths."; the
   piggy bank and toy shelf idea checks answer "More" or "Less". MX1 (multiplying) keeps its longer line, because a shorter one would repeat M09's.
+- **Trapezoid (owner's definition, Dec 23, 2026, closes M7):** "A trapezoid is a four-sided shape with at least one pair of opposite sides that are parallel." The GE05 lesson says it word for
+  word. So every parallelogram, rectangle, rhombus and square is a trapezoid too (the `family` lists in shapes.js), never "only one pair" as the rule. "Trapezoid" is not offered as a wrong name for a square,
+  rectangle or rhombus in GE10 and GE14 (`wrongName`) or beside one in Shape Match; GE05 still offers it when asking for the best name, and explains that the best name is the most exact one. GE06 does not ask about
+  trapezoids yet. Some school programs outside the US teach "only one pair": ask the native reviewers. Test: `test/trapezoid.test.js`.
 - **Translation gaps** (`test/translation_gaps_test.py`): about 121,000 spoken and lesson lines are checked in all six languages; one line without a translation fails the
   gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
@@ -802,7 +806,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   repeat) and `test/path_test.py`.
 - **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.32 MB in bytes on Dec 4, 2026; the build printed characters, about 0.35 MB less, until then).
 - **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
-  rectangle, rhombus, parallelogram, quadrilateral); trapezoids are left out because textbooks define them two ways. "Is every
+  rectangle, rhombus, parallelogram, quadrilateral); trapezoids are not asked (the owner chose the definition on Dec 23, 2026). "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
   rectangle or rhombus (3), parallelogram (2). Picture `quad` gains `para`. Wording flagged for the specialist review.
 - **Grade 1 measuring (done Dec 1):** MS09 Order by length (1.MD.A.1; which ribbon is longest or shortest from a picture of

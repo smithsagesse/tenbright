@@ -678,6 +678,18 @@
         "UX",
         "PV"
       ]
+    },
+    {
+      "id": "trapezoid-definition",
+      "name": "One trapezoid definition everywhere (owner, Dec 23, 2026): at least one pair of opposite sides is parallel; a true name is never offered as a wrong answer for a square, rectangle or rhombus",
+      "since": "2026-12-23",
+      "suites": [
+        "trapezoid.test.js"
+      ],
+      "score": [
+        "EE",
+        "PV"
+      ]
     }
   ],
   "retired": []

@@ -285,8 +285,8 @@
     // Dec 1, 2026, fifth slice
     GE05: S('Kinds of quadrilaterals', 'shapes', ['GE01'], '3.G.A.1'),
     GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3'),
-    // shape families (5.G.B.3-4): only the families every Common Core source agrees on; trapezoids are left out because
-    // textbooks define them two ways
+    // shape families (5.G.B.3-4): trapezoids are not asked here yet. The app's definition (owner, Dec 23, 2026): at least
+    // one pair of opposite sides is parallel, so every parallelogram, rectangle, rhombus and square is a trapezoid too
     GE06: S('Shape families', 'shapes', ['GE05'], '5.G.B.3'),
     // Grade 1 measuring (Dec 1, 2026): ordering lengths and measuring with same-size units
     MS09: S('Order by length', 'workshop', ['C101'], '1.MD.A.1'),
@@ -512,7 +512,7 @@
     square: { sides: 'All 4 sides are the same length.', why: 'It has 4 right angles too, so it is a square.', right: 4, par: 2 },
     rectangle: { sides: 'Opposite sides are the same length.', why: 'It has 4 right angles, so it is a rectangle.', right: 4, par: 2 },
     rhombus: { sides: 'All 4 sides are the same length.', why: 'It has no right angles, so it is a rhombus.', right: 0, par: 2 },
-    trapezoid: { sides: 'Only one pair of sides is parallel.', why: 'One pair of parallel sides makes a trapezoid.', right: 0, par: 1 }
+    trapezoid: { sides: 'One pair of opposite sides is parallel.', why: 'One pair is enough, so it is a trapezoid.', right: 0, par: 1 }
   };
   const QUAD_FACTS = [
     ['Is every square a rectangle?', 'Yes', 'A square has 4 right angles, so it is a rectangle too.'],
@@ -528,13 +528,16 @@
   const SOLID1 = ['cube', 'cuboid', 'sphere', 'cylinder', 'cone', 'squarepyramid'];
   const SOLID2 = ['cube', 'cuboid', 'triprism', 'squarepyramid', 'tripyramid', 'hexprism', 'pentpyramid'];
   const SOLID_FACE = { cube: 'square', cuboid: 'rectangle', triprism: 'rectangle', squarepyramid: 'square', tripyramid: 'triangle', hexprism: 'hexagon', pentpyramid: 'pentagon' };
+  // a square, a rectangle and a rhombus are trapezoids too, so "trapezoid" is never offered as a wrong name for one
+  const isTrap = (id) => ((SH.SHAPES_2D[id] || {}).family || []).includes('trapezoid');
+  const wrongName = (id) => (name) => !(name === 'trapezoid' && isTrap(id));
   const shuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const aName = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w; // "an oval", "an octagon"
   const countTo = (n) => Array.from({ length: n }, (_, i) => i + 1).join(', ');
   // why a flat shape has its name: what a child can see (sides, corners, round parts)
   function flatSteps(id) {
     const D = SH.SHAPES_2D[id];
-    const look = { circle: 'It is round all the way around, with no corners.', oval: 'It is round, but stretched. It has no corners.', semicircle: 'It has 1 curved side and 1 straight side.', square: 'It has 4 equal sides. It has 4 square corners.', rectangle: 'It has 4 straight sides and 4 square corners.', trapezoid: 'It has 4 straight sides. Only 2 sides go the same way.' }[id] || 'It has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.';
+    const look = { circle: 'It is round all the way around, with no corners.', oval: 'It is round, but stretched. It has no corners.', semicircle: 'It has 1 curved side and 1 straight side.', square: 'It has 4 equal sides. It has 4 square corners.', rectangle: 'It has 4 straight sides and 4 square corners.', trapezoid: 'It has 4 straight sides. 2 sides across from each other go the same way.' }[id] || 'It has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.';
     return [look, 'So it is ' + aName(D.name) + '.'];
   }
   function solidSteps(id) {
@@ -1645,7 +1648,7 @@
       const k = r.next(), color = r.pick(SHAPE_COLORS);
       if (k < 0.4) {
         const id = r.pick(FLAT1), D = SH.SHAPES_2D[id], name = D.name, rot = D.curved ? 0 : r.pick([0, 0, 15, 30, 45, 90]);
-        return textChoice('GE10', 'What is this shape called?', name, shuf(r, FLAT1.filter((x) => SH.SHAPES_2D[x].name !== name).map((x) => SH.SHAPES_2D[x].name)).slice(0, 3), flatSteps(id), { type: 'flat', id, color, rot }, r);
+        return textChoice('GE10', 'What is this shape called?', name, shuf(r, FLAT1.filter((x) => SH.SHAPES_2D[x].name !== name).map((x) => SH.SHAPES_2D[x].name)).filter(wrongName(id)).slice(0, 3), flatSteps(id), { type: 'flat', id, color, rot }, r);
       }
       if (k < 0.6) {
         const id = r.pick(['triangle', 'righttriangle', 'square', 'rectangle', 'trapezoid', 'hexagon']), D = SH.SHAPES_2D[id], rot = r.pick([0, 20, 45, 90]);
@@ -1700,7 +1703,7 @@
     GE14(r) {
       const id = r.pick(Object.keys(SH.COMPOSE)), C = SH.COMPOSE[id], k = r.next(), same = C.piece === C.whole, pl = (same ? 'small ' : '') + SH.SHAPES_2D[C.piece].plural, whole = (same ? 'big ' : '') + C.whole;
       if (k < 0.45) return num('GE14', 'How many ' + pl + ' like this fill the ' + whole + '?', C.n, { SH3: 1 }, ['Think of adding more ' + pl + '. Stop when the shape is full.', countTo(C.n) + '. So ' + C.n + ' ' + pl + ' fill it.'], { type: 'compose', id, placed: 1 });
-      if (k < 0.75 || same) return textChoice('GE14', 'What shape do these ' + C.n + ' ' + pl + ' make together?', C.whole, shuf(r, ['square', 'rectangle', 'hexagon', 'trapezoid', 'triangle'].filter((x) => x !== C.whole)).slice(0, 3), ['Look at the outline around all the pieces.', 'Together they make a ' + C.whole + '.'], { type: 'compose', id, placed: C.n }, r);
+      if (k < 0.75 || same) return textChoice('GE14', 'What shape do these ' + C.n + ' ' + pl + ' make together?', C.whole, shuf(r, ['square', 'rectangle', 'hexagon', 'trapezoid', 'triangle'].filter((x) => x !== C.whole)).filter(wrongName(C.whole)).slice(0, 3), ['Look at the outline around all the pieces.', 'Together they make a ' + C.whole + '.'], { type: 'compose', id, placed: C.n }, r);
       const m = r.int(2, 4);
       return num('GE14', C.n + ' ' + pl + ' make 1 ' + C.whole + '. How many ' + pl + ' make ' + m + ' ' + SH.SHAPES_2D[C.whole].plural + '?', C.n * m, { M15: C.n + m }, ['Each ' + C.whole + ' needs ' + C.n + ' ' + pl + '.', Array(m).fill(C.n).join(' + ') + ' = ' + C.n * m], { type: 'compose', id, placed: C.n });
     },
@@ -2648,7 +2651,9 @@
     return null;
   }
   function slMatch(r) {
-    const names = shuf(r, [...new Set(SL_FLAT.concat(['hexagon', 'pentagon', 'octagon']).map((id) => SH.SHAPES_2D[id].name))]).slice(0, 4);
+    // never a trapezoid beside a square, a rectangle or a rhombus: that name would fit both shapes
+    const names = shuf(r, [...new Set(SL_FLAT.concat(['hexagon', 'pentagon', 'octagon']).map((id) => SH.SHAPES_2D[id].name))])
+      .filter((n, i, all) => (n === 'trapezoid' ? !all.slice(0, i).some(isTrap) : !(isTrap(n) && all.slice(0, i).includes('trapezoid')))).slice(0, 4);
     const ids = names.map((n) => r.pick(SL_FLAT.concat(['octagon']).filter((id) => SH.SHAPES_2D[id].name === n)));
     return { act: 'match', skill: 'GE10', prompt: 'Tap a shape, then tap its name.', shapes: ids.map((id) => ({ id, name: SH.SHAPES_2D[id].name, color: r.pick(SHAPE_COLORS), rot: SH.SHAPES_2D[id].curved ? 0 : r.pick([0, 20, 45]) })), names: shuf(r, names) };
   }

@@ -41,7 +41,7 @@ for (const [id, D] of Object.entries(S.SHAPES_2D)) {
 // the catalog's family facts (a square is a rectangle and a rhombus; a parallelogram is not a rectangle)
 const fam = (id) => S.SHAPES_2D[id].family;
 ok(fam('square').includes('rectangle') && fam('square').includes('rhombus') && fam('square').includes('parallelogram'), 'square families');
-ok(!fam('rhombus').includes('rectangle') && !fam('parallelogram').includes('rhombus') && !fam('trapezoid').includes('parallelogram'), 'families that do not hold');
+ok(!fam('rhombus').includes('rectangle') && !fam('parallelogram').includes('rhombus') && !fam('trapezoid').includes('parallelogram') && !fam('kite').includes('trapezoid'), 'families that do not hold');
 for (const [id, D] of Object.entries(S.SHAPES_3D)) {
   for (const yaw of [0, 30, 75, 160, 250]) for (const pitch of [10, 25, 40]) wellFormed(S.svg3d(id, { yaw, pitch, show: { vertices: true }, label: D.name }), id);
   for (const hl of ['faces', 'edges', 'vertices']) wellFormed(S.svg3d(id, { highlight: hl }), id + ' ' + hl);
