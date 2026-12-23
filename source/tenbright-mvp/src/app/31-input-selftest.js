@@ -94,7 +94,7 @@
                 if (Math.abs(want - +mm[4]) > 1e-9) fail('false equation: ' + mm[0]);
               }
               // blocks shown must match their label
-              panel.querySelectorAll('.blocks[aria-label]').forEach((b) => { const [h, t, o] = (b.getAttribute('aria-label').match(/\d+/g) || []).map(Number); checks++; if (b.querySelectorAll('.hund:not(.gone-b)').length !== h || b.querySelectorAll('.ten:not(.gone-b)').length !== t || b.querySelectorAll('.one:not(.gone-b)').length !== o) fail('block count'); });
+              panel.querySelectorAll('.blocks[aria-label]').forEach((b) => { const lab = b.getAttribute('aria-label'), said = (w) => Number((new RegExp('(\\d+) ' + w).exec(lab) || [0, 0])[1]), h = said('hundreds?'), t = said('tens?'), o = said('ones?'); checks++; if (!/\d+ tens?, \d+ ones?$/.test(lab)) fail('block label'); if (b.querySelectorAll('.hund:not(.gone-b)').length !== h || b.querySelectorAll('.ten:not(.gone-b)').length !== t || b.querySelectorAll('.one:not(.gone-b)').length !== o) fail('block count'); });
               const tfRow = panel.querySelector('.row[aria-label^="Ten-frames with"]');
               if (tfRow) { const want = +tfRow.getAttribute('aria-label').match(/\d+/)[0]; const filled = tfRow.querySelectorAll('b').length; checks++; if (filled !== want) fail('ten-frame count ' + filled + ' vs ' + want); }
               const groups = panel.querySelector('.groups[aria-label]');
