@@ -262,7 +262,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
   questions without the picture or numbers they need (all of PV11 and F302).
-- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed, and so are the 28 "polish" findings (owner, Dec 23: "Yes, start on the 28 'polish' findings next"); the 146 shorter sentences wait for approval.** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
+- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed, and so are the 28 "polish" findings (owner, Dec 23: "Yes, start on the 28 'polish' findings next"); the 146 shorter sentences are in too (owner, Dec 23: "Start on the 146 shorter sentences next").** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
   Rules to keep (`test/content_fixes.test.js`, `test/content_fixes_test.py`): a worksheet question prints the picture or the two
   numbers it needs in every section (`wbNeedsPic`, `wbSign`), and pictures print in colour (`print-color-adjust: exact`: blocks
   and shading are backgrounds, which browsers otherwise leave out); cheat sheets print every step; the asked digit appears once
@@ -283,6 +283,10 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   box (`blocksLabel`, `blocksStep`); a number sentence stays on one line and shrinks, never below 20 px (`oneLine`, `fitOneLine`); a race keypad's one extra key replaces
   Clear; the Growth Lab lists Jar A first and starts at 2 years; every lesson opens with something to think about; speed is never the reason to learn a skill; "We have
   1 ten", never "There are 1 ten"; "fewer" is a counting word for the {T} slot in i18n.js.
+- **Shorter-sentence rules to keep** (`test/content_short.test.js`): one idea a sentence; what Pip did and every real-life line stay at 14 words or fewer, Grade 1 real-life
+  lines at 10; none of the old long sentences comes back. Wording adapted from the approved list where it would mislead: C101 says "Say 82. Then count 1 more." (never the
+  answer in step 1), numbers of 100 or more say "Then do the next place.", stories use the name and never "he" for a child, "First come tenths. Next come hundredths."; the
+  piggy bank and toy shelf idea checks answer "More" or "Less". MX1 (multiplying) keeps its longer line, because a shorter one would repeat M09's.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 
