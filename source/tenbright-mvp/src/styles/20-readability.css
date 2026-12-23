@@ -22,4 +22,4 @@
 :root[data-theme="dark"] svg.mpic, :root[data-theme="dark"] .sl-card svg, :root[data-theme="dark"] .sl-step svg, :root[data-theme="dark"] .sl-mini svg, :root[data-theme="dark"] .sl-th svg { background: #EEF1F8; border-radius: 16px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) svg.mpic, :root:not([data-theme="light"]) .sl-card svg, :root:not([data-theme="light"]) .sl-step svg, :root:not([data-theme="light"]) .sl-mini svg, :root:not([data-theme="light"]) .sl-th svg { background: #EEF1F8; border-radius: 16px; } }
 textarea { font-size: var(--fs-min); }
-@media (max-width: 560px) { svg.mpic.prot { width: calc(100% + 24px); max-width: none; margin-inline: -12px; } }
+@media (max-width: 560px) { svg.mpic.prot { width: calc(100% + 12px); max-width: none; margin-inline: -6px; } }

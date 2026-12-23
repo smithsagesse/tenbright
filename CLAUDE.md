@@ -262,7 +262,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
   questions without the picture or numbers they need (all of PV11 and F302).
-- **The 12 "fix first" findings are fixed (owner, Dec 23, 2026: "Fix 12 and update links"); the other 55 and the 146 sentences wait for approval.**
+- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed; the 28 "polish" findings and the 146 sentences wait for approval.** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
   Rules to keep (`test/content_fixes.test.js`, `test/content_fixes_test.py`): a worksheet question prints the picture or the two
   numbers it needs in every section (`wbNeedsPic`, `wbSign`), and pictures print in colour (`print-color-adjust: exact`: blocks
   and shading are backgrounds, which browsers otherwise leave out); cheat sheets print every step; the asked digit appears once
@@ -271,6 +271,13 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   tables have four headings (Th H T O when narrow); no picture is wider than its card at 375, 760 and 1280 px; the Lantern Line
   says which way the spot is (`lineVerdict`), with no percentages. Sheet codes made before Dec 23 print the same questions
   except for C103, PV04, F401 and F503.
+- **"Should fix" rules to keep** (`test/content_should.test.js`, `test/content_should_test.py`): every number label on a question or lesson
+  picture is at least 15 px on a phone (`picFs`, `inX`; the drawing's width is 308 px on a 375 px phone; the protractor's rows and
+  Number Friends part labels are not covered yet); printed numbers are 9 pt or more and no screen card prints (`wbPicBox`, `onPaper`);
+  "Write it on your paper" shows only real number sentences (`paperProblem`), a story problem says "Draw the story on your paper.";
+  blocks taken away stay, crossed out (`blocksTake`, `.gone-b`); a story box `[label, value, 'after']` waits until the child has
+  answered; AS17 choices never start with "Because", and Pip's closing sentence is the item's `because`; one thing is named as one;
+  a real thing is never named for its own shape; no speed words; the starting walk is always the "Discovery Adventure".
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 
@@ -329,7 +336,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 69 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 71 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
