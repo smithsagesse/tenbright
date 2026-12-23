@@ -17,7 +17,7 @@
       if (!best || it.steps.length < best.steps.length) best = it;
       if (best.steps.length <= 4) break;
     }
-    return best && { prompt: best.prompt, sign: wbIsSign(best) ? [best.a, best.b] : null, steps: best.steps, it: best };
+    return best && { prompt: wbAsk(best.prompt), sign: wbIsSign(best) ? [best.a, best.b] : null, steps: best.steps, it: best };
   }
   function cheatSheetPlan(region, grade) {
     const ids = csSkills(region, grade), seen = new Set(), ways = [];
@@ -59,7 +59,7 @@
     return `<main class="stage wb-main">
       <div class="topbar wb-controls"><button class="kbtn" data-act="csBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Cheat sheet</h1><span style="width:64px"></span></div>
       <section class="panel wb-controls wb-panel">
-        <p class="wb-lead">${c.adult ? 'Print this page, or choose Save as PDF in the print window.' : 'Ask a grown-up to print this page. Keep it next to you while you practice.'}</p>
+        <p class="wb-lead">${c.adult ? 'For the grown-up: print this page, or save it as a PDF.' : 'Ask a grown-up to print this page. Keep it next to you while you practice.'}</p>
         ${gs.length > 1 ? `<div class="row wb-levels" role="group" aria-label="Grade">${gb}</div>` : ''}
         <div class="row"><button class="kbtn big" data-act="csPrint">Print or save as PDF</button></div>${note}
       </section>

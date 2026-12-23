@@ -1,14 +1,16 @@
   // ---------- models ----------
+  // a number with no hundreds is told as tens and ones only: no empty hundreds place in the picture or its description
+  const blocksLabel = (h, t, o) => (h ? `${h} hundreds, ` : '') + `${t} tens, ${o} ones`;
   function blocksHtml(h, t, o) {
-    return `<div class="blocks" aria-label="${h} hundreds, ${t} tens, ${o} ones">
-      <div class="bgroup">${'<span class="hund"></span>'.repeat(h)}</div>
+    return `<div class="blocks" aria-label="${blocksLabel(h, t, o)}">
+      ${h ? `<div class="bgroup">${'<span class="hund"></span>'.repeat(h)}</div>` : ''}
       <div class="bgroup">${'<span class="ten"></span>'.repeat(t)}</div>
       <div class="bgroup" style="max-width:60px">${'<span class="one"></span>'.repeat(o)}</div></div>`;
   }
   // tens and ones with some crossed out (taken away) or ringed (just moved over)
   function blocksTake(t, o, goneT, goneO, ringO) {
     const row = (cls, n, gone, ring) => Array.from({ length: n }, (_, i) => `<span class="${cls}${i >= n - gone ? ' gone-b' : ring && i >= n - ring ? ' ringed' : ''}"></span>`).join('');
-    return `<div class="blocks" aria-label="0 hundreds, ${t - goneT} tens, ${o - goneO} ones"><div class="bgroup">${row('ten', t, goneT)}</div><div class="bgroup" style="max-width:60px">${row('one', o, goneO, ringO)}</div></div>`;
+    return `<div class="blocks" aria-label="${blocksLabel(0, t - goneT, o - goneO)}"><div class="bgroup">${row('ten', t, goneT)}</div><div class="bgroup" style="max-width:60px">${row('one', o, goneO, ringO)}</div></div>`;
   }
   // one heading over every digit; four-place tables show Th, H, T, O where the full words do not fit (style .pv4)
   const pvHeads = (names) => names.map((h) => (names.length > 3 ? `<span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true" data-notr>${h === 'THOUSANDS' ? 'Th' : h[0]}</span>` : h));

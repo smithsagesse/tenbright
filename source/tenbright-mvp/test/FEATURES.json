@@ -648,6 +648,21 @@
         "UX",
         "PV"
       ]
+    },
+    {
+      "id": "content-polish",
+      "name": "Content review polish (28 findings): printed sheets that say Write and use commas, drawing tasks that fit the numbers, cheat-sheet numbers that print whole, no empty hundreds box, number sentences on one line, a clear hint picture, Jar A first in the Growth Lab, one keypad, lesson openings that ask, plain wording and no speed as a reason",
+      "since": "2026-12-23",
+      "suites": [
+        "content_polish.test.js",
+        "content_polish_test.py"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "UX",
+        "PV"
+      ]
     }
   ],
   "retired": []

@@ -554,7 +554,7 @@
     square: { clue: 'A shape has 4 sides of the same length and 4 right angles.', has: 'It has 4 equal sides and 4 right angles.', why: 'So it is a square, the most exact name.', names: ['quadrilateral', 'parallelogram', 'rectangle', 'rhombus'] },
     rectangle: { clue: 'A shape has 4 right angles. But its sides are not all the same length.', has: 'It has 4 right angles.', why: 'Its sides are not all equal, so it is a rectangle, not a square.', names: ['quadrilateral', 'parallelogram', 'rectangle'] },
     rhombus: { clue: 'A shape has 4 sides of the same length, but no right angles.', has: 'It has 4 equal sides.', why: 'It has no right angles, so it is a rhombus, not a square.', names: ['quadrilateral', 'parallelogram', 'rhombus'] },
-    parallelogram: { clue: 'A shape has 2 pairs of parallel sides. It has no right angles. Its sides are not all the same length.', has: 'It has 2 pairs of parallel sides.', why: 'No right angles and no 4 equal sides, so it is a parallelogram.', names: ['quadrilateral', 'parallelogram'] }
+    parallelogram: { clue: 'A shape has 2 pairs of parallel sides. It has no right angles. Its sides are not all the same length.', has: 'It has 2 pairs of parallel sides.', why: 'It has no right angles. Its 4 sides are not all equal. So it is a parallelogram.', names: ['quadrilateral', 'parallelogram'] }
   };
   const FAMILY_FACTS = [
     ['Is every square a parallelogram?', 'Yes', 'A square has 2 pairs of parallel sides, so it is a parallelogram.'],
@@ -1075,9 +1075,9 @@
       if (b < 1000) b = a + 10;
       if (a !== b && r.next() < 0.4) {
         const big = Math.max(a, b), small = Math.min(a, b);
-        return num('F402', 'Type the greater number: ' + fmt(a) + ' or ' + fmt(b) + '?', big, {}, ['More digits means a bigger number. Same number of digits? Compare from the left.', fmt(big) + ' > ' + fmt(small)], { type: 'pvbig2', a, b }, { a, b, big: true });
+        return num('F402', 'Type the greater number: ' + fmt(a) + ' or ' + fmt(b) + '?', big, {}, ['A whole number with more digits is bigger. Same number of digits? Compare from the left.', fmt(big) + ' > ' + fmt(small)], { type: 'pvbig2', a, b }, { a, b, big: true });
       }
-      return signItem('F402', fmt(a), fmt(b), signOf(a, b), {}, ['More digits means a bigger number. Same number of digits? Compare from the left.', fmt(a) + ' ' + signOf(a, b) + ' ' + fmt(b)], { type: 'pvbig2', a, b }, { na: a, nb: b });
+      return signItem('F402', fmt(a), fmt(b), signOf(a, b), {}, ['A whole number with more digits is bigger. Same number of digits? Compare from the left.', fmt(a) + ' ' + signOf(a, b) + ' ' + fmt(b)], { type: 'pvbig2', a, b }, { na: a, nb: b });
     },
     F403(r) {
       const base = r.pick([1000, 10000]), n = base === 1000 ? r.int(1001, 99999) : r.int(10001, 999999);
@@ -1482,7 +1482,7 @@
       const read = 'There are ' + hi.n + ' ' + hi.t + ' and ' + lo.n + ' ' + lo.t + '.';
       if (k < 0.4) return num('DA02', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many more ' + hi.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: hi.n }, [read, hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
       if (k < 0.75) return num('DA02', 'Put the ' + hi.t + ' and the ' + lo.t + ' together. How many is that?', hi.n + lo.n, { DG1: hi.n, M14: hi.n - lo.n }, [read, hi.n + ' + ' + lo.n + ' = ' + (hi.n + lo.n)], model);
-      return num('DA02', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many fewer of the ' + lo.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: lo.n }, [read, hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
+      return num('DA02', 'Compare the ' + hi.t + ' and the ' + lo.t + '. How many fewer ' + lo.t + ' are there?', hi.n - lo.n, { M14: hi.n + lo.n, DG1: lo.n }, [read, hi.n + ' − ' + lo.n + ' = ' + (hi.n - lo.n)], model);
     },
     DA03(r) {
       const s = r.pick([2, 5, 10]), pic = r.next() < 0.5, half = pic && s !== 5;
@@ -1952,7 +1952,7 @@
       const wrong = base.predicted[r.pick(keys)], res = check(base, wrong);
       if (res.correct || !PIP_DID[res.misconception]) continue;
       const mis = res.misconception;
-      const shown = /= \?$/.test(base.prompt) ? base.prompt.replace(/= \?$/, '= ' + wrong) : base.prompt + ' Pip answered ' + wrong + '.';
+      const shown = /= \?$/.test(base.prompt) ? base.prompt.replace(/= \?$/, '= ' + wrong) : base.prompt + (/[.?!]$/.test(base.prompt) ? '' : '.') + ' Pip wrote ' + wrong + '.';
       // wrong reasons come from the same topic, so the child has to think about this problem
       const family = MIS_FAMILIES.find((f) => f.includes(mis)) || Object.keys(PIP_DID);
       const pool = family.filter((k) => k !== mis && PIP_DID[k]);
@@ -2022,7 +2022,7 @@
     C101: 'People count when they check how many tickets, seats or steps there are.',
     C102: 'You add when you put two groups of toys or snacks together.',
     C103: 'Some cookies get eaten. You take away to find what is left.',
-    C104: 'Pairs that make 10 help you count money and points fast.',
+    C104: 'Pairs that make 10 help you count money.',
     C105: 'Doubles help when you buy two of the same thing.',
     C106: 'You add three numbers to find a score over three turns.',
     C107: 'A missing number tells you how many more you need for a game.',
@@ -2036,16 +2036,16 @@
     PV01: 'Ten pennies make a dime, just like 10 ones make 1 ten.',
     PV02: 'Ten dimes make a dollar, just like 10 tens make 100.',
     PV03: 'Shops count big amounts in boxes of 100, packs of 10 and ones.',
-    PV04: 'The place of a digit tells you the price. Is it 5 dollars or 500 dollars?',
-    PV05: 'Builders and shops break numbers into hundreds, tens and ones to count fast.',
+    PV04: 'Is it 5 dollars or 500 dollars? The place of the 5 tells you.',
+    PV05: 'Shops count in hundreds, tens and ones.',
     PV06: 'Checks and tickets write numbers in words.',
-    PV07: 'Skip-counting helps you count nickels, dimes and boxes fast.',
+    PV07: 'Skip-counting helps you count nickels, dimes and boxes.',
     PV08: 'A zero holds a place, so 105 and 15 are very different prices.',
     PV09: 'A cashier can swap 1 ten for 10 ones to make change.',
     PV10: 'You compare big numbers to find the cheaper price or the bigger crowd.',
     PV11: 'A number line works like a road map or a ruler.',
     PV12: 'Prices can go up by 10 or 100 dollars. Adding 10 or 100 helps then.',
-    PV13: 'People round to the nearest 10 to make a quick plan.',
+    PV13: 'People round to the nearest 10 to make a plan.',
     PV14: 'People round to the nearest 100 when they guess crowds or costs.',
     AS01: 'You add and take away to keep score in a game.',
     AS02: 'Making a ten helps you count change and points in your head.',
@@ -2070,15 +2070,15 @@
     MU04: 'Skip-counting helps you find the cost of many things with the same price.',
     MU05: 'Turn-around facts: 3 rows of 5 is the same as 5 rows of 3.',
     MU06: 'Facts with 2, 5 and 10 help you count coins and pairs of socks.',
-    MU07: 'Times 0 and times 1 help you check costs fast.',
+    MU07: 'Times 0 and times 1 help you check a cost.',
     MU08: 'Doubling helps you scale a recipe for more people.',
     MU09: 'Facts with 3 and 6 help with packs of 3 and 6. Think of juice boxes.',
-    MU10: 'Facts with 9 help you find the cost of 9 things fast.',
+    MU10: 'Facts with 9 help you find the cost of 9 things.',
     MU11: 'Facts with 7 help you count days in weeks.',
     MU12: 'Square facts help you find the tiles in a square floor.',
     MU13: 'A missing factor tells you how many packs to buy.',
     MU14: 'Multiplying by tens helps you find costs like 4 tickets at 20 dollars.',
-    MU15: 'Patterns help you check a times fact quickly.',
+    MU15: 'Patterns help you check a times fact.',
     MU16: 'Times facts help with prices, packs and rows every day.',
     WP01: 'Stories like this happen when things are added or taken away.',
     WP02: 'A whole made of two parts is like a class of boys and girls.',
@@ -2097,7 +2097,7 @@
     F407: 'A remainder tells you how many are left over when you make teams.',
     F408: 'Dividing helps you share costs or snacks equally.',
     F409: 'Factors help you arrange chairs in equal rows.',
-    F410: 'Prime numbers can only make 1 row. So they are hard to put in rows.',
+    F410: '7 chairs make only one equal row. 7 is a prime number.',
     F411: 'Times as many helps you compare prices and sizes.',
     F412: 'Patterns help you plan savings that grow the same each week.',
     F413: 'Equal fractions help you swap measuring cups in a recipe.',
@@ -2911,7 +2911,7 @@
         advStep('AS08', 'A hat costs ' + D(p2) + ' and a ball costs ' + D(p3) + '. Round all three prices and add them. What is the estimate?', est, rd(p1) + ' + ' + rd(p2) + ' + ' + rd(p3) + ' = ' + est, [['Shoes', D(p1)], ['Hat', D(p2)], ['Ball', D(p3)]], {}),
         advStep('AS08', 'Now add the real prices. How many dollars in all?', tot, p1 + ' + ' + p2 + ' + ' + p3 + ' = ' + tot, [['Estimate', D(est)]], {}),
         advStep('AS12', 'How many dollars are left from $100?', 100 - tot, '100 − ' + tot + ' = ' + (100 - tot), [['Have', D(100)], ['Total', D(tot)]], { M14: 100 + tot }),
-        idea('Why round the prices first?', 'To check quickly if it fits', ['To check quickly if it fits', 'To pay less'], 'Rounding gives a quick estimate. The real total is close to it.', [['Total', D(tot)]])
+        idea('Why round the prices first?', 'To check if it fits', ['To check if it fits', 'To pay less'], 'Rounding gives a quick estimate. The real total is close to it.', [['Total', D(tot)]])
       ] };
     },
     cents(r) {
@@ -2950,7 +2950,7 @@
         advStep('F408', 'The company pays out ' + D(P) + ' of its profit to its owners. How many dollars does each share get?', m, P + ' ÷ ' + T + ' = ' + m, [['Shares', T], ['Paid out', D(P)]], {}),
         advStep('FN05', 'You own ' + k + ' shares. How many dollars is your dividend?', k * m, k + ' × ' + m + ' = ' + k * m, [['You own', k], ['Each share', D(m)]], { MW5: P, M15: k + m }),
         advStep('FN05', 'Next year it pays out ' + D(P2) + '. How many dollars is your dividend now?', k * m2, P2 + ' ÷ ' + T + ' = ' + m2 + ', and ' + k + ' × ' + m2 + ' = ' + k * m2, [['You own', k], ['Paid out', D(P2)]], { MW5: P2 }),
-        idea('Where does a dividend come from?', 'The company\u2019s profit', ['The company\u2019s profit', 'A bank says it first'], 'A dividend is part of the profit. If the profit is smaller, the dividend can be smaller or nothing.', [['Your dividend', D(k * m2)]])
+        idea('Where does a dividend come from?', 'The company\u2019s profit', ['The company\u2019s profit', 'The bank gives it as a gift'], 'A dividend is part of the profit. If the profit is smaller, the dividend can be smaller or nothing.', [['Your dividend', D(k * m2)]])
       ] };
     },
     twoshops(r) {
@@ -3012,7 +3012,7 @@
   const PROJECTS = {
     bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges. A triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
     house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy floors and perimeter to buy fences. They keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
-    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Rows of equal plants are quick to count', real: 'Farmers and gardeners plant in rows so they can count, water and pick quickly.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
+    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Equal rows help you count plants', real: 'Farmers and gardeners plant in rows so they can count, water and pick.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
     company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Make money, then build more', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'A lemonade stand cost $12 to start. How many cups must it sell to earn that back?' }
   };
   const PROJ_BUILD = {
@@ -3050,7 +3050,7 @@
         advStep('MU02', 'In the tomato part she plants ' + rows + ' rows with ' + per + ' plants in each row. How many tomato plants?', plants, rows + ' × ' + per + ' = ' + plants, [['Rows', rows], ['In each row', per]], { M15: rows + per }),
         advStep('F405', 'Each plant gives ' + h + ' tomatoes. How many tomatoes from all the plants?', plants * h, plants + ' × ' + h + ' = ' + plants * h, [['Plants', plants], ['Each plant', h]], { M15: plants + h }),
         advStep('MS07', 'Each row needs ' + w + ' liters of water a day. How many liters for the ' + rows + ' rows?', rows * w, rows + ' × ' + w + ' = ' + rows * w, [['Rows', rows], ['Each row', w + ' L']], { M15: rows + w }),
-        idea('Why do gardeners plant in equal rows?', 'Rows times plants in each row counts them fast', ['Rows times plants in each row counts them fast', 'Plants only grow in rows'], 'Equal rows make an array, so you can multiply to count, water and pick.', [['Plants', plants]])
+        idea('Why do gardeners plant in equal rows?', 'Rows times plants in each row counts them', ['Rows times plants in each row counts them', 'Plants only grow in rows'], 'Equal rows make an array, so you can multiply to count, water and pick.', [['Plants', plants]])
       ] };
     },
     company(r) {
@@ -3260,8 +3260,8 @@
   const rectWays = (n) => { const w = []; for (let a = 1; a * a <= n; a++) if (n % a === 0 && n / a <= ISLAND_W) w.push([a, n / a]); return w; };
   const ISLAND_QUESTS = {
     tower: { name: 'Lookout Tower', guide: 'zuri', open: 'C101', real: 'Builders count the floors of a building as they stack them.', make: (r) => ({ n: r.int(3, 5), m: 0 }) },
-    row: { name: 'Two-Wood Wall', guide: 'zuri', open: 'C102', real: 'Builders add up the blocks of each kind to know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
-    field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows to count a field fast. Rows times plants in each row!', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
+    row: { name: 'Wood and Stone Wall', guide: 'zuri', open: 'C102', real: 'Builders add up the blocks of each kind to know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
+    field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows to count a field. Rows times plants in each row!', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
     floor: { name: 'Town Hall Floor', guide: 'zuri', open: 'MS04', real: 'Builders choose the shape of a floor. Many shapes can have the same area.', make: (r) => ({ n: r.pick(FLOOR_SIZES) }) },
     pen: { name: 'Fenced Garden', guide: 'zuri', open: 'MS03', real: 'Fence goes around the edge of a garden, so you need its perimeter.', make: (r) => ({ a: r.int(2, 4), b: r.int(3, 5) }) },
     mirror: { name: 'Mirror Garden', guide: 'zuri', open: 'MU01', real: 'Artists and architects use symmetry: the same on both sides of a line.', make: () => ({}) },

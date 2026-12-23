@@ -101,7 +101,7 @@
 
   // ---------- the music controls a child can reach: the Music button on the map and its card ----------
   const MUSIC_VOLS = [0.15, 0.25, 0.4, 0.6, 0.8];
-  const MUSIC_SAY = 'Choose music for while you learn, or turn it off.';
+  const MUSIC_SAY = 'Pick music to play while you learn. You can turn it off.';
   const icoNote = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>';
   const MUSIC_ICON = {
     auto: '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L23.5 15 L35 16 L26 23 L29 35 L20 28 L11 35 L14 23 L5 16 L16.5 15 Z" fill="#F4A425" stroke="#7E3A0E" stroke-width="1.5" stroke-linejoin="round"></path></svg>',

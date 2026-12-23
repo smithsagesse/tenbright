@@ -65,7 +65,9 @@
     const g = Object.assign({}, view.gl); g[k] = k === 'mode' ? v : Number(v); view.gl = g;
     render(); const sim = E.growthSim(g.mode, g.start, g.t, g.years); speak((k === 'mode' ? GL_SAY[g.mode] + ' ' : '') + glSummary(sim));
   }
-  function glChart(sim) {
+  function glChart(sim0) {
+    // Jar A comes first in the bars, the key, the table and the words (the engine's a is Jar B)
+    const sim = sim0.mode === 'compound' ? Object.assign({}, sim0, { rows: sim0.rows.map((r) => ({ y: r.y, a: r.b, b: r.a })) }) : sim0;
     const max = Math.max(...sim.rows.map((r) => Math.max(r.a.cents, r.b.cents))), [na, nb] = GL_NAMES[sim.mode];
     const bars = sim.rows.map((r) => `<div class="gl-col"><div class="gl-bars"><span class="gl-bar a" style="height:${Math.max(3, Math.round(100 * r.a.cents / max))}%"></span><span class="gl-bar b" style="height:${Math.max(3, Math.round(100 * r.b.cents / max))}%"></span></div><span class="gl-year">${r.y}</span></div>`).join('');
     const rounded = sim.rows.some((r) => !r.a.exact || !r.b.exact);

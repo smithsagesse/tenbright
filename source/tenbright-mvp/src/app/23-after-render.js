@@ -1,5 +1,17 @@
   // ---------- after each render: reactions, sparkles, screen entrances and math pictures that show what changed ----------
   const VIS = { prev: {}, lastView: null };
+  // a number sentence is read as one thing ("681 − 434 = ?"), so it stays on one line and gets smaller when the card is narrow
+  const oneLine = (it, mistake, teach) => !mistake && !teach && /\?/.test(it.prompt) && !/[A-Za-z]{2,}/.test(it.prompt);
+  function fitOneLine() {
+    app.querySelectorAll('.prompt.one-line').forEach((p) => {
+      p.style.fontSize = ''; p.style.whiteSpace = '';
+      const full = parseFloat(getComputedStyle(p).fontSize);
+      if (p.scrollWidth <= p.clientWidth) return;
+      const size = Math.floor(full * p.clientWidth / p.scrollWidth) - 1;
+      if (size >= 20) p.style.fontSize = size + 'px'; else { p.style.fontSize = '24px'; p.style.whiteSpace = 'normal'; }
+    });
+  }
+  window.addEventListener('resize', fitOneLine);
   function afterRender() {
     const lvl = animLevel(), html = document.documentElement;
     html.classList.toggle('motion-full', lvl === 'full'); html.classList.toggle('motion-gentle', lvl === 'gentle'); html.classList.toggle('motion-still', lvl === 'still');
@@ -12,6 +24,7 @@
       const m = app.querySelector('main.stage'); if (m && lvl !== 'still' && VIS.lastView !== null) m.classList.add('view-in'); // child screens only; grown-up pages stay plain
       VIS.lastView = view.name;
     }
+    fitOneLine();
     if (FX.react) FX.react.fresh = false;
     if (FX.burst) {
       const host = app.querySelector(FX.burst); FX.burst = null;

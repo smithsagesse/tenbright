@@ -1,5 +1,5 @@
 /* ---------- Cheat sheets (Dec 11, 2026): one printable page per subject and grade, on the worksheet layout ---------- */
-.cs-list { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.cs-list { margin: 0; padding: 0; padding-inline-start: 2.2em; display: grid; gap: 10px; }
 .cs-row { break-inside: avoid; page-break-inside: avoid; }
 .cs-row p { margin: 0; }
 .cs-name { font-size: 17px; }

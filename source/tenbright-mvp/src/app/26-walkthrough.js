@@ -56,8 +56,8 @@
       const pieces = n ? Array.from({ length: n }, (_, i) => `<span class="${cls}${ring && ring.place === place && i < 10 ? ' ringed' : ''}"></span>`).join('') : `<span class="empty-slot">0</span>`;
       return `<div class="bwrap${on ? ' lit' : ''}"><div class="bgroup"${place === 'ones' ? ' style="max-width:60px"' : ''}>${pieces}</div>${labels.has(place) ? `<span class="blabel num">${n} ${place === 'hundreds' ? (n === 1 ? 'hundred' : 'hundreds') : place === 'tens' ? (n === 1 ? 'ten' : 'tens') : (n === 1 ? 'one' : 'ones')} = ${val}</span>` : ''}</div>`;
     };
-    const showH = h > 0 || lit.has('hundreds'), showT = showH || t > 0 || lit.has('tens');
-    return `<div class="blocks" aria-label="${h} hundreds, ${t} tens, ${o} ones">${showH ? grp('hund', h, 'hundreds', h * 100) : ''}${showT ? grp('ten', t, 'tens', t * 10) : ''}${grp('one', o, 'ones', o)}</div>`;
+    const showH = h > 0, showT = showH || t > 0 || lit.has('tens');
+    return `<div class="blocks" aria-label="${blocksLabel(h, t, o)}">${showH ? grp('hund', h, 'hundreds', h * 100) : ''}${showT ? grp('ten', t, 'tens', t * 10) : ''}${grp('one', o, 'ones', o)}</div>`;
   }
 
   // Number line with hops, labels and highlighted points.

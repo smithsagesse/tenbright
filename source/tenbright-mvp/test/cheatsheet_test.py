@@ -67,7 +67,7 @@ with sync_playwright() as p:
         pg.evaluate("() => window.__tbView('dashboard')")
         card = pg.locator('.cs-card'); assert card.count() == 1 and card.locator('[data-act=csOpen]').count() == 11
         card.locator('[data-act="csOpen"][data-region="river"]').click()
-        assert 'Print this page' in pg.locator('main').inner_text()
+        assert 'For the grown-up: print this page' in pg.locator('main').inner_text()
         pg.click('[data-act="csGrade"][data-g="1"]'); assert 'Number Hacks' in pg.locator('.cs-page').inner_text() and 'Fingers and beans are good helpers.' in pg.locator('.cs-page').inner_text()
         pg.click('[data-act="csGrade"][data-g="3"]'); assert 'Grade 3' in pg.locator('.cs-page .ws-meta').inner_text()
         # 4. print: the print window hides everything but the sheet; inside claude.ai the sheet is handed over as a file

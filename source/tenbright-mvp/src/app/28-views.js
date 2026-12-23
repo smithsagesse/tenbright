@@ -340,11 +340,11 @@
         <div class="topbar">
           <button class="kbtn" data-act="exitSession">${icoBack} Map</button>
           <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-weight:800">${modeLabel}</span>${session.mode === 'placement' ? `<span style="font-size:15px;color:var(--on-dusk-muted)">Question ${done + 1}</span>` : `<span class="progress" aria-label="${done} of ${cap} done">${Array.from({ length: cap }, (_, i) => `<i class="${i < done ? 'done' : ''}"></i>`).join('')}</span>`}</div>
-          <div class="top-end">${pauseBtn()}${session.mode === 'placement' || extra ? '' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue} Hint</button>`}</div>
+          <div class="top-end">${pauseBtn()}${session.mode === 'placement' || extra ? '' : `<button class="kbtn" data-act="hint" ${fb ? 'disabled' : ''}>${icoClue.replace('var(--clue)', 'var(--lantern)')} Hint</button>`}</div>
         </div>
         <div class="work">
           <div class="panel">
-            ${useCard(it)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="prompt ${words ? 'words' : ''}">${prompt}</p><button class="kbtn icon" style="background:var(--lantern);border-color:var(--lantern);color:#1E2A3B" data-act="say" data-text="${esc(it.prompt)}" aria-label="Hear the question">${icoSpeaker}</button></div>
+            ${useCard(it)}<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="prompt ${words ? 'words' : oneLine(it, mistake, teach) ? 'one-line' : ''}">${prompt}</p><button class="kbtn icon" style="background:var(--lantern);border-color:var(--lantern);color:#1E2A3B" data-act="say" data-text="${esc(it.prompt)}" aria-label="Hear the question">${icoSpeaker}</button></div>
             ${mistake ? `<div class="pip-say"><div class="pip-fig pose-${fb && fb.ok ? 'cheer' : 'think'}">${pipPose(110, fb && fb.ok ? 'cheer' : session.mnote && !session.mnote.ok ? 'encourage' : session.mnote ? 'proud' : 'think', { react: reactNow() })}</div><div class="bubble"><p>${fb && fb.ok ? 'Thank you for fixing my mistake!' : session.mstage === 'why' ? 'I worked this out, but I made a mistake. Can you find it?' : 'Now show me the right answer.'}</p></div></div><div class="paper-sheet pip-paper"><span class="paper-tag">Pip's paper</span><ol>${(it.lines || [it.prompt]).map((l, i, arr) => `<li class="${i === arr.length - 1 ? 'ptitle pip-wrong' : 'ptitle'}">${escM(l)}</li>`).join('')}</ol></div>${mnote}${session.mstage === 'fix' ? `${modelBox(modelHtml(it, session.hint))}` : ''}${fbHtml}` : guiding ? guideHtml() : g ? `${modelBox(modelHtml(it, session.hint))}${paperHtml(Object.assign({}, it, { steps: g.steps.map((x) => x.full) }), g.steps.length - 1)}` : fill ? `<p class="hint-text" style="font-size:16px;color:var(--ink)">One step is missing. What number goes in the box?</p>${stepFillHtml(it)}${hintBox}` : names ? hintBox : `${modelBox(modelHtml(it, session.hint))}${hintBox}`}${mistake ? '' : fbHtml}
           </div>
           <div class="panel">${mistake ? '' : `${session.zuriHi && guideId() === 'zuri' ? `<p class="speech zuri-hi">${esc(ZURI_HI)}</p>` : ''}<div class="buddy">${guideChar(124, buddyMood(), { react: reactNow(), hidden: true })}</div>`}${rightPanel}</div>
@@ -466,10 +466,12 @@
         action = done ? '' : `<button class="checkbtn" data-act="gameCheck" ${session.slices.length ? '' : 'disabled'}>Serve</button>`;
       } else if (g === 'race' || g === 'zrace') {
         const it = rd.item, pos = session.i + (done ? 1 : 0);
-        const keys = ['1','2','3','4','5','6','7','8','9'].concat(/\./.test(rd.answer) ? ['.'] : []).concat(/\//.test(rd.answer) ? ['/'] : []);
+        const keys = ['1','2','3','4','5','6','7','8','9'];
+        // one extra key, in the last row in place of Clear, as on every other keypad
+        const extraKey = /\./.test(rd.answer) ? '<button data-act="gdigit" data-d="." aria-label="Decimal point">.</button>' : /\//.test(rd.answer) ? '<button data-act="gdigit" data-d="/" aria-label="/">/</button>' : '<button data-act="gclear" aria-label="Clear">C</button>';
         play = raceTrack(g, pos, done && session.justMoved) + (it.model ? `<div class="race-model">${modelHtml(it, 0)}</div>` : '') + (done ? '' : it.format === 'choice'
           ? `<div class="choices ${it.textChoices ? 'text' : ''}" role="group" aria-label="Choices">${it.choices.map((c) => `<button data-act="achoose" data-v="${esc(String(c))}" aria-pressed="${session.picked === String(c)}">${it.textChoices ? esc(String(c)) : escM(String(c))}</button>`).join('')}</div>`
-          : `<div class="entry num" aria-label="Your answer">${session.entry ? esc(session.entry) : '?'}</div><div class="pad">${keys.map((d) => `<button data-act="gdigit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="gdel" aria-label="Delete">⌫</button><button data-act="gdigit" data-d="0" aria-label="0">0</button><button data-act="gclear" aria-label="Clear">C</button></div>`);
+          : `<div class="entry num" aria-label="Your answer">${session.entry ? esc(session.entry) : '?'}</div><div class="pad">${keys.map((d) => `<button data-act="gdigit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="gdel" aria-label="Delete">⌫</button><button data-act="gdigit" data-d="0" aria-label="0">0</button>${extraKey}</div>`);
         action = done ? '' : `<button class="checkbtn" data-act="gameCheck" ${(it.format === 'choice' ? session.picked : session.entry) ? '' : 'disabled'}>Check</button>`;
       } else if (g === 'adventure') {
         const strip = `<div class="story-strip" role="group" aria-label="Story so far">${(rd.story || []).filter((x) => !x[2] || done).map(([k, v]) => `<div class="story-cell"><span>${esc(k)}</span><b class="num">${esc(String(v))}</b></div>`).join('')}</div>`;
@@ -510,7 +512,7 @@
             <div class="gl-group" role="group" aria-label="What to compare"><span class="gl-lab">What to compare</span>${opt('mode', 'compound', 'Grow on growth')}${opt('mode', 'early', 'Start early')}${opt('mode', 'each', 'All at once or each year')}</div>
             <div class="gl-group" role="group" aria-label="Start with"><span class="gl-lab">Start with</span>${E.GROWTH_STARTS.map((v) => opt('start', v, usd(v * 100).replace('.00', ''))).join('')}</div>
             <div class="gl-group" role="group" aria-label="Growth each year"><span class="gl-lab">Growth each year</span>${opt('t', 1, 'One tenth')}${opt('t', 2, 'Two tenths')}</div>
-            ${g.mode === 'each' ? '<p class="hint-text">This one always runs for 5 years.</p>' : `<div class="gl-group" role="group" aria-label="Years"><span class="gl-lab">Years</span>${[1, 2, 3, 4, 5].map((y) => opt('years', y, String(y))).join('')}</div>`}
+            ${g.mode === 'each' ? '<p class="hint-text">This one always runs for 5 years.</p>' : `<div class="gl-group" role="group" aria-label="Years"><span class="gl-lab">Years</span>${[2, 3, 4, 5].map((y) => opt('years', y, String(y))).join('')}</div>`}
           </div>
           ${glChart(sim)}
           <p class="speech">${esc(glSummary(sim))}</p>
@@ -754,7 +756,7 @@
         <div class="bleed bleed-journal" aria-hidden="true" data-3d><img src="art/journal.webp" srcset="art/journal-2560.webp 2560w, art/journal-1600.webp 1600w, art/journal.webp 960w" sizes="100vw" width="960" height="119" alt="" decoding="async" data-depth="art/journal-depth.webp" data-pos="50 30" data-amp="0.03 0.02" data-focus="0.5"></div>
         <div class="topbar"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="font-size:24px">${esc(ch.nickname)}'s journal</h1><span style="width:64px"></span></div>
         <div class="panel journal">
-          <div class="pip-say"><div class="pip-fig pose-cheer">${pipPose(110, 'proud', { react: reactNow() })}</div><div class="bubble"><p>${month.length ? `This month you learned ${month.length} new thing${month.length > 1 ? 's' : ''}. Before, you couldn't do ${month.length > 1 ? 'them' : 'it'}. Now you can!` : 'Every lantern you light goes in this journal. Let\'s light one!'}</p></div></div>
+          <div class="pip-say"><div class="pip-fig pose-cheer">${pipPose(110, 'proud', { react: reactNow() })}</div><div class="bubble"><p>${month.length ? `This month you learned ${month.length} new thing${month.length > 1 ? 's' : ''}!` : lit.length ? 'Look at everything you can do!' : 'Every lantern you light goes in this journal. Let\'s light one!'}</p></div></div>
           ${canDoHtml(ch)}${journeyHtml(ch)}
           <div class="grid2">
             <section class="card"><span class="eyebrow">Things I can do now</span>${lit.length ? `<ol class="jlist">${lit.slice(0, 12).map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><span class="hint-text" data-notr>${new Date(ch.skills[id].masteredAt).toLocaleDateString(I.HTML_LANG[lang()], { month: 'short', day: 'numeric' })}</span></li>`).join('')}</ol>` : '<p>Nothing yet. Your first lantern is waiting!</p>'}${placed ? `<p class="hint-text">Plus ${placed} skill${placed > 1 ? 's' : ''} I already knew when I started.</p>` : ''}</section>

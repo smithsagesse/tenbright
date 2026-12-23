@@ -223,6 +223,7 @@
 .speech { background: var(--dusk-2); border: 2px solid var(--dusk-line); border-radius: 24px; padding: 14px 18px; font-size: 20px; font-weight: 700; max-width: 560px; }
 .panel { background: var(--raised); color: var(--ink); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .prompt { font-family: var(--font-num); font-size: clamp(32px, 6vw, 52px); font-weight: 700; line-height: 1.1; }
+.prompt.one-line { white-space: nowrap; min-width: 0; flex: 1 1 auto; }
 .prompt.words { font-family: var(--font-display); font-size: clamp(24px, 4vw, 34px); font-weight: 800; }
 .work { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
 .pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

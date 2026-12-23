@@ -28,6 +28,33 @@
     blocks: 'Draw tens and ones (sticks and dots) to show it.', add: 'Draw tens and ones (sticks and dots) to show it.', sub: 'Draw tens and ones (sticks and dots) to show it.', addlist: 'Draw tens and ones (sticks and dots) to show it.',
     fracbar: 'Draw a picture of the fraction.', fracarea: 'Draw a picture of the fraction.', fracline: 'Draw a number line with the fraction on it.', clock: 'Draw a clock that shows the time.', coins: 'Draw the coins.'
   };
+  // on paper the child writes, never types
+  // numbers of five digits or more print with their commas (43,475), in questions, steps and answers alike
+  const wbBig = (s) => String(s).replace(/(^|[^\d.,])(\d{5,})(?![\d,]|\.\d)/g, (m, a, n) => a + Number(n).toLocaleString('en-US'));
+  const wbAsk = (s) => wbBig(s).replace(/Type (the (?:greater )?number: .*?)[?.]$/, 'Write $1.');
+  // what to draw for blocks and column work: every place the numbers have
+  function wbDrawTask(d) {
+    const m = d.model || {}, t = m.type;
+    if (['blocks', 'add', 'sub', 'addlist'].includes(t)) {
+      const top = Math.max(m.h ? 100 : 0, ...(m.xs || [m.a || 0, m.b || 0]), Number(String(d.answer).replace(/,/g, '')) || 0);
+      if (top >= 1000) return 'Draw thousands, hundreds, tens and ones to show it.';
+      if (top >= 100) return 'Draw hundreds, tens and ones to show it.';
+    }
+    if (t === 'area' && m.rows && m.cols && Math.max(d.a || 0, d.b || 0, ...m.rows, ...m.cols) > 12) {
+      const and = (xs) => (xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+      const R = m.rows.filter(Boolean), K = m.cols.filter(Boolean);
+      if (R.length > 1 && K.length > 1) return 'Draw a box. Split one side into ' + and(R) + '. Split the other side into ' + and(K) + '.';
+      const S = R.length > 1 ? R : K;
+      return S.length > 1 ? 'Draw a box split into parts: ' + and(S) + '.' : 'Draw a picture that shows how you solved it.';
+    }
+    return WB_DRAW[t] || 'Draw a picture that shows how you solved it.';
+  }
+  // a long answer in the key gets its commas, unless the question writes the same number without them
+  function wbKeyNum(it) {
+    const s = String(it.answer);
+    if (!/^\d{4,}$/.test(s)) return s;
+    return s.length === 4 && [it.prompt].concat(it.steps || []).some((x) => /(^|[^\d,])\d{4}(?![\d,])/.test(String(x))) ? s : Number(s).toLocaleString('en-US');
+  }
   const wbNums = (it) => (String(it.setting ? String(it.prompt).replace(it.setting, '') : it.prompt).match(/\d+/g) || []).length;
   const wbNeedsPic = (it) => !!(it && it.model && !wbIsSign(it) && (WB_PIC.has(it.model.type) || (WB_PIC_IF_NEEDED.has(it.model.type) && wbNums(it) < 2)));
   // a sign question ("Which sign makes it true?") prints its two numbers with an empty circle between them
@@ -40,7 +67,7 @@
   const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
   function wbQuestion(it, n, opts) {
     const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
-    return `<li class="ws-q${it.model && it.model.type === 'protractor' ? ' ws-wide' : ''}"><p class="ws-prompt">${escM(it.prompt)}</p>${wbSign(it)}${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+    return `<li class="ws-q${it.model && it.model.type === 'protractor' ? ' ws-wide' : ''}"><p class="ws-prompt">${escM(wbAsk(it.prompt))}</p>${wbSign(it)}${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
   }
   function worksheetHtml(p, withKey) {
     const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
@@ -48,9 +75,9 @@
     const qs = (list, opts) => list.map((it) => wbQuestion(it, ++n, opts)).join('');
     const sec = (title, body, cls) => `<section class="ws-sec ${cls || ''}"><h3>${title}</h3>${body}</section>`;
     const think = p.think.map((x) => {
-      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${(x.it.lines || [x.it.prompt]).map((l) => escM(l)).join(' &nbsp; ')}</p>${wbPic(x.it.base)}<p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
-      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p>${wbSign(x.it.base)}${wbPic(x.it.base)}<p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${k === b.step ? wbBlank(s, b) : escM(s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
-      if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(x.it.prompt)}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
+      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${(x.it.lines || [x.it.prompt]).map((l) => escM(wbAsk(l))).join(' &nbsp; ')}</p>${wbPic(x.it.base)}<p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
+      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(wbAsk(x.it.prompt))}</p>${wbSign(x.it.base)}${wbPic(x.it.base)}<p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${k === b.step ? wbBlank(s, b) : escM(s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
+      if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(wbAsk(x.it.prompt))}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
       if (x.kind === 'names') return `<li class="ws-q"><p class="ws-prompt">${esc('Write 3 different ways to make ' + x.it.n + '.')}</p>${wbBox()}</li>`;
       return '';
     }).join('');
@@ -60,8 +87,8 @@
       <h2 class="ws-title">${esc(p.name)}</h2>
       <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
       <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
-      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbSign(p.example)}${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
-      ${p.hack ? sec('Number Hack', `<p class="ws-hack-name"><b>${esc(p.hack.name)}</b></p><p>${esc(p.hack.why)}</p><div class="ws-q"><p class="ws-prompt">${escM(p.hack.it.prompt)}</p><ol class="ws-steps">${p.hack.steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>${p.level === 'foundation' ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}<p class="ws-instr">Try the hack.</p><ul class="ws-list ws-grid ws-hack">${p.hack.tries.map((t) => `<li class="ws-q"><p class="ws-prompt">${escM(t.prompt)}</p>${wbBox()}</li>`).join('')}</ul>`, 'ws-hack') : ''}
+      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(wbAsk(p.example.prompt))}</p>${wbSign(p.example)}${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(wbBig(s))}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${p.hack ? sec('Number Hack', `<p class="ws-hack-name"><b>${esc(p.hack.name)}</b></p><p>${esc(p.hack.why)}</p><div class="ws-q"><p class="ws-prompt">${escM(wbAsk(p.hack.it.prompt))}</p><ol class="ws-steps">${p.hack.steps.map((s) => `<li>${escM(wbBig(s))}</li>`).join('')}</ol></div>${p.level === 'foundation' ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}<p class="ws-instr">Try the hack.</p><ul class="ws-list ws-grid ws-hack">${p.hack.tries.map((t) => `<li class="ws-q"><p class="ws-prompt">${escM(wbAsk(t.prompt))}</p>${wbBox()}</li>`).join('')}</ul>`, 'ws-hack') : ''}
       ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
       ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
       ${wbDrawHtml(p, sec)}
@@ -76,11 +103,11 @@
   // the answer key for grown-ups: every answer and the engine's steps, numbered like the sheet
   function worksheetKeyHtml(p) {
     let n = 0;
-    const row = (it) => `<li><b class="num">${escM(String(it.answer))}</b> <span class="ws-k-steps">${wbJoin(it.steps || [])}</span></li>`;
+    const row = (it) => `<li><b class="num">${escM(wbKeyNum(it))}</b> <span class="ws-k-steps">${wbJoin(it.steps || [])}</span></li>`;
     const think = p.think.map((x) => {
-      if (x.kind === 'mistake') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>${esc(PIP_DID_TEXT(x.it.mis))}</span></li>`;
-      if (x.kind === 'stepfill') return `<li><b class="num">${escM(String(x.it.answer))}</b></li>`;
-      if (x.kind === 'twoways') return `<li><b class="num">${escM(String(x.it.answer))}</b> <span>Any two ways.</span> <span><span>Examples</span>:</span> ${x.ways.slice(0, 3).map((w) => `<span><span>${esc(w.name)}</span>:</span> <span class="num">${wbJoin(w.steps)}</span>`).join(' · ')}</li>`;
+      if (x.kind === 'mistake') return `<li><b class="num">${escM(wbKeyNum(x.it))}</b> <span>${esc(PIP_DID_TEXT(x.it.mis))}</span></li>`;
+      if (x.kind === 'stepfill') return `<li><b class="num">${escM(wbKeyNum(x.it))}</b></li>`;
+      if (x.kind === 'twoways') return `<li><b class="num">${escM(wbKeyNum(x.it))}</b> <span>Any two ways.</span> <span><span>Examples</span>:</span> ${x.ways.slice(0, 3).map((w) => `<span><span>${esc(w.name)}</span>:</span> <span class="num">${wbJoin(w.steps)}</span>`).join(' · ')}</li>`;
       if (x.kind === 'names') return `<li><span>${esc('Any 3 that make ' + x.it.n + '.')}</span> <span><span>Examples</span>:</span> <span class="num">${escM(x.it.truths.join(', '))}</span></li>`;
       return '';
     }).join('');
@@ -89,7 +116,7 @@
       <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Answer key for grown-ups</span></div><div class="ws-meta"><span>Grade ${p.grade}</span> · <span>${WB_LEVEL_NAME[p.level]}</span></div></header>
       <h2 class="ws-title">${esc(p.name)}</h2>
       <ol class="ws-keylist">${list.map(row).join('')}${think}</ol>
-      ${p.hack ? `<p class="ws-k-hack"><b>Number Hack</b>: <span class="num">${p.hack.tries.map((t) => escM(String(t.answer))).join(', ')}</span></p>` : ''}
+      ${p.hack ? `<p class="ws-k-hack"><b>Number Hack</b>: <span class="num">${p.hack.tries.map((t) => escM(wbKeyNum(t))).join(', ')}</span></p>` : ''}
       <p class="ws-note">Look at how your child worked, not only the answer. If an answer is off, ask them to explain one step. A mistake is a clue to what to practice next.</p>
       <footer class="ws-foot"><span><span data-notr>Tenbright</span> · <span>Answer key</span></span> <span data-notr>· ${p.skill}-${p.seed}</span></footer>
     </article>`;
@@ -99,7 +126,8 @@
   // space ("9.所以"), so on the sheet that stop becomes 。 (display only: the narration keeps the translator's own text)
   const wbZh = (h) => (lang() === 'zh' ? h.replace(/([\d_])\.(?=[\u3400-\u9fff])/g, '$1。') : h);
   // the answer key's steps, one translated sentence at a time, joined the way the language writes a list
-  function wbJoin(steps) {
+  function wbJoin(steps0) {
+    const steps = steps0.map(wbBig);
     // a full sentence is followed by a space, a bare number sentence by a comma
     if (lang() !== 'zh') return steps.map((s, i) => escM(s) + (i === steps.length - 1 ? '' : /[.!?؟]$/.test(lang() === 'en' ? s : T(s)) ? ' ' : (lang() === 'ar' ? '، ' : ', '))).join('');
     const out = steps.map((s) => T(s).replace(/(\d)\.$/, '$1。')).reduce((a, x, i) => (i ? a + (/[。！？]$/.test(a) ? '' : '，') + x : x), '');
@@ -121,7 +149,7 @@
     if ((t === 'clock' || t === 'clock2') && /^\d{1,2}:\d{2}$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw a clock that shows ' + d.answer + '.')}</p>${wbBox(true)}</div>`);
     if (t === 'coins' && /^\d+$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw coins that make ' + d.answer + '¢.')}</p>${wbBox(true)}</div>`);
     if (wbNeedsPic(d)) return '';
-    return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbSign(d)}${wbBox(true)}</div>`);
+    return sec('Draw it', `<div class="ws-q"><p>${esc(wbDrawTask(d))}</p><p class="ws-prompt">${escM(wbAsk(d.prompt))}</p>${wbSign(d)}${wbBox(true)}</div>`);
   }
   const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
   // the child the sheet is for: on the grown-ups page the child being viewed there, else the child playing
@@ -178,7 +206,7 @@
     return `<main class="stage wb-main">
       <div class="topbar wb-controls"><button class="kbtn" data-act="wbBack">${icoBack} Back</button><h1 style="font-size:22px;margin:0">Paper practice</h1><span style="width:64px"></span></div>
       <section class="panel wb-controls wb-panel">
-        <p class="wb-lead">${w.adult ? 'Print this sheet, or choose Save as PDF in the print window.' : 'Ask a grown-up to print this page. Then do it on paper, away from the screen.'}</p>
+        <p class="wb-lead">${w.adult ? 'For the grown-up: print this page, or save it as a PDF.' : 'Ask a grown-up to print this page. Then do it on paper, away from the screen.'}</p>
         <div class="row wb-levels" role="group" aria-label="Level">${lv}</div>
         <p class="hint-text"><span>${esc(WB_LEVEL_WHY[w.level])}</span> <span>✓ is the suggested level, from your child’s answers so far.</span></p>
         ${w.adult ? `<label class="check"><input type="checkbox" id="wb-key" ${w.key ? 'checked' : ''}> Add the answer key for grown-ups (a separate page)</label>` : ''}

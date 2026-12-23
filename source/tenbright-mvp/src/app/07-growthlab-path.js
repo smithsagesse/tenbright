@@ -1,8 +1,8 @@
   // ---------- Growth Lab (Real-World Math plan, step 3): a self-contained experiment; nothing the child picks is kept ----------
   const glOpen = (ch) => advOn() && investOn() && !!ch.skills.FN07 && LIT.includes(ch.skills.FN07.status);
   const usd = (c) => '$' + Math.floor(c / 100).toLocaleString('en-US') + '.' + String(c % 100).padStart(2, '0');
-  const GL_NAMES = { compound: ['Jar B', 'Jar A'], early: ['Maya', 'Kai'], each: ['All at once', 'A part each year'] };
-  const GL_KEY = { compound: ['Jar B grows on its growth.', 'Jar A adds the same each year.'], early: ['Maya starts now.', 'Kai starts a year later.'], each: ['All the money goes in at the start.', 'A fifth goes in at the start of each year.'] };
+  const GL_NAMES = { compound: ['Jar A', 'Jar B'], early: ['Maya', 'Kai'], each: ['All at once', 'A part each year'] };
+  const GL_KEY = { compound: ['Jar A adds the same each year.', 'Jar B grows on its growth.'], early: ['Maya starts now.', 'Kai starts a year later.'], each: ['All the money goes in at the start.', 'A fifth goes in at the start of each year.'] };
   const GL_SAY = {
     compound: 'Jar A adds the same amount each year. Jar B grows by a part of what is in it. So its growth grows too.',
     early: 'Maya and Kai save the same amount. Maya starts a year earlier, so her money has one more year to grow.',
@@ -12,7 +12,7 @@
   const glSummary = (sim) => {
     const L = sim.rows[sim.rows.length - 1], a = usd(L.a.cents), b = usd(L.b.cents), y = sim.years;
     if (sim.mode === 'each') return 'After 5 years, all at once gives ' + a + '. A part each year gives ' + b + '.';
-    return sim.mode === 'early' ? 'After ' + y + ' years, Maya has ' + a + ' and Kai has ' + b + '.' : 'After ' + y + ' years, Jar B has ' + a + ' and Jar A has ' + b + '.';
+    return sim.mode === 'early' ? 'After ' + y + ' years, Maya has ' + a + ' and Kai has ' + b + '.' : 'After ' + y + ' years, Jar A has ' + b + ' and Jar B has ' + a + '.';
   };
   // ---------- Pip's Path (Real-World plan step 5, Dec 1, 2026): a route for Pip made of arrow blocks, then run ----------
   // Opens with GE03 (points on a grid). Nothing is kept: the first answer to the question is story evidence, as in the labs.

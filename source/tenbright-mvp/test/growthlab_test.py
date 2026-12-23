@@ -54,7 +54,7 @@ try:
                 pg.locator('[data-act="glSet"][data-k="start"][data-v="%d"]' % start).click(); pg.wait_for_timeout(20)
                 for t in [1, 2]:
                     pg.locator('[data-act="glSet"][data-k="t"][data-v="%d"]' % t).click(); pg.wait_for_timeout(20)
-                    for y in ([5] if mode == 'each' else [1, 3, 5]):
+                    for y in ([5] if mode == 'each' else [2, 3, 5]):
                         if mode != 'each':
                             pg.locator('[data-act="glSet"][data-k="years"][data-v="%d"]' % y).click(); pg.wait_for_timeout(20)
                         else:
@@ -64,7 +64,11 @@ try:
                         assert rows.count() == len(sim['rows']), (mode, start, t, y)
                         for i, r in enumerate(sim['rows']):
                             cells = rows.nth(i).locator('td').all_inner_texts()
-                            assert cells == [usd(r['a']['cents']), usd(r['b']['cents'])], (mode, start, t, y, cells)
+                            pair = [usd(r['a']['cents']), usd(r['b']['cents'])]
+                            assert cells == (pair[::-1] if mode == 'compound' else pair), (mode, start, t, y, cells)
+                        if mode == 'compound':  # V14 (Dec 23, 2026): Jar A first in the table, the key and the words; the lab starts at 2 years
+                            assert pg.locator('.gl-table thead th').all_inner_texts()[1:] == ['Jar A', 'Jar B'] and pg.locator('.gl-key').inner_text().startswith('Jar A') and pg.locator('.speech').inner_text().index('Jar A') < pg.locator('.speech').inner_text().index('Jar B')
+                            assert pg.locator('[data-act="glSet"][data-k="years"][data-v="1"]').count() == 0
                         last = sim['rows'][-1]
                         assert usd(last['a']['cents']) in pg.locator('.speech').inner_text() and usd(last['b']['cents']) in pg.locator('.speech').inner_text()
                         rounded = any(not r['a']['exact'] or not r['b']['exact'] for r in sim['rows'])

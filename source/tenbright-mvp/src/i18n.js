@@ -336,12 +336,12 @@
       let ok = true;
       if (NICKS.includes(m) && /[A-Za-z0-9\u00C0-\uFFFF]$/.test(before)) ok = false;
       else if (m === '?' && /[A-Za-z0-9]$/.test(before)) ok = false;
-      else if (THINGS.includes(m) && !NICKS.includes(m) && !NAMES.includes(m) && !/(?:\d|\bthe|\bsome|\bof|\bmany|\ball|\bloose|\bmore) $/.test(before)) ok = false;
+      else if (THINGS.includes(m) && !NICKS.includes(m) && !NAMES.includes(m) && !/(?:\d|\bthe|\bsome|\bof|\bmany|\ball|\bloose|\bmore|\bfewer) $/.test(before)) ok = false;
       if (!ok && RE === NICK_RE && NICKS.includes(m)) {
         // a nickname inside a longer word is not a name; another slot may still start here
         const y = new RegExp(SLOT_RE.source, 'y'); y.lastIndex = off;
         const alt = y.exec(str);
-        if (alt) { m = alt[0]; ok = !((m === '?' && /[A-Za-z0-9]$/.test(before)) || (THINGS.includes(m) && !NAMES.includes(m) && !/(?:\d|\bthe|\bsome|\bof|\bmany|\ball|\bloose|\bmore) $/.test(before))); }
+        if (alt) { m = alt[0]; ok = !((m === '?' && /[A-Za-z0-9]$/.test(before)) || (THINGS.includes(m) && !NAMES.includes(m) && !/(?:\d|\bthe|\bsome|\bof|\bmany|\ball|\bloose|\bmore|\bfewer) $/.test(before))); }
       }
       if (!ok) {
         // not a slot here: look again from the next character, as the old lookbehind did
@@ -404,7 +404,7 @@
     [/^Yes! ([\s\S]+)$/, 'Yes! {S}'], [/^Not quite\. ([\s\S]+)$/, 'Not quite. {S}'], [/^Write the problem: ([\s\S]+)$/, 'Write the problem: {S}'], [/^Pip's idea: ([\s\S]+)$/, "Pip's idea: {S}"], [/^I heard: ([\s\S]+)$/, 'I heard: {S}'], [/^Story numbers: ([\s\S]+)$/, 'Story numbers: {S}'],
     [/^The answer is ([\s\S]+)$/, 'The answer is {S}'], [/^Look again: ([\s\S]+)$/, 'Look again: {S}'], [/^Next on the map: ([\s\S]+)$/, 'Next on the map: {S}']
   ];
-  // sentence ends, plus the seam between a math line and the words after it ("4 + ? = 10 Pip answered 14.")
+  // sentence ends, plus the seam between a math line and the words after it ("4 + ? = 10 Work it out.")
   // split after a mark, keeping the mark (group 1) and dropping the spaces: the same cuts lookbehind made
   function splitAfter(str, re) {
     const out = []; let last = 0, m; re.lastIndex = 0;
@@ -416,7 +416,7 @@
     out.push(str.slice(last));
     return out;
   }
-  const SPLIT_RE = /(\.["”]?)\s+(?=[A-Za-z0-9¿¡“"(×÷=<>+−])|([!?]["”]?)\s+(?=[A-Z0-9¿¡“"(])|(!)\s+(?=[×÷])|(\S)\s+(?=(?:Pip answered|Work it out|Get your paper|Tell me when|Write this on|Write that down|Then we)\b)/g;
+  const SPLIT_RE = /(\.["”]?)\s+(?=[A-Za-z0-9¿¡“"(×÷=<>+−])|([!?]["”]?)\s+(?=[A-Z0-9¿¡“"(])|(!)\s+(?=[×÷])|(\S)\s+(?=(?:Work it out|Get your paper|Tell me when|Write this on|Write that down|Then we)\b)/g;
   const splitSentences = (s) => splitAfter(String(s), SPLIT_RE);
   let LANG = 'en';
   const misses = new Set();

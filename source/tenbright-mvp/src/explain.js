@@ -76,7 +76,7 @@
           say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + had + '? No, there are not enough ' + p + '. We need to break one of the ' + up + ', but there are 0 ' + up + '.' + (zeros.length > 1 ? ' There are 0 ' + zeros.slice(0, -1).reverse().join(' and 0 ') + ' too.' : '') + ' So first break ' + BIG(UNIT[names[j]]) + ' into 10 ' + names[j + 1] + '. ' + down.slice(1).map((z, q) => 'Then break ' + BIG(UNIT[z]) + ' into 10 ' + (names[names.indexOf(z) + 1]) + '.').join(' ') + ' Now there are ' + count(da[i], p) + '. This is called regrouping.');
         } else {
           da[i - 1] -= 1; da[i] += 10; lent.add(up); broke = true;
-          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + (da[i] - 10) + '? No, there are not enough ' + p + '. Break ' + BIG(UNIT[up]) + ' into 10 ' + p + '. Now there are ' + count(da[i - 1], up) + ' and ' + count(da[i], p) + '. This is called regrouping.');
+          say.push('Look at the ' + p + '. Can we take ' + db[i] + ' away from ' + (da[i] - 10) + '? No, there are not enough ' + p + '. Break ' + BIG(UNIT[up]) + ' into 10 ' + p + '. Now we have ' + count(da[i - 1], up) + ' and ' + count(da[i], p) + '. This is called regrouping.');
         }
       }
       const sentence = da[i] + ' − ' + db[i] + ' = ' + (da[i] - db[i]);
@@ -129,7 +129,7 @@
       if (n % 10 !== 9) s0 = 'One more than ' + n + ' is the next number when we count.';
       else if (n === 99) s0 = 'The ones are at 9. 1 more makes 10 ones, and that makes a new ten. Now there are 10 tens. 10 tens make 100.';
       else if (n === 109) s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten.';
-      else s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten. The ones start again at 0.';
+      else s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten. Now there are 0 ones left.';
       return { meaning: ['We want the number that comes after ' + n + '.', '"After" means one more.'], say: [s0, 'So we add 1. ' + n + ' + 1 = ' + c], check: 'Check: ' + c + ' − 1 = ' + n + ', so ' + c + ' comes right after ' + n + '.' };
     },
     C102(it) {
@@ -256,7 +256,7 @@
     PV08(it) {
       const n = Number(it.answer), h = Math.floor(n / 100), o = n % 10;
       if (!/no tens/.test(it.steps[0])) return null;
-      return { meaning: ['Each place gets one digit: hundreds, tens and ones.'], say: ['There are ' + count(h, 'hundreds') + ' and ' + count(o, 'ones') + '. There are no tens. So the tens place holds a 0.', 'Write ' + h + ', then 0, then ' + o + '. That is ' + n + '.'], check: 'Check: without the 0, it would say ' + h + o + ', a different number.' };
+      return { meaning: ['Each place gets one digit: hundreds, tens and ones.'], say: ['We have ' + count(h, 'hundreds') + ' and ' + count(o, 'ones') + '. There are no tens. So the tens place holds a 0.', 'Write ' + h + ', then 0, then ' + o + '. That is ' + n + '.'], check: 'Check: without the 0, it would say ' + h + o + ', a different number.' };
     },
     PV09(it) {
       const m = it.model, n = 100 * m.h + 10 * m.t + m.o, all = 10 * m.h + m.t;
@@ -564,7 +564,7 @@
       if (!m || it.steps.length !== 2) return null;
       const A = unfmt(m[1]), Bn = unfmt(m[3]), sa = String(A), sb = String(Bn);
       let s0;
-      if (sa.length !== sb.length) s0 = fmt(A) + ' has ' + sa.length + ' digits. ' + fmt(Bn) + ' has ' + sb.length + ' digits. More digits means a bigger number.';
+      if (sa.length !== sb.length) s0 = fmt(A) + ' has ' + sa.length + ' digits. ' + fmt(Bn) + ' has ' + sb.length + ' digits. A whole number with more digits is bigger.';
       else {
         let k = 0; while (k < sa.length && sa[k] === sb[k]) k++;
         s0 = 'Both numbers have ' + sa.length + ' digits. So compare from the left, one place at a time.';

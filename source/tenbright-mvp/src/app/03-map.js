@@ -4,7 +4,7 @@
   // The topics on its discovery card come from the engine (skill names), the adventures or the games, never invented.
   const DEST_CATS = [
     { id: 'math', name: 'Mathematics', sub: 'Numbers, shapes, measuring and time' },
-    { id: 'money', name: 'Money Smarts', sub: 'Money smarts for real life' },
+    { id: 'money', name: 'Money Smarts', sub: 'Save, spend and run a stand.' },
     { id: 'think', name: 'Thinking and Discovery', sub: 'Solve problems, play and reason' }
   ];
   const DEST = {
@@ -17,12 +17,12 @@
     shapelab: { cat: 'math', subject: 'Shapes, Hands On', desc: 'Find, sort, match, build and turn shapes with Zuri!', real: 'Spot shapes in signs, boxes, tiles and buildings.', guide: 'zuri', act: 'shapeLab' },
     workshop: { cat: 'math', subject: 'Measurement', desc: 'Measure lengths and find perimeter and area with Zuri!', real: 'Measure a room, a garden or a drawing.', guide: 'zuri' },
     clock: { cat: 'math', subject: 'Time', desc: 'Read clocks and find how much time has passed!', real: 'Know when lunch or the bus is coming.' },
-    village: { cat: 'math', subject: 'Patterns and Mystery Numbers', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'Spot patterns and make both sides of = match.' },
+    village: { cat: 'math', subject: 'Patterns and Mystery Numbers', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'You find patterns and work out what is missing.' },
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
     adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
     island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island and take on building challenges with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
-    lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a dream house and a lemonade company with your math!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
+    lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a house, a garden and a lemonade stand!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
     games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'You look for patterns and work out what is missing.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'You see about how big a number is.', act: 'lineStart' }
   };
@@ -77,7 +77,7 @@
       const open = onGrade.some((x) => ch.skills[x].status !== 'locked');
       const lit = onGrade.filter((x) => LIT.includes(ch.skills[x].status)).length;
       const dim = onGrade.filter((x) => E.dueCheck(ch.skills[x], now())).length;
-      return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : fg === 3 ? 'Opens after the Grade 2 skills it needs' : 'Opens later on the map') };
+      return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : fg === 3 ? 'Finish more Grade 2 skills to open this.' : 'Opens later on the map') };
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : 'Light more lanterns to open it.' }; }
     if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
