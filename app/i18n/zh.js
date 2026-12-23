@@ -7528,7 +7528,6 @@ TBi18n.add("zh", {
 "Take away to find out.": "減一減就知道。",
 "How many more?": "多幾個？",
 "How many fewer?": "少幾個？",
-"\"How many longer?\"": "「長多少？」",
 "How many longer?": "長多少？",
 "Each X on a line plot is one measurement.": "線圖上的每個X是一個測量結果。",
 "Take the {T} that are {N}/{N} inch long.": "拿出長{N}/{N}英寸的{T}。",
