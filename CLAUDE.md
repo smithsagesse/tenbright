@@ -262,7 +262,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
   questions without the picture or numbers they need (all of PV11 and F302).
-- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed; the 28 "polish" findings and the 146 sentences wait for approval.** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
+- **The 12 "fix first" findings (owner, Dec 23, 2026: "Fix 12 and update links") and 25 of the 27 "should fix" findings (owner, Dec 23: "Yes, I approve it") are fixed, and so are the 28 "polish" findings (owner, Dec 23: "Yes, start on the 28 'polish' findings next"); the 146 shorter sentences wait for approval.** Two "should fix" findings are the owner's: M7 (how the app defines a trapezoid: the math specialist chooses) and P2 (company name, address, email, phone).
   Rules to keep (`test/content_fixes.test.js`, `test/content_fixes_test.py`): a worksheet question prints the picture or the two
   numbers it needs in every section (`wbNeedsPic`, `wbSign`), and pictures print in colour (`print-color-adjust: exact`: blocks
   and shading are backgrounds, which browsers otherwise leave out); cheat sheets print every step; the asked digit appears once
@@ -278,6 +278,11 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   blocks taken away stay, crossed out (`blocksTake`, `.gone-b`); a story box `[label, value, 'after']` waits until the child has
   answered; AS17 choices never start with "Because", and Pip's closing sentence is the item's `because`; one thing is named as one;
   a real thing is never named for its own shape; no speed words; the starting walk is always the "Discovery Adventure".
+- **"Polish" rules to keep** (`test/content_polish.test.js`, `test/content_polish_test.py`): paper says "Write", never "Type" (`wbAsk`); printed numbers of five
+  digits or more have commas (`wbBig`, `wbKeyNum`); the drawing task names every place or splits a box into parts (`wbDrawTask`); a number under 100 shows no hundreds
+  box (`blocksLabel`, `blocksStep`); a number sentence stays on one line and shrinks, never below 20 px (`oneLine`, `fitOneLine`); a race keypad's one extra key replaces
+  Clear; the Growth Lab lists Jar A first and starts at 2 years; every lesson opens with something to think about; speed is never the reason to learn a skill; "We have
+  1 ten", never "There are 1 ten"; "fewer" is a counting word for the {T} slot in i18n.js.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 
