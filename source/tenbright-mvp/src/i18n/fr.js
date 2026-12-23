@@ -7528,7 +7528,6 @@ TBi18n.add("fr", {
 "Take away to find out.": "Soustrais pour le savoir.",
 "How many more?": "Combien de plus ?",
 "How many fewer?": "Combien de moins ?",
-"\"How many longer?\"": "« Plus long de combien ? »",
 "How many longer?": "Plus long de combien ?",
 "Each X on a line plot is one measurement.": "Chaque X d'un diagramme à points est une mesure.",
 "Take the {T} that are {N}/{N} inch long.": "Prends les {T} qui mesurent {N}/{N} de pouce.",

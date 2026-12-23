@@ -7528,7 +7528,6 @@ TBi18n.add("ht", {
 "Take away to find out.": "Fè yon soustraksyon pou w jwenn repons lan.",
 "How many more?": "Konbyen anplis?",
 "How many fewer?": "Konbyen anmwens?",
-"\"How many longer?\"": "«Konbyen pi long?»",
 "How many longer?": "Konbyen pi long?",
 "Each X on a line plot is one measurement.": "Chak X sou yon graf pwen se yon mezi.",
 "Take the {T} that are {N}/{N} inch long.": "Pran {T} ki mezire {N}/{N} pous yo.",

@@ -7528,7 +7528,6 @@ TBi18n.add("ar", {
 "Take away to find out.": "اطرح لتعرف.",
 "How many more?": "كم يزيد؟",
 "How many fewer?": "كم يقل؟",
-"\"How many longer?\"": "«كم يزيد الطول؟»",
 "How many longer?": "كم يزيد الطول؟",
 "Each X on a line plot is one measurement.": "كل علامة X في التمثيل بالنقاط هي قياس واحد.",
 "Take the {T} that are {N}/{N} inch long.": "خذ {T} التي طولها {N}/{N} بوصة.",
