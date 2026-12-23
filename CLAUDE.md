@@ -287,6 +287,8 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   lines at 10; none of the old long sentences comes back. Wording adapted from the approved list where it would mislead: C101 says "Say 82. Then count 1 more." (never the
   answer in step 1), numbers of 100 or more say "Then do the next place.", stories use the name and never "he" for a child, "First come tenths. Next come hundredths."; the
   piggy bank and toy shelf idea checks answer "More" or "Less". MX1 (multiplying) keeps its longer line, because a shorter one would repeat M09's.
+- **Translation gaps** (`test/translation_gaps_test.py`): about 121,000 spoken and lesson lines are checked in all six languages; one line without a translation fails the
+  gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 

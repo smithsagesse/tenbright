@@ -669,7 +669,8 @@
       "name": "Content review: 146 shorter sentences for what Pip and Zuri say (clues, lesson lines, real-life lines, stories, island goals, game cards), with the same facts and answers",
       "since": "2026-12-23",
       "suites": [
-        "content_short.test.js"
+        "content_short.test.js",
+        "translation_gaps_test.py"
       ],
       "score": [
         "EE",
