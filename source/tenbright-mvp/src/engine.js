@@ -342,6 +342,12 @@
     return { M01: m01, M02: m02 };
   }
 
+  // "What is the value of the 6 in 365?" has one right answer only when the asked digit appears once (content review M1,
+  // Dec 23, 2026). Keeps the drawn place when it can, else takes the next place that works; -1 when none does.
+  function askOnce(ds, pos, from) {
+    for (let k = 0; k < ds.length - from; k++) { const p = from + (pos - from + k) % (ds.length - from); if (ds[p] !== 0 && ds.filter((x) => x === ds[p]).length === 1) return p; }
+    return -1;
+  }
   const GEN = {
     PV03(r) {
       const h = r.int(1, 9), t = r.pick([0, r.int(1, 9), r.int(1, 9)]), o = r.int(0, 9);
@@ -357,6 +363,8 @@
     PV04(r) {
       let n, pos;
       do { n = r.int(101, 999); pos = r.int(0, 2); } while (digits(n, 3)[pos] === 0);
+      pos = askOnce(digits(n, 3), pos, 0);
+      if (pos < 0) return GEN.PV04(r);
       const d = digits(n, 3)[pos];
       const value = d * [100, 10, 1][pos];
       const placeName = ['hundreds', 'tens', 'ones'][pos];
@@ -618,13 +626,13 @@
       let n;
       do { n = r.int(11, 989); } while (n % 10 === 0);
       const ans = roundTo(n, 10);
-      return num('PV13', 'Round ' + n + ' to the nearest 10.', ans, { M11: String(Math.floor(n / 10) * 10) }, ['It is between ' + Math.floor(n / 10) * 10 + ' and ' + (Math.floor(n / 10) * 10 + 10) + '.', 'The ones digit is ' + (n % 10) + ', so it is closer to ' + ans + '.'], { type: 'numberline', from: Math.floor(n / 10) * 10, step: 1, marks: 11, arrowAt: n % 10 });
+      return num('PV13', 'Round ' + n + ' to the nearest 10.', ans, { M11: String(Math.floor(n / 10) * 10) }, ['It is between ' + Math.floor(n / 10) * 10 + ' and ' + (Math.floor(n / 10) * 10 + 10) + '.', n % 10 === 5 ? 'The ones digit is 5. That is halfway. We round halfway up, to ' + ans + '.' : 'The ones digit is ' + (n % 10) + ', so it is closer to ' + ans + '.'], { type: 'numberline', from: Math.floor(n / 10) * 10, step: 1, marks: 11, arrowAt: n % 10 });
     },
     PV14(r) {
       let n;
       do { n = r.int(110, 989); } while (n % 100 === 0 || n % 100 === 50 && r.next() < 0.7);
       const ans = roundTo(n, 100);
-      return num('PV14', 'Round ' + n + ' to the nearest 100.', ans, { M11: String(Math.floor(n / 100) * 100) }, ['It is between ' + Math.floor(n / 100) * 100 + ' and ' + (Math.floor(n / 100) * 100 + 100) + '.', 'Look at the tens: ' + (Math.floor(n / 10) % 10) + '. So it is closer to ' + ans + '.'], { type: 'numberline', from: Math.floor(n / 100) * 100, step: 10, marks: 11, arrowAt: (n % 100) / 10 });
+      return num('PV14', 'Round ' + n + ' to the nearest 100.', ans, { M11: String(Math.floor(n / 100) * 100) }, ['It is between ' + Math.floor(n / 100) * 100 + ' and ' + (Math.floor(n / 100) * 100 + 100) + '.', n % 100 === 50 ? n + ' is exactly halfway. We round halfway up, to ' + ans + '.' : 'Look at the tens: ' + (Math.floor(n / 10) % 10) + '. So it is closer to ' + ans + '.'], { type: 'numberline', from: Math.floor(n / 100) * 100, step: 10, marks: 11, arrowAt: (n % 100) / 10 });
     },
     AS01(r) {
       if (r.next() < 0.5) {
@@ -706,7 +714,7 @@
       let a, b;
       do { a = r.int(110, 790); b = r.int(110, 790); } while (a + b > 999 || a % 100 === 50 || b % 100 === 50);
       const est = roundTo(a, 100) + roundTo(b, 100);
-      return num('AS16', 'Round each number to the nearest 100, then add. About how much is ' + a + ' + ' + b + '?', est, { M11: String(Math.floor(a / 100) * 100 + Math.floor(b / 100) * 100) }, [a + ' rounds to ' + roundTo(a, 100) + '. ' + b + ' rounds to ' + roundTo(b, 100) + '.', roundTo(a, 100) + ' + ' + roundTo(b, 100) + ' = ' + est, 'The exact answer, ' + (a + b) + ', is close to ' + est + ', so it makes sense.'], { type: 'compare', a, b });
+      return num('AS16', 'Round each number to the nearest 100, then add. About how much is ' + a + ' + ' + b + '?', est, { M11: String(Math.floor(a / 100) * 100 + Math.floor(b / 100) * 100) }, [a + ' rounds to ' + roundTo(a, 100) + '. ' + b + ' rounds to ' + roundTo(b, 100) + '.', roundTo(a, 100) + ' + ' + roundTo(b, 100) + ' = ' + est, 'The exact answer is ' + (a + b) + '. The estimate is ' + est + '. They are less than 100 apart, so the answer makes sense.'], { type: 'compare', a, b });
     },
     AS17(r) {
       const k = r.int(0, 2);
@@ -1038,8 +1046,8 @@
     // ===== Grade 3 fractions =====
     F301(r) {
       const d = r.pick([2, 3, 4, 5, 6, 8]), n = r.int(1, d - 1);
-      if (r.next() < 0.6) return num('F301', 'The bar has ' + d + ' equal parts. ' + n + (n === 1 ? ' is' : ' are') + ' shaded. What fraction is shaded? ?/' + d, n, { MF11: d - n }, ['The bottom number is how many equal parts: ' + d + '.', 'The top number is how many are shaded: ' + n], { type: 'fracbar', bars: [{ n, d }] }, { frac: [n, d] });
-      return num('F301', 'What fraction is shaded? ' + n + '/?', d, { MF11: d - n }, ['Count all the equal parts in the whole.', 'There are ' + d + ' equal parts, so the bottom number is ' + d], { type: 'fracbar', bars: [{ n, d }] }, { frac: [n, d] });
+      if (r.next() < 0.6) return num('F301', 'The bar has ' + d + ' equal parts. ' + n + (n === 1 ? ' is' : ' are') + ' shaded. What fraction is shaded? ?/' + d, n, { MF11: d - n }, ['The bottom number is how many equal parts: ' + d + '.', 'The top number is how many are shaded: ' + n], { type: 'fracbar', bars: [{ n, d, lab: '?/' + d }] }, { frac: [n, d] });
+      return num('F301', 'What fraction is shaded? ' + n + '/?', d, { MF11: d - n }, ['Count all the equal parts in the whole.', 'There are ' + d + ' equal parts, so the bottom number is ' + d], { type: 'fracbar', bars: [{ n, d, lab: n + '/?' }] }, { frac: [n, d] });
     },
     F302(r) {
       const d = r.pick([2, 3, 4, 5, 6, 8]), n = r.int(1, d - 1);
@@ -1050,6 +1058,8 @@
     F401(r) {
       const n = r.int(10000, 999999), places = String(n).length, ds = String(n).split('').map(Number);
       let pos; do { pos = r.int(0, places - 1); } while (ds[pos] === 0);
+      pos = askOnce(ds, pos, 0);
+      if (pos < 0) return GEN.F401(r);
       const d = ds[pos], placeName = PLACES6[6 - places + pos], value = d * Math.pow(10, places - 1 - pos);
       return num('F401', 'What is the value of the ' + d + ' in ' + fmt(n) + '?', value, { M07: d }, ['The ' + d + ' is in the ' + placeName + ' place.', d + ' × ' + fmt(Math.pow(10, places - 1 - pos)) + ' = ' + fmt(value)], { type: 'pvbig', n, pos }, { big: true });
     },
@@ -1169,7 +1179,7 @@
       const d = r.int(3, 12), add = r.next() < 0.5;
       if (add) {
         const a = r.int(1, d - 2), b = r.int(1, d - 1 - a);
-        if (r.next() < 0.35) return num('F415', a + '/' + d + ' + ' + b + '/' + d + ' = ' + (a + b) + '/?', d, { MF3: 2 * d }, ['The pieces are the same size, so the bottom number stays ' + d + '.', 'Only the pieces are counted: ' + a + ' + ' + b + ' = ' + (a + b) + ', and the bottom is still ' + d], { type: 'fracbar', bars: [{ n: a, d }, { n: b, d }, { n: a + b, d }] }, { frac: [a + b, d] });
+        if (r.next() < 0.35) return num('F415', a + '/' + d + ' + ' + b + '/' + d + ' = ' + (a + b) + '/?', d, { MF3: 2 * d }, ['The pieces are the same size, so the bottom number stays ' + d + '.', 'Only the pieces are counted: ' + a + ' + ' + b + ' = ' + (a + b) + ', and the bottom is still ' + d], { type: 'fracbar', bars: [{ n: a, d }, { n: b, d }, { n: a + b, d, lab: (a + b) + '/?' }] }, { frac: [a + b, d] });
         return num('F415', a + '/' + d + ' + ' + b + '/' + d + ' = ?/' + d, a + b, {}, ['Same-size pieces: count them.', a + ' + ' + b + ' = ' + (a + b)], { type: 'fracbar', bars: [{ n: a, d }, { n: b, d }, { n: a + b, d, ask: true }] }, { a, b, op: '+' });
       }
       const a = r.int(2, d - 1), b = r.int(1, a - 1);
@@ -1178,7 +1188,7 @@
     F416(r) {
       const w = r.int(1, 5), d = r.pick([2, 3, 4, 5, 6, 8]), n = r.int(1, d - 1);
       if (r.next() < 0.6) return num('F416', w + ' ' + n + '/' + d + ' = ?/' + d, w * d + n, { MF4: w + n }, [w + ' whole' + (w > 1 ? 's are ' : ' is ') + w + ' × ' + d + ' = ' + w * d + ' ' + fracName(d, 2) + '.', w * d + ' + ' + n + ' = ' + (w * d + n)], { type: 'fracbar', bars: Array.from({ length: w }, () => ({ n: d, d })).concat([{ n, d }]) }, { a: w * d, b: n, op: '+' });
-      return num('F416', (w * d + n) + '/' + d + ' = ' + w + ' ?/' + d, n, { MF4: w * d + n - w }, [d + ' × ' + w + ' = ' + w * d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + '.', (w * d + n) + ' − ' + w * d + ' = ' + n], { type: 'fracbar', bars: Array.from({ length: w }, () => ({ n: d, d })).concat([{ n, d }]) }, { a: w * d + n, b: w * d, op: '−' });
+      return num('F416', (w * d + n) + '/' + d + ' = ' + w + ' ?/' + d, n, { MF4: w * d + n - w }, [d + ' × ' + w + ' = ' + w * d + ' makes ' + w + ' whole' + (w > 1 ? 's' : '') + '.', (w * d + n) + ' − ' + w * d + ' = ' + n], { type: 'fracbar', bars: Array.from({ length: w }, () => ({ n: d, d })).concat([{ n, d, lab: '?/' + d }]) }, { a: w * d + n, b: w * d, op: '−' });
     },
     F417(r) {
       const k = r.int(2, 6), d = r.int(3, 10), n = r.int(1, d - 1);
@@ -1237,6 +1247,8 @@
         return num('F503', 'Which digit is in the ' + names[p] + ' place of ' + s + '?', ds[p + 1], { MD4: other !== ds[p + 1] && p < 2 ? other : null }, ['After the point: tenths, then hundredths, then thousandths.', 'The ' + names[p] + ' digit is ' + ds[p + 1]], { type: 'pvdec', s, pos: p }, { digitOf: [s, p] });
       }
       let p; do { p = r.int(0, 2); } while (ds[p + 1] === 0);
+      p = askOnce(ds, p + 1, 1) - 1;
+      if (p < 0) return GEN.F503(r);
       const val = dec(ds[p + 1], p + 1);
       return num('F503', 'What is the value of the ' + ds[p + 1] + ' in ' + s + '?', val, { M07: ds[p + 1] }, ['The ' + ds[p + 1] + ' is in the ' + names[p] + ' place.', ds[p + 1] + ' ' + fracName([10, 100, 1000][p], ds[p + 1]).replace('1000ths', 'thousandths') + ' = ' + val], { type: 'pvdec', s, pos: p }, { decimal: true, decVal: [ds[p + 1], p + 1] });
     },
@@ -1321,7 +1333,7 @@
     },
     F512(r) {
       const b = r.int(2, 8), a = r.int(1, b - 1), thing = r.pick(['pizzas', 'pies', 'loaves of bread', 'melons']);
-      if (r.next() < 0.5) return num('F512', a + ' ÷ ' + b + ' = ?/' + b, a, { MF8: b }, ['Sharing ' + a + (a === 1 ? ' whole' : ' wholes') + ' among ' + b + ' gives each a fraction.', a + ' ÷ ' + b + ' = ' + a + '/' + b + ', so the top is ' + a], { type: 'fracbar', obj: OBJ[thing], bars: Array.from({ length: a }, () => ({ n: 1, d: b })) }, { frac: [a, b] });
+      if (r.next() < 0.5) return num('F512', a + ' ÷ ' + b + ' = ?/' + b, a, { MF8: b }, ['Sharing ' + a + (a === 1 ? ' whole' : ' wholes') + ' among ' + b + ' gives each a fraction.', a + ' ÷ ' + b + ' = ' + a + '/' + b + ', so the top is ' + a], { type: 'fracbar', obj: OBJ[thing], bars: Array.from({ length: a }, () => (a === 1 ? { n: 1, d: b, lab: '?/' + b } : { n: 1, d: b })) }, { frac: [a, b] });
       if (a === 1) return GEN.F512(r); // "1 loaves are shared": the story needs at least 2
       return num('F512', a + ' ' + thing + ' are shared equally by ' + b + ' friends. How much does each friend get? ?/' + b, a, { MF8: b }, ['Cut each of the ' + a + ' into ' + b + ' equal pieces. Each friend gets 1 piece from each.', 'That is ' + a + ' pieces of size 1/' + b + ', so ' + a + '/' + b + ' and the top is ' + a], { type: 'fracbar', obj: OBJ[thing], bars: Array.from({ length: a }, () => ({ n: 1, d: b })) }, { frac: [a, b] });
     },
@@ -1332,8 +1344,8 @@
     },
     F514(r) {
       const k = r.int(2, 8), n = r.int(2, 6);
-      if (r.next() < 0.5) return num('F514', n + ' ÷ 1/' + k + ' = ?', n * k, { MD7: n % k === 0 ? n / k : null }, ['How many 1/' + k + ' pieces fit in 1 whole? ' + k + '.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: Array.from({ length: Math.min(n, 4) }, () => ({ n: k, d: k })) }, { a: n, b: k, op: '×' });
-      return num('F514', '1/' + k + ' ÷ ' + n + ' = 1/?', k * n, { MF10: k % n === 0 ? k / n : null }, ['Split the 1/' + k + ' piece into ' + n + ' equal parts. The pieces get smaller.', k + ' × ' + n + ' = ' + k * n], { type: 'fracbar', bars: [{ n: 1, d: k }, { n: 1, d: k * n }] }, { a: k, b: n, op: '×' });
+      if (r.next() < 0.5) return num('F514', n + ' ÷ 1/' + k + ' = ?', n * k, { MD7: n % k === 0 ? n / k : null }, ['How many 1/' + k + ' pieces fit in 1 whole? ' + k + '.', n + ' × ' + k + ' = ' + n * k], { type: 'fracbar', bars: Array.from({ length: n }, () => ({ n: k, d: k })) }, { a: n, b: k, op: '×' });
+      return num('F514', '1/' + k + ' ÷ ' + n + ' = 1/?', k * n, { MF10: k % n === 0 ? k / n : null }, ['Split the 1/' + k + ' piece into ' + n + ' equal parts. The pieces get smaller.', k + ' × ' + n + ' = ' + k * n], { type: 'fracbar', bars: [{ n: 1, d: k }, { n: 1, d: k * n, lab: '1/?' }] }, { a: k, b: n, op: '×' });
     },
     // ===== Phase 7: money and time =====
     MY01(r) {
@@ -1911,12 +1923,29 @@
     ['MF1', 'MF2', 'MF3', 'MF4', 'MF6', 'MF7', 'MF8', 'MF9', 'MF10', 'MF11', 'MF12'],
     ['MD1', 'MD2', 'MD3', 'MD4', 'MD5', 'MD6', 'MD7']
   ];
+  // the first grade in which a child can make each mistake (content review G1, Dec 23, 2026): the wrong reasons in "Fix Pip's
+  // mistake" never need math from a later grade. test/content_fixes.test.js checks it against the questions.
+  const MIS_GRADE = { M07: 1, M09: 1, M12: 1, M13: 1, M14: 1, M1T: 1, MP1: 1, ME1: 1, DG1: 1, DG3: 1, SH1: 1, SH3: 1,
+    M01: 2, M02: 2, M04: 2, M05: 2, M06: 2, M08: 2, MC1: 2, MN1: 2, MY1: 2, MM1: 2, DG6: 2, SH2: 2,
+    M11: 3, M15: 3, M16: 3, M18: 3, MN3: 3, MN4: 3, MN5: 3, MN6: 3, MF11: 3, MF12: 3, MT4: 3, MM2: 3, MM3: 3, MW1: 3, MW2: 3, MW3: 3, DG2: 3,
+    MX1: 4, MX2: 4, MR1: 4, MF1: 4, MF2: 4, MF3: 4, MF4: 4, MF6: 4, MD1: 4, MD2: 4, MD4: 4, MY2: 4, MG1: 4, MG3: 4, MG4: 4, MW5: 4, MM4: 4, MM5: 4,
+    MO1: 5, MD3: 5, MD5: 5, MD6: 5, MD7: 5, MF7: 5, MF8: 5, MF9: 5, MF10: 5, MG2: 5, MW4: 5, MW6: 5, MW7: 5, DG7: 5, MM6: 5 };
+  // reasons from the same topics that fit the grade; when a topic has too few, the ones every grade knows
+  function reasonPool(mis, grade) {
+    const fits = (k) => k !== mis && PIP_DID[k] && MIS_GRADE[k] <= grade;
+    const pool = [...new Set([].concat(...MIS_FAMILIES.filter((f) => f.includes(mis))))].filter(fits);
+    ['M14', 'M12', 'M13'].forEach((k) => { if (pool.length < 2 && fits(k) && !pool.includes(k)) pool.push(k); });
+    return pool;
+  }
   // a worked line with Pip's wrong answer: "43 − 17 = ?" becomes "43 − 17 = 34"
   function makeMistake(skill, r) {
     for (let tries = 0; tries < 40; tries++) {
       const base = GEN[skill](r);
       if (base.format !== 'number') continue;
-      const keys = Object.keys(base.predicted || {}).filter((k) => PIP_DID[k]);
+      let keys = Object.keys(base.predicted || {}).filter((k) => PIP_DID[k]);
+      // the right reason fits the grade too, wherever the skill has one that does
+      const atGrade = keys.filter((k) => MIS_GRADE[k] <= gradeOf(skill) && base.predicted[k] !== null && base.predicted[k] !== undefined);
+      if (atGrade.length) keys = atGrade;
       if (!keys.length) continue;
       const wrong = base.predicted[r.pick(keys)], res = check(base, wrong);
       if (res.correct || !PIP_DID[res.misconception]) continue;
@@ -1927,6 +1956,9 @@
       const pool = family.filter((k) => k !== mis && PIP_DID[k]);
       const others = [];
       while (others.length < 2 && others.length < pool.length) { const k = r.pick(pool); if (!others.includes(k)) others.push(k); }
+      // a drawn reason from a later grade is swapped for one that fits (its own random stream, so sheet codes print as before)
+      const fit = reasonPool(mis, gradeOf(skill)), own = makeRng(Number(String(wrong).replace(/\D/g, '').slice(0, 9)) + 17);
+      others.forEach((k, i) => { if (MIS_GRADE[k] > gradeOf(skill)) { const left = fit.filter((x) => !others.includes(x)); if (left.length) others[i] = own.pick(left); } });
       const options = [mis].concat(others).map((k) => ({ k, text: PIP_DID[k] }));
       for (let i = options.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [options[i], options[j]] = [options[j], options[i]]; }
       const lines = /= \?$/.test(base.prompt) ? [shown] : [base.prompt, 'Pip’s answer: ' + wrong];
@@ -3814,7 +3846,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
+  const api = { MIS_GRADE, SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

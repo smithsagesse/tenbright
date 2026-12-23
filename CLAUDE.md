@@ -261,7 +261,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   changes nothing in the app; the owner approves the rewrites before stage 5 (implementation).
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
-  questions without the picture or numbers they need (all of PV11 and F302). Not fixed: no wording or picture changes before approval.
+  questions without the picture or numbers they need (all of PV11 and F302).
+- **The 12 "fix first" findings are fixed (owner, Dec 23, 2026: "Fix 12 and update links"); the other 55 and the 146 sentences wait for approval.**
+  Rules to keep (`test/content_fixes.test.js`, `test/content_fixes_test.py`): a worksheet question prints the picture or the two
+  numbers it needs in every section (`wbNeedsPic`, `wbSign`), and pictures print in colour (`print-color-adjust: exact`: blocks
+  and shading are backgrounds, which browsers otherwise leave out); cheat sheets print every step; the asked digit appears once
+  (`askOnce`); halfway is "We round halfway up", never "closer"; a bar's label (`lab`) hides the answer until it is given; one bar
+  per whole; wrong reasons (`MIS_GRADE`, `reasonPool`) and "Why did that work?" choices never come from a later grade; four-digit
+  tables have four headings (Th H T O when narrow); no picture is wider than its card at 375, 760 and 1280 px; the Lantern Line
+  says which way the spot is (`lineVerdict`), with no percentages. Sheet codes made before Dec 23 print the same questions
+  except for C103, PV04, F401 and F503.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 

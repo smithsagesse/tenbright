@@ -202,7 +202,7 @@
         L.checked = true; const pae = E.linePAE(li, L.placed); L.scores.push(pae);
         ch.line = (ch.line || []).concat([{ at: now(), pae: Math.round(pae * 1000) / 1000, range: li.hi - li.lo }]).slice(-60); save();
         { const p0 = Math.round(pae * 100); react(p0 <= 10 ? 'capo' : 'tilt'); sfx(p0 <= 10 ? 'correct' : 'clue'); if (p0 <= 4) FX.burst = '.pip-say .pip-fig'; }
-        render(); const pct = Math.round(pae * 100); speak(pct <= 4 ? 'Bullseye!' : pct <= 10 ? 'So close!' : 'Here is where it lives.'); break;
+        render(); speak(lineVerdict(li, L.placed)); break;
       }
       case 'lineNext': {
         const L = session.line; L.i++; L.placed = null; L.checked = false;

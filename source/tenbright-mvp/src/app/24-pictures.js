@@ -5,9 +5,11 @@
       <div class="bgroup">${'<span class="ten"></span>'.repeat(t)}</div>
       <div class="bgroup" style="max-width:60px">${'<span class="one"></span>'.repeat(o)}</div></div>`;
   }
+  // one heading over every digit; four-place tables show Th, H, T, O where the full words do not fit (style .pv4)
+  const pvHeads = (names) => names.map((h) => (names.length > 3 ? `<span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true" data-notr>${h === 'THOUSANDS' ? 'Th' : h[0]}</span>` : h));
   function pvTable(rows, places, hlPos) {
-    const heads = places === 3 ? ['HUNDREDS', 'TENS', 'ONES'] : ['TENS', 'ONES'];
-    return `<table class="pv"><tr><th><span class="sr-only">Sign</span></th>${heads.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr class="${r.total ? 'total' : ''}"><td class="op">${r.op || ''}</td>${E.digits(r.n, places).map((d, i) => `<td class="${hlPos === i && r.hl ? 'hl' : ''}">${r.blank ? '&nbsp;' : (i === 0 && d === 0 && places > 1 && r.n < Math.pow(10, places - 1) ? '&nbsp;' : d)}</td>`).join('')}</tr>`).join('')}</table>`;
+    const heads = pvHeads(['THOUSANDS', 'HUNDREDS', 'TENS', 'ONES'].slice(-Math.max(2, places)));
+    return `<table class="pv${places > 3 ? ' pv4' : ''}"><tr><th><span class="sr-only">Sign</span></th>${heads.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr class="${r.total ? 'total' : ''}"><td class="op">${r.op || ''}</td>${E.digits(r.n, places).map((d, i) => `<td class="${hlPos === i && r.hl ? 'hl' : ''}">${r.blank ? '&nbsp;' : (i === 0 && d === 0 && places > 1 && r.n < Math.pow(10, places - 1) ? '&nbsp;' : d)}</td>`).join('')}</tr>`).join('')}</table>`;
   }
   // ---------- pictures of what is being learned (owner's rule, Nov 27, 2026) ----------
   // story objects: Microsoft Fluent Emoji (MIT licence) plus a few drawn to match, in art/obj/; real US coins in art/coin-*.webp;
@@ -57,7 +59,7 @@
     }
     if (m.type === 'compare') return pvTable([{ n: m.a }, { n: m.b }], 3);
     if (m.type === 'groups') return `<div class="groups" aria-label="${m.g} groups of ${m.s}">${Array.from({ length: m.g }, () => `${grpHtml(m)}`).join('')}</div>`;
-    if (m.type === 'array') return `<div class="arr" style="grid-template-columns:repeat(${m.cols},16px)" aria-label="${m.rows} rows of ${m.cols}">${'<i></i>'.repeat(m.rows * m.cols)}</div>`;
+    if (m.type === 'array') return `<div class="arr" style="--cols:${m.cols}" aria-label="${m.rows} rows of ${m.cols}">${'<i></i>'.repeat(m.rows * m.cols)}</div>`;
     if (m.type === 'complement') {
       const places = m.base === 100 ? 2 : 3;
       let html = pvTable([{ n: m.base - 1, op: '' }, { n: m.n, op: '−' }], places);
@@ -70,7 +72,7 @@
     if (m.type === 'tenframe') return tenFrames(m.a, m.b);
     if (m.type === 'bar') return (/^WP/.test(item.skill) && hint < 2) ? '<p class="hint-text" style="font-size:16px">Tap Hint for a picture of the story.</p>' : barModel(m);
     if (m.type === 'compareBar') return hint < 2 ? '<p class="hint-text" style="font-size:16px">Tap Hint for a picture of the story.</p>' : `<div class="barm"><div><span class="whole" style="flex:${m.big}">${m.big}</span></div><div><span class="p0" style="flex:${m.small}">${m.small}</span><span class="unk" style="flex:${m.big - m.small}">?</span></div></div>`;
-    if (m.type === 'pairs') { const k = Math.ceil(m.n / 2); return `<div class="pairs" aria-label="${m.n} dots in pairs">${Array.from({ length: m.n }, (_, i) => `<i class="${m.n % 2 && i === m.n - 1 ? 'odd' : ''}"></i>`).join('')}</div>`; }
+    if (m.type === 'pairs') { const k = Math.ceil(m.n / 2); return `<div class="pairs" style="--p:${k}" aria-label="${m.n} dots in pairs">${Array.from({ length: m.n }, (_, i) => `<i class="${m.n % 2 && i === m.n - 1 ? 'odd' : ''}"></i>`).join('')}</div>`; }
     if (m.type === 'addlist') return pvTable(m.xs.map((x, i) => ({ n: x, op: i === m.xs.length - 1 ? '+' : '' })).concat([{ n: 0, total: true, blank: true }]), m.xs.reduce((s, x) => s + x, 0) > 99 ? 3 : 2);
     return '';
   }
@@ -134,7 +136,7 @@
           return `<i class="${tk ? 'take' : on ? 'on' : ''}"></i>`;
         }).join('')}</div>`;
       }
-      return `<div class="fbar" role="img" aria-label="${whole > 1 ? whole + ' bars' : 'A bar'} cut into ${b.d} equal parts each, ${hidden ? 'unknown number' : b.n} shaded"><div class="fwholes">${row}</div><span class="flabel num">${fracHtml(hidden ? '?/' + b.d : (b.take && takeOn ? (b.n - b.take) + '/' + b.d : b.n + '/' + b.d))}</span></div>`;
+      return `<div class="fbar" role="img" aria-label="${whole > 1 ? whole + ' bars' : 'A bar'} cut into ${b.d} equal parts each, ${hidden ? 'unknown number' : b.n} shaded"><div class="fwholes">${row}</div><span class="flabel num">${fracHtml(b.lab && !reveal ? b.lab : hidden ? '?/' + b.d : b.take && takeOn ? (reveal ? (b.n - b.take) + '/' + b.d : '?/' + b.d) : b.n + '/' + b.d)}</span></div>`;
     }).join('')}</div>`;
   }
   function fracLineHtml(m, jumps, reveal) {
@@ -155,8 +157,8 @@
     return `<div class="table-wrap" tabindex="0" role="region" aria-label="Place value chart"><table class="pv pvbig">${periods}<tr>${heads.map((h, i) => `<th class="${i === len - 4 ? 'comma' : ''}"><span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true">${shortOf(h)}</span></th>`).join('')}</tr>${rows.map((n) => { const s = String(n).padStart(len, ' '); return `<tr>${s.split('').map((c, i) => `<td class="${hlPos === i ? 'hl' : ''} ${i === len - 4 ? 'comma' : ''}">${c === ' ' ? '' : c}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
   }
   function pvDecHtml(strs, hlPos) {
-    const heads = ['ONES', '', 'TENTHS', 'HUNDREDTHS', 'THOUSANDTHS'];
-    return `<div class="table-wrap" tabindex="0" role="region" aria-label="Place value chart"><table class="pv pvdec"><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr>${strs.map((s) => { const [w, f = ''] = s.split('.'); const fr = f.padEnd(3, ' '); return `<tr><td>${w}</td><td class="pt">.</td>${fr.split('').map((c, i) => `<td class="${hlPos === i ? 'hl' : ''}">${c === ' ' ? '<span class="pad0">0</span>' : c}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
+    const heads = ['ONES', '', 'TENTHS', 'HUNDREDTHS', 'THOUSANDTHS'], short = ['O', '', '1/10', '1/100', '1/1000'];
+    return `<div class="table-wrap" tabindex="0" role="region" aria-label="Place value chart"><table class="pv pvdec"><tr>${heads.map((h, i) => `<th>${h ? `<span class="pl-full">${h}</span><span class="pl-short" aria-hidden="true" data-notr>${short[i]}</span>` : ''}</th>`).join('')}</tr>${strs.map((s) => { const [w, f = ''] = s.split('.'); const fr = f.padEnd(3, ' '); return `<tr><td>${w}</td><td class="pt">.</td>${fr.split('').map((c, i) => `<td class="${hlPos === i ? 'hl' : ''}">${c === ' ' ? '<span class="pad0">0</span>' : c}</td>`).join('')}</tr>`; }).join('')}</table></div>`;
   }
   // area model: rows × cols with the products filled in once a step names them
   function areaHtml(m, steps, upto) {
@@ -171,7 +173,7 @@
   }
   function timesBarHtml(m) {
     const unit = m.unit === '?' ? '?' : m.unit;
-    return `<div class="barm" aria-label="One amount and ${m.k} times as much"><div><span class="p0" style="flex:0 0 ${100 / m.k}%">${unit}</span></div><div>${Array.from({ length: m.k }, () => `<span class="p1" style="flex:1">${unit}</span>`).join('')}</div>${m.total ? `<p class="cap">Total: ${m.total}</p>` : ''}</div>`;
+    return `<div class="barm times" aria-label="One amount and ${m.k} times as much"><div><span class="p0" style="flex:0 0 ${100 / m.k}%">${unit}</span></div><div>${Array.from({ length: m.k }, () => `<span class="p1" style="flex:1">${unit}</span>`).join('')}</div>${m.total ? `<p class="cap">Total: ${m.total}</p>` : ''}</div>`;
   }
   function decGridHtml(n, label) {
     return `<div class="dgrid-wrap"><div class="dgrid" role="img" aria-label="${n} hundredths shaded">${Array.from({ length: 100 }, (_, i) => { const col = i % 10, row = Math.floor(i / 10), idx = col * 10 + row; return `<i class="${idx < n ? 'on' : ''}"></i>`; }).join('')}</div>${label ? `<span class="flabel num">${label}</span>` : ''}</div>`;

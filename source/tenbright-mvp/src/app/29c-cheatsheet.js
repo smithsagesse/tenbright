@@ -9,12 +9,15 @@
   const csGrades = (region) => [1, 2, 3, 4, 5].filter((g) => csSkills(region, g).length);
   function csExample(id) {
     const r = E.makeRng(CS_SEED + id.split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 100000);
+    // every step is printed: an example with a step left out does not add up (content review W4, Dec 23, 2026)
+    let best = null;
     for (let k = 0; k < 40; k++) {
       const it = E.generate(id, r);
       if (it.format === 'build' || !(it.steps || []).length || it.prompt.length > 90) continue;
-      return { prompt: it.prompt, steps: it.steps.slice(-3) };
+      if (!best || it.steps.length < best.steps.length) best = it;
+      if (best.steps.length <= 4) break;
     }
-    return null;
+    return best && { prompt: best.prompt, sign: wbIsSign(best) ? [best.a, best.b] : null, steps: best.steps };
   }
   function cheatSheetPlan(region, grade) {
     const ids = csSkills(region, grade), seen = new Set(), ways = [];
@@ -23,7 +26,7 @@
   }
   function cheatSheetHtml(p) {
     const R = regionInfo(p.region);
-    const rows = p.rows.map((x) => `<li class="cs-row"><p class="cs-name"><b>${esc(x.name)}</b></p><p class="cs-hack">${esc(x.hack)}</p>${x.ex ? `<p class="cs-ex"><span class="cs-tag">Example</span>: <span>${escM(x.ex.prompt)}</span> ${x.ex.steps.map((s) => ` <span aria-hidden="true">→</span> <span class="num">${escM(s)}</span>`).join('')}</p>` : ''}</li>`).join('');
+    const rows = p.rows.map((x) => `<li class="cs-row"><p class="cs-name"><b>${esc(x.name)}</b></p><p class="cs-hack">${esc(x.hack)}</p>${x.ex ? `<p class="cs-ex"><span class="cs-tag">Example</span>: <span>${escM(x.ex.prompt)}</span>${x.ex.sign ? ` <span class="num">${escM(String(x.ex.sign[0]))} <span class="ws-ring" aria-label="missing sign"></span> ${escM(String(x.ex.sign[1]))}</span>` : ''} ${x.ex.steps.map((s) => ` <span aria-hidden="true">→</span> <span class="num">${escM(s)}</span>`).join('')}</p>` : ''}</li>`).join('');
     const ways = p.ways.length ? `<section class="ws-sec cs-ways"><h3>Number Hacks</h3><ul>${p.ways.map((w) => `<li><b>${esc(w.name)}</b>: <span>${esc(w.why)}</span></li>`).join('')}</ul>${p.grade <= 2 ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}</section>` : '';
     return `<article class="ws-page cs-page" aria-label="Cheat sheet">
       <header class="ws-head"><div class="ws-brand"><b data-notr>Tenbright</b> <span>Cheat sheet</span></div><div class="ws-meta"><span>Grade ${p.grade}</span></div></header>

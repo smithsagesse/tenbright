@@ -71,7 +71,8 @@
       "suites": [
         "e2e.py",
         "features_test.py",
-        "mistake_test.py", "qa_scenarios_test.py"
+        "mistake_test.py",
+        "qa_scenarios_test.py"
       ],
       "score": [
         "SP",
@@ -617,6 +618,20 @@
         "PV",
         "UX",
         "EE"
+      ]
+    },
+    {
+      "id": "content-fixes",
+      "name": "Content review fixes (12 'fix first' findings): worksheets and cheat sheets hold every fact, one right answer, honest halfway and estimate wording, pictures that match and fit and do not give the answer, choices at the child's grade, no percentages in the warm-up",
+      "since": "2026-12-23",
+      "suites": [
+        "content_fixes.test.js",
+        "content_fixes_test.py"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "UX"
       ]
     }
   ],

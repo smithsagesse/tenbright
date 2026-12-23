@@ -7,6 +7,9 @@
 .ws-page { background: #fff; color: #000; width: 100%; max-width: 8.5in; box-sizing: border-box; padding: 0.5in; border-radius: 8px;
   font: 12pt/1.4 var(--font-body, system-ui, sans-serif); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25); }
 .ws-page * { color: #000; }
+/* pictures on paper use the light colours, whatever the theme of the screen */
+.ws-page { --surface: #F2F2F7; --raised: #FFFFFF; --ink: #1C1C1E; --muted: #3C3C43; --fill-solid: #F2F2F7; --hairline: #D8D8DE; --river: #0052B5; --clue: #7E3A0E; --link: #00438F; }
+.ws-ring { display: inline-block; width: 1.5em; height: 1.5em; border: 2px solid #000; border-radius: 50%; vertical-align: middle; margin: 0 6px; }
 .ws-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 6px; gap: 12px; flex-wrap: wrap; }
 .ws-brand b { font-size: 16pt; letter-spacing: 0; }
 .ws-brand span, .ws-meta { font-size: 12pt; font-weight: 700; }
@@ -35,6 +38,8 @@
 .ws-pic svg, .ws-pic img { max-width: 100%; max-height: 1.45in; width: auto; height: auto; }
 .ws-pic .model, .ws-pic .model > * { max-height: 1.6in; }
 .ws-pic .model { background: #fff; }
+.ws-pic :is(.hund, .ten, .one) { outline: 1px solid #000; outline-offset: -1px; }
+.ws-grid .ws-pic svg.nl { overflow: visible; max-width: 90%; margin: 0 5% 6px; } .ws-grid .ws-pic svg.nl text { font-size: 34px; transform: translateY(12px); } /* end numbers near 11 pt in a half-width column */
 .ws-home { border-left: 4px solid #000; padding-left: 10px; }
 .ws-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid #555; font-size: 10pt; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ws-keylist { padding-left: 1.6em; display: grid; gap: 6px; font-size: 12pt; }
@@ -49,7 +54,9 @@
   .wb-sheets { display: block; padding: 0; gap: 0; }
   .ws-page { box-shadow: none; border-radius: 0; padding: 0; max-width: none; width: auto; font-size: 12pt; break-after: page; page-break-after: always; }
   .ws-page:last-child { break-after: auto; page-break-after: auto; }
-  .ws-pic, .ws-pic * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
+  /* the blocks and the shading ARE the question ("What fraction is shaded?"), and browsers leave background colours out of
+     a print unless the page asks for them; outlines below keep the shapes even where a printer has no colour at all */
+  .ws-pic, .ws-pic * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 .ws-box, .ws-sec > .ws-q { break-inside: avoid; page-break-inside: avoid; }
 .wb-note { font-size: 17px; font-weight: 700; margin: 0; }

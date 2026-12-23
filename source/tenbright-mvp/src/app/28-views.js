@@ -28,6 +28,10 @@
   const childCount = () => S.children.filter((c) => !c.sample).length;
   const childrenFull = () => childCount() >= MAX_CHILDREN;
   const CHILDREN_FULL = 'This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.';
+  // Lantern Line feedback (content review R1, Dec 23, 2026): which way the true spot is from the child's own guess. No
+  // percentages and no comparison with an earlier warm-up.
+  const LINE_SAY = { hit: 'Bullseye! You found the spot.', nearR: 'So close! The spot is just a little to the right.', nearL: 'So close! The spot is just a little to the left.', farR: 'Here is where it lives. The spot is farther to the right.', farL: 'Here is where it lives. The spot is farther to the left.' };
+  const lineVerdict = (li, placed) => { const p = Math.round(E.linePAE(li, placed) * 100); return p <= 4 ? LINE_SAY.hit : LINE_SAY[(p <= 10 ? 'near' : 'far') + (li.target > placed ? 'R' : 'L')]; };
   const VIEWS = {
     welcome() {
       return `<header class="hero">
@@ -374,7 +378,7 @@
         if (placed !== null) g += `<line x1="${X(placed)}" y1="36" x2="${X(li.target)}" y2="70" stroke="var(--clue)" stroke-width="2" stroke-dasharray="5 5"></line>`;
       }
       const pct = L.checked ? Math.round(E.linePAE(li, placed) * 100) : null;
-      const verdict = pct === null ? '' : pct <= 4 ? 'Bullseye! Only ' + pct + '% away.' : pct <= 10 ? 'So close! ' + pct + '% away.' : 'Here is where it lives. You were ' + pct + '% away.';
+      const verdict = pct === null ? '' : lineVerdict(li, placed);
       const step = (li.hi - li.lo) / 100;
       return `<main class="stage">
         <h1 class="sr-only">Lantern Line warm-up</h1>
@@ -728,13 +732,11 @@
       </div></main>`;
     },
     lineEnd() {
-      const L = session.line, ch = child();
-      const avg = Math.round(100 * L.scores.reduce((a, b) => a + b, 0) / L.scores.length);
-      const hist = (ch.line || []).slice(0, -1), prev = hist.length ? Math.round(100 * hist.slice(-5).reduce((a, x) => a + x.pae, 0) / Math.min(5, hist.length)) : null;
+      const L = session.line;
       return `<main class="stage"><div class="end">
         <h1>Warm-up done!</h1>
         ${pipPose(150, 'dance', { react: reactNow() })}
-        <p class="speech">On average you were ${avg}% away from the true spot.${prev !== null ? (avg < prev ? ` That is sharper than your recent ${prev}%!` : avg === prev ? ' Just like last time. Steady!' : ` Your recent best average is ${prev}%. Every warm-up helps you get better at numbers.`) : ' Next time, try to get even closer.'}</p>
+        <p class="speech">You found ${L.scores.length} spots on the line.</p>
         ${badgeNews(session.lineBadges)}
         <div class="row" style="justify-content:center"><button class="kbtn big" data-act="pipIdea" data-autofocus>Pip's idea: keep going</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
       </div></main>`;

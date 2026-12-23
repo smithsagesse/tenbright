@@ -18,23 +18,28 @@
   };
   // pictures that carry the facts of a question (a clock, coins, a graph...) are printed; pictures that only support the
   // working (ten-frames, columns, bar models) become a "draw it" task instead
-  const WB_PIC = new Set(['coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose']);
+  const WB_PIC = new Set(['coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose', 'fracline']);
   // these pictures repeat what the question already says in numbers, so they print only when the question itself has fewer
   // than two numbers (the facts are in the picture: "What fraction is shaded?", "What number do the blocks show?")
-  const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'fracline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);
+  const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'numberline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);
   const WB_DRAW = {
     tenframe: 'Draw a ten-frame to show it.', bond: 'Draw a number bond to show it.', numberline: 'Draw a number line. Show your jumps.', bar: 'Draw a bar model for it.', compareBar: 'Draw a bar model for it.',
     array: 'Draw an array to show it.', groups: 'Draw equal groups to show it.', timesbar: 'Draw equal groups to show it.', area: 'Draw the rectangle and its rows.',
     blocks: 'Draw tens and ones (sticks and dots) to show it.', add: 'Draw tens and ones (sticks and dots) to show it.', sub: 'Draw tens and ones (sticks and dots) to show it.', addlist: 'Draw tens and ones (sticks and dots) to show it.',
     fracbar: 'Draw a picture of the fraction.', fracarea: 'Draw a picture of the fraction.', fracline: 'Draw a number line with the fraction on it.', clock: 'Draw a clock that shows the time.', coins: 'Draw the coins.'
   };
-  const wbNeedsPic = (it) => !!(it && it.model && (WB_PIC.has(it.model.type) || (WB_PIC_IF_NEEDED.has(it.model.type) && (String(it.prompt).match(/\d+/g) || []).length < 2)));
-  // a story question carries its facts in words, so it prints a picture only when that picture is essential and the words lack the numbers
-  const wbPic = (it, story) => ((story ? !!(it && it.model && WB_PIC.has(it.model.type)) && (String(it.prompt).match(/\d+/g) || []).length < 2 : wbNeedsPic(it)) ? `<div class="ws-pic" aria-hidden="true">${modelHtml(it, 0)}</div>` : '');
+  const wbNums = (it) => (String(it.setting ? String(it.prompt).replace(it.setting, '') : it.prompt).match(/\d+/g) || []).length;
+  const wbNeedsPic = (it) => !!(it && it.model && !wbIsSign(it) && (WB_PIC.has(it.model.type) || (WB_PIC_IF_NEEDED.has(it.model.type) && wbNums(it) < 2)));
+  // a sign question ("Which sign makes it true?") prints its two numbers with an empty circle between them
+  const wbIsSign = (it) => !!(it && it.choices && it.choices.includes('<') && it.choices.includes('>'));
+  const wbSign = (it) => (wbIsSign(it) ? `<p class="ws-prompt ws-sign num">${escM(String(it.a))} <span class="ws-ring" aria-label="missing sign"></span> ${escM(String(it.b))}</p>` : '');
+  // a new story carries its facts in words, so it prints a picture only when the words lack the numbers; a question set in real
+  // life (E.useIt) is the skill's own question, so it needs the same picture as on the rest of the sheet
+  const wbPic = (it, story) => ((story && it && it.kind === 'transfer' ? wbNeedsPic(it) && wbNums(it) < 2 : wbNeedsPic(it)) ? `<div class="ws-pic" aria-hidden="true">${modelHtml(it, 0)}</div>` : '');
   const wbBox = (tall) => `<div class="ws-box${tall ? ' tall' : ''}" aria-hidden="true"></div>`;
   function wbQuestion(it, n, opts) {
     const choices = it.format === 'choice' && it.choices ? `<p class="ws-choices">${it.choices.map((c) => `<span>${escM(String(c))}</span>`).join('')}</p><p class="ws-note">Circle one.</p>` : '';
-    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
+    return `<li class="ws-q"><p class="ws-prompt">${escM(it.prompt)}</p>${wbSign(it)}${opts && opts.hint ? `<p class="ws-hint"><b><span>Hint</span>:</b> <span>${esc(opts.hint)}</span></p>` : ''}${wbPic(it, opts && opts.story)}${choices}${choices ? '' : wbBox(opts && opts.tall)}</li>`;
   }
   function worksheetHtml(p, withKey) {
     const c = C[p.skill], R = regionInfo(p.region), steps = plainSteps(p.example);
@@ -42,8 +47,8 @@
     const qs = (list, opts) => list.map((it) => wbQuestion(it, ++n, opts)).join('');
     const sec = (title, body, cls) => `<section class="ws-sec ${cls || ''}"><h3>${title}</h3>${body}</section>`;
     const think = p.think.map((x) => {
-      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${(x.it.lines || [x.it.prompt]).map((l) => escM(l)).join(' &nbsp; ')}</p><p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
-      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p><p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${k === b.step ? wbBlank(s, b) : escM(s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
+      if (x.kind === 'mistake') return `<li class="ws-q"><p class="ws-prompt">Pip worked this out but made a mistake.</p><p class="ws-pip num">${(x.it.lines || [x.it.prompt]).map((l) => escM(l)).join(' &nbsp; ')}</p>${wbPic(x.it.base)}<p><span>What went wrong?</span> <span>What is the right answer?</span></p>${wbBox(true)}</li>`;
+      if (x.kind === 'stepfill') { const b = x.it.blank; return `<li class="ws-q"><p class="ws-prompt">${escM(x.it.prompt)}</p>${wbSign(x.it.base)}${wbPic(x.it.base)}<p>Fill in the missing number in Pip’s steps.</p><ol class="ws-steps">${x.it.steps.map((s, k) => `<li>${k === b.step ? wbBlank(s, b) : escM(s)}</li>`).join('')}</ol>${wbBox()}</li>`; }
       if (x.kind === 'twoways') return `<li class="ws-q"><p class="ws-prompt"><span>Solve it two different ways.</span> <span>Show both.</span></p><p class="ws-prompt num">${escM(x.it.prompt)}</p><div class="ws-two">${wbBox(true)}${wbBox(true)}</div></li>`;
       if (x.kind === 'names') return `<li class="ws-q"><p class="ws-prompt">${esc('Write 3 different ways to make ' + x.it.n + '.')}</p>${wbBox()}</li>`;
       return '';
@@ -54,7 +59,7 @@
       <h2 class="ws-title">${esc(p.name)}</h2>
       <p class="ws-goal"><span data-notr>Common Core</span> <span class="ws-cc" data-notr>${esc(p.ccss)}</span>${R.name ? ` · <span>${esc(R.name)}</span>` : ''}</p>
       <p class="ws-instr">Show your thinking. Use words, numbers or pictures.</p>
-      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
+      ${sec('Look at an example', `<div class="ws-q"><p class="ws-prompt">${escM(p.example.prompt)}</p>${wbSign(p.example)}${wbPic(p.example)}<ol class="ws-steps">${steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>`, 'ws-example')}
       ${p.hack ? sec('Number Hack', `<p class="ws-hack-name"><b>${esc(p.hack.name)}</b></p><p>${esc(p.hack.why)}</p><div class="ws-q"><p class="ws-prompt">${escM(p.hack.it.prompt)}</p><ol class="ws-steps">${p.hack.steps.map((s) => `<li>${escM(s)}</li>`).join('')}</ol></div>${p.level === 'foundation' ? '<p class="ws-note">Fingers and beans are good helpers.</p>' : ''}<p class="ws-instr">Try the hack.</p><ul class="ws-list ws-grid ws-hack">${p.hack.tries.map((t) => `<li class="ws-q"><p class="ws-prompt">${escM(t.prompt)}</p>${wbBox()}</li>`).join('')}</ul>`, 'ws-hack') : ''}
       ${p.guided.length ? sec('Try it with a hint', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.guided, { hint: c.nudge })}</ol>`) : ''}
       ${sec('On your own', `<ol class="ws-list ws-grid" start="${n + 1}">${qs(p.own)}</ol>`)}
@@ -114,7 +119,7 @@
     if ((t === 'clock' || t === 'clock2') && /^\d{1,2}:\d{2}$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw a clock that shows ' + d.answer + '.')}</p>${wbBox(true)}</div>`);
     if (t === 'coins' && /^\d+$/.test(String(d.answer))) return sec('Draw it', `<div class="ws-q"><p class="ws-prompt">${esc('Draw coins that make ' + d.answer + '¢.')}</p>${wbBox(true)}</div>`);
     if (wbNeedsPic(d)) return '';
-    return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbBox(true)}</div>`);
+    return sec('Draw it', `<div class="ws-q"><p>${esc(WB_DRAW[t] || 'Draw a picture that shows how you solved it.')}</p><p class="ws-prompt">${escM(d.prompt)}</p>${wbSign(d)}${wbBox(true)}</div>`);
   }
   const regionInfo = (id) => REGIONS.find((x) => x.id === id) || {};
   // the child the sheet is for: on the grown-ups page the child being viewed there, else the child playing

@@ -128,10 +128,13 @@
 .dg-tally td, .dg-picto td { padding: 6px 4px; border-inline-start: 2px solid var(--ink, #1E2A3B); }
 .dg-tally tr + tr th, .dg-tally tr + tr td, .dg-picto tr + tr th, .dg-picto tr + tr td { border-top: 1px solid #C9CED6; }
 .dg-ico { display: inline-block; vertical-align: middle; margin-inline-end: 6px; }
-.dg-picto td { white-space: nowrap; }
-.dg-picto td .oi, .dg-tally th .oi { display: inline-block; width: 28px; height: 28px; margin: 0 2px; vertical-align: middle; }
-.dg-half .oi { margin: 0 !important; }
-.dg-half { display: inline-block; width: 15px; margin-inline-start: 2px; overflow: hidden; vertical-align: middle; }
+/* a picture row stays on one line and every picture keeps the same size, so rows can be compared; all shrink together to fit */
+.dg-picto td { width: 100%; }
+.dg-icons { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 28px)); gap: 4px; align-items: center; }
+.dg-icons .oi { width: 100%; height: auto; aspect-ratio: 1; max-width: 28px; }
+.dg-tally th .oi { display: inline-block; width: 28px; height: 28px; margin: 0 2px; vertical-align: middle; }
+.dg-half { display: block; width: 50%; overflow: hidden; }
+.dg-half .oi { width: 200%; max-width: none; }
 [dir="rtl"] .dg-half { direction: rtl; }
 .dg-key { text-align: center; font-weight: 800; margin: 8px 0 0; }
 .dg-conv, .dg-tally, .dg-picto { width: 100%; }
@@ -195,7 +198,7 @@
 .kbtn.pl-block { min-width: 64px; height: 64px; font-size: 22px; font-weight: 800; }
 .pl-rep { font-size: 22px; font-weight: 800; }
 .mpic { width: min(460px, 100%); height: auto; display: block; margin: 0 auto; }
-.mpic.sq { width: min(300px, 80vw); }
+.mpic.sq { width: min(300px, 100%); }
 .coins-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
 .coin-img { display: block; border-radius: 50%; box-shadow: 0 3px 8px rgba(0,0,0,.28); background: transparent; }
 .clock-svg { width: min(240px, 70vw); height: auto; }
@@ -253,8 +256,8 @@
 .groups { display: flex; gap: 14px; flex-wrap: wrap; }
 .grp { width: 92px; height: 92px; border-radius: 46px; border: 3px solid var(--meadow); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; padding: 14px; }
 .grp i { width: 14px; height: 14px; border-radius: 7px; background: var(--lantern); display: block; }
-.arr { display: grid; gap: 6px; }
-.arr i { width: 16px; height: 16px; border-radius: 8px; background: var(--lantern); display: block; }
+.arr { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols), minmax(0, 16px)); max-width: 100%; }
+.arr i { width: 100%; height: 0; padding-bottom: 100%; border-radius: 50%; background: var(--lantern); display: block; }
 .soroban { display: inline-flex; gap: 10px; background: #6B4A2E; padding: 14px; border-radius: 16px; }
 .rod { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
 .rod-label { font-size: var(--fs-min); font-weight: 800; color: #FFFFFF; letter-spacing: .04em; }
@@ -347,10 +350,11 @@
 .barm { display: flex; flex-direction: column; gap: 6px; width: min(520px, 100%); }
 .barm div { display: flex; gap: 6px; }
 .barm span { height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-num); font-weight: 700; font-size: 20px; color: #1E2A3B; min-width: 48px; }
+.barm.times div { gap: clamp(2px, .6vw, 6px); } .barm.times span { min-width: 0; }
 .barm .whole { background: var(--lantern-soft); }
 .barm .p0 { background: #9CC3F5; }
 .barm .p1 { background: #A6DDBF; }
 .barm .unk { background: transparent; border: 3px dashed var(--muted); color: var(--ink); }
-.pairs { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 18px); gap: 6px 10px; }
-.pairs i { width: 18px; height: 18px; border-radius: 9px; background: var(--lantern); display: block; }
+.pairs { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-template-columns: repeat(var(--p), minmax(0, 18px)); gap: 6px clamp(3px, 1vw, 10px); width: 100%; }
+.pairs i { width: 100%; height: 0; padding-bottom: 100%; border-radius: 50%; background: var(--lantern); display: block; }
 .pairs i.odd { background: var(--clue); }

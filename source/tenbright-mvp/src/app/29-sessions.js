@@ -194,8 +194,10 @@
       // once a session, after a first-try answer, ask why it worked (self-explanation)
       const needWhy = E.evidenceMissing(ch.skills[it.skill], it.skill).includes('reason');
       if (first && (!session.whyDone || (needWhy && (session.whyCount || 0) < 2)) && it.format !== 'mistake' && ['learn', 'practice', 'review'].includes(session.mode)) {
-        let same = E.SKILL_ORDER.filter((id) => id !== it.skill && regionOf(id) === regionOf(it.skill) && C[id].strategy !== C[it.skill].strategy);
-        if (new Set(same.map((id) => C[id].strategy)).size < 2) same = E.SKILL_ORDER.filter((id) => id !== it.skill && C[id].strategy !== C[it.skill].strategy);
+        // the wrong choices come from this grade or earlier, so no choice needs math the child has not met
+        const upTo = E.SKILL_ORDER.filter((id) => id !== it.skill && E.gradeOf(id) <= E.gradeOf(it.skill));
+        let same = upTo.filter((id) => regionOf(id) === regionOf(it.skill) && C[id].strategy !== C[it.skill].strategy);
+        if (new Set(same.map((id) => C[id].strategy)).size < 2) same = upTo.filter((id) => C[id].strategy !== C[it.skill].strategy);
         const others = []; for (let k = 0; others.length < 2 && k < 60; k++) { const id = rng.pick(same); if (!others.includes(C[id].strategy)) others.push(C[id].strategy); }
         if (others.length === 2) { session.whyCount = (session.whyCount || 0) + 1; const opts = [C[it.skill].strategy].concat(others); for (let i = 2; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } session.why = { options: opts, answer: opts.indexOf(C[it.skill].strategy) }; session.whyDone = true; }
       }

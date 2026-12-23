@@ -35,7 +35,7 @@
     const botRow = `<tr><td class="op">${add ? '+' : '−'}</td>${names.map((_, j) => cell(j, lead(bot, j, m.b) ? '&nbsp;' : bot[j])).join('')}</tr>`;
     const ansN = add ? m.a + m.b : m.a - m.b;
     const ansRow = `<tr class="total"><td></td>${names.map((_, j) => cell(j, shown.has(j) && !(lead(ans, j, ansN) && hl !== j) ? `<span class="${hl === j ? 'new' : ''}">${ans[j]}</span>` : '&nbsp;')).join('')}</tr>`;
-    let html = `<table class="pv work-pv"><tr><th><span class="sr-only">Sign</span></th>${names.map((n) => `<th>${n.toUpperCase()}</th>`).join('')}</tr>${smallRow}${topRow}${botRow}${ansRow}</table>`;
+    let html = `<table class="pv work-pv${names.length > 3 ? ' pv4' : ''}"><tr><th><span class="sr-only">Sign</span></th>${pvHeads(names.map((n) => n.toUpperCase())).map((n) => `<th>${n}</th>`).join('')}</tr>${smallRow}${topRow}${botRow}${ansRow}</table>`;
     if (m.places === 2 && P === 2) {
       const regrouped = !add && changed.has(1);
       if (add) html += `<div class="row" style="gap:28px">${blocksHtml(0, top[0], top[1])}<span class="plus">+</span>${blocksHtml(0, bot[0], bot[1])}</div>`;

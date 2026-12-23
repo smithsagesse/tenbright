@@ -240,7 +240,7 @@
       // new learning features
       Object.values(E.PIP_DID).forEach((t) => { F('Yes! ' + t + ' What should the answer be?'); F('Not quite. ' + t + ' What should the answer be?'); });
       SK.forEach((id) => { F('Yes! ' + C[id].strategy); F('Here is why: ' + C[id].strategy); });
-      ['Bullseye!', 'So close!', 'Here is where it lives.'].forEach(F);
+      Object.values(LINE_SAY).forEach(F); F('You found 5 spots on the line.');
       // Phase 4: new kinds of questions and explanation variants
       F('One step is missing. What number goes in the box?');
       // Phase 6: trial strategies (children see these only when a parent turns them on)

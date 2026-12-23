@@ -31,7 +31,7 @@
 .nl .nl-arc { fill: var(--ink); font-weight: 800; }
 .arr-wrap { display: flex; flex-direction: column; gap: 6px; }
 .arr-row { display: flex; gap: 6px; align-items: center; }
-.arr-row i { width: 16px; height: 16px; border-radius: 8px; background: var(--hairline); display: block; }
+.arr-row i { flex: 0 1 16px; min-width: 6px; height: 16px; border-radius: 8px; background: var(--hairline); display: block; }
 .arr-row.lit i { background: var(--lantern); }
 .arr-row.gone i { background: transparent; border: 2px dashed var(--clue); }
 .arr-gap { height: 4px; border-top: 3px dashed var(--river); margin: 4px 0; }
@@ -79,10 +79,13 @@
 .fcells i.take { background: transparent; border: 2px dashed var(--clue); }
 .flabel { font-size: 22px; font-weight: 700; min-width: 48px; }
 .pvbig { font-size: 30px; } .pvbig th { font-size: var(--fs-min); white-space: normal; line-height: 1.15; vertical-align: bottom; }
-.pvbig .pl-short { display: none; } .pvbig .pv-per { text-align: center; border-bottom: 2px solid var(--hairline); padding-bottom: 4px; }
-@media (max-width: 560px) { .pvbig { font-size: 28px; } .pvbig td, .pvbig th { padding: 2px 8px; }
-  .pvbig .pl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .pvbig .pl-short { display: inline; font-size: 18px; } } .pvbig .comma { border-left: 2px dashed var(--hairline); }
+.pvbig .pv-per { text-align: center; border-bottom: 2px solid var(--hairline); padding-bottom: 4px; }
+/* full place names need a wide picture: with two columns on a tablet, and on phones, the short heads show (H T O; Th H T O;
+   1/10, 1/100, 1/1000) and the full names stay for screen readers */
+.pl-short { display: none; }
+@media (max-width: 1180px) { .pvbig { font-size: 28px; } .pvbig td, .pvbig th { padding: 2px 8px; }
+  :is(.pvbig, .pvdec, .pv4) .pl-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :is(.pvbig, .pvdec, .pv4) .pl-short { display: inline; font-size: 18px; } } .pvbig .comma { border-left: 2px dashed var(--hairline); }
 .pvdec { font-size: 34px; } .pvdec .pt { font-weight: 800; color: var(--clue); padding: 0 2px; } .pad0 { color: var(--muted); opacity: .6; }
 .area { display: flex; flex-direction: column; gap: 4px; width: min(520px, 100%); }
 .area-row { display: flex; gap: 4px; align-items: stretch; }

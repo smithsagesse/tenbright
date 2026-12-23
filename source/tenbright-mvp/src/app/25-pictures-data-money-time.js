@@ -23,7 +23,8 @@
   }
   function pictoHtml(m) {
     const k = (c) => (m.scale === 1 ? c.n : c.k), h = (c) => (m.scale === 1 ? 0 : c.h);
-    const row = (c) => `<tr><th scope="row">${esc(capWord(c.t))}</th><td>${Array.from({ length: k(c) }, () => objImg(DATA_OBJ[c.t], 'oi', 28)).join('')}${h(c) ? `<span class="dg-half">${objImg(DATA_OBJ[c.t], 'oi', 28)}</span>` : ''}</td></tr>`;
+    const most = Math.max(...m.cats.map((c) => k(c) + (h(c) ? 1 : 0)));
+    const row = (c) => `<tr><th scope="row">${esc(capWord(c.t))}</th><td><span class="dg-icons" style="--n:${most}">${Array.from({ length: k(c) }, () => objImg(DATA_OBJ[c.t], 'oi', 28)).join('')}${h(c) ? `<span class="dg-half">${objImg(DATA_OBJ[c.t], 'oi', 28)}</span>` : ''}</span></td></tr>`;
     const parts = m.cats.map((c) => (h(c) ? k(c) + ' and a half pictures of ' + c.t + '.' : k(c) + ' pictures of ' + c.t + '.'));
     const label = dataLabel('A picture graph. Each picture stands for ' + m.scale + '.', parts);
     return `<div class="dg-picto" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true">${m.cats.map(row).join('')}</table><p class="dg-key" aria-hidden="true">${esc(T('Key: each picture stands for ' + m.scale + '.'))}</p></div>`;
