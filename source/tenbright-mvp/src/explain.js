@@ -105,7 +105,7 @@
     if (!r || !d || st.length !== 2) return null;
     const read = 'Read the two groups. There are ' + r[1] + ' ' + r[2] + ' and ' + r[3] + ' ' + r[4] + '.';
     if (d[2] === '+') return { meaning, say: [read, '"Together" means we put them together, so we add. ' + st[1]], check: 'Check: ' + d[4] + ' − ' + d[3] + ' = ' + d[1] + '.' };
-    const why = /fewer/.test(it.prompt) ? '"How many fewer?" Take away to find out. ' : '"How many more?" Take away to find out. ';
+    const why = /fewer/.test(it.prompt) ? 'How many fewer? Take away to find out. ' : 'How many more? Take away to find out. ';
     return { meaning, say: [read, why + st[1]], check: 'Check: ' + d[4] + ' + ' + d[3] + ' = ' + d[1] + '.' };
   }
 
@@ -372,7 +372,7 @@
       const m = lastEq(it.steps[1]);
       if (!m || it.steps.length !== 2) return null;
       const big = +m[1], small = +m[3], c = +m[4];
-      return { meaning: ['"How many more?" asks how much bigger one number is.'], say: ['Picture two bars, ' + big + ' and ' + small + '. The extra piece on the longer bar is the difference.', 'Take the smaller amount from the bigger one. ' + big + ' − ' + small + ' = ' + c], check: 'Check: ' + small + ' + ' + c + ' = ' + big + '.' };
+      return { meaning: ['"How many more" asks how much bigger one number is.'], say: ['Picture two bars, ' + big + ' and ' + small + '. The extra piece on the longer bar is the difference.', 'Take the smaller amount from the bigger one. ' + big + ' − ' + small + ' = ' + c], check: 'Check: ' + small + ' + ' + c + ' = ' + big + '.' };
     },
     T3(it) {
       const base = it.model.base, n = it.model.n, c = Number(it.answer), places = String(base).length - 1;
@@ -947,7 +947,7 @@
       }
       const a = /^For the (\w+): (.+)$/.exec(st[1] || ''), b = /^For the (\w+): (.+)$/.exec(st[2] || ''), d = /^(\d+) − (\d+) = (\d+)$/.exec(st[3] || '');
       if (!a || !b || !d || st.length !== 4) return null;
-      return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], '"How many more?" Take away to find out. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
+      return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], 'How many more? Take away to find out. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
     },
     MS06(it) {
       const st = it.steps, m = /^(\d+) × (\d+) = (\d+)$/.exec(st[1] || '');
