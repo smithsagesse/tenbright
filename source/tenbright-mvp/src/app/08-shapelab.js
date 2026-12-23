@@ -4,7 +4,7 @@
   // play in ch.games['sl-…'] (at, first, rounds), which the 13-month clean-up already covers.
   const SL_HI = 'Welcome to the Shape Lab! Pick an activity. Look at the sides, the corners and the faces.';
   const SL_PIC = (id, o) => SHP.svg2d(id, Object.assign({ size: 96 }, o || {})).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"');
-  const SL_REAL = { detective: 'Detectives and scientists look closely for clues like these.', sort: 'Shops, libraries and recycling centers sort things into groups.', match: 'Builders and artists use the names of shapes to share their plans.', missing: 'Tiles, fabrics and beadwork use repeating patterns.', real: 'Clocks, doors, cans and boxes are made in these shapes.', builder: 'Floor tiles and quilts fit small shapes together to make bigger ones.', explorer: 'Box makers and toy designers count faces, edges and corners.' };
+  const SL_REAL = { detective: 'Detectives and scientists look closely for clues like these.', sort: 'Shops, libraries and recycling centers sort things into groups.', match: 'Builders and artists use shape names every day.', missing: 'Tiles, fabrics and beadwork use repeating patterns.', real: 'Clocks, doors, cans and boxes are made in these shapes.', builder: 'Small tiles fit together to make a big floor.', explorer: 'Box makers and toy designers count faces, edges and corners.' };
   const slAct = () => view.sa;
   function openShapeLab() { view = { name: 'shapelab' }; react('hello'); render(); speak(SL_HI); }
   function slStart(act) {
@@ -51,7 +51,7 @@
     if (it.bin !== +b) { if (v.tries >= 2) { v.done.push(v.pick); v.pick = null; v.fb = { ok: false, text: 'Here is how. ' + slSortWhy(rd, it) + ' It goes in: ' + rd.bins[it.bin] + '.' }; render(); speak(v.fb.text); slSortEnd(); return; } slClue(slSortWhy(rd, it)); return; }
     v.done.push(v.pick); v.pick = null; v.fb = null; sfx('tap'); render(); slSortEnd();
   }
-  const slSortWhy = (rd, it) => (rd.solid ? E.slSolidFacts(it.id).say.replace(/ It can roll\.$/, '') + (SHP.SHAPES_3D[it.id].rolls ? ' It has a curved surface, so it can roll.' : ' All of its faces are flat, so it does not roll.') : E.slWhy(it.id));
+  const slSortWhy = (rd, it) => (rd.solid ? E.slSolidFacts(it.id).say.replace(/ It can roll\.$/, '') + (SHP.SHAPES_3D[it.id].rolls ? ' It has a curved surface, so it can roll.' : ' All its faces are flat. It does not roll.') : E.slWhy(it.id));
   function slSortEnd() { const v = slAct(), rd = v.rounds[v.i]; if (v.done.length === rd.items.length) { if (v.tries === 0) v.first++; v.over = true; v.fb = { ok: true, text: 'Every shape is sorted!' }; sfx('correct'); react('capo'); render(); speak(v.fb.text); } }
   // Shape Match: tap a shape, then its name
   function slMatchName(name) {

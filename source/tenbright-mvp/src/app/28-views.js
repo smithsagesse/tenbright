@@ -382,7 +382,7 @@
       const step = (li.hi - li.lo) / 100;
       return `<main class="stage">
         <h1 class="sr-only">Lantern Line warm-up</h1>
-        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Lantern Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('Where does ' + li.label + ' go on the line from ' + li.lo + ' to ' + li.hiLabel + '?')}">${icoSpeaker} Listen</button></div></div>
+        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Lantern Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('The line goes from ' + li.lo + ' to ' + li.hiLabel + '. Where does ' + li.label + ' go?')}">${icoSpeaker} Listen</button></div></div>
         <div class="panel line-panel">
           <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `Where does <span class="num big-target">${fracHtml(esc(li.label))}</span> go? Tap the line.`}</p></div></div>
           <svg class="nl line-svg" viewBox="0 0 ${W} 160" width="${W}" role="img" aria-label="Number line from ${li.lo} to ${li.hiLabel}${placed !== null ? ', marker at ' + (Math.round(placed / step) * step).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''}" data-act="linePlace" data-lo="${li.lo}" data-hi="${li.hi}" data-pad="${pad}" data-w="${W}">${g}</svg>
@@ -701,7 +701,7 @@
         const maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
         return `<main class="stage"><div class="end">
           <h1>${LAB_DONE[session.lab]}</h1>${pipPose(150, 'dance', { react: reactNow() })}
-          <p class="speech">You got ${first} of ${maths} calculations right on the first try.</p>
+          <p class="speech">You got ${first} of ${maths} right on the first try.</p>
           <section class="panel adv-recap"><h2>What math did you use?</h2><ul>${[...new Set(session.rounds.filter((x) => x.skill).map((x) => x.skill))].map((id) => `<li>${esc(E.SKILLS[id].name)}</li>`).join('')}</ul><p class="hint-text">${session.lab === 'loanlab' ? LL_NOTE : GL_NOTE}</p></section>
           <div class="row" style="justify-content:center"><button class="kbtn big" data-act="${session.lab === 'loanlab' ? 'llOpen' : 'glOpen'}" data-autofocus>${session.lab === 'loanlab' ? 'Back to the Loan Lab' : 'Back to the Growth Lab'}</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
         </div></main>`;
@@ -710,7 +710,7 @@
         const P = E.PROJECTS[session.project], maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
         return `<main class="stage"><div class="end">
           <h1>${PROJ_DONE[session.project]}</h1>${projPic(session.project, session.plan, 99, false)}
-          <p class="speech">You got ${first} of ${maths} calculations right on the first try.</p>${badgeNews(session.result.badges)}
+          <p class="speech">You got ${first} of ${maths} right on the first try.</p>${badgeNews(session.result.badges)}
           <section class="panel adv-recap"><h2>What math did you use?</h2><ul>${P.skills.map((id) => `<li>${esc(E.SKILLS[id].name)}</li>`).join('')}</ul><p><b>The big idea:</b> <span>${esc(P.idea)}</span></p><p>${esc(P.real)}</p>${session.project === 'company' ? '<p class="hint-text">The money in this story is pretend.</p>' : ''}</section>
           <div class="row" style="justify-content:center"><button class="kbtn big" data-act="projStart" data-id="${session.project}" data-autofocus>Build again</button>${session.project === 'company' && glOpen(child()) ? '<button class="kbtn" data-act="glOpen">Grow the profit in the Growth Lab</button>' : ''}<button class="kbtn" data-act="go" data-to="buildlab">All projects</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>
         </div></main>`;
@@ -719,7 +719,7 @@
         const A = E.ADVENTURES[session.adv], maths = session.rounds.filter((x) => x.skill).length, first = session.first - (session.ideaRight ? 1 : 0);
         return `<main class="stage"><div class="end">
           <h1>${GAME_DONE.adventure}</h1>${pipPose(150, 'dance', { react: reactNow() })}
-          <p class="speech">You got ${first} of ${maths} calculations right on the first try.</p>${badgeNews(session.result.badges)}
+          <p class="speech">You got ${first} of ${maths} right on the first try.</p>${badgeNews(session.result.badges)}
           <p class="hint-text">${esc(A.name)}</p>
           <section class="panel adv-recap"><h2>What math did you use?</h2><ul>${A.skills.map((id) => `<li>${esc(E.SKILLS[id].name)}</li>`).join('')}</ul><p><b>The money idea:</b> <span>${esc(A.idea)}</span></p><p>${esc(A.real)}</p><p class="hint-text">The money in this story is pretend.</p></section>
           <div class="row" style="justify-content:center"><button class="kbtn big" data-act="advStart" data-id="${session.adv}" data-autofocus>Play again</button><button class="kbtn" data-act="go" data-to="adventures">All adventures</button><button class="kbtn" data-act="go" data-to="map">Back to the map</button></div>

@@ -32,15 +32,15 @@
 
   // ---------- misconception library (Phase 2, section 2, plus MVP additions) ----------
   const MISCONCEPTIONS = {
-    M01: { name: 'Smaller-from-larger', parent: 'Takes the smaller digit from the larger one in each column instead of regrouping.', clue: 'A clue! Look at the ones. Are there enough on top to take the bottom ones away? If not, break a ten.' },
+    M01: { name: 'Smaller-from-larger', parent: 'Takes the smaller digit from the larger one in each column instead of regrouping.', clue: 'A clue! Look at the ones. Is the top number big enough? If not, break a ten.' },
     M02: { name: 'Regroups but keeps the ten', parent: 'Breaks a ten into ones but forgets that one fewer ten is left.', clue: 'A clue! You broke one ten into ones. So there is 1 fewer ten now. How many tens are left?' },
-    M04: { name: 'Zero minus a number', parent: 'Writes the bottom digit when the top digit is zero, instead of regrouping across the zero.', clue: 'A clue! We cannot take a number away from 0. Break one from the next place. If that place is 0 too, break 100 into tens first.' },
-    M05: { name: 'No column limit', parent: 'Writes a two-digit column sum in one place instead of making a ten.', clue: 'A clue! One place can hold only 9. Make a ten from 10 of them and move it over.' },
+    M04: { name: 'Zero minus a number', parent: 'Writes the bottom digit when the top digit is zero, instead of regrouping across the zero.', clue: 'A clue! We cannot take a number away from 0. Break one from the next place. Is that place 0 too? Break 100 into tens first.' },
+    M05: { name: 'No column limit', parent: 'Writes a two-digit column sum in one place instead of making a ten.', clue: 'A clue! One place can hold only 9. Trade 10 of them for 1 in the next place.' },
     M06: { name: 'Lost the new ten', parent: 'Makes a ten from the ones but forgets to add it to the tens.', clue: 'A clue! You made a new ten from the ones. Add it to the tens too.' },
     M07: { name: 'Face value', parent: 'Reads a digit as its face value instead of its place value (the 7 in 372 as 7, not 70).', clue: 'A clue! Look at the place the digit is in. The place tells what it is worth.' },
     M08: { name: 'Dropped placeholder zero', parent: 'Leaves out a zero that holds an empty place (writes 35 for 305).', clue: 'A clue! Is any place empty? Write a 0 to hold its spot.' },
     M09: { name: 'Labels stuck together', parent: 'Writes place-value parts side by side (3 hundreds 4 tens 2 ones as 300402) instead of combining them.', clue: 'A clue! Write one digit for each place. Then read it as one number.' },
-    M11: { name: 'Rounds by cutting off', parent: 'Rounds by dropping the last digit instead of choosing the closer ten or hundred.', clue: 'A clue! Rounding finds the closer number that ends in 0 or 00. Which one is closer on the number line?' },
+    M11: { name: 'Rounds by cutting off', parent: 'Rounds by dropping the last digit instead of choosing the closer ten or hundred.', clue: 'A clue! Find the closer number that ends in 0 or 00. Which one is closer on the number line?' },
     M12: { name: 'Counts the starting number', parent: 'Counts the starting number when counting on, so the answer comes out one short.', clue: 'A clue! Start counting on the next number.' },
     M13: { name: 'Wrong order in subtraction', parent: 'Subtracts in the wrong direction in a word problem.', clue: 'A clue! Which amount is bigger? Start there.' },
     M14: { name: 'Keyword trap', parent: 'Picks the operation from a word like "more" instead of from the story.', clue: 'A clue! Draw the story first. Is a part missing, or the whole?' },
@@ -72,8 +72,8 @@
     // decimals
     MD1: { name: 'Hundredths as tenths', parent: 'Writes a number of hundredths below 10 as tenths (7/100 written as 0.7).', clue: 'A clue! Hundredths need two places after the point.' },
     MD2: { name: 'Longer decimal is bigger', parent: 'Thinks the decimal with more digits is bigger (0.38 > 0.4).', clue: 'A clue! Compare tenths first, like comparing hundreds first.' },
-    MD3: { name: 'Added zeros to a decimal', parent: 'Multiplies a decimal by 10, 100 or 1,000 by writing zeros at the end instead of moving the digits.', clue: 'A clue! Times 10, 100 or 1,000 moves every digit to the left. Move the digits, not just add zeros.' },
-    MD4: { name: 'Tenths and hundredths swapped', parent: 'Mixes up the tenths and hundredths places.', clue: 'A clue! The first place after the point is tenths, the next is hundredths.' },
+    MD3: { name: 'Added zeros to a decimal', parent: 'Multiplies a decimal by 10, 100 or 1,000 by writing zeros at the end instead of moving the digits.', clue: 'A clue! Times 10, 100 or 1,000 moves the digits left. Move the digits, not just add zeros.' },
+    MD4: { name: 'Tenths and hundredths swapped', parent: 'Mixes up the tenths and hundredths places.', clue: 'A clue! First come tenths. Next come hundredths.' },
     MD5: { name: 'Lined up the last digits', parent: 'Lines up the last digits instead of the decimal points when adding or subtracting decimals.', clue: 'A clue! Line up the decimal points first.' },
     MD6: { name: 'Decimal point in the wrong place', parent: 'Multiplies or divides correctly but puts the decimal point in the wrong place.', clue: 'A clue! Count the decimal places. Does the size of the answer make sense?' },
     MD7: { name: 'Dividing always makes smaller', parent: 'Thinks dividing always makes a number smaller, so multiplies when dividing by a fraction or decimal under 1.', clue: 'A clue! How many of those small pieces fit in one whole?' },
@@ -84,7 +84,7 @@
     MY1: { name: 'Counted coins, not their value', parent: 'Counts how many coins there are instead of adding what each coin is worth.', clue: 'A clue! Each coin has its own value. Add the cents, not the coins.' },
     MY2: { name: 'Change digit by digit', parent: 'Finds change from a dollar by taking each digit from 10 instead of counting up to 100 cents.', clue: 'A clue! A dollar is 100 cents. Count up from the price to 100.' },
     MT1: { name: 'Clock hands swapped', parent: 'Reads the long hand as the hour and the short hand as the minutes.', clue: 'A clue! The short hand shows the hour. The long hand shows the minutes.' },
-    MT2: { name: 'Next hour', parent: 'Reads the hour as the number the short hand is moving toward, not the one it has passed.', clue: 'A clue! The hour is the number the short hand has just passed.' },
+    MT2: { name: 'Next hour', parent: 'Reads the hour as the number the short hand is moving toward, not the one it has passed.', clue: 'A clue! Look at the number the short hand just passed.' },
     MT3: { name: 'Clock number as minutes', parent: 'Reads the number the long hand points to as the minutes, instead of counting by 5s.', clue: 'A clue! Each number on the clock is 5 more minutes. Count by 5s.' },
     MT4: { name: 'Time as hundreds', parent: 'Subtracts times like whole numbers, as if an hour had 100 minutes.', clue: 'A clue! An hour has 60 minutes, not 100. Count on to the next hour first.' },
     MM1: { name: 'Read the end, not the length', parent: 'Reads the number at the end of an object on a ruler instead of counting the units from where it starts.', clue: 'A clue! It does not start at 0. Count the units from the start to the end.' },
@@ -534,11 +534,11 @@
   // why a flat shape has its name: what a child can see (sides, corners, round parts)
   function flatSteps(id) {
     const D = SH.SHAPES_2D[id];
-    const look = { circle: 'It is round all the way around, with no corners.', oval: 'It is round, but stretched. It has no corners.', semicircle: 'It has 1 curved side and 1 straight side.', square: 'It has 4 straight sides of the same length and 4 square corners.', rectangle: 'It has 4 straight sides and 4 square corners.', trapezoid: 'It has 4 straight sides. Only 2 sides go the same way.' }[id] || 'It has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.';
+    const look = { circle: 'It is round all the way around, with no corners.', oval: 'It is round, but stretched. It has no corners.', semicircle: 'It has 1 curved side and 1 straight side.', square: 'It has 4 equal sides. It has 4 square corners.', rectangle: 'It has 4 straight sides and 4 square corners.', trapezoid: 'It has 4 straight sides. Only 2 sides go the same way.' }[id] || 'It has ' + D.sides + ' straight sides and ' + D.vertices + ' corners.';
     return [look, 'So it is ' + aName(D.name) + '.'];
   }
   function solidSteps(id) {
-    const look = { cube: 'Every face is a square.', cuboid: 'Its faces are rectangles.', sphere: 'It is round all over, like a ball. It has no flat faces.', cylinder: 'It has 2 flat circle faces and a curved side.', cone: 'It has 1 flat circle face. Its curved side comes to a point.', squarepyramid: 'It has a square at the bottom and triangles that meet at a point.' }[id];
+    const look = { cube: 'Every face is a square.', cuboid: 'Its faces are rectangles.', sphere: 'It is round all over, like a ball. It has no flat faces.', cylinder: 'It has 2 flat circle faces and a curved side.', cone: 'It has 1 flat circle face. Its curved side comes to a point.', squarepyramid: 'The bottom is a square. The triangles meet at a point.' }[id];
     return [look, 'So it is a ' + SH.SHAPES_3D[id].name + '.'];
   }
   // what makes a shape its shape (1.G.A.1: defining, not color, size or which way it turns)
@@ -830,7 +830,7 @@
     WP05(r) {
       const name = r.pick(NAMES), thing = r.pick(THINGS);
       const a = r.int(20, 60), b = r.int(10, 30), c = r.int(5, Math.min(a + b - 5, 40));
-      return num('WP05', name + ' had ' + a + ' ' + thing + ', got ' + b + ' more, then gave ' + c + ' to a friend. How many now?', a + b - c, { MN6: String(a + b) }, ['Step 1: ' + a + ' + ' + b + ' = ' + (a + b) + '.', 'Step 2: ' + (a + b) + ' − ' + c + ' = ' + (a + b - c) + '.'], { type: 'bar', obj: OBJ[thing], whole: a + b, parts: [a, b], unknown: -1 });
+      return num('WP05', name + ' had ' + a + ' ' + thing + ' and got ' + b + ' more. Then ' + c + ' were given away. How many now?', a + b - c, { MN6: String(a + b) }, ['Step 1: ' + a + ' + ' + b + ' = ' + (a + b) + '.', 'Step 2: ' + (a + b) + ' − ' + c + ' = ' + (a + b - c) + '.'], { type: 'bar', obj: OBJ[thing], whole: a + b, parts: [a, b], unknown: -1 });
     }
   });
 
@@ -994,14 +994,14 @@
         const same = r.next() < 0.5;
         const d = same ? a + b - c : a + b - c + r.pick([-1, 1]);
         if (d < 0) return GEN.C108(r);
-        const steps = [a + ' + ' + b + ' = ' + (a + b) + '.', c + ' + ' + d + ' = ' + (c + d) + '.', same ? 'Both sides are ' + (a + b) + ', so it is true.' : (a + b) + ' and ' + (c + d) + ' are not the same, so it is false.'];
+        const steps = [a + ' + ' + b + ' = ' + (a + b) + '.', c + ' + ' + d + ' = ' + (c + d) + '.', same ? 'Both sides are ' + (a + b) + ', so it is true.' : (a + b) + ' and ' + (c + d) + ' are not the same. So it is false.'];
         return textChoice('C108', 'Is ' + a + ' + ' + b + ' = ' + c + ' + ' + d + ' true or false?', same ? 'True' : 'False', [same ? 'False' : 'True'], steps, { type: 'pairsum', a, b, c, d }, r);
       }
       return num('C108', a + ' + ' + b + ' = ' + c + ' + ?', a + b - c, { ME1: a + b }, [a + ' + ' + b + ' = ' + (a + b) + '. Both sides must be ' + (a + b) + '.', (a + b) + ' − ' + c + ' = ' + (a + b - c)], { type: 'pairsum', a, b, c, d: '?' }, { a: a + b, b: c, op: '−' });
     },
     C109(r) {
       const t = r.int(1, 9), o = r.int(0, 9), n = 10 * t + o;
-      if (r.next() < 0.5) return num('C109', 'How many tens are in ' + n + '?', t, { M07: o !== t ? o : null }, ['The left digit counts the tens.', n + ' is ' + t + ' tens and ' + o + ' ones, so there are ' + t], { type: 'blocks', h: 0, t, o });
+      if (r.next() < 0.5) return num('C109', 'How many tens are in ' + n + '?', t, { M07: o !== t ? o : null }, ['The left digit counts the tens.', n + ' is ' + t + ' tens and ' + o + ' ones. So there are ' + t + ' tens.'], { type: 'blocks', h: 0, t, o });
       return num('C109', t + ' tens and ' + o + ' ones. What number is that?', n, { M09: o ? null : String(t) }, [t + ' tens is ' + 10 * t + '.', 10 * t + ' + ' + o + ' = ' + n], { type: 'blocks', h: 0, t, o }, { a: 10 * t, b: o, op: '+' });
     },
     C110(r) {
@@ -1373,7 +1373,7 @@
       const toTen = (10 - price % 10) % 10, next = price + toTen, rest = 100 - next, change = 100 - price;
       const digitWise = String((10 - Math.floor(price / 10)) * 10 + (10 - price % 10));
       const steps = toTen ? ['Count up to the next ten. ' + price + ' + ' + toTen + ' = ' + next, 'Then count up by tens to 100. ' + next + ' + ' + rest + ' = 100', 'Add the two jumps. ' + toTen + ' + ' + rest + ' = ' + change] : ['The price already ends in 0. Count up to 100. ' + price + ' + ' + rest + ' = 100', 'The change is the jump. 100 − ' + price + ' = ' + change];
-      return num('MY04', name + ' pays 1 dollar for a ' + thing + ' that costs ' + price + ' cents. A dollar is 100 cents. How many cents of change does ' + name + ' get?', change, { MY2: digitWise !== String(change) ? digitWise : null }, steps, { type: 'paper', scene: [{ bills: [1] }, { obj: OBJ[thing], tag: price + '¢' }] });
+      return num('MY04', 'A ' + thing + ' costs ' + price + ' cents. ' + name + ' pays 1 dollar. A dollar is 100 cents. How many cents of change does ' + name + ' get?', change, { MY2: digitWise !== String(change) ? digitWise : null }, steps, { type: 'paper', scene: [{ bills: [1] }, { obj: OBJ[thing], tag: price + '¢' }] });
     },
     TM01(r) { return clockItem('TM01', r.int(1, 12), r.pick([0, 30]), r); },
     TM02(r) { let m; do { m = r.int(1, 11) * 5; } while (m === 30); return clockItem('TM02', r.int(1, 12), m, r); },
@@ -1390,7 +1390,7 @@
           : em === 0 ? ['It ends on the next hour. Count on from ' + t(h, m) + ' to ' + t(eh, 0) + '.', '60 − ' + m + ' = ' + d]
             : ['Count on to the next hour first. From ' + t(h, m) + ' to ' + t(eh, 0) + ' is ' + (60 - m) + ' minutes.', 'From ' + t(eh, 0) + ' to ' + t(eh, em) + ' is ' + em + ' more minutes.', 'Add them. ' + (60 - m) + ' + ' + em + ' = ' + d];
       const asHundreds = (eh * 100 + em) - (h * 100 + m);
-      return num('TM04', what + ' starts at ' + t(h, m) + ' and ends at ' + t(eh, em) + '. How many minutes long is it?', d, { MT4: asHundreds !== d ? asHundreds : null }, steps, { type: 'clock2', h, m, eh, em });
+      return num('TM04', what + ' starts at ' + t(h, m) + '. It ends at ' + t(eh, em) + '. How many minutes long is it?', d, { MT4: asHundreds !== d ? asHundreds : null }, steps, { type: 'clock2', h, m, eh, em });
     },
     // ===== Money & Wealth Adventures: the math of money =====
     FN01(r) {
@@ -1553,11 +1553,11 @@
         if (qhi > 4) steps.push(H + ' is ' + qhi + ' quarters: ' + Math.floor(qhi / 4) + ' × 4 = ' + 4 * Math.floor(qhi / 4) + ', ' + 4 * Math.floor(qhi / 4) + ' + ' + qhi % 4 + ' = ' + qhi);
         else steps.push('The longest is ' + H + ' inch, ' + qhi + ' quarters.');
         steps.push('The shortest is ' + L + ' inch, ' + qlo + ' quarters.', qhi + ' − ' + qlo + ' = ' + (qhi - qlo));
-        return num('DA06', 'How much longer is the longest one than the shortest one? Write it in quarters: ?/4 inch', qhi - qlo, { M14: qhi + qlo, MF4: qhi > 4 && qhi % 4 ? Math.floor(qhi / 4) + qhi % 4 - qlo : null }, steps, model);
+        return num('DA06', 'Find the longest and the shortest. How much longer is the longest? Write it in quarters: ?/4 inch', qhi - qlo, { M14: qhi + qlo, MF4: qhi > 4 && qhi % 4 ? Math.floor(qhi / 4) + qhi % 4 - qlo : null }, steps, model);
       }
       const q = r.pick(counts.map((c, i) => qlo + i).filter((x) => at(x) >= 2 && x < 4)), n = q ? at(q) : 0;
       if (!q) return GEN.DA06(r);
-      return num('DA06', 'Put all the ' + t + ' that are ' + quarterName(q) + ' inch long end to end. How long is that? Write it in quarters: ?/4 inch', n * q, { M15: n + q, DG6: n }, ['There are ' + n + ' ' + t + ' that are ' + q + '/4 inch long.', n + ' × ' + q + ' = ' + n * q], model);
+      return num('DA06', 'Take the ' + t + ' that are ' + quarterName(q) + ' inch long. Put them end to end. How long is that? Write it in quarters: ?/4 inch', n * q, { M15: n + q, DG6: n }, ['There are ' + n + ' ' + t + ' that are ' + q + '/4 inch long.', n + ' × ' + q + ' = ' + n * q], model);
     },
     DA07(r) {
       for (let tries = 0; tries < 200; tries++) {
@@ -1631,7 +1631,7 @@
       const rib = cols.map((c, i) => ({ c, n: lens[i] })), model = { type: 'ribbons', rib };
       const long = rib.reduce((a, b) => (b.n > a.n ? b : a)), short = rib.reduce((a, b) => (b.n < a.n ? b : a));
       if (k < 0.7) { const ask = r.next() < 0.5 ? 'longest' : 'shortest', ans = ask === 'longest' ? long : short; return textChoice('MS09', 'Which ribbon is the ' + ask + '?', ans.c, cols.filter((x) => x !== ans.c), ['Line up the ends and compare: ' + rib.map((x) => x.c + ' ' + x.n).join(', ') + ' squares.', 'The ' + ans.c + ' ribbon is the ' + ask + '.'], model, r); }
-      return num('MS09', 'How many squares longer is the ' + long.c + ' ribbon than the ' + short.c + ' ribbon?', long.n - short.n, { M14: long.n + short.n }, ['The ' + long.c + ' ribbon is ' + long.n + ' squares. The ' + short.c + ' ribbon is ' + short.n + ' squares.', long.n + ' − ' + short.n + ' = ' + (long.n - short.n)], model);
+      return num('MS09', 'Look at ' + long.c + ' and ' + short.c + '. ' + long.c[0].toUpperCase() + long.c.slice(1) + ' is longer. How many squares longer?', long.n - short.n, { M14: long.n + short.n }, ['The ' + long.c + ' ribbon is ' + long.n + ' squares. The ' + short.c + ' ribbon is ' + short.n + ' squares.', long.n + ' − ' + short.n + ' = ' + (long.n - short.n)], model);
     },
     MS08(r) {
       const thing = r.pick(['pencil', 'crayon', 'ribbon']), n = r.int(3, 10);
@@ -1666,7 +1666,7 @@
       }
       if (k < 0.7) {
         const obj = r.pick(['ball', 'orange', 'dice', 'box', 'can', 'partyhat']), O = SH.OBJECTS[obj], name = SH.SHAPES_3D[O.shape].name;
-        return textChoice('GE11', 'What solid shape is the ' + O.name + '?', name, shuf(r, SOLID1.filter((x) => x !== O.shape).map((x) => SH.SHAPES_3D[x].name)).slice(0, 3), ['Look at the faces and the curved parts of the ' + O.name + '.', 'It is shaped like a ' + name + '.'], { type: 'thing', id: obj }, r);
+        return textChoice('GE11', 'What solid shape is the ' + O.name + '?', name, shuf(r, SOLID1.filter((x) => x !== O.shape).map((x) => SH.SHAPES_3D[x].name)).slice(0, 3), ['Look at the ' + O.name + '. Which parts are flat? Which are curved?', 'It is shaped like a ' + name + '.'], { type: 'thing', id: obj }, r);
       }
       if (k < 0.85) {
         const id = r.pick(SOLID1), D = SH.SHAPES_3D[id];
@@ -1680,7 +1680,7 @@
       const ans = what === 'faces' ? D.faces : what === 'edges' ? D.edges : D.vertices, vis = SH.visible3d(id);
       const seen = what === 'faces' ? vis.faces : what === 'edges' ? vis.edges : vis.vertices;
       const pred = { SH1: seen !== ans ? seen : null, SH2: what === 'edges' ? D.vertices : what === 'corners' ? D.edges : null };
-      const steps = what === 'faces' ? ['Count the faces in front, then the ones at the back and the bottom.', 'A ' + D.name + ' has ' + D.faces + ' faces.'] : what === 'edges' ? ['An edge is where two faces meet. Count the dashed edges at the back too.', 'A ' + D.name + ' has ' + D.edges + ' edges.'] : ['A corner is where edges meet. Count the corners at the back too.', 'A ' + D.name + ' has ' + D.vertices + ' corners.'];
+      const steps = what === 'faces' ? ['Count the faces in front. Then count the back and the bottom.', 'A ' + D.name + ' has ' + D.faces + ' faces.'] : what === 'edges' ? ['An edge is where two faces meet. Count the dashed edges at the back too.', 'A ' + D.name + ' has ' + D.edges + ' edges.'] : ['A corner is where edges meet. Count the corners at the back too.', 'A ' + D.name + ' has ' + D.vertices + ' corners.'];
       if (k < 0.8) return num('GE12', 'How many ' + what + ' does this ' + D.name + ' have?', ans, pred, steps, { type: 'solid', id, color: r.pick(SHAPE_COLORS), show: { hidden: true, vertices: what === 'corners' }, hl: what === 'faces' ? 'faces' : what === 'edges' ? 'edges' : 'vertices' });
       const face = SOLID_FACE[id];
       return textChoice('GE12', 'What shape is the face at the bottom of a ' + D.name + '?', face, shuf(r, ['square', 'rectangle', 'triangle', 'circle', 'hexagon'].filter((x) => x !== face)).slice(0, 3), ['Look at the bottom of the ' + D.name + '. It is a flat face.', 'The face at the bottom is a ' + face + '.'], { type: 'solid', id, color: r.pick(SHAPE_COLORS), show: { hidden: true } }, r);
@@ -1699,7 +1699,7 @@
     },
     GE14(r) {
       const id = r.pick(Object.keys(SH.COMPOSE)), C = SH.COMPOSE[id], k = r.next(), same = C.piece === C.whole, pl = (same ? 'small ' : '') + SH.SHAPES_2D[C.piece].plural, whole = (same ? 'big ' : '') + C.whole;
-      if (k < 0.45) return num('GE14', 'How many ' + pl + ' like this fill the ' + whole + '?', C.n, { SH3: 1 }, ['Imagine sliding more ' + pl + ' in, until the outline is full.', countTo(C.n) + '. So ' + C.n + ' ' + pl + ' fill it.'], { type: 'compose', id, placed: 1 });
+      if (k < 0.45) return num('GE14', 'How many ' + pl + ' like this fill the ' + whole + '?', C.n, { SH3: 1 }, ['Think of adding more ' + pl + '. Stop when the shape is full.', countTo(C.n) + '. So ' + C.n + ' ' + pl + ' fill it.'], { type: 'compose', id, placed: 1 });
       if (k < 0.75 || same) return textChoice('GE14', 'What shape do these ' + C.n + ' ' + pl + ' make together?', C.whole, shuf(r, ['square', 'rectangle', 'hexagon', 'trapezoid', 'triangle'].filter((x) => x !== C.whole)).slice(0, 3), ['Look at the outline around all the pieces.', 'Together they make a ' + C.whole + '.'], { type: 'compose', id, placed: C.n }, r);
       const m = r.int(2, 4);
       return num('GE14', C.n + ' ' + pl + ' make 1 ' + C.whole + '. How many ' + pl + ' make ' + m + ' ' + SH.SHAPES_2D[C.whole].plural + '?', C.n * m, { M15: C.n + m }, ['Each ' + C.whole + ' needs ' + C.n + ' ' + pl + '.', Array(m).fill(C.n).join(' + ') + ' = ' + C.n * m], { type: 'compose', id, placed: C.n });
@@ -1840,61 +1840,61 @@
   // ---------- Fix Pip's mistake: an erroneous worked example built from a real misconception ----------
   // What Pip did wrong, in words a child can read
   const PIP_DID = {
-    MW1: 'Pip gave all the money that came in, not the profit.',
+    MW1: 'Pip gave all the money that came in. That is not the profit.',
     MW2: 'Pip forgot one of the costs.',
     MW3: 'Pip added the costs instead of taking them away.',
     MW4: 'Pip added the first year\u2019s growth again.',
     MW5: 'Pip gave the whole profit to one owner.',
     MW6: 'Pip gave a price instead of how much it changed.',
     MW7: 'Pip gave the price instead of the week.',
-    MM1: 'Pip read the number at the end instead of counting from the start.',
+    MM1: 'Pip read the end number. He did not count from the start.',
     MM2: 'Pip added only two sides of the rectangle.',
     MM3: 'Pip mixed up area and perimeter.',
     MG1: 'Pip used 100 degrees for a right angle.',
     MG2: 'Pip went up first, then across.',
-    MY1: 'Pip counted the coins instead of adding what they are worth.',
-    MY2: 'Pip took each digit from 10 instead of counting up to 100 cents.',
-    MT4: 'Pip subtracted the times as if an hour had 100 minutes.',
-    M01: 'Pip took the smaller digit from the bigger one in each column.',
-    M02: 'Pip broke a ten but forgot there was one ten fewer.',
-    M04: 'Pip wrote the bottom digit when the top digit was zero.',
-    M05: 'Pip wrote a two-digit sum in one place instead of making a ten.',
-    M06: 'Pip made a ten but forgot to add it to the tens.',
+    MY1: 'Pip counted the coins. He did not add what they are worth.',
+    MY2: 'Pip took each digit from 10. He did not count up to 100 cents.',
+    MT4: 'Pip forgot that an hour has 60 minutes.',
+    M01: 'Pip took the small digit from the big one.',
+    M02: 'Pip broke a ten. He forgot there is 1 fewer ten.',
+    M04: 'The top digit was 0. Pip just wrote the bottom digit.',
+    M05: 'Pip put two digits in one place. He did not make a ten.',
+    M06: 'Pip made a ten. He forgot to add it to the tens.',
     M07: 'Pip used the digit by itself. He forgot what its place makes it worth.',
     M08: 'Pip left out a zero that holds an empty place.',
-    M09: 'Pip wrote the parts side by side instead of putting them together.',
-    M11: 'Pip chopped off the end instead of finding the closer number.',
-    M12: 'Pip counted the starting number too, so the answer is one off.',
+    M09: 'Pip wrote the parts side by side. He did not add them.',
+    M11: 'Pip cut off the end. He did not find the closer number.',
+    M12: 'Pip counted the first number too. So the answer is off by 1.',
     M13: 'Pip took away in the wrong order.',
     M14: 'Pip picked plus or minus from one word. He did not read the whole story.',
     M15: 'Pip added the numbers instead of multiplying.',
-    M16: 'Pip mixed up the rules for times 0 and times 1.',
+    M16: 'Pip mixed up times 0 and times 1.',
     M18: 'Pip used a fact next door: one group too many or too few.',
-    MC1: 'Pip took every digit from 10, but only the last one comes from 10.',
-    MN1: 'Pip counted each jump as 1 when each jump was bigger.',
-    MN3: 'Pip did 10 groups but forgot to take one group away.',
+    MC1: 'Pip took every digit from 10. Only the last one comes from 10.',
+    MN1: 'Pip counted each jump as 1. Each jump was bigger.',
+    MN3: 'Pip made 10 groups. He forgot to take 1 group away.',
     MN4: 'Pip took away instead of finding how many groups.',
     MN5: 'Pip multiplied by the tens but lost the zero.',
     MN6: 'Pip did the first step and then stopped.',
-    MP1: 'Pip added the numbers shown instead of finding the missing part.',
+    MP1: 'Pip added the numbers. He did not find the missing part.',
     ME1: 'Pip thought = means "write the answer next".',
     M1T: 'Pip changed the ones instead of the tens.',
     MF11: 'Pip counted the parts that are not shaded.',
     MF12: 'Pip counted the tick marks instead of the jumps.',
-    MF1: 'Pip added the same number to the top and bottom instead of multiplying.',
+    MF1: 'Pip added the same number to the top and bottom. He should multiply.',
     MF2: 'Pip thought a bigger bottom number means a bigger fraction.',
     MF3: 'Pip added the bottom numbers too.',
     MF4: 'Pip just added the whole number to the top.',
     MF6: 'Pip added tenths and hundredths without changing the tenths first.',
-    MF7: 'Pip added the tops before making the pieces the same size.',
+    MF7: 'Pip added the tops too soon. First make the pieces the same size.',
     MF8: 'Pip divided the other way round.',
-    MF9: 'Pip multiplied the top of one fraction by the bottom of the other.',
+    MF9: 'Pip mixed up the tops and bottoms. Multiply top by top.',
     MF10: 'Pip made the pieces bigger instead of smaller.',
     MD1: 'Pip wrote hundredths in the tenths place.',
     MD2: 'Pip thought the decimal with more digits is bigger.',
-    MD3: 'Pip stuck zeros on the end instead of moving the digits.',
+    MD3: 'Pip put zeros on the end. He did not move the digits.',
     MD4: 'Pip mixed up the tenths and hundredths places.',
-    MD5: 'Pip lined up the last digits instead of the decimal points.',
+    MD5: 'Pip lined up the last digits. Line up the decimal points.',
     MD6: 'Pip put the decimal point in the wrong place.',
     MD7: 'Pip thought dividing always makes a number smaller.',
     MX1: 'Pip wrote the parts side by side instead of adding them.',
@@ -2019,30 +2019,30 @@
   // the same math in a new story (makeTransfer), a question that is already a story, or the skill's question with a
   // real-life sentence before it that only repeats numbers from the question. Lines make no outcome claims.
   const USE_REAL = {
-    C101: 'People count when they check how many tickets, seats or steps there are.',
-    C102: 'You add when you put two groups of toys or snacks together.',
+    C101: 'You count seats, steps and tickets.',
+    C102: 'Put two groups of toys together. You are adding!',
     C103: 'Some cookies get eaten. You take away to find what is left.',
     C104: 'Pairs that make 10 help you count money.',
     C105: 'Doubles help when you buy two of the same thing.',
-    C106: 'You add three numbers to find a score over three turns.',
-    C107: 'A missing number tells you how many more you need for a game.',
+    C106: 'Play three turns. Add the three scores.',
+    C107: 'A missing number tells how many more you need.',
     C108: 'The equal sign means fair. Both sides are worth the same, like a fair trade.',
-    C109: 'Shops pack things in tens, like eggs in cartons and pencils in packs.',
+    C109: 'Pencils often come in packs of 10.',
     C110: 'You compare numbers to see which team has more points.',
-    C111: 'Counting by tens helps you count dimes and stacks of 10.',
-    C112: 'You add tens and ones when you add up prices at a shop.',
-    C113: 'You take away tens when you spend 10 dollars at a time.',
-    C114: 'Story problems are how math shows up at home and at school.',
+    C111: 'Count by tens to count dimes.',
+    C112: 'You add tens and ones to add two prices.',
+    C113: 'Spend 10 dollars. You take away a ten.',
+    C114: 'Stories like this happen at home and at school.',
     PV01: 'Ten pennies make a dime, just like 10 ones make 1 ten.',
     PV02: 'Ten dimes make a dollar, just like 10 tens make 100.',
-    PV03: 'Shops count big amounts in boxes of 100, packs of 10 and ones.',
+    PV03: 'A shop packs 100 in a box and 10 in a pack.',
     PV04: 'Is it 5 dollars or 500 dollars? The place of the 5 tells you.',
     PV05: 'Shops count in hundreds, tens and ones.',
     PV06: 'Checks and tickets write numbers in words.',
     PV07: 'Skip-counting helps you count nickels, dimes and boxes.',
-    PV08: 'A zero holds a place, so 105 and 15 are very different prices.',
+    PV08: 'A zero holds a place. 105 dollars is not 15 dollars!',
     PV09: 'A cashier can swap 1 ten for 10 ones to make change.',
-    PV10: 'You compare big numbers to find the cheaper price or the bigger crowd.',
+    PV10: 'You compare numbers to find the lower price.',
     PV11: 'A number line works like a road map or a ruler.',
     PV12: 'Prices can go up by 10 or 100 dollars. Adding 10 or 100 helps then.',
     PV13: 'People round to the nearest 10 to make a plan.',
@@ -2052,12 +2052,12 @@
     AS03: 'Fact families help you check your work, like checking change.',
     AS04: 'You add 2-digit numbers to find the total of two prices.',
     AS05: 'Shops add prices like these many times a day.',
-    AS06: 'You take away to find how much money is left after you buy something.',
-    AS07: 'Breaking a ten is like trading a dime for 10 pennies to pay.',
-    AS08: 'You add a list of numbers to find the total on a receipt.',
+    AS06: 'You buy something. Take away to find what is left.',
+    AS07: 'Breaking a ten is like trading a dime for 10 pennies.',
+    AS08: 'You add all the prices to find the total.',
     AS09: 'A round number makes a sum easy. Do it in your head at the shop.',
     AS10: 'Counting up is how a cashier counts out your change.',
-    AS11: 'You add 3-digit numbers to plan a trip or a big shopping list.',
+    AS11: 'You add 3-digit numbers to plan a long trip.',
     AS12: 'On a trip, you take away 3-digit numbers. Then you know how far is left.',
     AS13: 'Taking away from 100 or 1,000 helps you find change from a big bill.',
     AS14: 'Adding in columns is how people check a bill line by line.',
@@ -2081,11 +2081,11 @@
     MU15: 'Patterns help you check a times fact.',
     MU16: 'Times facts help with prices, packs and rows every day.',
     WP01: 'Stories like this happen when things are added or taken away.',
-    WP02: 'A whole made of two parts is like a class of boys and girls.',
+    WP02: 'A class has two parts: here today and away today.',
     WP03: 'Compare stories tell you how much more one thing costs.',
     WP04: 'Equal groups stories help you plan snacks for a party.',
     WP05: 'Two-step stories are like a shopping trip with buying and change.',
-    T3: 'This trick helps a cashier take a price away from 100 or 1,000.',
+    T3: 'A cashier can use this to find change from 100.',
     F301: 'Fractions help you share a pizza or a sandwich fairly.',
     F302: 'Fractions on a line are like marks on a ruler or a measuring cup.',
     F401: 'Big numbers tell how many people live in a city.',
@@ -2126,7 +2126,7 @@
     MY02: 'Counting coins helps you know if you have enough money.',
     MY03: 'Money stories happen every time you save or spend.',
     MY04: 'Counting up to a dollar is how you check your change.',
-    TM01: 'The clock tells you when school starts or lunch is ready.',
+    TM01: 'The clock tells you when school starts.',
     TM02: 'Reading to 5 minutes helps you catch a bus on time.',
     TM03: 'Reading to the minute helps you start a game on time.',
     TM04: 'Elapsed time tells you how long a trip or a movie takes.',
@@ -2145,7 +2145,7 @@
     FN06: 'The price for one helps you find the better buy.',
     FN07: 'Savings can grow year by year, and growth can grow on itself.',
     FN08: 'A price line shows how a price went up and down.',
-    DA01: 'A tally chart helps a class count votes for a game or a snack.',
+    DA01: 'A class can count votes with a tally chart.',
     DA02: 'A bar graph shows at a glance which choice has the most.',
     DA03: 'Graphs with a scale show big numbers, like visitors to a park each day.',
     MS06: 'Cooks and builders change feet to inches or kilograms to grams.',
@@ -2159,23 +2159,23 @@
     GE05: 'Windows, doors and tiles are quadrilaterals with their own names.',
     GE08: 'Butterflies, faces and logos often have a line of symmetry.',
     GE06: 'Sorting shapes into families is like sorting animals: a dog is also a mammal.',
-    GE10: 'Clocks are circles, doors are rectangles and many windows are squares.',
-    GE11: 'Balls are spheres, boxes are rectangular prisms and cans are cylinders.',
-    GE14: 'Floor tiles and quilts fit small shapes together to make bigger ones.',
-    NB01: 'Two parts make a whole, like 10 grapes shared between two bowls.',
-    NB02: 'Knowing the parts of a number helps you share things and count change.',
+    GE10: 'Many clocks are circles. Most doors are rectangles.',
+    GE11: 'A ball is a sphere. A can is a cylinder.',
+    GE14: 'Small tiles fit together to make a big floor.',
+    NB01: 'Put 10 grapes in two bowls. Two parts, one whole!',
+    NB02: 'Knowing the parts helps you share things.',
     DV01: 'You divide to share snacks fairly or to put things in equal bags.',
-    GE12: 'Box makers need to know how many faces and edges a box has.',
+    GE12: 'Box makers count the faces and edges of a box.',
     GE13: 'Stop signs are octagons, and honeycomb cells are hexagons.',
-    MS09: 'You line things up to see which is longer, like when choosing a ribbon.',
-    MS08: 'You can measure with anything the same size, like clips or blocks.',
+    MS09: 'Line things up to see which is longer.',
+    MS08: 'You can measure with clips or blocks.',
     GE09: 'Builders and designers measure angles for ramps, roofs and kites.',
     MS10: 'Cooks, tailors and builders change units both ways to plan and cut.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
   const USE_SET = {
-    C106: () => 'Pip adds up the points from three turns of a game.',
+    C106: () => 'Pip plays three turns. He adds the points.',
     C108: () => 'Two teams must have the same number of players.',
     C110: (it) => 'One box has ' + it.a + ' crayons. Another box has ' + it.b + ' crayons.',
     PV01: (it) => 'Pip has ' + it.a + ' bags of 10 marbles and ' + it.b + ' loose marbles.',
@@ -2337,7 +2337,7 @@
   const WAYS_PILOT = ['C102', 'C103', 'C104', 'C105', 'C107', 'C114', 'AS01', 'AS02', 'AS04', 'AS05', 'AS06', 'AS07', 'AS10', 'MU08', 'MU10', 'MU11', 'MU12', 'MU16', 'MU13', 'DV01'];
   const AN = (a, op, b, c) => a + ' ' + op + ' ' + b + ' = ' + c;
   const WAYS = {
-    'count-on': { name: 'Count on', why: 'Start at the bigger number and count on the smaller one.', op: '+',
+    'count-on': { name: 'Count on', why: 'Start at the bigger number. Count on the smaller one.', op: '+',
       ok: (a, b) => Math.min(a, b) >= 1 && Math.min(a, b) <= 3,
       steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), out = []; for (let i = 0; i < small; i++) out.push(AN(big + i, '+', 1, big + i + 1)); return out; } },
     'make-ten': { name: 'Make a ten', why: 'Move a few ones to make a ten. Tens are easy to add.', op: '+',
@@ -2346,20 +2346,20 @@
     doubles: { name: 'Doubles', why: 'Two of the same number is a double.', op: '+',
       ok: (a, b) => a === b && a >= 2,
       steps: (a, b) => [AN(a, '+', b, a + b)] },
-    'near-doubles': { name: 'Near doubles', why: 'The numbers are close, so use a double and add the extra.', op: '+',
+    'near-doubles': { name: 'Near doubles', why: 'The numbers are close. Use a double. Add the extra.', op: '+',
       ok: (a, b) => { const d = Math.abs(a - b); return (d === 1 || d === 2) && Math.min(a, b) >= 2 && Math.max(a, b) <= 50; },
       steps: (a, b) => { const s = Math.min(a, b), d = Math.abs(a - b); return [AN(s, '+', s, 2 * s), AN(2 * s, '+', d, a + b)]; } },
     'double-down': { name: 'Double the bigger', why: 'Double the bigger number, then take off the extra.', op: '+',
       ok: (a, b) => { const d = Math.abs(a - b); return (d === 1 || d === 2) && Math.min(a, b) >= 2 && Math.max(a, b) <= 50; },
       steps: (a, b) => { const g = Math.max(a, b), d = Math.abs(a - b); return [AN(g, '+', g, 2 * g), AN(2 * g, '−', d, a + b)]; } },
-    'tens-ones': { name: 'Tens and ones', why: 'Add tens with tens and ones with ones, then put them together.', op: '+',
+    'tens-ones': { name: 'Tens and ones', why: 'Add the tens. Add the ones. Put them together.', op: '+',
       ok: (a, b) => a >= 10 && b >= 10 && a % 10 > 0 && b % 10 > 0,
       steps: (a, b) => { const T = a - (a % 10) + b - (b % 10), O = (a % 10) + (b % 10); return [AN(a - (a % 10), '+', b - (b % 10), T), AN(a % 10, '+', b % 10, O), AN(T, '+', O, a + b)]; },
       orders: [[1, 0, 2]] },
     jump: { name: 'Jump tens, then ones', why: 'Jump the tens first, then the ones.', op: '+',
       ok: (a, b) => Math.min(a, b) >= 10 && Math.min(a, b) % 10 > 0 && Math.max(a, b) % 10 > 0,
       steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), t = small - (small % 10); return [AN(big, '+', t, big + t), AN(big + t, '+', small % 10, a + b)]; } },
-    friendly: { name: 'Round number', why: 'Add a round number that is easy, then take off the extra.', op: '+',
+    friendly: { name: 'Round number', why: 'Add an easy round number. Then take off the extra.', op: '+',
       ok: (a, b) => { const small = Math.min(a, b); return small % 10 >= 8 && Math.max(a, b) >= 2; },
       steps: (a, b) => { const big = Math.max(a, b), small = Math.min(a, b), k = 10 - (small % 10); return [AN(big, '+', small + k, big + small + k), AN(big + small + k, '−', k, a + b)]; } },
     'count-back': { name: 'Count back', why: 'Start at the bigger number and count back.', op: '−',
@@ -2368,13 +2368,13 @@
     'think-add': { name: 'Think adding', why: 'Adding and taking away undo each other.', op: '−',
       ok: (a, b) => a <= 20 && b >= 1 && a - b >= 1,
       steps: (a, b) => [AN(b, '+', a - b, a), AN(a, '−', b, a - b)] },
-    'back-to-ten': { name: 'Back to a ten', why: 'Take away to get to a ten first, then take away the rest.', op: '−',
+    'back-to-ten': { name: 'Back to a ten', why: 'First take away to get to a ten. Then take away the rest.', op: '−',
       ok: (a, b) => a % 10 > 0 && b > a % 10 && a - b >= 0,
       steps: (a, b) => { const k = a % 10; return [AN(a, '−', k, a - k), AN(a - k, '−', b - k, a - b)]; } },
     'count-up': { name: 'Count up', why: 'Hop up from the smaller number to the bigger one. The hops add up to the difference.', op: '−',
       ok: (a, b) => { const t = Math.ceil(b / 10) * 10; return b % 10 > 0 && t < a && b >= 1; },
       steps: (a, b) => { const t = Math.ceil(b / 10) * 10; return [AN(b, '+', t - b, t), AN(t, '+', a - t, a), AN(t - b, '+', a - t, a - b)]; } },
-    'tens-ones-sub': { name: 'Tens and ones', why: 'Take tens from tens and ones from ones, then put them together.', op: '−',
+    'tens-ones-sub': { name: 'Tens and ones', why: 'Take tens from tens. Take ones from ones. Put them together.', op: '−',
       ok: (a, b) => a >= 10 && b >= 10 && a % 10 > b % 10 && b % 10 > 0 && a - (a % 10) > b - (b % 10),
       steps: (a, b) => { const T = a - (a % 10) - (b - (b % 10)), O = (a % 10) - (b % 10); return [AN(a - (a % 10), '−', b - (b % 10), T), AN(a % 10, '−', b % 10, O), AN(T, '+', O, a - b)]; },
       orders: [[1, 0, 2]] },
@@ -2711,9 +2711,9 @@
   // story evidence for that skill); the last step is an idea check with two or three choices. `story` is the strip of
   // running totals the child sees, as [label, value] pairs. Investing stories open only when a parent turns them on.
   const ADVENTURES = {
-    piggy: { name: 'Piggy Bank Start', needs: ['C102', 'C103'], skills: ['C102', 'C103'], idea: 'Saving adds up. Spending takes away.', real: 'Families save a little at a time to buy something later.', home: 'Count the coins in a jar together, add a few, and count again.' },
+    piggy: { name: 'Piggy Bank Start', needs: ['C102', 'C103'], skills: ['C102', 'C103'], idea: 'Saving adds up. Spending takes away.', real: 'Families save a little at a time. Later they buy something.', home: 'Count the coins in a jar together, add a few, and count again.' },
     shelf: { name: 'The Toy Shelf', needs: ['MY01', 'AS01'], skills: ['AS01'], idea: 'Spending takes money away', real: 'Before buying, people check how much money will be left.', home: 'Give your child a few coins at a shop and let them work out what is left after one small buy.' },
-    kite: { name: 'Save for the Kite', needs: ['AS10'], skills: ['AS10', 'AS05'], idea: 'A saving goal', real: 'People set a goal and count up to see how much more they need.', home: 'Choose something your child wants and work out together how much more is needed.' },
+    kite: { name: 'Save for the Kite', needs: ['AS10'], skills: ['AS10', 'AS05'], idea: 'A saving goal', real: 'Set a goal. Count up to see how much more you need.', home: 'Choose something your child wants and work out together how much more is needed.' },
     jar: { name: 'Count the Jar', needs: ['MY02'], skills: ['MY02', 'AS10'], idea: 'What money is worth', real: 'Cashiers count coins starting with the ones worth the most.', home: 'Empty a coin jar together and count it, biggest coins first.' },
     change: { name: 'Check Your Change', needs: ['MY04'], skills: ['MY04', 'AS05'], idea: 'Making and checking change', real: 'Shoppers count up from the price to check their change.', home: 'At a store, guess the change before the cashier gives it.' },
     twenty: { name: 'The $20 Challenge', needs: ['FN04'], skills: ['AS01', 'AS10', 'FN04'], idea: 'Spend, save or set aside for a goal', real: 'People decide what to spend now and what to save for later.', home: 'Talk about one thing your family needs and one thing someone wants, and which comes first.' },
@@ -2756,7 +2756,7 @@
         advStep('C102', name + ' has ' + a + ' pennies and saves ' + b + ' more. How many pennies now?', t1, a + ' + ' + b + ' = ' + t1, [['Pennies', a]], { M12: t1 - 1 }),
         advStep('C102', 'Next week ' + name + ' saves ' + c + ' more. How many pennies now?', t2, t1 + ' + ' + c + ' = ' + t2, [['Pennies', t1]], { M12: t2 - 1 }),
         advStep('C103', name + ' spends ' + d + ' pennies on a sticker. How many pennies are left?', t3, t2 + ' − ' + d + ' = ' + t3, [['Pennies', t2], ['Spent', d]], { M14: t2 + d }),
-        idea('When you save, does the money in the bank go up or down?', 'Up', ['Up', 'Down'], 'Saving adds to the money, so it goes up.', [['Pennies', t3]])
+        idea('You save money. Does the bank have more or less?', 'More', ['More', 'Less'], 'Saving adds to the money. Now there is more.', [['Pennies', t3]])
       ] };
     },
     shelf(r) {
@@ -2765,7 +2765,7 @@
         advStep('AS01', 'A sticker costs ' + CT(p1) + '. How many cents are left after ' + name + ' buys it?', left1, have + ' − ' + p1 + ' = ' + left1, [['Have', CT(have)], ['Price', CT(p1)]], { M14: have + p1 }),
         advStep('AS01', 'A pencil top costs ' + CT(p2) + '. How many cents are left now?', left2, left1 + ' − ' + p2 + ' = ' + left2, [['Have', CT(left1)], ['Price', CT(p2)]], { M14: left1 + p2 }),
         advStep('AS01', 'A toy car costs ' + CT(want) + '. How many more cents does ' + name + ' need for it?', more, want + ' − ' + left2 + ' = ' + more, [['Have', CT(left2)], ['Price', CT(want)]], { M14: want + left2 }),
-        idea('When you spend money, does the money you have go up or down?', 'Down', ['Up', 'Down'], 'Spending takes money away, so it goes down.', [['Have', CT(left2)]])
+        idea('You spend money. Do you have more or less?', 'Less', ['More', 'Less'], 'Spending takes money away. Now you have less.', [['Have', CT(left2)]])
       ] };
     },
     kite(r) {
@@ -3012,7 +3012,7 @@
   const PROJECTS = {
     bridge: { name: 'Bridge Builder', guide: 'zuri', needs: ['MS03'], skills: ['MU13', 'MS03', 'MU06', 'C106', 'GE02'], idea: 'Triangles keep their shape', real: 'Engineers use triangles in bridges. A triangle keeps its shape when it is pushed.', home: 'Make a triangle and a square from straws and tape. Push each one. Which one keeps its shape?' },
     house: { name: 'Dream House', guide: 'zuri', needs: ['MS04'], skills: ['MS04', 'AS05', 'MS03', 'F405', 'AS12'], idea: 'Area for floors, perimeter for fences', real: 'Builders use area to buy floors and perimeter to buy fences. They keep to a budget.', home: 'Measure one room at home in steps or feet. Work out its area together.' },
-    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Equal rows help you count plants', real: 'Farmers and gardeners plant in rows so they can count, water and pick.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
+    garden: { name: 'Garden Plot', guide: 'zuri', needs: ['MS04', 'MU02'], skills: ['MS04', 'MS03', 'MU02', 'F408', 'F405', 'MS07'], idea: 'Equal rows help you count plants', real: 'Farmers plant in rows. Rows are easy to count and water.', home: 'Plan a small garden on paper. How many rows? How many plants in each row? How many in all?' },
     company: { name: 'Lemonade Company', guide: 'pip', needs: ['FN02'], skills: ['FN01', 'FN02', 'F408', 'FN04', 'MU06'], idea: 'Make money, then build more', real: 'A new business first earns back what it spent to start. Then it can use its profit to grow.', home: 'A lemonade stand cost $12 to start. How many cups must it sell to earn that back?' }
   };
   const PROJ_BUILD = {
@@ -3047,10 +3047,10 @@
         advStep('MS04', 'The garden bed is ' + L + ' meters long and ' + W + ' meters wide. What is its area in square meters?', A, L + ' × ' + W + ' = ' + A, [['Length', L + ' m'], ['Width', W + ' m']], { MM3: 2 * (L + W) }),
         advStep('MS03', 'How many meters of fence go all the way around the bed?', 2 * (L + W), L + ' + ' + W + ' + ' + L + ' + ' + W + ' = ' + 2 * (L + W), [['Length', L + ' m'], ['Width', W + ' m']], { MM2: L + W, MM3: A }),
         advStep('F408', 'Zuri splits the bed into ' + k + ' equal parts for different vegetables. How many square meters is each part?', A / k, A + ' ÷ ' + k + ' = ' + A / k, [['Bed', A + ' m²'], ['Parts', k]], { M15: A - k }),
-        advStep('MU02', 'In the tomato part she plants ' + rows + ' rows with ' + per + ' plants in each row. How many tomato plants?', plants, rows + ' × ' + per + ' = ' + plants, [['Rows', rows], ['In each row', per]], { M15: rows + per }),
+        advStep('MU02', 'She plants ' + rows + ' rows of tomatoes. Each row has ' + per + ' plants. How many tomato plants?', plants, rows + ' × ' + per + ' = ' + plants, [['Rows', rows], ['In each row', per]], { M15: rows + per }),
         advStep('F405', 'Each plant gives ' + h + ' tomatoes. How many tomatoes from all the plants?', plants * h, plants + ' × ' + h + ' = ' + plants * h, [['Plants', plants], ['Each plant', h]], { M15: plants + h }),
         advStep('MS07', 'Each row needs ' + w + ' liters of water a day. How many liters for the ' + rows + ' rows?', rows * w, rows + ' × ' + w + ' = ' + rows * w, [['Rows', rows], ['Each row', w + ' L']], { M15: rows + w }),
-        idea('Why do gardeners plant in equal rows?', 'Rows times plants in each row counts them', ['Rows times plants in each row counts them', 'Plants only grow in rows'], 'Equal rows make an array, so you can multiply to count, water and pick.', [['Plants', plants]])
+        idea('Why do gardeners plant in equal rows?', 'Rows times plants in each row counts them', ['Rows times plants in each row counts them', 'Plants only grow in rows'], 'Equal rows make an array. You can multiply to count.', [['Plants', plants]])
       ] };
     },
     company(r) {
@@ -3259,13 +3259,13 @@
   // every rectangle that fits on the island, as [rows, cols] with rows <= cols
   const rectWays = (n) => { const w = []; for (let a = 1; a * a <= n; a++) if (n % a === 0 && n / a <= ISLAND_W) w.push([a, n / a]); return w; };
   const ISLAND_QUESTS = {
-    tower: { name: 'Lookout Tower', guide: 'zuri', open: 'C101', real: 'Builders count the floors of a building as they stack them.', make: (r) => ({ n: r.int(3, 5), m: 0 }) },
-    row: { name: 'Wood and Stone Wall', guide: 'zuri', open: 'C102', real: 'Builders add up the blocks of each kind to know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
+    tower: { name: 'Lookout Tower', guide: 'zuri', open: 'C101', real: 'Builders count each floor they build.', make: (r) => ({ n: r.int(3, 5), m: 0 }) },
+    row: { name: 'Wood and Stone Wall', guide: 'zuri', open: 'C102', real: 'Builders add up blocks. Then they know how many to buy.', make: (r) => ({ a: r.int(2, 5), b: r.int(2, 4) }) },
     field: { name: 'Crop Field', guide: 'pip', open: 'MU02', real: 'Farmers plant in rows to count a field. Rows times plants in each row!', make: (r) => { const a = r.int(2, 5), b = r.int(3, 6); return { rows: a, cols: b }; } },
     floor: { name: 'Town Hall Floor', guide: 'zuri', open: 'MS04', real: 'Builders choose the shape of a floor. Many shapes can have the same area.', make: (r) => ({ n: r.pick(FLOOR_SIZES) }) },
-    pen: { name: 'Fenced Garden', guide: 'zuri', open: 'MS03', real: 'Fence goes around the edge of a garden, so you need its perimeter.', make: (r) => ({ a: r.int(2, 4), b: r.int(3, 5) }) },
+    pen: { name: 'Fenced Garden', guide: 'zuri', open: 'MS03', real: 'A fence goes around a garden. That length is the perimeter.', make: (r) => ({ a: r.int(2, 4), b: r.int(3, 5) }) },
     mirror: { name: 'Mirror Garden', guide: 'zuri', open: 'MU01', real: 'Artists and architects use symmetry: the same on both sides of a line.', make: () => ({}) },
-    pattern: { name: 'Pattern Path', guide: 'pip', open: 'MU06', real: 'Patterns let you know what comes next without counting every tile.', make: (r) => ({ len: r.pick([6, 8]), far: r.pick([12, 16, 20]) }) }
+    pattern: { name: 'Pattern Path', guide: 'pip', open: 'MU06', real: 'A pattern tells you what comes next.', make: (r) => ({ len: r.pick([6, 8]), far: r.pick([12, 16, 20]) }) }
   };
   const QUEST_ORDER = ['tower', 'row', 'field', 'floor', 'pen', 'mirror', 'pattern'];
   const questOpen = (skills, id) => { const s = skills[ISLAND_QUESTS[id].open]; return !!s && s.status !== 'locked'; };
@@ -3273,10 +3273,10 @@
   function questGoal(id, p) {
     if (id === 'tower') return 'Build a tower ' + p.n + ' blocks tall. Tap the same wood or stone tile ' + p.n + ' times.';
     if (id === 'row') return 'Build a straight wall in one line. Use ' + p.a + ' wood blocks and ' + p.b + ' stone blocks.';
-    if (id === 'field') return 'Plant a crop field with ' + p.rows + ' rows and ' + p.cols + ' plants in each row.';
+    if (id === 'field') return 'Plant ' + p.rows + ' rows. Put ' + p.cols + ' plants in each row.';
     if (id === 'floor') return 'Make a rectangle floor of exactly ' + p.n + ' stone tiles. Any rectangle works.';
     if (id === 'pen') return 'Make a grass garden ' + p.a + ' tiles by ' + p.b + ' tiles. Put a fence tile next to every side of it.';
-    if (id === 'mirror') return 'Plant flowers so both sides of the gold line match, like a mirror. Use at least 4 flowers.';
+    if (id === 'mirror') return 'Plant flowers on both sides of the gold line. Make them match. Use at least 4 flowers.';
     return 'Make a path of ' + p.len + ' tiles in a line. Go wood, stone, wood, stone, and so on.';
   }
   // does the build meet the goal? { ok, clue, found } — clue is a kind next step, never a "wrong"
@@ -3286,14 +3286,14 @@
       const hs = []; g.forEach((row) => row.forEach((t) => { if (t.m === 'wood' || t.m === 'stone') hs.push(t.h); }));
       if (hs.includes(p.n)) return { ok: true, found: { n: p.n } };
       const best = hs.length ? Math.max(...hs) : 0;
-      return { ok: false, clue: best > p.n ? 'Your tallest tower is ' + best + ' blocks. Tap it with the eraser to take some off.' : best ? 'Your tallest tower is ' + best + ' blocks. Keep tapping the same tile.' : 'Pick wood or stone, then tap one tile again and again.' };
+      return { ok: false, clue: best > p.n ? 'Your tallest tower is ' + best + ' blocks. Tap it with the eraser to take some off.' : best ? 'Your tallest tower is ' + best + ' blocks. Keep tapping the same tile.' : 'Pick wood or stone. Tap the same tile again and again.' };
     }
     if (id === 'row') {
       const rs = runs(g, ['wood', 'stone']);
       const hit = rs.find((x) => x.filter((m) => m === 'wood').length === p.a && x.filter((m) => m === 'stone').length === p.b);
       if (hit) return { ok: true, found: { a: p.a, b: p.b } };
       const big = rs.sort((x, y) => y.length - x.length)[0];
-      return { ok: false, clue: big ? 'Your longest wall has ' + big.filter((m) => m === 'wood').length + ' wood and ' + big.filter((m) => m === 'stone').length + ' stone. Keep the blocks touching in one straight line.' : 'Put wood and stone blocks next to each other in one straight line.' };
+      return { ok: false, clue: big ? 'Your longest wall has ' + big.filter((m) => m === 'wood').length + ' wood and ' + big.filter((m) => m === 'stone').length + ' stone. Keep the blocks touching in one straight line.' : 'Make one straight line of wood and stone blocks.' };
     }
     if (id === 'field') {
       const cs = components(g, ['crop']);
@@ -3337,11 +3337,11 @@
     const p = q.p, id = q.id, ask = (skill, prompt, answer, how) => ({ skill, prompt, answer: String(answer), how, predicted: {} });
     if (id === 'tower') return ask('C107', 'Your tower is ' + p.n + ' blocks tall. How many more blocks would make it ' + p.m + ' tall?', p.m - p.n, p.m + ' − ' + p.n + ' = ' + (p.m - p.n));
     if (id === 'row') return ask('C102', 'Your wall has ' + p.a + ' wood and ' + p.b + ' stone blocks. How many blocks long is it?', p.a + p.b, p.a + ' + ' + p.b + ' = ' + (p.a + p.b));
-    if (id === 'field') return ask('MU02', 'Your field has ' + p.rows + ' rows with ' + p.cols + ' plants in each row. How many plants did you grow?', p.rows * p.cols, p.rows + ' × ' + p.cols + ' = ' + p.rows * p.cols);
+    if (id === 'field') return ask('MU02', 'Your field has ' + p.rows + ' rows. Each row has ' + p.cols + ' plants. How many plants did you grow?', p.rows * p.cols, p.rows + ' × ' + p.cols + ' = ' + p.rows * p.cols);
     if (id === 'floor') return ask('MS04', 'Your floor is ' + f.a + ' tiles by ' + f.b + ' tiles. What is its area in tiles?', f.a * f.b, f.a + ' × ' + f.b + ' = ' + f.a * f.b);
     if (id === 'pen') return ask('MS03', 'Each side of a grass tile is 1 meter. How many meters of fence go around your garden?', 2 * (p.a + p.b), p.a + ' + ' + p.b + ' + ' + p.a + ' + ' + p.b + ' = ' + 2 * (p.a + p.b));
     if (id === 'mirror') return ask('MU01', 'Your design has ' + f.n + ' flowers in matching pairs. How many pairs?', f.pairs, f.n + ' ÷ 2 = ' + f.pairs);
-    return ask('MU06', 'Your path goes wood, stone, wood, stone. If it kept going to ' + p.far + ' tiles, how many would be wood?', p.far / 2, p.far + ' ÷ 2 = ' + p.far / 2);
+    return ask('MU06', 'Your path goes wood, stone, wood, stone. The path grows to ' + p.far + ' tiles. How many are wood?', p.far / 2, p.far + ' ÷ 2 = ' + p.far / 2);
   }
   // Maker badges (owner's decision 3, Nov 28): earned, never a rank. Computed from what is already kept.
   const MAKER_BADGES = [

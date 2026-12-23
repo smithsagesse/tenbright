@@ -92,9 +92,8 @@
     if (!it.model || (it.model.type !== 'add' && it.model.type !== 'sub') || typeof it.a !== 'number' || typeof it.b !== 'number') return null;
     const say = it.model.type === 'add' ? columnAdd(it) : columnSub(it);
     if (!say) return null;
-    const verb = it.op === '+' ? 'add' : 'subtract';
     return {
-      meaning: [it.a + ' is ' + placePhrase(it.a) + '.', it.b + ' is ' + placePhrase(it.b) + '.', 'We ' + verb + ' one place at a time, starting with the ones.'],
+      meaning: [it.a + ' is ' + placePhrase(it.a) + '.', it.b + ' is ' + placePhrase(it.b) + '.', 'Start with the ones. Then do the ' + (Math.max(it.a, it.b) < 100 ? 'tens' : 'next place') + '.'],
       say,
       check: 'Check: ' + it.answer + ' ' + inverse(it.op) + ' ' + it.b + ' = ' + it.a + '.'
     };
@@ -106,7 +105,7 @@
     if (!r || !d || st.length !== 2) return null;
     const read = 'Read the two groups. There are ' + r[1] + ' ' + r[2] + ' and ' + r[3] + ' ' + r[4] + '.';
     if (d[2] === '+') return { meaning, say: [read, '"Together" means we put them together, so we add. ' + st[1]], check: 'Check: ' + d[4] + ' − ' + d[3] + ' = ' + d[1] + '.' };
-    const why = /fewer/.test(it.prompt) ? '"How many fewer" asks for the difference too, so we take away. ' : '"How many more" asks for the difference, so we take away. ';
+    const why = /fewer/.test(it.prompt) ? '"How many fewer?" Take away to find out. ' : '"How many more?" Take away to find out. ';
     return { meaning, say: [read, why + st[1]], check: 'Check: ' + d[4] + ' + ' + d[3] + ' = ' + d[1] + '.' };
   }
 
@@ -126,8 +125,8 @@
     C101(it) {
       const n = it.a, c = n + 1;
       let s0;
-      if (n % 10 !== 9) s0 = 'One more than ' + n + ' is the next number when we count.';
-      else if (n === 99) s0 = 'The ones are at 9. 1 more makes 10 ones, and that makes a new ten. Now there are 10 tens. 10 tens make 100.';
+      if (n % 10 !== 9) s0 = 'Say ' + n + '. Then count 1 more.';
+      else if (n === 99) s0 = 'The ones are at 9. 1 more makes 10 ones. That is a new ten. Now there are 10 tens. 10 tens make 100.';
       else if (n === 109) s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten.';
       else s0 = 'The ones are at 9. 1 more makes 10 ones. 10 ones make a new ten. Now there are 0 ones left.';
       return { meaning: ['We want the number that comes after ' + n + '.', '"After" means one more.'], say: [s0, 'So we add 1. ' + n + ' + 1 = ' + c], check: 'Check: ' + c + ' − 1 = ' + n + ', so ' + c + ' comes right after ' + n + '.' };
@@ -135,7 +134,7 @@
     C102(it) {
       const { a, b } = it, c = a + b, big = Math.max(a, b), small = Math.min(a, b);
       const s0 = a >= b ? 'Put ' + a + ' in your head. Then count on ' + b + ' more, one finger at a time.' : b + ' is bigger, so start at ' + b + '. Then count on ' + a + ' more, one finger at a time.';
-      return { meaning: [a + ' + ' + b + ' means we start with ' + a + ' and get ' + b + ' more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
+      return { meaning: [a + ' + ' + b + ': start with ' + a + '. Get ' + b + ' more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
     },
     C103(it) {
       const { a, b } = it, c = a - b;
@@ -178,7 +177,7 @@
       const meaning = ['The = sign means both sides are worth the same amount.'];
       if (m.d !== '?') {
         const L = m.a + m.b, R = m.c + m.d;
-        return { meaning: meaning.concat(['Let\'s work out each side.']), say: ['Work out the left side. ' + m.a + ' + ' + m.b + ' = ' + L + '.', 'Now the right side. ' + m.c + ' + ' + m.d + ' = ' + R + '.', L === R ? 'Both sides are ' + L + '. They are the same, so it is true.' : L + ' and ' + R + ' are not the same, so it is false.'], check: null };
+        return { meaning: meaning.concat(['Let\'s work out each side.']), say: ['Work out the left side. ' + m.a + ' + ' + m.b + ' = ' + L + '.', 'Now the right side. ' + m.c + ' + ' + m.d + ' = ' + R + '.', L === R ? 'Both sides are ' + L + '. They are the same, so it is true.' : L + ' and ' + R + ' are not the same. So it is false.'], check: null };
       }
       const s = m.a + m.b, d = s - m.c;
       return { meaning, say: ['Work out the left side first. ' + m.a + ' + ' + m.b + ' = ' + s + '.', 'So the right side must make ' + s + ' too. What goes with ' + m.c + ' to make ' + s + '? ' + s + ' − ' + m.c + ' = ' + d], check: 'Check: ' + m.c + ' + ' + d + ' = ' + s + ', and ' + m.a + ' + ' + m.b + ' = ' + s + '.' };
@@ -186,9 +185,9 @@
     C109(it) {
       const m = it.model, t = m.t, o = m.o, n = 10 * t + o;
       if (/^How many tens/.test(it.prompt)) {
-        return { meaning: [n + ' has two digits. Digits are the numbers 0 to 9 that we write with.'], say: ['The left digit tells how many tens. The right digit tells how many ones.', n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. So there are ' + count(t, 'tens') + '.'], check: null };
+        return { meaning: [n + ' has two digits. We write numbers with the digits 0 to 9.'], say: ['The left digit tells how many tens. The right digit tells how many ones.', n + ' is ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '. So there are ' + count(t, 'tens') + '.'], check: null };
       }
-      return { meaning: ['A rod of beads is 1 ten. A loose bead is 1 one.'], say: [t + ' rods of ten make ' + 10 * t + '. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Now add the loose ones. ' + 10 * t + ' + ' + o + ' = ' + n], check: 'Check: ' + n + ' has ' + t + ' in the tens place and ' + o + ' in the ones place.' };
+      return { meaning: ['A rod of beads is 1 ten. A loose bead is 1 one.'], say: [t + ' rods of ten make ' + 10 * t + '. ' + count(t, 'tens') + ' is ' + 10 * t + '.', 'Now add the loose ones. ' + 10 * t + ' + ' + o + ' = ' + n], check: 'Check: ' + n + ' has ' + count(t, 'tens') + ' and ' + count(o, 'ones') + '.' };
     },
     C110(it) {
       const a = Number(it.model.a), b = Number(it.model.b), ta = Math.floor(a / 10), tb = Math.floor(b / 10);
@@ -196,7 +195,7 @@
       let s0 = 'Look at the tens first. ' + a + ' has ' + count(ta, 'tens') + '. ' + b + ' has ' + count(tb, 'tens') + '.';
       if (ta === tb) s0 += ' The tens are the same, so look at the ones.';
       let s1;
-      if (a === b) s1 = 'The tens and the ones are the same, so the numbers are equal. ' + last;
+      if (a === b) s1 = 'The tens are the same. The ones are the same. The numbers are equal. ' + last;
       else { const big = Math.max(a, b); s1 = big + ' has more ' + (ta === tb ? 'ones' : 'tens') + ', so ' + big + ' is greater. ' + last; }
       return { meaning: ['We compare ' + a + ' and ' + b + '.', 'The open side of > or < faces the bigger number.'], say: [s0, s1], check: null };
     },
@@ -251,7 +250,7 @@
     PV07(it) {
       const m = lastEq(it.steps[1]), s = /Each jump adds (\d+)/.exec(it.steps[0]);
       if (!m || !s) return null;
-      return { meaning: ['Counting by ' + s[1] + 's means each number is ' + s[1] + ' more than the one before.'], say: ['Look at the pattern. Each jump adds ' + s[1] + '.', 'So add ' + s[1] + ' to the last number. ' + m[1] + ' + ' + m[3] + ' = ' + m[4]], check: 'Check: ' + m[4] + ' − ' + m[1] + ' = ' + m[3] + '.' };
+      return { meaning: ['Count by ' + s[1] + 's. Each number is ' + s[1] + ' more.'], say: ['Look at the pattern. Each jump adds ' + s[1] + '.', 'So add ' + s[1] + ' to the last number. ' + m[1] + ' + ' + m[3] + ' = ' + m[4]], check: 'Check: ' + m[4] + ' − ' + m[1] + ' = ' + m[3] + '.' };
     },
     PV08(it) {
       const n = Number(it.answer), h = Math.floor(n / 100), o = n % 10;
@@ -333,7 +332,7 @@
       const ones = /the ones make (\d+)/.exec(it.prompt);
       if (/break a ten/.test(it.prompt) && it.steps.length === 1) {
         const ao = m.a % 10, bo = m.b % 10;
-        return { meaning: ['10 ones are worth the same as 1 ten.'], say: ['There are ' + count(ao, 'ones') + ' on top. We need to take away ' + bo + '. That is not enough ones, so we trade 1 ten for 10 ones.'], check: null };
+        return { meaning: ['10 ones are worth the same as 1 ten.'], say: ['There are ' + count(ao, 'ones') + ' on top. We need to take away ' + bo + '. There are not enough ones. We trade 1 ten for 10 ones.'], check: null };
       }
       if (!ones) return null;
       const s = +ones[1];
@@ -373,7 +372,7 @@
       const m = lastEq(it.steps[1]);
       if (!m || it.steps.length !== 2) return null;
       const big = +m[1], small = +m[3], c = +m[4];
-      return { meaning: ['"How many more" asks how much bigger one amount is than the other.'], say: ['Picture two bars, ' + big + ' and ' + small + '. The extra piece on the longer bar is the difference.', 'Take the smaller amount from the bigger one. ' + big + ' − ' + small + ' = ' + c], check: 'Check: ' + small + ' + ' + c + ' = ' + big + '.' };
+      return { meaning: ['"How many more?" asks how much bigger one number is.'], say: ['Picture two bars, ' + big + ' and ' + small + '. The extra piece on the longer bar is the difference.', 'Take the smaller amount from the bigger one. ' + big + ' − ' + small + ' = ' + c], check: 'Check: ' + small + ' + ' + c + ' = ' + big + '.' };
     },
     T3(it) {
       const base = it.model.base, n = it.model.n, c = Number(it.answer), places = String(base).length - 1;
@@ -948,7 +947,7 @@
       }
       const a = /^For the (\w+): (.+)$/.exec(st[1] || ''), b = /^For the (\w+): (.+)$/.exec(st[2] || ''), d = /^(\d+) − (\d+) = (\d+)$/.exec(st[3] || '');
       if (!a || !b || !d || st.length !== 4) return null;
-      return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], '"How many more" asks for the difference, so we take away. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
+      return { meaning, say: ['Look at the key first. ' + st[0], 'First find the ' + a[1] + '. ' + a[2], 'Then find the ' + b[1] + '. ' + b[2], '"How many more?" Take away to find out. ' + st[3]], check: 'Check: ' + d[3] + ' + ' + d[2] + ' = ' + d[1] + '.' };
     },
     MS06(it) {
       const st = it.steps, m = /^(\d+) × (\d+) = (\d+)$/.exec(st[1] || '');
@@ -957,11 +956,11 @@
       return { meaning, say: [st[0] + ' Every one holds the same amount.', 'There are ' + m[1] + ' of them, so multiply. ' + st[1]], check: 'Check: ' + m[3] + ' ÷ ' + m[2] + ' = ' + m[1] + '.' };
     },
     DA04(it) {
-      const st = it.steps, meaning = ['A line plot shows each measurement as an X above a number line.', 'The number is the length. The X marks show how many.'];
+      const st = it.steps, meaning = ['Each X on a line plot is one measurement.', 'The number is the length. The X marks show how many.'];
       let m = /^Find (\d+) on the line\.$/.exec(st[0] || '');
       if (m && st.length === 2) return { meaning, say: ['Find ' + m[1] + ' on the number line.', 'Count the X marks above it, one at a time. ' + st[1].replace(/^Count the X marks above \d+\. /, '')], check: 'Check: point to each X above ' + m[1] + ' as you count.' };
       m = /^(\d+) − (\d+) = (\d+)$/.exec(st[1] || '');
-      if (m && st.length === 2) return { meaning, say: ['Find the X marks farthest right and farthest left. ' + st[0], '"How many longer" asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + m[2] + ' + ' + m[3] + ' = ' + m[1] + '.' };
+      if (m && st.length === 2) return { meaning, say: ['Find the X marks farthest right and farthest left. ' + st[0], '"How many longer?" Take away to find out. ' + st[1]], check: 'Check: ' + m[2] + ' + ' + m[3] + ' = ' + m[1] + '.' };
       if (/ = \d+$/.test(st[1] || '') && st.length === 2) return { meaning, say: [st[0], 'Add the marks. ' + st[1]], check: 'Check: add them in another order.' };
       return null;
     },
@@ -1066,15 +1065,15 @@
       const st = it.steps;
       if (st.length !== 2) return null;
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
-      if (d) return { meaning: ['To compare lengths, line up one end of each.'], say: [st[0], 'How many longer asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      if (d) return { meaning: ['To compare lengths, line up one end of each.'], say: [st[0], 'How many longer? Take away to find out. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
       return { meaning: ['To compare lengths, line up one end of each.', 'The one that goes farthest is the longest.'], say: [st[0], st[1]], check: 'Check: look at where each ribbon ends.' };
     },
     MS08(it) {
       const st = it.steps;
       if (st.length !== 2) return null;
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(st[1]);
-      if (d) return { meaning: ['A length can be measured in clips, when each clip is the same size.'], say: [st[0], 'How many longer asks for the difference, so we take away. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
-      return { meaning: ['A length can be measured in clips, when each clip is the same size.', 'Put them end to end. Leave no gaps, and do not let them cover each other.'], say: [st[0], st[1]], check: 'Check: touch each clip as you count.' };
+      if (d) return { meaning: ['We can measure with clips. Every clip is the same size.'], say: [st[0], 'How many longer? Take away to find out. ' + st[1]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      return { meaning: ['We can measure with clips. Every clip is the same size.', 'Put them end to end. Leave no gaps. Do not cover any clip.'], say: [st[0], st[1]], check: 'Check: touch each clip as you count.' };
     },
     GE08(it) {
       const st = it.steps;
@@ -1084,7 +1083,7 @@
     MS02(it) {
       const d = /^(\d+) − (\d+) = (\d+)$/.exec(it.steps[1] || '');
       if (!d || it.steps.length !== 2) return null;
-      return { meaning: ['"How much longer" compares two lengths.'], say: ['Compare the two ribbons. How much longer asks for the difference, so we take away.', 'Take the shorter length from the longer one. ' + d[0]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
+      return { meaning: ['"How much longer" compares two lengths.'], say: ['Compare the two ribbons. How much longer? Take away to find out.', 'Take the shorter length from the longer one. ' + d[0]], check: 'Check: ' + d[2] + ' + ' + d[3] + ' = ' + d[1] + '.' };
     },
     MS03(it) {
       const meaning = ['Perimeter is the distance all the way around a shape.'];

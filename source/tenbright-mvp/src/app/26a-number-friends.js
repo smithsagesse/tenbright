@@ -6,7 +6,7 @@
   const NF_SKILL = { C104: 'ten', NB01: 'ten', NB02: 'split', C107: 'split', C103: 'take', AS01: 'take', AS03: 'take', AS02: 'maketen', AS05: 'maketen', C105: 'double', MU10: 'nines', MU13: 'divide', DV01: 'divide' };
   const NF_LINE = {
     ten: 'Every number has a friend! 7 and 3 are friends. Together they make 10.',
-    split: '7 can split into 3 and 4. Put 3 and 4 back together, and you have 7 again.',
+    split: '7 can split into 3 and 4. Put 3 and 4 together. You have 7 again.',
     take: 'To take away, think adding. 4 and what make 9? 4 and 5 make 9. So 9 − 4 = 5.',
     maketen: '8 + 5: 8 needs 2 to make 10. Move 2 over. 10 + 3 = 13.',
     double: 'Zuri says a double is like a mirror. 6 on this side, 6 on that side. 6 + 6 = 12.',

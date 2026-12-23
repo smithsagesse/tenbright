@@ -75,7 +75,7 @@
   const SOUND_TEXT = {
     loading: ['Getting the voice ready.', ''],
     blocked: ['Tap to turn on sound.', 'Turn on sound'],
-    novoice: ['I can\u2019t talk in this language here yet. Read the words, or ask a grown-up to read with you.', 'OK']
+    novoice: ['I can\u2019t talk in this language here yet. Read the words. Or ask a grown-up to read to you.', 'OK']
   };
   // a language whose phrases could not be read: say so (in English, the only words in hand) and offer to try again
   function langNote() {

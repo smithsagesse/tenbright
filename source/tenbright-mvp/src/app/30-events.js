@@ -194,7 +194,7 @@
       case 'lineStart': {
         const g = Number(ch.grade) || (focusOf(ch) === 'all' ? 2 : focusOf(ch));
         session = { mode: 'line', line: { items: Array.from({ length: 5 }, () => E.lineItem(g, rng)), i: 0, placed: null, checked: false, scores: [] }, start: Date.now() };
-        view = { name: 'line' }; render(); const li0 = session.line.items[0]; speak('Where does ' + li0.label + ' go on the line from ' + li0.lo + ' to ' + li0.hiLabel + '?'); break;
+        view = { name: 'line' }; render(); const li0 = session.line.items[0]; speak('The line goes from ' + li0.lo + ' to ' + li0.hiLabel + '. Where does ' + li0.label + ' go?'); break;
       }
       case 'linePlace': break;
       case 'lineCheck': {

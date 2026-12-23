@@ -8,7 +8,7 @@
     { id: 'think', name: 'Thinking and Discovery', sub: 'Solve problems, play and reason' }
   ];
   const DEST = {
-    meadows: { cat: 'math', subject: 'Counting and Place Value', desc: 'Count, build and read numbers, all the way to a million!', real: 'Read big numbers on signs, prices and scoreboards.' },
+    meadows: { cat: 'math', subject: 'Counting and Place Value', desc: 'Count, build and read numbers!', real: 'Read big numbers on signs, prices and scoreboards.' },
     river: { cat: 'math', subject: 'Addition and Subtraction', desc: 'See how numbers come together and come apart!', real: 'Add up scores and find how many are left.' },
     orchard: { cat: 'math', subject: 'Multiplication and Division', desc: 'Discover the power of equal groups!', real: 'Count things in rows and share snacks fairly.' },
     falls: { cat: 'math', subject: 'Fractions', desc: 'Explore how a whole splits into equal parts!', real: 'Share a pizza or follow a recipe.' },
@@ -19,10 +19,10 @@
     clock: { cat: 'math', subject: 'Time', desc: 'Read clocks and find how much time has passed!', real: 'Know when lunch or the bus is coming.' },
     village: { cat: 'math', subject: 'Patterns and Mystery Numbers', desc: 'Solve mystery numbers, patterns and Pip’s puzzles!', real: 'You find patterns and work out what is missing.' },
     market: { cat: 'money', subject: 'Money Math and Business Math', desc: 'Count coins, make change and work with prices!', real: 'Pay at a shop and check your change.' },
-    adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'Plan what to save, what to spend and how a shop makes money.', go: 'adventures' },
+    adventures: { cat: 'money', subject: 'Saving, Spending and Business', desc: 'Run a pretend lemonade stand and save for a goal!', real: 'You save, you spend, and shops sell.', go: 'adventures' },
     bridge: { cat: 'think', subject: 'Problem Solving', desc: 'Turn stories into math and solve real problems!', real: 'Plan a party or share things fairly.' },
-    island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island and take on building challenges with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
-    lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a house, a garden and a lemonade stand!', real: 'Engineers, builders and business owners use math like this every day.', go: 'buildlab' },
+    island: { cat: 'think', subject: 'Building and Inventing', desc: 'Build your own island with Zuri and Pip!', real: 'Builders, farmers and designers plan with math before they build.', act: 'islandOpen' },
+    lab: { cat: 'think', subject: 'Building with Math', desc: 'Build a bridge, a house, a garden and a lemonade stand!', real: 'Builders and shop owners use math like this.', go: 'buildlab' },
     games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'You look for patterns and work out what is missing.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'You see about how big a number is.', act: 'lineStart' }
   };

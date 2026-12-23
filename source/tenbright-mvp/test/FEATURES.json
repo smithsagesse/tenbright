@@ -663,6 +663,20 @@
         "UX",
         "PV"
       ]
+    },
+    {
+      "id": "content-short",
+      "name": "Content review: 146 shorter sentences for what Pip and Zuri say (clues, lesson lines, real-life lines, stories, island goals, game cards), with the same facts and answers",
+      "since": "2026-12-23",
+      "suites": [
+        "content_short.test.js"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "UX",
+        "PV"
+      ]
     }
   ],
   "retired": []

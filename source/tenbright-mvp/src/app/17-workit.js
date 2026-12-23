@@ -14,7 +14,7 @@
     const g = session.guide, it = session.item;
     if (!g) return '';
     if (g.i < 0) { const kind = paperKind(it); return 'Get your paper and pencil. ' + (kind === 'math' ? 'Write the problem: ' + endS(paperProblem(it)) + ' ' : kind === 'story' ? 'Draw the story on your paper. ' : '') + 'Tell me when you are ready.'; }
-    if (g.i >= g.steps.length) return 'Great work! Now write the answer to the whole problem and check it.';
+    if (g.i >= g.steps.length) return 'Great work! Now write the whole answer. Then check it.';
     const st = g.steps[g.i];
     if (g.result === 'ok') return st.answer === null ? 'Yes!' : 'Yes! Write ' + st.answer + ' on your paper.';
     if (g.result === 'show') return 'Here it is: ' + endS(st.full) + ' Write that down.';
