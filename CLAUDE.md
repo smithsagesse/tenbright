@@ -268,7 +268,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Page-by-page content audit (owner's directive, Dec 22, 2026; `docs/content-audit/README.md`)
 
-- Stage 1 (extraction) done: 1,368 pages, 84,543 lines; viewer https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo (rebuilt Dec 24, 2026 from the fixed app: 1,383 pages, 84,411 lines (refreshed again Dec 24 after the script edits and the QC review: 1,383 pages, 84,568 lines, 64 of 65 edits marked as in the app); people outside the organization are invited to it). **Since Dec 24 the owner edits lines right on that page** (Edit, Reviewed, Your changes, Change log); "apply my script changes" means: read its `edits` collection and follow the README. Stage 2 (review, scores, proposed rewrites)
+- Stage 1 (extraction) done: 1,368 pages, 84,543 lines; viewer https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo (rebuilt Dec 24, 2026 from the fixed app: 1,383 pages, 84,411 lines (refreshed again Dec 24 after the script edits and the QC review: 1,383 pages, 84,568 lines, all 65 edits marked as in the app); people outside the organization are invited to it). **Since Dec 24 the owner edits lines right on that page** (Edit, Reviewed, Your changes, Change log); "apply my script changes" means: read its `edits` collection and follow the README. Stage 2 (review, scores, proposed rewrites)
   changes nothing in the app; the owner approves the rewrites before stage 5 (implementation).
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
@@ -312,7 +312,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## The owner's script edits (Dec 24, 2026; `docs/content-audit/script-edits-2026-12-24.md`)
 
-- "Apply my script changes": 64 of his 65 edits are in the app (edit 2 put the Word Problem Bridge text on Place Value Peaks, so the Bridge got it). **The map's words live in `src/app/03a-map-words.js`**
+- "Apply my script changes": all 65 of his edits are settled (edit 2 had the Word Problem Bridge, Grade 3 text on Place Value Peaks; it is on the Bridge, and Place Value Peaks keeps its own words). **The map's words live in `src/app/03a-map-words.js`**
   (`MAP_WORDS[place][all|1..5]` = tag, lines, list): the tile shows the tag and first line, the card all of them, and Pip reads exactly that (`destSay(id, grade)`, recorded). Every line must be true of what
   that place teaches in that grade. Kept out: racing a clock, speed, "champion / master / smart / star" labels, notes to adults, outcome claims. A place keeps one name at every grade; his other names are tags.
 - **"Lantern Line" is now "Number Line"** and the third category is **"Thinking and Exploring"** (was Thinking and Discovery); older notes in this file still use the old names. Lanterns are "glowing". A grade with
