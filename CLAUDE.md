@@ -291,7 +291,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   word. So every parallelogram, rectangle, rhombus and square is a trapezoid too (the `family` lists in shapes.js), never "only one pair" as the rule. "Trapezoid" is not offered as a wrong name for a square,
   rectangle or rhombus in GE10 and GE14 (`wrongName`) or beside one in Shape Match; GE05 still offers it when asking for the best name, and explains that the best name is the most exact one. GE06 does not ask about
   trapezoids yet. Some school programs outside the US teach "only one pair": ask the native reviewers. Test: `test/trapezoid.test.js`.
-- **Kreyòl "Who is playing?" is "Kiyès kap jwe?"** (owner, Dec 24, 2026; "kap" in one word on this line, also on the grown-ups page where the screen is named). Other lines keep "k ap".
+- **Kreyòl writes "kap" in one word, never "k ap"** (owner, Dec 24, 2026: "Kiyès kap jwe?", "sa kap vini apre", every line). "fèk ap" is another word and stays. `test/translation_gaps_test.py` checks it.
 - **Translation gaps** (`test/translation_gaps_test.py`): about 121,000 spoken and lesson lines are checked in all six languages; one line without a translation fails the
   gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's

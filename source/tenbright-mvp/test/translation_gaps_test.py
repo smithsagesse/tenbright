@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every line Pip and Zuri can say, and every lesson line, has a translation in all six languages (Dec 23, 2026).
 Nine changed lesson lines had none and would have been shown and read in English; the recorder only reported them as "skipped"."""
-import pathlib, sys
+import pathlib, re, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = """async (l) => { const I = TBi18n; await I.ensure(l); const lines = new Set();
@@ -23,5 +23,7 @@ with sync_playwright() as p:
         check('%s: %d lines, every one translated' % (lang, n), not bad and n > 50000, bad[:9])
         check('%s: an untranslated line would be caught' % lang, catches > 0)
     b.close()
+ht = (ROOT / 'src/i18n/ht.js').read_text(encoding='utf8')
+check('ht: "kap" is one word everywhere (owner, Dec 24, 2026)', not re.search(r'\bk ap\b', ht, re.I) and 'Kiyès kap jwe?' in ht, re.findall(r'.{0,30}\bk ap\b.{0,20}', ht, re.I)[:5])
 print('%d failed' % fails if fails else 'All translation gap checks passed')
 sys.exit(1 if fails else 0)
