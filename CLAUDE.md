@@ -287,6 +287,8 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   lines at 10; none of the old long sentences comes back. Wording adapted from the approved list where it would mislead: C101 says "Say 82. Then count 1 more." (never the
   answer in step 1), numbers of 100 or more say "Then do the next place.", stories use the name and never "he" for a child, "First come tenths. Next come hundredths."; the
   piggy bank and toy shelf idea checks answer "More" or "Less". MX1 (multiplying) keeps its longer line, because a shorter one would repeat M09's.
+- **Lesson openings** (owner, Dec 24, 2026; `test/lesson_opening.test.js`): a lesson never says the same sentence twice in a row, in any language, near repeats ("Every digit…", "Each digit…") included. PV04, PV05, AS03 and WP02
+  now open with a question the next line answers.
 - **Trapezoid (owner's definition, Dec 23, 2026, closes M7):** "A trapezoid is a four-sided shape with at least one pair of opposite sides that are parallel." The GE05 lesson says it word for
   word. So every parallelogram, rectangle, rhombus and square is a trapezoid too (the `family` lists in shapes.js), never "only one pair" as the rule. "Trapezoid" is not offered as a wrong name for a square,
   rectangle or rhombus in GE10 and GE14 (`wrongName`) or beside one in Shape Match; GE05 still offers it when asking for the best name, and explains that the best name is the most exact one. GE06 (Shape families)
@@ -352,7 +354,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 76 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 77 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

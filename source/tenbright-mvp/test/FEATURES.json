@@ -680,6 +680,19 @@
       ]
     },
     {
+      "id": "lesson-openings",
+      "name": "No lesson says the same sentence twice in a row, in any language; PV04, PV05, AS03 and WP02 open with a question the next line answers (owner, Dec 24, 2026)",
+      "since": "2026-12-24",
+      "suites": [
+        "lesson_opening.test.js"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "PV"
+      ]
+    },
+    {
       "id": "trapezoid-definition",
       "name": "One trapezoid definition everywhere (owner, Dec 23, 2026): at least one pair of opposite sides is parallel; a true name is never offered as a wrong answer for a square, rectangle or rhombus",
       "since": "2026-12-23",
