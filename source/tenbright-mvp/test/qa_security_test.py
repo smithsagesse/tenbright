@@ -61,8 +61,14 @@ with sync_playwright() as p:
     pg.evaluate("() => window.__tbShow('GE10', 0)"); pg.evaluate("() => window.__tbView('shapelab')")
     # 3. stored data
     raw = pg.evaluate("(k) => localStorage.getItem(k)", KEY); data = json.loads(raw)
-    assert '2580' not in raw, 'the grown-ups PIN is stored in plain digits'
-    assert '1984' not in raw, "the adult's birth year is stored"
+    # saved clock times (13-digit whole numbers within a day of now) are set aside first: at 20:03:00 on Dec 24, 2026 one began 1798142580
+    now = time.time() * 1000
+    def leaks(text, secret): return secret in re.sub(r'(?<![\d"\w.])\d{13}(?![\d"\w.])', lambda m: 'T' if abs(int(m.group()) - now) < 864e5 else m.group(), text)
+    # the check itself: a time is not a secret, a stored secret in any form is
+    t0 = str(int(now))
+    assert not leaks('{"at":%s}' % t0, t0[6:10]) and leaks('{"at":%s,"pin":"%s"}' % (t0, t0[6:10]), t0[6:10]) and leaks('{"pin":2580}', '2580') and leaks('{"x":"a2580b"}', '2580') and leaks('{"x":"%s"}' % t0, t0[6:10])
+    assert not leaks(raw, '2580'), 'the grown-ups PIN is stored in plain digits'
+    assert not leaks(raw, '1984'), "the adult's birth year is stored"
     keys = pg.evaluate("() => Object.keys(localStorage)")
     assert all(k.startswith('tenbright') for k in keys), ('a non-Tenbright key in storage', keys)
     child = data['children'][0]
