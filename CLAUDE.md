@@ -121,9 +121,17 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   keeps the page at about 2.4 MB; with full RTL, an embedded Cairo font and LTR isolation for math. All translations are
   machine-drafted and need native-speaker review: `source/tenbright-mvp/tenbright-translation-review.xlsx`, rebuilt Nov 26, 2026
   with all 4,942 phrases and Arabic (`tools/translation-review/` regenerates it from the source).
-- **"Living Pip"** animation: one character rig with moods, capoeira on correct answers (aú, meia-lua, bananeira
-  plus a berimbau sound), flyovers, a galaxy dive (about 1 in 3 correct answers, at most once per 20 s) and piano when idle.
-  Settings are Full, Gentle or Still, and the app respects OS reduced-motion.
+- **"Living Pip"** animation: one character with moods, capoeira on correct answers with a berimbau sound, flyovers, a galaxy dive (about 1 in 3 correct answers, at
+  most once per 20 s) and piano when idle. Settings are Full, Gentle or Still, and the app respects OS reduced-motion.
+  **Jointed figures since Dec 24, 2026 (owner's quality directive; `docs/animation-system.md` section 7):** `18a-hero-rig.js` (poses), `18b-hero-draw.js`,
+  `18c-hero-stage.js`, parts cut by `tools/art/rig.py`. Pip: ginga, esquiva, cocorinha, meia-lua de frente, queixada, aú (each once before any repeats; the old picture
+  flips and the bananeira are gone). Zuri: Shape Spark (gathers light, releases a triangle, a square and a hexagon), leap, dance, with her own `spark` chimes. Rules in
+  `test/hero_motion_test.py`: planted feet do not slide, limbs keep their length, no jumps, no flashing, pause holds, nothing moves under Gentle, Still or reduced motion.
+  A capoeira teacher has not reviewed the movements.
+- **Locked places say what opens them** (Dec 24, 2026; `firstLantern`/`lightFirst` in 03-map.js, `test/lock_message_test.py`): "Light this lantern first: <skill>", always
+  a skill the child can open now. AS17 (Grade 2) no longer waits for a Grade 3 skill.
+- **A hint names what the child sees** (Dec 24, 2026; `tipsFor(it)`, `test/hint_match_test.py`): the soroban question has its own hints (`PV03.build` in content.js); its
+  beads are 64 px targets. Spanish says "farol" and Kreyòl "lantèn" for a lantern everywhere ("linterna" is a flashlight).
 - **Map row and Pause (owner, Dec 4, 2026: "Move Zuri to the right... keep Pip exactly where he is"; "Pause Lesson" with
   "Great job! Take a little break. Your lesson is waiting for you!"):** the map row is Pip, the idea button, Zuri. The three
   keep the row's width, so Pip stands exactly where he did (checked to 0.6 px at 375, 820 and 1280 px); on phones (< 600 px)
@@ -357,7 +365,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 78 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 81 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

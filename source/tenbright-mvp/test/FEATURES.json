@@ -715,6 +715,42 @@
         "CX",
         "UX"
       ]
+    },
+    {
+      "id": "hero-motion",
+      "name": "Moving figures (owner's quality directive, Dec 24, 2026): Pip's six capoeira movements and Zuri's Shape Spark on a jointed figure with planted feet, natural recovery, pause, reduced motion and no flashing",
+      "since": "2026-12-24",
+      "suites": [
+        "hero_motion_test.py"
+      ],
+      "score": [
+        "CX",
+        "TQ"
+      ]
+    },
+    {
+      "id": "lock-messages",
+      "name": "Every locked place names the lantern to light first, in all languages, and no Grade 1-5 skill waits for a later grade's skill",
+      "since": "2026-12-24",
+      "suites": [
+        "lock_message_test.py"
+      ],
+      "score": [
+        "UX",
+        "EE"
+      ]
+    },
+    {
+      "id": "hint-match",
+      "name": "A hint names what the child can see (the soroban question talks about beads and rods); abacus beads and top buttons are full-size touch targets down to 320 px",
+      "since": "2026-12-24",
+      "suites": [
+        "hint_match_test.py"
+      ],
+      "score": [
+        "EE",
+        "UX"
+      ]
     }
   ],
   "retired": []

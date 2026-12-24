@@ -31,7 +31,7 @@ Pip is now the superhero boy in the blue mask and cape (art: `src/art/pip-hero.w
 
 | Act | When | What happens |
 |---|---|---|
-| Capoeira | Every correct answer | One of three moves, chosen in turn: **aú** (cartwheel), **meia-lua** (half-moon spin kick) and **bananeira** (handstand), with a berimbau "twang" after the chime. Gentle: a nod. Still: no movement |
+| Capoeira | Every correct answer | A real capoeira movement on a jointed figure (section 7): ginga, esquiva, cocorinha, meia-lua de frente, queixada or aú; each plays once before any repeats, with a berimbau "twang" after the chime. Gentle: a nod. Still: no movement |
 | Flyover | Every 22–45 s on the map, journal, Meet Pip, profile pick, session end and Lantern Line end | Pip flies across the top of the screen, cape out, scanning for problems to solve, then leaves. Never over a question being answered |
 | Galaxy dive | About one correct answer in three (at most once every 20 s), Full animation only | A star portal opens at the top, Pip spins down from the galaxy with a whoosh, lands beside the problem just solved with a soft thump and dust, does a capoeira move, then flies back up the same path (enter and exit match). About 4 s, never blocks input |
 | Piano | After 20 s idle on the map, or the second tap on Pip | Pip sits at a small grand piano and plays a short pentatonic tune; keys press and notes float up |
@@ -100,9 +100,9 @@ Badges reward persistence, curiosity and practice. None reward speed or streaks:
 | First practice | Finish a practice session | Bow tie |
 | Never give up | Fix 5 answers after a clue | Scarf |
 | Detective | Fix 3 of Pip's mistakes | Glasses |
-| Warm-up friend | Finish 3 Lantern Line warm-ups | Flower |
+| Warm-up finisher | Finish 3 Lantern Line warm-ups | Flower |
 | First lantern | Light a lantern by practicing | Star crown |
-| Why wizard | Explain why it worked 3 times | Wink face |
+| Why explainer | Explain why it worked 3 times | Wink face |
 | Lantern keeper | Light 10 lanterns by practicing | Star-eyes face |
 
 The child picks Pip's accessory and celebration face in the journal. There are:
@@ -151,3 +151,37 @@ The child picks Pip's accessory and celebration face in the journal. There are:
 - The only new data kept is each child's earned badges and Pip's chosen look, stored on this device.
 - No outside requests were added.
 - The build still fails on any external URL.
+
+## 7. Moving figures: Pip's capoeira and Zuri's Shape Spark (Dec 24, 2026)
+
+Until Dec 24, 2026 a capoeira move turned or flipped the whole picture. Now the figure has joints: hips, spine, shoulders, elbows,
+wrists, knees, ankles, a cape made of points that follow the body, and hands with fingers.
+
+| File | What it holds |
+|---|---|
+| `src/app/18a-hero-rig.js` | Body measures (`RIG`), the key poses of every movement (`PIP_ACTS`, `ZURI_ACTS`) and `rigPose(who, act, t)`, a pure function: the same time always gives the same pose |
+| `src/app/18b-hero-draw.js` | Drawing the figure from a pose: arms, legs, hands, head with blinking, cape |
+| `src/app/18c-hero-stage.js` | Playing a movement over the still picture, Zuri's light, choosing the next movement (`rigNext`) |
+| `tools/art/rig.py` | Cuts the parts out of the owner's pictures (`src/art/pip-rig.webp`, `zuri-rig.webp`) |
+
+**Pip.** Techniques follow published capoeira descriptions; schools differ in detail, and a capoeira teacher has not reviewed them.
+
+| Movement | What the body does |
+|---|---|
+| Ginga | The base sway: one foot steps back, weight shifts over the front knee, the opposite arm guards the face, then the other side |
+| Esquiva | A low dodge: the body leans away over a bent knee, one arm guards, the other hand is near the ground |
+| Cocorinha | A full squat on both feet, arms guarding the head, then up through the legs |
+| Meia-lua de frente | The back leg swings a half circle in front, from outside to inside; hips turn first, the standing foot stays planted |
+| Queixada | A crossing step, then the front leg sweeps from inside to outside |
+| Aú | The cartwheel: hands down one after the other, legs open over the head, feet down one after the other; there and back |
+
+**Zuri.** Shape Spark: she gathers light between her hands, holds it a moment, then opens her arms and the triangle, square and
+hexagon fly out with a soft wave and sparks. Two celebrations, a leap and a dance, keep it fresh.
+
+**Rules** (checked by `test/hero_motion_test.py`):
+
+- A planted foot or hand does not slide; no foot goes under the floor; arms and legs keep their length; no joint jumps between frames.
+- A movement finishes and returns to the still picture without a jump. Pause and a hidden tab hold it; leaving the screen ends it.
+- Brightness changes stay slow (no flashing). Nothing moves with Gentle, Still or reduced motion.
+- One canvas, only while a movement plays. If a frame takes more than 9 ms the canvas drops to single density.
+- No opponent, no strike at anything: the kicks pass through empty air.
