@@ -6,7 +6,9 @@
   const ZURI_HI = "Hi, I'm Zuri! I draw shapes with light. Let's measure and build together!";
   const zuriSkill = (id) => /^(GE|MS|DA)\d/.test(id || '');
   // the guide on screen now: Zuri for her skills (a "Fix Pip's mistake" question stays Pip's), Pip everywhere else
+  // (on the welcome screen both say hello: view.voice is whose Hear button was tapped last)
   function guideId() {
+    if (view.name === 'intro') return view.voice === 'zuri' ? 'zuri' : 'pip';
     if (view.name === 'learn' && session && zuriSkill(session.skill)) return 'zuri';
     if (view.name === 'shapelab' || view.name === 'shapeact') return 'zuri';
     if (view.name === 'item' && session && session.item && session.item.format !== 'mistake' && zuriSkill(session.item.skill)) return 'zuri';

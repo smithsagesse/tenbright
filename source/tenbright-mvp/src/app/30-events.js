@@ -69,7 +69,7 @@
         render(); const fb = app.querySelector(`[data-act="picPick"][data-pic="${b.dataset.pic}"]`); if (fb) fb.focus();
         break;
       }
-      case 'say': speak(b.dataset.text, null, true); break;
+      case 'say': view.voice = b.dataset.who || null; speak(b.dataset.text, null, true); break;
       case 'testSound': sfx('correct'); setTimeout(() => sfx('badge'), 450); break;
       case 'look': { ch.look = Object.assign({}, ch.look, { [b.dataset.k]: b.dataset.v }); save(); react('hop'); sfx('poke'); render(); const nb = app.querySelector(`[data-act="look"][data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); if (nb) nb.focus(); break; }
       case 'pipPoke': {

@@ -1211,7 +1211,6 @@ tr:last-child td { border-bottom: none; }
   background: linear-gradient(180deg, #2E67F0 0%, #1B45C7 55%, #13339C 100%); border: 4px solid #F7C948; box-shadow: 0 0 0 3px rgba(255,255,255,.35), 0 16px 40px rgba(8,16,60,.5), inset 0 2px 0 rgba(255,255,255,.35); }
 .w2-banner h1 { margin: 0; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; color: #FFFFFF; text-shadow: 0 3px 0 #0E2A80, 0 6px 18px rgba(0,0,0,.35); }
 .w2-banner p { margin: 6px 0 0; font-size: clamp(16px, 1.7vw, 20px); font-weight: 800; color: #FFFFFF; }
-.w2-bstar svg { width: 34px; height: 34px; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
 .w2-cards { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
 .w2-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 10px 12px; min-height: 196px; border-radius: 26px; border: 3px solid rgba(255,255,255,.75); color: #FFFFFF; cursor: pointer;
   background: radial-gradient(circle at 50% 34%, rgba(255,255,255,.55), transparent 58%), var(--tone-bg); box-shadow: 0 12px 28px rgba(8,16,60,.45), inset 0 2px 0 rgba(255,255,255,.4); transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
@@ -1247,7 +1246,7 @@ tr:last-child td { border-bottom: none; }
   .w2-panel { width: 100%; margin-top: calc(min(calc(100vw / 2.25), 340px) - 82px); }
   .w2-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .w2-cards .w2-card { width: calc(50% - 6px); }
-  .w2-banner { padding: 12px 14px 14px; border-radius: 28px; } .w2-bstar svg { width: 24px; height: 24px; }
+  .w2-banner { padding: 12px 14px 14px; border-radius: 28px; }
   .w2-start { width: 100%; min-width: 0; font-size: 26px; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .w2-panel { margin-top: 96px; } .w2-banner h1 { font-size: 30px; } .w2-banner p { font-size: 15px; } .w2-world { display: none; } .w2 > .w2-sky { bottom: auto; height: 170px; } .w2-hero { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } }
@@ -1256,8 +1255,8 @@ tr:last-child td { border-bottom: none; }
 @keyframes w2Twinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.15) rotate(12deg); } }
 html:not(.motion-still) .w2-card { animation: w2Rise .5s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 70ms + 100ms) backwards; }
 html:not(.motion-still) .w2-card.on { animation: w2Rise .5s cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 70ms + 100ms) backwards; }
-html:not(.motion-still) .w2-star svg, html:not(.motion-still) .w2-bstar svg { animation: w2Twinkle 1.6s ease-in-out .6s 2; }
-@media (prefers-reduced-motion: reduce) { .w2-card, .w2-card.on, .w2-world, .w2-hero, .w2-star svg, .w2-bstar svg { animation: none !important; } }
+html:not(.motion-still) .w2-star svg { animation: w2Twinkle 1.6s ease-in-out .6s 2; }
+@media (prefers-reduced-motion: reduce) { .w2-card, .w2-card.on, .w2-world, .w2-hero, .w2-star svg { animation: none !important; } }
 
 /* pictures of what is being learned: story objects, coins, bills, shares */
 .scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 18px; margin: 4px auto 8px; }
@@ -1305,7 +1304,15 @@ html:not(.motion-still) .z-wave .zs { animation: zBurst .7s cubic-bezier(.2,.8,.
 .pip-fig .zuri { height: calc(clamp(96px, 20vw, 150px) * 1.4); margin-left: 9%; }
 .zuri-hi { margin: 0 0 6px; }
 @media (max-width: 520px) { .buddy .zuri { --zs: 84px; } }
-
+/* Pip and Zuri welcome a child together (owner, Dec 24, 2026): in the banner of Who is playing? and on the welcome screen */
+.intro-duo { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 5vw, 48px); }
+.intro-duo .pip, .intro-duo .zuri { margin: 0; }
+.intro-zuri { margin: 0; }
+.w2-guide { flex: none; width: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.w2-guide .pip, .w2-guide .zuri { margin: 0; flex: none; }
+.w2-guide .zuri .zs { display: none; }
+/* phones: the guides stand beside the question and the line under it gets the full width */
+@media (max-width: 699px) { .w2-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; } .w2-banner > div { display: contents; } .w2-banner p { grid-column: 1 / -1; grid-row: 2; } }
 /* ---------- the races ---------- */
 .race-q { width: 100%; }
 .race-track { position: relative; width: 100%; height: 128px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #1B2A66 0%, #23347A 60%, #2C3F8C 100%); }
@@ -10243,7 +10250,9 @@ textarea { font-size: var(--fs-min); }
   const ZURI_HI = "Hi, I'm Zuri! I draw shapes with light. Let's measure and build together!";
   const zuriSkill = (id) => /^(GE|MS|DA)\d/.test(id || '');
   // the guide on screen now: Zuri for her skills (a "Fix Pip's mistake" question stays Pip's), Pip everywhere else
+  // (on the welcome screen both say hello: view.voice is whose Hear button was tapped last)
   function guideId() {
+    if (view.name === 'intro') return view.voice === 'zuri' ? 'zuri' : 'pip';
     if (view.name === 'learn' && session && zuriSkill(session.skill)) return 'zuri';
     if (view.name === 'shapelab' || view.name === 'shapeact') return 'zuri';
     if (view.name === 'item' && session && session.item && session.item.format !== 'mistake' && zuriSkill(session.item.skill)) return 'zuri';
@@ -10291,7 +10300,7 @@ textarea { font-size: var(--fs-min); }
   }
   // on: the guide's mouth moves. heard (default true): the music dips too. speak() passes false and the music dips only
   // once a recording or a device voice really starts, so a line with no voice never holds the music down
-  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
+  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still' && !(view.name === 'intro' && view.voice === 'zuri')); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
 
   // ---------- sound: two channels, each with its own volume ----------
   const SND = { voice: null, fx: null };
@@ -12173,7 +12182,7 @@ textarea { font-size: var(--fs-min); }
         <div class="w2-sky" aria-hidden="true"><img class="w2-world" src="art/who-world.webp" alt="" width="1160" height="655" decoding="async"><img class="w2-hero" src="art/who-hero.webp" alt="" width="810" height="262" decoding="async"></div>
         <div class="w2-top"><div class="w2-brand">${markSvg}<span>Tenbright</span></div><div class="w2-tools"><button class="kbtn w2-lang" data-act="whoLang" aria-expanded="${whoLangOpen}" aria-controls="w2-langs" data-notr><span class="w2-lang-ico">${icoGlobe}</span><span class="w2-lang-name" lang="${I.HTML_LANG[lang()]}">${esc(I.LANGS[lang()])}</span><span class="sr-only"> · ${esc(T('Language'))}</span></button><button class="kbtn icon" data-act="say" data-text="${esc(lead)}" aria-label="Listen">${icoSpeaker}</button><button class="kbtn icon" data-act="pin" data-target="dashboard" aria-label="Grown-ups: enter PIN">${icoLock}</button></div></div>
         <div class="w2-panel">
-          <header class="w2-banner"><span class="w2-bstar" aria-hidden="true">${icoStar}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-bstar" aria-hidden="true">${icoStar}</span></header>
+          <header class="w2-banner"><span class="w2-guide" aria-hidden="true">${pipSvg(92, 'wave', { hidden: true })}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-guide" aria-hidden="true">${zuriChar(76, 'calm')}</span></header>
           ${whoLangOpen ? `<div class="w2-langs lang-pick" id="w2-langs" role="group" aria-label="${esc(T('Language'))}" data-notr>${Object.entries(I.LANGS).map(([k, v]) => `<button class="kbtn ${lang() === k ? 'primary' : ''}" data-act="lang" data-l="${k}" lang="${I.HTML_LANG[k]}" aria-pressed="${lang() === k}">${v}</button>`).join('')}</div>` : ''}
           ${S.children.length ? `<div class="w2-cards">${S.children.map(card).join('')}</div>` : '<p class="w2-empty">No players yet. A grown-up can add one.</p>'}
           <div class="w2-actions">
@@ -12187,9 +12196,11 @@ textarea { font-size: var(--fs-min); }
       const ch = child(), back = !!(ch && ch.walk && !ch.walk.done);
       const line = back ? ADV.back : ADV.intro;
       return `<main class="stage"><div class="end">
-        ${pipSvg(200, 'wave', { react: reactNow() })}
+        <div class="intro-duo">${pipSvg(180, 'wave', { react: reactNow() })}${zuriChar(160, 'wave')}</div>
         <p class="speech">${esc(line)}</p>
+        ${back ? '' : `<p class="speech intro-zuri">${esc(ZURI_HI)}</p>`}
         <div class="row" style="justify-content:center"><button class="kbtn" data-act="say" data-text="${esc(line)}">${icoSpeaker} Hear Pip</button>
+        ${back ? '' : `<button class="kbtn" data-act="say" data-who="zuri" data-text="${esc(ZURI_HI)}">${icoSpeaker} Hear Zuri</button>`}
         <button class="kbtn big" data-act="startPlacement" data-autofocus>Let's explore!</button></div>
       </div></main>`;
     },
@@ -13673,7 +13684,7 @@ textarea { font-size: var(--fs-min); }
         render(); const fb = app.querySelector(`[data-act="picPick"][data-pic="${b.dataset.pic}"]`); if (fb) fb.focus();
         break;
       }
-      case 'say': speak(b.dataset.text, null, true); break;
+      case 'say': view.voice = b.dataset.who || null; speak(b.dataset.text, null, true); break;
       case 'testSound': sfx('correct'); setTimeout(() => sfx('badge'), 450); break;
       case 'look': { ch.look = Object.assign({}, ch.look, { [b.dataset.k]: b.dataset.v }); save(); react('hop'); sfx('poke'); render(); const nb = app.querySelector(`[data-act="look"][data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); if (nb) nb.focus(); break; }
       case 'pipPoke': {

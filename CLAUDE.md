@@ -32,6 +32,9 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   (`narration/voice-zuri.json`, clips in `narration/audio-zuri/` as `audio/zuri-*.mp3`, recorded with
   `python3 narration/record.py --speaker zuri`); speak() uses her clips whenever she is the guide on screen, and her device
   voice prefers a non-male voice. Like Pip she never mentions a computer, AI or the team (owner, Dec 10, 2026) and never claims to be a friend (hard rule 6).
+  **From the start** (owner, Dec 24, 2026: "Add Zuri to the start"): she stands beside Pip in the banner of Who is playing? (never on
+  the picture above it) and on the welcome screen, where `ZURI_HI` is written under Pip's line and the "Hear Zuri" button plays her
+  recording (`view.voice`, read by `guideId()`); a child coming back to the walk sees both, with Pip's line only. Test: `test/zuri_start_test.py`.
   The art-rights decision applies to her picture as to Pip's.
   **Her violin and Pip's piano** (owner, Nov 28, 2026: 10 seconds each since Nov 28 (15 seconds briefly before), "some hip-hop flavor", "make certain the kids are
   having fun while learning"): Zuri stands on the map row with Pip (since Dec 4, 2026 on the right: Pip, the idea button, Zuri; see Pause below); a tap (`zuriPoke`) puts a violin and bow over her picture
@@ -354,7 +357,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 77 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 78 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

@@ -20,4 +20,12 @@ html:not(.motion-still) .z-wave .zs { animation: zBurst .7s cubic-bezier(.2,.8,.
 .pip-fig .zuri { height: calc(clamp(96px, 20vw, 150px) * 1.4); margin-left: 9%; }
 .zuri-hi { margin: 0 0 6px; }
 @media (max-width: 520px) { .buddy .zuri { --zs: 84px; } }
-
+/* Pip and Zuri welcome a child together (owner, Dec 24, 2026): in the banner of Who is playing? and on the welcome screen */
+.intro-duo { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 5vw, 48px); }
+.intro-duo .pip, .intro-duo .zuri { margin: 0; }
+.intro-zuri { margin: 0; }
+.w2-guide { flex: none; width: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.w2-guide .pip, .w2-guide .zuri { margin: 0; flex: none; }
+.w2-guide .zuri .zs { display: none; }
+/* phones: the guides stand beside the question and the line under it gets the full width */
+@media (max-width: 699px) { .w2-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; } .w2-banner > div { display: contents; } .w2-banner p { grid-column: 1 / -1; grid-row: 2; } }

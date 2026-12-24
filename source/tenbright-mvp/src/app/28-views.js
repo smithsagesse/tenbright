@@ -212,7 +212,7 @@
         <div class="w2-sky" aria-hidden="true"><img class="w2-world" src="art/who-world.webp" alt="" width="1160" height="655" decoding="async"><img class="w2-hero" src="art/who-hero.webp" alt="" width="810" height="262" decoding="async"></div>
         <div class="w2-top"><div class="w2-brand">${markSvg}<span>Tenbright</span></div><div class="w2-tools"><button class="kbtn w2-lang" data-act="whoLang" aria-expanded="${whoLangOpen}" aria-controls="w2-langs" data-notr><span class="w2-lang-ico">${icoGlobe}</span><span class="w2-lang-name" lang="${I.HTML_LANG[lang()]}">${esc(I.LANGS[lang()])}</span><span class="sr-only"> · ${esc(T('Language'))}</span></button><button class="kbtn icon" data-act="say" data-text="${esc(lead)}" aria-label="Listen">${icoSpeaker}</button><button class="kbtn icon" data-act="pin" data-target="dashboard" aria-label="Grown-ups: enter PIN">${icoLock}</button></div></div>
         <div class="w2-panel">
-          <header class="w2-banner"><span class="w2-bstar" aria-hidden="true">${icoStar}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-bstar" aria-hidden="true">${icoStar}</span></header>
+          <header class="w2-banner"><span class="w2-guide" aria-hidden="true">${pipSvg(92, 'wave', { hidden: true })}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-guide" aria-hidden="true">${zuriChar(76, 'calm')}</span></header>
           ${whoLangOpen ? `<div class="w2-langs lang-pick" id="w2-langs" role="group" aria-label="${esc(T('Language'))}" data-notr>${Object.entries(I.LANGS).map(([k, v]) => `<button class="kbtn ${lang() === k ? 'primary' : ''}" data-act="lang" data-l="${k}" lang="${I.HTML_LANG[k]}" aria-pressed="${lang() === k}">${v}</button>`).join('')}</div>` : ''}
           ${S.children.length ? `<div class="w2-cards">${S.children.map(card).join('')}</div>` : '<p class="w2-empty">No players yet. A grown-up can add one.</p>'}
           <div class="w2-actions">
@@ -226,9 +226,11 @@
       const ch = child(), back = !!(ch && ch.walk && !ch.walk.done);
       const line = back ? ADV.back : ADV.intro;
       return `<main class="stage"><div class="end">
-        ${pipSvg(200, 'wave', { react: reactNow() })}
+        <div class="intro-duo">${pipSvg(180, 'wave', { react: reactNow() })}${zuriChar(160, 'wave')}</div>
         <p class="speech">${esc(line)}</p>
+        ${back ? '' : `<p class="speech intro-zuri">${esc(ZURI_HI)}</p>`}
         <div class="row" style="justify-content:center"><button class="kbtn" data-act="say" data-text="${esc(line)}">${icoSpeaker} Hear Pip</button>
+        ${back ? '' : `<button class="kbtn" data-act="say" data-who="zuri" data-text="${esc(ZURI_HI)}">${icoSpeaker} Hear Zuri</button>`}
         <button class="kbtn big" data-act="startPlacement" data-autofocus>Let's explore!</button></div>
       </div></main>`;
     },

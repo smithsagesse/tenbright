@@ -11,7 +11,7 @@
   }
   // on: the guide's mouth moves. heard (default true): the music dips too. speak() passes false and the music dips only
   // once a recording or a device voice really starts, so a line with no voice never holds the music down
-  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still'); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
+  function setTalking(on, heard) { try { document.documentElement.classList.toggle('pip-talking', !!on && animLevel() !== 'still' && !(view.name === 'intro' && view.voice === 'zuri')); } catch (e) {} if (!on || heard !== false) musicDuck(on); }
 
   // ---------- sound: two channels, each with its own volume ----------
   const SND = { voice: null, fx: null };

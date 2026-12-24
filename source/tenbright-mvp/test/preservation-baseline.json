@@ -77,6 +77,7 @@
   "who_test.py": 30,
   "workbook.test.js": 30,
   "workbook_test.py": 40,
+  "zuri_start_test.py": 13,
   "zuri_test.py": 32
  },
  "features": [
@@ -135,7 +136,8 @@
   "visual",
   "who",
   "workbook",
-  "zuri"
+  "zuri",
+  "zuri-from-the-start"
  ],
  "drops": []
 }

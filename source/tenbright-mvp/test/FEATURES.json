@@ -703,6 +703,18 @@
         "EE",
         "PV"
       ]
+    },
+    {
+      "id": "zuri-from-the-start",
+      "name": "Zuri from the start (owner, Dec 24, 2026): she stands beside Pip on Who is playing? and on the welcome screen, where she says her own recorded hello",
+      "since": "2026-12-24",
+      "suites": [
+        "zuri_start_test.py"
+      ],
+      "score": [
+        "CX",
+        "UX"
+      ]
     }
   ],
   "retired": []
