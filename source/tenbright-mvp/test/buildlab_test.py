@@ -42,7 +42,7 @@ try:
         # 1. the map card: in Thinking and Discovery, closed projects say what they need
         pg.evaluate("() => window.__tbView('map')"); pg.wait_for_timeout(150)
         tile = pg.locator('[data-act="dest"][data-id="lab"]')
-        assert tile.count() == 1 and 'Build Lab' in tile.inner_text() and 'Light more lanterns' in tile.inner_text()
+        assert tile.count() == 1 and 'Build Lab' in tile.inner_text() and 'Light this lantern first:' in tile.inner_text()
         tile.click(); pg.wait_for_timeout(120)
         card = pg.locator('.dest-card'); assert card.count() == 1
         txt = card.inner_text()

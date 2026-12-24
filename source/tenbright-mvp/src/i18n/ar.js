@@ -3149,6 +3149,7 @@ TBi18n.add("ar", {"Count to {N}":"العدّ حتى {N}",
 "Games":"الألعاب",
 "Here is how.":"إليك الطريقة.",
 "Lay the plank":"ضع اللوح",
+"Light this lantern first:":"أضئ هذا الفانوس أولًا:",
 "Light more lanterns to open it.":"أضئ مزيدًا من الفوانيس لتفتحها.",
 "Look at the bottom number of the order.":"انظر إلى مقام الطلب.",
 "Math games":"ألعاب الرياضيات",
@@ -7758,4 +7759,5 @@ TBi18n.add("ar", {
 "Can three numbers make more than one fact?": "هل يمكن لثلاثة أعداد أن تكوّن أكثر من حقيقة واحدة؟",
 "What do you get when you put two parts together?": "ماذا تحصل عندما تجمع جزأين معًا؟",
 "How much is one digit worth?": "كم قيمة الرقم الواحد؟",
+"Start with the hundreds rod.": "ابدأ بعمود المئات.",
 });

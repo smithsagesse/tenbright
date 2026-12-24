@@ -6,6 +6,9 @@
 /* phones: where the bar also has Listen, the title takes its own line under the three buttons */
 @media (max-width: 600px) { .topbar:has(.top-end > [data-act="say"]) { flex-wrap: wrap; row-gap: 6px; }
   .topbar:has(.top-end > [data-act="say"]) > :nth-child(2) { order: 3; flex-basis: 100%; text-align: center; } }
+/* the narrowest phones (320 px): every top button is icon over word, 64 px wide, so the title has its own room */
+@media (max-width: 359px) { .topbar > .kbtn, .topbar .top-end .kbtn { flex-direction: column; justify-content: center; gap: 2px; flex: none; width: 64px; min-width: 64px; padding: 4px 2px; font-size: 15px; line-height: 1.1; }
+  .topbar .top-end { gap: 6px; } }
 @media (max-width: 600px) { .kbtn.pause-btn, .top-end > .kbtn[data-act="say"] { flex-direction: column; gap: 0; padding: 4px 6px; min-width: var(--t-child); font-size: 15px; line-height: 1.1; border-radius: 20px; }
   .kbtn.pause-btn .ico-pause, .top-end > .kbtn[data-act="say"] svg { width: 22px; height: 22px; } .top-end { flex-wrap: nowrap; } }
 /* while paused everything on the lesson screen holds still, exactly where it is */

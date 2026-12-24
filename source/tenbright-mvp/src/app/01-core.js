@@ -3,6 +3,8 @@
   // the child-facing worked steps: plain words with the engine's numbers when written (explain.js), else the engine's own steps
   // several steps read as one: each ends with a stop, joined by spaces (no doubled stops)
   const joinSteps = (arr) => arr.map((x) => (/[.?!]$/.test(String(x).trim()) ? String(x).trim() : String(x).trim() + '.')).join(' ');
+  // the hints for a question: the skill's own, unless this kind of question shows another picture (the soroban in PV03)
+  const tipsFor = (it) => (it.format === 'build' && C[it.skill].build) || C[it.skill];
   const plainSteps = (item) => { const src = item && item.format === 'stepfill' && item.base ? item.base : item; const x = X && X.explain(src); return x ? x.say : (src.steps || []); };
   // the answer as a sentence: an answer that is a sentence itself (a reason) is said as it is, then tied to the question
   const answerSay = (it) => (/[.!?]$/.test(String(it.answer)) ? it.answer + (it.because ? ' ' + it.because : '') : 'The answer is ' + it.answer + '.');

@@ -69,6 +69,15 @@
     return { all, onGrade };
   }
   const advVisible = () => Object.keys(E.ADVENTURES).filter((a) => !E.ADVENTURES[a].investing || investOn());
+  // the lantern to light first (owner's quality directive, Dec 24, 2026: a locked place says exactly what opens it). ids: skills
+  // of which any one is enough; lit: it must be lit itself, not only open. Picks the closest and names a skill the child can do now
+  function firstLantern(ch, ids, lit) {
+    const isLit = (x) => LIT.includes(ch.skills[x].status); let best = null;
+    ids.forEach((id) => { const todo = new Set(), walk = (x) => { if (todo.has(x) || isLit(x)) return; todo.add(x); E.SKILLS[x].prereqs.forEach(walk); }; if (lit) walk(id); else E.SKILLS[id].prereqs.forEach(walk); if (todo.size && (!best || todo.size < best.size)) best = todo; });
+    return best ? [...best].find((x) => ch.skills[x].status !== 'locked') || null : null;
+  }
+  const lightFirst = (ch, ids, lit) => { const x = firstLantern(ch, ids, lit); return x ? `<span>Light this lantern first:</span> <span>${esc(E.SKILLS[x].name)}</span>` : 'Light more lanterns to open it.'; };
+  const gameNeeds = (g) => E.GAMES[g].levels[0];
   // open, and the line under the title, for any destination
   function destState(id, ch, fg) {
     if (REGIONS.some((r) => r.id === id)) {
@@ -77,14 +86,14 @@
       const open = onGrade.some((x) => ch.skills[x].status !== 'locked');
       const lit = onGrade.filter((x) => LIT.includes(ch.skills[x].status)).length;
       const dim = onGrade.filter((x) => E.dueCheck(ch.skills[x], now())).length;
-      return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : fg === 3 ? 'Finish more Grade 2 skills to open this.' : 'Opens later on the map') };
+      return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : lightFirst(ch, onGrade, false)) };
     }
-    if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : 'Light more lanterns to open it.' }; }
+    if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : lightFirst(ch, advVisible().filter((a) => E.ADVENTURES[a].needs.length === 1).map((a) => E.ADVENTURES[a].needs[0]), true) }; }
     if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
-    if (id === 'shapelab') { const n = E.SHAPE_ACT_ORDER.filter((x) => E.slOpen(ch.skills, x)).length; return { open: n > 0, sub: n ? `${n} of ${E.SHAPE_ACT_ORDER.length} activities open` : 'Light more lanterns to open it.' }; }
-    if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : 'Light more lanterns to open it.' }; }
+    if (id === 'shapelab') { const n = E.SHAPE_ACT_ORDER.filter((x) => E.slOpen(ch.skills, x)).length; return { open: n > 0, sub: n ? `${n} of ${E.SHAPE_ACT_ORDER.length} activities open` : lightFirst(ch, E.SHAPE_ACT_ORDER.map((x) => E.SHAPE_ACTS[x].needs), false) }; }
+    if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : lightFirst(ch, t.filter((x) => E.PROJECTS[x].needs.length === 1).map((x) => E.PROJECTS[x].needs[0]), true) }; }
     // the games list is always worth a look: it shows what each game needs
-    if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : 'Light more lanterns to open it.' }; }
+    if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : lightFirst(ch, [].concat(...g.filter((x) => E.GAMES[x].levels).map(gameNeeds)), true) }; }
     return { open: true, sub: 'A one-minute warm-up' };
   }
   function destTile(id, ch, fg) {

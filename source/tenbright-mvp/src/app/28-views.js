@@ -311,7 +311,7 @@
           : `<div class="entry num" aria-label="Your answer">${session.entry ? esc(session.entry) : '?'}</div>
             <div class="pad">${['1','2','3','4','5','6','7','8','9'].map((d) => `<button data-act="digit" data-d="${d}" aria-label="${d}">${d}</button>`).join('')}<button data-act="del" aria-label="Delete">⌫</button><button data-act="digit" data-d="0" aria-label="0">0</button>${/\./.test(it.answer) || it.decimal ? '<button data-act="digit" data-d="." aria-label="Decimal point">.</button>' : '<button data-act="clear" aria-label="Clear">C</button>'}</div>`;
       const fb = session.feedback;
-      const hintLines = [null, c.nudge, c.strategy, plainSteps(it)[0]];
+      const hintLines = [null, tipsFor(it).nudge, tipsFor(it).strategy, plainSteps(it)[0]];
       const hintBox = session.hint > 0 && !fb ? `<div class="feedback clue">${icoClue}<div>${session.hint >= 4 ? explainHtml(it) : escM(hintLines[session.hint] || '')}</div></div>` : '';
       let fbHtml = '';
       if (fb && fb.ok) fbHtml = `<div class="feedback ok pop">${icoCheck}<div>${escM(fb.text)}</div></div>`;
@@ -442,7 +442,7 @@
         ${investOn() ? `<div class="games-grid"><div class="game-card gl-card ${glOpen(ch) ? '' : 'locked'}"><div class="gc-pic">${ADV_ART.growth || ''}</div><h2>Growth Lab</h2><p>Try your own numbers and watch savings grow.</p>${glOpen(ch) ? '<button class="kbtn big" data-act="glOpen">Open the lab</button>' : `<p class="hint-text"><span>Opens when this is lit:</span> <span>${esc(E.SKILLS.FN07.name)}</span></p>`}</div></div>` : ''}
         <div class="games-grid">${Object.keys(E.ADVENTURES).map((id) => {
           const A = E.ADVENTURES[id], open = advOpen(ch, id), plays = (ch.adventures || {})[id] || [], mathLit = E.adventureOpen(ch.skills, id, { investing: true });
-          const why = A.investing && !investOn() && mathLit ? '<p class="hint-text">A grown-up can turn on investing stories.</p>' : `<p class="hint-text"><span>Opens when this is lit:</span> ${A.needs.map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`;
+          const why = A.investing && !investOn() && mathLit ? '<p class="hint-text">A grown-up can turn on investing stories.</p>' : `<p class="hint-text"><span>Opens when this is lit:</span> ${A.needs.filter((s) => !LIT.includes(ch.skills[s].status)).map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`;
           return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic">${ADV_ART[id] || ''}</div><h2>${A.name}</h2><p>${esc(A.idea)}</p>${open ? `<button class="kbtn big" data-act="advStart" data-id="${id}">Start</button>${A.explainer && plays.length ? `<button class="kbtn" data-act="advWatch" data-id="${id}">Watch how it works</button>` : ''}${plays.length ? `<p class="hint-text">Played ${plays.length} ${plays.length === 1 ? 'time' : 'times'}</p>` : ''}` : why}</div>`;
         }).join('')}</div>
       </div></main>`;
@@ -453,7 +453,7 @@
         <div class="topbar" style="width:100%"><button class="kbtn" data-act="go" data-to="map">${icoBack} Map</button><h1 style="margin:0;font-size:26px">Math games</h1><span style="width:64px"></span></div>
         <div class="games-grid">${Object.keys(E.GAMES).map((g) => {
           const lv = E.gameLevel(ch.skills, g);
-          return `<div class="game-card ${lv ? '' : 'locked'}"><div class="gc-pic">${typeof GAME_ART[g] === 'function' ? GAME_ART[g]() : GAME_ART[g]}</div><h2>${E.GAMES[g].name}</h2><p>${GAME_PURPOSE[g]}</p>${lv ? `<button class="kbtn big" data-act="gameStart" data-g="${g}">Play</button>` : '<p class="hint-text">Light more lanterns to open it.</p>'}</div>`;
+          return `<div class="game-card ${lv ? '' : 'locked'}"><div class="gc-pic">${typeof GAME_ART[g] === 'function' ? GAME_ART[g]() : GAME_ART[g]}</div><h2>${E.GAMES[g].name}</h2><p>${GAME_PURPOSE[g]}</p>${lv ? `<button class="kbtn big" data-act="gameStart" data-g="${g}">Play</button>` : `<p class="hint-text">${lightFirst(ch, gameNeeds(g), true)}</p>`}</div>`;
         }).join('')}</div>
       </div></main>`;
     },
@@ -587,7 +587,7 @@
         <div class="games-grid">${Object.keys(E.PROJECTS).map((id) => {
           const P = E.PROJECTS[id], open = E.projectOpen(ch.skills, id), plays = (ch.projects || {})[id] || [];
           const pic = projPic(id, PROJ_SAMPLE[id], 9, false);
-          return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${pic}</div><h2>${P.name}</h2><p>${esc(P.idea)}</p>${open ? `<button class="kbtn big" data-act="projStart" data-id="${id}">${plays.length ? 'Build again' : 'Start building'}</button>` : `<p class="hint-text"><span>Opens when this is lit:</span> ${P.needs.map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`}</div>`;
+          return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${pic}</div><h2>${P.name}</h2><p>${esc(P.idea)}</p>${open ? `<button class="kbtn big" data-act="projStart" data-id="${id}">${plays.length ? 'Build again' : 'Start building'}</button>` : `<p class="hint-text"><span>Opens when this is lit:</span> ${P.needs.filter((s) => !LIT.includes(ch.skills[s].status)).map((s) => `<span>${esc(E.SKILLS[s].name)}</span>`).join(', ')}</p>`}</div>`;
         }).join('')}${(() => { const open = pathOpenOk(ch); return `<div class="game-card ${open ? '' : 'locked'}"><div class="gc-pic bl-thumb">${PATH_ART}</div><h2>Pip’s Path</h2><p>Tell Pip where to go, step by step</p>${open ? '<button class="kbtn big" data-act="pathOpen">Start coding</button>' : `<p class="hint-text"><span>Opens when this is open:</span> <span>${esc(E.SKILLS.GE03.name)}</span></p>`}</div>`; })()}</div>
       </div></main>`;
     },

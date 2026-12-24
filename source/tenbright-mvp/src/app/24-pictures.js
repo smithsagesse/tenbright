@@ -129,7 +129,7 @@
         <span class="rod-val num">${v}</span></div>`;
     }).join('');
     const total = vals[0] * 100 + vals[1] * 10 + vals[2];
-    return `<div class="soroban" role="group" aria-label="Soroban showing ${total}">${rods}</div><p class="sor-total">The soroban shows <span class="num">${total}</span></p>`;
+    return `<div class="soroban${interactive ? ' tap' : ''}" role="group" aria-label="Soroban showing ${total}">${rods}</div><p class="sor-total">The soroban shows <span class="num">${total}</span></p>`;
   }
 
   // ---------- pictures for Grades 1, 4 and 5 ----------

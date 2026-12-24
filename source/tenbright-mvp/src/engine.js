@@ -165,7 +165,7 @@
     AS14: S('Standard algorithm for addition', 'river', ['AS11'], '3.NBT.A.2'),
     AS15: S('Standard algorithm for subtraction', 'river', ['AS12', 'AS13'], '3.NBT.A.2'),
     AS16: S('Estimate and check', 'river', ['PV13', 'PV14', 'AS14'], '3.OA.D.8'),
-    AS17: S('Tell why a way works', 'river', ['AS09', 'AS14'], '2.NBT.B.9'),
+    AS17: S('Tell why a way works', 'river', ['AS09', 'AS07'], '2.NBT.B.9'),
     MU01: S('Odd and even by pairing', 'orchard', ['AS01'], '2.OA.C.3'),
     MU02: S('Arrays as repeated addition', 'orchard', ['AS08'], '2.OA.C.4'),
     MU03: S('Multiply as equal groups', 'orchard', ['MU02'], '3.OA.A.1'),

@@ -140,7 +140,7 @@
     }
     if (kind === 'idea') {
       const base = it.base || it, last = (base.steps || [])[(base.steps || []).length - 1] || '';
-      return `<div class="xway">${head}<ol class="steps">${c.teach.map((x) => `<li>${escM(x)}</li>`).join('')}</ol><p>${escM(c.strategy)}</p>${last ? `<p><b>For this problem:</b> ${escM(last)}</p>` : ''}</div>`;
+      return `<div class="xway">${head}<ol class="steps">${tipsFor(it).teach.map((x) => `<li>${escM(x)}</li>`).join('')}</ol><p>${escM(tipsFor(it).strategy)}</p>${last ? `<p><b>For this problem:</b> ${escM(last)}</p>` : ''}</div>`;
     }
     return `<div class="xway">${head}<ol class="steps">${steps.map((x) => `<li>${escM(x)}</li>`).join('')}</ol></div>`;
   }
@@ -148,7 +148,7 @@
     const kind = session.xkind || 'steps', c = C[it.skill];
     const lead = (session.xnew ? 'Let’s try it a new way. ' : '') + X_LABEL[kind] + ' ';
     if (kind === 'picture') return lead + (plainSteps(it)[session.xi || 0] || '');
-    if (kind === 'idea') return lead + c.teach.join(' ');
+    if (kind === 'idea') return lead + tipsFor(it).teach.join(' ');
     return lead + joinSteps(plainSteps(it));
   }
   // Pip's worked steps with one result left out, shown as a box
@@ -190,7 +190,7 @@
     }
     if (res.correct) {
       if (it.format === 'mistake') { ch.stats = ch.stats || {}; ch.stats.mistakesFixed = (ch.stats.mistakesFixed || 0) + 1; save(); }
-      session.feedback = { ok: true, text: it.format === 'mistake' ? 'You fixed Pip’s mistake! ' + answerSay(it) : (PRAISE[it.skill] || 'Nice thinking! ' + C[it.skill].strategy) + (first ? '' : ' You fixed it.') };
+      session.feedback = { ok: true, text: it.format === 'mistake' ? 'You fixed Pip’s mistake! ' + answerSay(it) : (PRAISE[it.skill] || 'Nice thinking! ' + tipsFor(it).strategy) + (first ? '' : ' You fixed it.') };
       // once a session, after a first-try answer, ask why it worked (self-explanation)
       const needWhy = E.evidenceMissing(ch.skills[it.skill], it.skill).includes('reason');
       if (first && (!session.whyDone || (needWhy && (session.whyCount || 0) < 2)) && it.format !== 'mistake' && ['learn', 'practice', 'review'].includes(session.mode)) {
@@ -199,7 +199,7 @@
         let same = upTo.filter((id) => regionOf(id) === regionOf(it.skill) && C[id].strategy !== C[it.skill].strategy);
         if (new Set(same.map((id) => C[id].strategy)).size < 2) same = upTo.filter((id) => C[id].strategy !== C[it.skill].strategy);
         const others = []; for (let k = 0; others.length < 2 && k < 60; k++) { const id = rng.pick(same); if (!others.includes(C[id].strategy)) others.push(C[id].strategy); }
-        if (others.length === 2) { session.whyCount = (session.whyCount || 0) + 1; const opts = [C[it.skill].strategy].concat(others); for (let i = 2; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } session.why = { options: opts, answer: opts.indexOf(C[it.skill].strategy) }; session.whyDone = true; }
+        if (others.length === 2) { session.whyCount = (session.whyCount || 0) + 1; const opts = [tipsFor(it).strategy].concat(others); for (let i = 2; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } session.why = { options: opts, answer: opts.indexOf(tipsFor(it).strategy) }; session.whyDone = true; }
       }
       if (first && it.format !== 'mistake') waysOffer(it);
       if (!first && it.format !== 'mistake') { ch.stats = ch.stats || {}; ch.stats.fixedAfterClue = (ch.stats.fixedAfterClue || 0) + 1; save(); }
@@ -210,7 +210,7 @@
     } else {
       session.tries++;
       react('tilt'); sfx('clue');
-      const clue = res.misconception ? E.MISCONCEPTIONS[res.misconception].clue : 'A clue! ' + C[it.skill].nudge;
+      const clue = res.misconception ? E.MISCONCEPTIONS[res.misconception].clue : 'A clue! ' + tipsFor(it).nudge;
       if (session.tries >= 2) { showExplanation(it); session.feedback = { ok: false, final: true, showSteps: true, text: 'Let\'s look at how it works together. ' + answerSay(it) }; }
       else session.feedback = { ok: false, text: clue + ' Try again.' };
       speak(session.feedback.text);

@@ -142,6 +142,7 @@
     window.__tbPip = (size, mood, opts) => pipChar(size, mood, opts);
     window.__tbFlyby = () => flyby();
     window.__tbFinish = () => finishSession();
+    window.__tbLocks = { E, esc, lit: LIT, places: () => Object.keys(DEST), state: destState, first: firstLantern, needs: gameNeeds, refresh: E.refreshUnlocks, go: (n) => { view = { name: n }; render(); } };
     window.__tbRig = { acts: () => Object.fromEntries(Object.entries(RIG_ACTS).map(([w, a]) => [w, Object.fromEntries(Object.entries(a).map(([k, v]) => [k, { len: v.len, ts: v.ts, keys: v.keys, fx: v.fx || null }]))])), pose: rigPose, spec: RIG, now: () => (RIGS.run ? { who: RIGS.run.who, act: RIGS.run.act, t: RIGS.run.t, len: RIGS.run.A.len, on: RIGS.run.el.classList.contains('rig-on'), slow: RIGS.slow } : null), stat: () => ({ frames: RIGS.frames, ms: RIGS.ms, count: RIGS.count || 0, slow: RIGS.slow }), play: (sel, who, act) => playRig(document.querySelector(sel), who, act), seek: (t) => { RIGS.run.t = t; }, stop: rigStop, react: (k) => { react(k); render(); } };
     window.__tbLife = () => ({ anim: animLevel(), react: FX.react, settings: S.settings });
     window.__tbShowMistake = (id) => {
@@ -186,6 +187,7 @@
         const c = C[id];
         F(c.hook); c.teach.forEach(F); F(c.nudge); F(c.strategy); if (c.history) F(c.history);
         F(c.hook + ' ' + c.teach.join(' '));
+        if (c.build) { const b = c.build; b.teach.forEach(F); F(b.nudge); F(b.strategy); F('Nice thinking! ' + b.strategy + ' You fixed it.'); F('A clue! ' + b.nudge + ' Try again.'); F('Yes! ' + b.strategy); F('Here is why: ' + b.strategy); F(X_LABEL.idea + ' ' + b.teach.join(' ')); F('Let’s try it a new way. ' + X_LABEL.idea + ' ' + b.teach.join(' ')); }
         F('Nice thinking! ' + c.strategy); F('Nice thinking! ' + c.strategy + ' You fixed it.'); F('A clue! ' + c.nudge + ' Try again.');
         // opts.zuriPer: more questions for Zuri's skills, which she says in full in each language (recorder only)
         const loops = opts && opts.dataPer && /^DA/.test(id) ? Math.max(per, opts.dataPer) : opts && opts.zuriPer && ZU ? Math.max(per, opts.zuriPer) : per;

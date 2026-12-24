@@ -7,6 +7,8 @@
       teach: ['A flat square is 100.', 'A long rod is 10.', 'A small cube is 1.', 'Count the hundreds, then the tens, then the ones.'],
       nudge: 'Start with the big squares. How many hundreds?',
       strategy: 'A square is 100. A rod is 10. A cube is 1.',
+      // "Show 284 on the soroban.": its hints name the beads the child sees, not the blocks
+      build: { teach: ['Each rod is a place: hundreds, tens, ones.', 'On the soroban, a top bead is worth 5.', 'Each bottom bead is worth 1.'], nudge: 'Start with the hundreds rod. How many hundreds?', strategy: 'On the soroban, a top bead is worth 5. Each bottom bead is worth 1.' },
       home: 'Build numbers with coins: $1 bills as hundreds, dimes as tens, pennies as ones. Ask your child to read the total.'
     },
     PV04: {

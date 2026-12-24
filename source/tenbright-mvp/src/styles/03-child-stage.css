@@ -268,6 +268,12 @@
 .earth { height: 184px; justify-content: flex-end; }
 .bead { width: 60px; height: 38px; border-radius: 19px; border: none; background: #D9B68A; }
 .bead.on { background: var(--lantern); }
+/* the abacus a child moves: every bead is a full 64 px touch target (hard rule 8); in a lesson picture it stays small */
+.soroban.tap .bead { width: 72px; height: 64px; border-radius: 32px; }
+.soroban.tap .heaven, .soroban.tap .earth, .soroban.tap .beam { width: 72px; }
+.soroban.tap .heaven { height: 104px; }
+.soroban.tap .earth { height: 308px; }
+@media (max-width: 400px) { .soroban.tap { gap: 4px; padding: 10px 6px; } .soroban.tap .bead, .soroban.tap .heaven, .soroban.tap .earth, .soroban.tap .beam { width: 66px; } }
 .earth-top { display: flex; flex-direction: column; gap: 4px; }
 .beam { width: 64px; height: 8px; background: #2B1E13; border-radius: 4px; }
 .rod-val { font-family: var(--font-num); font-size: 22px; font-weight: 700; color: #FFF9EF; }
