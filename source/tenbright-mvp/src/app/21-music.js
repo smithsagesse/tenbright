@@ -8,7 +8,7 @@
   const MUSIC_TRACKS = /*MUSICMAP*/{};
   const MUSIC_ENVS = ['focus', 'explore', 'relax'];
   // what "Match what I'm doing" plays on each child screen (grown-up screens stay silent)
-  const MUSIC_AUTO = { learn: 'focus', item: 'focus', explain: 'focus', trialLesson: 'focus',
+  const MUSIC_AUTO = { learn: 'focus', item: 'focus', explain: 'focus', trialLesson: 'focus', hack: 'focus',
     game: 'explore', gameEnd: 'explore', games: 'explore', adventures: 'explore', island: 'explore', buildlab: 'explore', pathlab: 'explore',
     shapelab: 'explore', shapeact: 'explore', growlab: 'explore', loanlab: 'explore', line: 'explore', lineEnd: 'explore', journeypath: 'explore',
     map: 'relax', journal: 'relax', end: 'relax', rest: 'relax', who: 'relax', intro: 'relax' };

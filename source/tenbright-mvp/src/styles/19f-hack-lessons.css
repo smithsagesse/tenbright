@@ -1,0 +1,21 @@
+/* ---------- Hack lessons (Dec 24, 2026) ---------- Every piece is drawn in its final place and moves there from its old one
+   once, with fill "backwards", so Still, reduced motion and a paused lesson show the finished picture. */
+.hk .hk-panel { width: 100%; align-items: center; gap: 14px; }
+.hk-head { width: 100%; text-align: center; display: grid; gap: 6px; justify-items: center; } .hk-name { margin: 0; font-weight: 700; font-size: 17px; } .hk-title { margin: 0; font-size: 26px; outline: none; }
+.hk-pic { width: 100%; max-width: 560px; margin: 0 auto; background: #FFFDF7; border-radius: 16px; padding: 10px 8px; box-sizing: border-box; } .hk-pic svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hk-a { fill: #F4B400; stroke: #1C1C1E; stroke-width: 1; } .hk-b { fill: #0F8B7E; stroke: #1C1C1E; stroke-width: 1; } .hk-w { fill: #fff; stroke: #1C1C1E; stroke-width: 1.5; } .hk-off { fill: #fff; stroke: #1C1C1E; stroke-width: 1; } .hk-x { stroke: #1C1C1E; stroke-width: 1.8; fill: none; }
+.hk-lift { stroke-width: 3.5; } .hk-box, .hk-circ { fill: #fff; stroke: #1C1C1E; stroke-width: 2; } .hk-ink { stroke: #1C1C1E; stroke-width: 3; fill: none; } .hk-star { fill: #F4B400; stroke: #1C1C1E; stroke-width: 1.5; }
+.hk-t { font-size: 18px; font-weight: 800; fill: #1C1C1E; text-anchor: middle; } .hk-arc { fill: none; stroke: #0F8B7E; stroke-width: 3; } .hk-arc2 { stroke: #A34700; }
+.hk-mv { animation: hkMove .8s cubic-bezier(.3, .1, .3, 1) backwards; } @keyframes hkMove { from { transform: translate(var(--dx), var(--dy)); } }
+.hk-draw { stroke-dasharray: 1; animation: hkDraw .45s ease-out backwards; } @keyframes hkDraw { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .hk-mv, .hk-draw { animation: none !important; } }
+.hk-ask { margin: 0; font-size: 28px; font-weight: 800; text-align: center; } .hk-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 21px; font-weight: 700; width: min(560px, 100%); } .hk-lines li { padding-inline-start: 14px; border-inline-start: 5px solid #0F8B7E; }
+.hk-answer, .hk-reason { margin: 0; font-size: 24px; font-weight: 800; text-align: center; } .hk-gap { display: inline-block; width: 1.9em; height: 1.35em; border: 3px solid currentColor; border-radius: 8px; vertical-align: middle; }
+.hk-hack { background: #FFF3D6; color: #1C1C1E; border-radius: 14px; padding: 12px 18px; font-size: 22px; font-weight: 700; text-align: center; }
+.hk-end { justify-content: center; } .hk-open .kbtn { min-height: 64px; background: #fff; color: #1C1C1E; border: 2px solid #555; font-size: 17px; } .nh p.hk-open { margin: 8px 0 2px; }
+.hk-apples { display: grid; gap: 14px; justify-items: center; width: 100%; } .hk-basket { display: grid; grid-template-columns: repeat(5, 52px); gap: 4px; padding: 10px 14px 14px; background: #E9C08A; border: 4px solid #7A4A17; border-radius: 10px 10px 34px 34px; } .hk-slot { width: 52px; height: 52px; background: #FFF8EC; border-radius: 12px; display: grid; place-items: center; }
+.hk-ap { width: 42px; height: 42px; } .hk-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .hk-apple { width: 64px; height: 64px; display: grid; place-items: center; background: var(--raised); border: 2px solid var(--hairline); border-radius: 16px; padding: 0; } span.hk-apple { border-style: dashed; }
+.hk-four { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hk-four .nh-card { margin: 0; } .hk-four .hk-pic { padding: 4px; } .hk-four .hk-pic svg { height: 140px; width: auto; max-width: 100%; margin: 0 auto; overflow: hidden; }
+@media screen and (max-width: 600px) { .hk-four { grid-template-columns: 1fr; } }
+@media print { .hk-four .hk-pic svg { height: 0.74in; } .hk-four .nh-card:nth-child(3) .hk-pic svg { height: 1.05in; } .hk-four .nh-card:last-child .hk-pic svg { height: 1.12in; } }
+.hk .choices.hk-three { grid-template-columns: repeat(3, 84px); justify-content: center; }

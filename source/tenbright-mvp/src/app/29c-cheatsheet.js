@@ -61,9 +61,10 @@
       <section class="panel wb-controls wb-panel">
         <p class="wb-lead">${c.adult ? 'For the grown-up: print this page, or save it as a PDF.' : 'Ask a grown-up to print this page. Keep it next to you while you practice.'}</p>
         ${gs.length > 1 ? `<div class="row wb-levels" role="group" aria-label="Grade">${gb}</div>` : ''}
+        ${nhIs(c.region, c.grade) ? nhChoice() : ''}
         <div class="row"><button class="kbtn big" data-act="csPrint">Print or save as PDF</button></div>${note}
       </section>
-      <div class="wb-sheets">${wbZh(cheatSheetHtml(cheatSheetPlan(c.region, c.grade)))}</div>
+      <div class="wb-sheets">${wbZh(nhIs(c.region, c.grade) && !nhShort() ? numberHacksHtml() : cheatSheetHtml(cheatSheetPlan(c.region, c.grade)))}</div>
     </main>`;
   };
   // the grown-ups page: every subject's cheat sheet, one tap away

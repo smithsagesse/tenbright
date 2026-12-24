@@ -10,3 +10,23 @@
 .cs-subjects { flex-wrap: wrap; gap: 8px; }
 .cs-row .ws-pic { margin: 4px 0; }
 @media print { .cs-page { font-size: 11pt; } .cs-list { gap: 6px; } .cs-name, .cs-hack, .cs-ex { font-size: 11pt; } }
+/* The Number Hacks Cheat Sheet, Grade 2 (the owner's text, Dec 24, 2026): cards run down two columns, on paper too */
+.nh p { margin: 3px 0; } .nh h4 { font-size: 13.5pt; margin: 0 0 2px; line-height: 1.25; } .nh-sub { font-size: 14pt; font-weight: 700; }
+.nh .ws-sec h3 { font-size: 15pt; }
+.nh-flow { columns: 2; column-gap: 12px; margin: 8px 0 0; } ol.cs-list.nh-flow { display: block; }
+.nh-card { border: 1.5px solid #555; border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; break-inside: avoid; page-break-inside: avoid; }
+.nh ol.nh-flow { padding: 0; counter-reset: nh; } .nh ol.nh-flow > li { list-style: none; counter-increment: nh; } .nh ol.nh-flow > li > h4::before { content: counter(nh) ". "; }
+.nh-big, .nh .cs-row .cs-hack { font-weight: 700; } .nh .cs-hack { background: #FFF3D6; border-radius: 8px; padding: 4px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nh .cs-ex { margin: 4px 0; } .nh-step { padding-inline-start: 12px; } .nh-ans { font-size: 13.5pt; font-weight: 700; }
+.nh-eqs { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2px 8px; }
+.nh .ws-pic, .cs-key .ws-pic { overflow: visible; } .nh-pic svg.mpic { width: 100%; max-height: none; } .nh-bond svg.mpic { max-width: 190px !important; }
+.nh-table { border-collapse: collapse; margin: 4px 0; font-size: 12.5pt; } .nh-table :is(td, th), .nh-table tr:last-child td { border: 1.5px solid #000; padding: 2px 12px; text-align: center; min-width: 52px; } .nh-table th { font-size: 11.5pt; background: #F2F2F7; }
+.nh-table tr.nh-to td { border: 0; padding: 0; line-height: 1; }
+.nh-side { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; } .nh-side > div { flex: 1 1 260px; }
+.nh-check { list-style: none; padding: 0; margin: 4px 0 8px; } .nh-check li { display: flex; gap: 10px; align-items: center; margin: 6px 0; } .nh-check li::before { content: ''; width: 18px; height: 18px; border: 2px solid #000; border-radius: 4px; flex: none; }
+.nh-quiz { margin: 6px 0; padding-inline-start: 2em; display: grid; gap: 8px; font-size: 13.5pt; font-weight: 700; } .nh .nh-quiz { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; } .nh-quiz li:last-child { grid-column: 1 / -1; }
+.nh-blank { display: inline-block; width: 70px; border-bottom: 1.5px solid #000; height: 1em; } .nh-quiz li:last-child .nh-blank { display: block; width: 100%; height: 1.8em; }
+.nh .kbtn { background: #fff; border: 2px solid #555; } .nh-keep { break-inside: avoid; page-break-inside: avoid; } .nh-end { text-align: center; border-top: 2px solid #000; padding-top: 8px; }
+@media screen { .nh-shut { display: none; } }
+@media screen and (max-width: 600px) { .nh-flow { columns: 1; } .nh .nh-quiz { grid-template-columns: minmax(0, 1fr); } }
+@media print { .nh-card { padding: 6px 10px; margin-bottom: 8px; } .nh-pic svg.mpic { max-height: 0.95in; } }

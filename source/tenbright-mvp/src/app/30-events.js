@@ -228,7 +228,11 @@
       case 'wbPrint': wbPrint(); break;
       case 'csOpen': stopSpeaking(); csOpen(b.dataset.region, null, b.dataset.adult === '1'); break;
       case 'csGrade': view.cs.grade = +b.dataset.g; view.cs.note = null; render(); break;
+      case 'hkOpen': case 'hkExit': case 'hkNext': case 'hkBack': case 'hkAgain': case 'hkPick': case 'hkDigit': case 'hkDel': case 'hkCheck': case 'hkApple': hkAct(act, b); break;
+      case 'hkPractice': startSession('practice', view.hk.id); break;
       case 'csPrint': csPrint(); break;
+      case 'csKind': NH_PICK[nhWho()] = b.dataset.v; render(); { const k = app.querySelector(`[data-act=csKind][data-v="${NH_PICK[nhWho()]}"]`); if (k) k.focus({ preventScroll: true }); } break;
+      case 'csKey': view.cs.key = !view.cs.key; render(); { const k = app.querySelector('[data-act=csKey]'); if (k) k.focus({ preventScroll: true }); } break;
       case 'csBack': view = { name: view.cs.adult ? 'dashboard' : 'map' }; render(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;

@@ -620,6 +620,31 @@
       ]
     },
     {
+      "id": "number-hacks",
+      "name": "The Number Hacks Cheat Sheet, Grade 2 (the owner's text for the Addition Adventure): four ways to see numbers, 5 hacks, 14 skills, facts, checklist, challenge and answer key, on screen and on paper; the earlier short sheet stays and the child chooses",
+      "since": "2026-12-24",
+      "suites": [
+        "number_hacks_test.py"
+      ],
+      "score": [
+        "PV",
+        "EE"
+      ]
+    },
+    {
+      "id": "hack-lessons",
+      "name": "Hack lessons: every hack of the Grade 2 sheet opens seven steps (meet, discover, watch, try together, your turn, explain, real-world mission) with moving pictures; nothing stored",
+      "since": "2026-12-24",
+      "suites": [
+        "hack_lessons_test.py"
+      ],
+      "score": [
+        "EE",
+        "CX",
+        "UX"
+      ]
+    },
+    {
       "id": "cheat-sheets",
       "name": "Cheat sheets: a printable hack sheet for each of the 11 subjects by grade (every skill's hack, an engine example, the subject's Number Hacks), from each subject's map card and the grown-ups page",
       "since": "2026-12-11",

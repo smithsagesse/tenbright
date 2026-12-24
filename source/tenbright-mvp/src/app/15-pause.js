@@ -5,7 +5,7 @@
   // freeze; the lesson clock (session.start) skips the break. Nothing is stored: the pause lives in memory only.
   // Resume returns to the same screen, answer, hint and spoken word; Exit asks first, then does what the screen's own
   // back button does, so saved answers and lit lanterns are kept exactly as before.
-  const PAUSE_VIEWS = { learn: 1, item: 1, game: 1, line: 1, shapeact: 1 };
+  const PAUSE_VIEWS = { learn: 1, item: 1, game: 1, line: 1, shapeact: 1, hack: 1 };
   const PAUSE_MSG = 'Great job! Take a little break. Your lesson is waiting for you!';
   const PAUSE_IDEAS = [['stretch', 'Stretch up high like a superhero.'], ['breathe', 'Take a slow, deep breath.'], ['water', 'Get a drink of water.']];
   const PAUSE_LEAVE = 'Leave this lesson now? You can come back to it any time.';
