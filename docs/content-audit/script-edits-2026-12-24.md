@@ -1,7 +1,7 @@
 # The owner's 65 script edits (Dec 24, 2026)
 
 Source: the `edits` collection of the script page. All words are in `src/app/03a-map-words.js` (map and Pip's idea), `03-map.js`, `28-views.js` and `explain.js`.
-64 of 65 are in the app; edit 2 holds another place's text. “As written” means the owner's words, with long sentences split and spelling unified.
+All 65 are settled; edit 2 held the Bridge's Grade 3 text, which is on the Bridge. “As written” means the owner's words, with long sentences split and spelling unified.
 
 | # | Before | Your words | In the app |
 |---|---|---|---|
