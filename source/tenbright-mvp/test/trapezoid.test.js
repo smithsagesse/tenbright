@@ -16,6 +16,17 @@ for (let i = 0; i < 20000; i++) {
   for (const id of ['GE10', 'GE14']) { const it = E.generate(id, r); if (it.format !== 'choice') continue; if (isTrap(it.answer) && it.answer !== 'trapezoid') { seen++; ok(!it.choices.includes('trapezoid'), id + ' offers a true name as a wrong answer: ' + it.prompt + ' ' + it.answer); } ok(new Set(it.choices).size === it.choices.length && it.choices.length >= 2, id + ' choices'); if (/called|together/.test(it.prompt)) ok(it.choices.length === 4, id + ' keeps four choices'); }
   const g = E.generate('GE05', r); if (/best name/.test(g.prompt)) { best++; const x = X.explain(g); ok(x.meaning.includes('More than one name can fit. The best name is the most exact one.'), 'the best name is explained'); if (g.answer === 'trapezoid') ok(/One pair is enough/.test(g.steps[1]), 'why it is a trapezoid'); }
 }
+// the Shape families lesson (Grade 5) asks about trapezoids, and every yes or no agrees with the catalog
+const asked = new Set(), KINDS = ['square', 'rectangle', 'rhombus', 'parallelogram', 'trapezoid', 'kite'];
+const isA = (id, b) => id === b || S.SHAPES_2D[id].family.includes(b);
+for (let i = 0; i < 20000; i++) {
+  const it = E.generate('GE06', r), m = /^Is every (\w+) an? (\w+)\?$/.exec(it.prompt); if (!m) continue;
+  asked.add(it.prompt); const all = KINDS.filter((id) => isA(id, m[1])); // every shape of the first kind
+  ok(all.length && it.answer === (all.every((id) => isA(id, m[2])) ? 'Yes' : 'No'), 'Shape families: wrong answer to ' + it.prompt + ' ' + it.answer);
+}
+['parallelogram', 'rectangle', 'square', 'rhombus', 'quadrilateral'].forEach((s) => ok(asked.has('Is every ' + s + ' a trapezoid?'), 'not asked about every ' + s));
+['parallelogram', 'rectangle'].forEach((s) => ok(asked.has('Is every trapezoid a ' + s + '?'), 'not asked: every trapezoid a ' + s));
+ok(JSON.stringify(C.GE06).includes('A trapezoid needs at least one pair of parallel sides. So all of these are trapezoids too.'), 'the Shape families lesson teaches it');
 ok(best > 1000 && seen > 1000, 'enough questions seen');
 for (let i = 0; i < 4000; i++) for (const m of E.slRounds('match', r, 2)) ok(m.names.length === 4 && !(m.names.includes('trapezoid') && m.names.some((n) => n !== 'trapezoid' && isTrap(n))), 'Shape Match: two names fit one shape: ' + m.names);
 console.log('trapezoid: ' + checks + ' checks');

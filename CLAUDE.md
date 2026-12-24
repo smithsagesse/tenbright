@@ -289,8 +289,8 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   piggy bank and toy shelf idea checks answer "More" or "Less". MX1 (multiplying) keeps its longer line, because a shorter one would repeat M09's.
 - **Trapezoid (owner's definition, Dec 23, 2026, closes M7):** "A trapezoid is a four-sided shape with at least one pair of opposite sides that are parallel." The GE05 lesson says it word for
   word. So every parallelogram, rectangle, rhombus and square is a trapezoid too (the `family` lists in shapes.js), never "only one pair" as the rule. "Trapezoid" is not offered as a wrong name for a square,
-  rectangle or rhombus in GE10 and GE14 (`wrongName`) or beside one in Shape Match; GE05 still offers it when asking for the best name, and explains that the best name is the most exact one. GE06 does not ask about
-  trapezoids yet. Some school programs outside the US teach "only one pair": ask the native reviewers. Test: `test/trapezoid.test.js`.
+  rectangle or rhombus in GE10 and GE14 (`wrongName`) or beside one in Shape Match; GE05 still offers it when asking for the best name, and explains that the best name is the most exact one. GE06 (Shape families)
+  teaches it and asks 7 yes-or-no questions about it since Dec 24, 2026 (owner; older GE06 sheet codes can print other questions). Some school programs outside the US teach "only one pair": ask the native reviewers. Test: `test/trapezoid.test.js`.
 - **Kreyòl writes "kap" in one word, never "k ap"** (owner, Dec 24, 2026: "Kiyès kap jwe?", "sa kap vini apre", every line). "fèk ap" is another word and stays. `test/translation_gaps_test.py` checks it.
 - **Translation gaps** (`test/translation_gaps_test.py`): about 121,000 spoken and lesson lines are checked in all six languages; one line without a translation fails the
   gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
@@ -807,7 +807,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   repeat) and `test/path_test.py`.
 - **Page size budget:** `build.js` fails if the release page passes 6 MiB (it is 5.32 MB in bytes on Dec 4, 2026; the build printed characters, about 0.35 MB less, until then).
 - **GE06 Shape families (done Dec 1; 5.G.B.3):** only the inclusive families every Common Core source agrees on (square,
-  rectangle, rhombus, parallelogram, quadrilateral); trapezoids are not asked (the owner chose the definition on Dec 23, 2026). "Is every
+  rectangle, rhombus, parallelogram, quadrilateral); trapezoids were added on Dec 24, 2026 with the owner's definition. "Is every
   rhombus a square?" (No), the most exact name from a described shape, and how many of four names fit every square (4),
   rectangle or rhombus (3), parallelogram (2). Picture `quad` gains `para`. Wording flagged for the specialist review.
 - **Grade 1 measuring (done Dec 1):** MS09 Order by length (1.MD.A.1; which ribbon is longest or shortest from a picture of

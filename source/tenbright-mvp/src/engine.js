@@ -285,7 +285,7 @@
     // Dec 1, 2026, fifth slice
     GE05: S('Kinds of quadrilaterals', 'shapes', ['GE01'], '3.G.A.1'),
     GE08: S('Lines of symmetry', 'shapes', ['GE01', 'GE07'], '4.G.A.3'),
-    // shape families (5.G.B.3-4): trapezoids are not asked here yet. The app's definition (owner, Dec 23, 2026): at least
+    // shape families (5.G.B.3-4): The app's trapezoid definition (owner, Dec 23, 2026): at least
     // one pair of opposite sides is parallel, so every parallelogram, rectangle, rhombus and square is a trapezoid too
     GE06: S('Shape families', 'shapes', ['GE05'], '5.G.B.3'),
     // Grade 1 measuring (Dec 1, 2026): ordering lengths and measuring with same-size units
@@ -566,7 +566,15 @@
     ['Is every rhombus a square?', 'No', 'A square needs 4 right angles. Some rhombuses have none.'],
     ['Is every parallelogram a rectangle?', 'No', 'A rectangle needs 4 right angles. Some parallelograms have none.'],
     ['Is every parallelogram a quadrilateral?', 'Yes', 'A parallelogram has 4 sides, so it is a quadrilateral.'],
-    ['Is every rectangle a rhombus?', 'No', 'A rhombus needs 4 equal sides. Some rectangles do not have them.']
+    ['Is every rectangle a rhombus?', 'No', 'A rhombus needs 4 equal sides. Some rectangles do not have them.'],
+    // the owner's trapezoid definition (Dec 23, 2026): one pair of parallel sides is enough
+    ['Is every parallelogram a trapezoid?', 'Yes', 'A parallelogram has 2 pairs of parallel sides. One pair is enough for a trapezoid.'],
+    ['Is every rectangle a trapezoid?', 'Yes', 'A rectangle has 2 pairs of parallel sides. One pair is enough for a trapezoid.'],
+    ['Is every square a trapezoid?', 'Yes', 'A square has 2 pairs of parallel sides. One pair is enough for a trapezoid.'],
+    ['Is every rhombus a trapezoid?', 'Yes', 'A rhombus has 2 pairs of parallel sides. One pair is enough for a trapezoid.'],
+    ['Is every trapezoid a parallelogram?', 'No', 'A parallelogram needs 2 pairs of parallel sides. Some trapezoids have only one pair.'],
+    ['Is every trapezoid a rectangle?', 'No', 'A rectangle needs 4 right angles. Some trapezoids have none.'],
+    ['Is every quadrilateral a trapezoid?', 'No', 'A trapezoid needs at least one pair of parallel sides. Some quadrilaterals have none.']
   ];
   // lines of symmetry of each drawn shape (picture 'sym')
   const SYM = { square: 4, rectangle: 2, triangle: 3, hexagon: 6, parallelogram: 0, pentagon: 5 };
