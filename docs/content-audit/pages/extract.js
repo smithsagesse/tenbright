@@ -78,7 +78,7 @@
       else { session.entry = String(it.answer); session.feedback = null; doCheck(); cap(); } }
     else { session.entry = String(it.answer); doCheck(); cap(); if (session.why) { go('why'); cap(); } if (session.ways) { go(app.querySelectorAll('[data-act="wFewer"]')[n % 4 ? 1 : 0]); cap(); go('wEasy'); cap(); } }
   };
-  const qInfo = (it, src) => { if (!it) return; add('Question', (it.setting ? it.setting + ' ' : '') + it.prompt, '', src, it.answer); if (it.textChoices) (it.choices || []).forEach((x) => add('Answer choice', String(x), '', src)); };
+  const qInfo = (it, src) => { if (!it) return; add('Question', (it.setting && !it.prompt.startsWith(it.setting) ? it.setting + ' ' : '') + it.prompt, '', src, it.answer); if (it.textChoices) (it.choices || []).forEach((x) => add('Answer choice', String(x), '', src)); };
 
   // ---------- skills ----------
   function skillPages(ids) {
