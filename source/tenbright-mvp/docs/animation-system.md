@@ -7,7 +7,7 @@ This document covers the audit, the character system, the reaction map and the t
 | Element | Where | State before |
 |---|---|---|
 | Pip (`pipSvg`) | Welcome hero, Meet Pip, map, session end | Static drawing, one expression |
-| Pip (`pipPose`) | Lesson walkthrough, Work it with Pip, Fix Pip's mistake, Lantern Line, warm-up end, journal | 4 static poses (wave, think, point, cheer). The only motion was a 6 px bob on cheer and wave |
+| Pip (`pipPose`) | Lesson walkthrough, Work it with Pip, Fix Pip's mistake, Number Line, warm-up end, journal | 4 static poses (wave, think, point, cheer). The only motion was a 6 px bob on cheer and wave |
 | Pip on practice questions | Item screen | **Absent**: no character reacted to answers |
 | Painted scenes (5 children, a fox) | Welcome banner, session end, journal | Hand-painted art with 3D depth parallax. No per-character rig (raster art) |
 | Lesson pictures (blocks, ten-frames, groups, fraction bars, number lines, column work) | Lessons and practice | Whole picture re-drawn each step with a single fade. The changed part was not highlighted |
@@ -32,7 +32,7 @@ Pip is now the superhero boy in the blue mask and cape (art: `src/art/pip-hero.w
 | Act | When | What happens |
 |---|---|---|
 | Capoeira | Every correct answer | A real capoeira movement on a jointed figure (section 7): ginga, esquiva, cocorinha, meia-lua de frente, queixada or aú; each plays once before any repeats, with a berimbau "twang" after the chime. Gentle: a nod. Still: no movement |
-| Flyover | Every 22–45 s on the map, journal, Meet Pip, profile pick, session end and Lantern Line end | Pip flies across the top of the screen, cape out, scanning for problems to solve, then leaves. Never over a question being answered |
+| Flyover | Every 22–45 s on the map, journal, Meet Pip, profile pick, session end and Number Line end | Pip flies across the top of the screen, cape out, scanning for problems to solve, then leaves. Never over a question being answered |
 | Galaxy dive | About one correct answer in three (at most once every 20 s), Full animation only | A star portal opens at the top, Pip spins down from the galaxy with a whoosh, lands beside the problem just solved with a soft thump and dust, does a capoeira move, then flies back up the same path (enter and exit match). About 4 s, never blocks input |
 | Piano | After 20 s idle on the map, or the second tap on Pip | Pip sits at a small grand piano and plays a short pentatonic tune; keys press and notes float up |
 
@@ -70,7 +70,7 @@ Pip is now the superhero boy in the blue mask and cape (art: `src/art/pip-hero.w
 | Second miss, steps shown | encourage | — | Worked steps |
 | Pip's mistake found or fixed | cheer | chime | — |
 | "Why did that work?" right | proud | chime | — |
-| Lantern Line: within 4% / 10% / further | surprised / cheer / encourage | chime / chime / soft | — |
+| Number Line: within 4% / 10% / further | surprised / cheer / encourage | chime / chime / soft | — |
 | Session complete | dance | arpeggio | Confetti |
 | New lantern lit | proud | lantern shimmer | Lantern counter glows |
 | Badge earned | — | sparkle | Medal drops in and swings |
@@ -100,7 +100,7 @@ Badges reward persistence, curiosity and practice. None reward speed or streaks:
 | First practice | Finish a practice session | Bow tie |
 | Never give up | Fix 5 answers after a clue | Scarf |
 | Detective | Fix 3 of Pip's mistakes | Glasses |
-| Warm-up finisher | Finish 3 Lantern Line warm-ups | Flower |
+| Warm-up finisher | Finish 3 Number Line warm-ups | Flower |
 | First lantern | Light a lantern by practicing | Star crown |
 | Why explainer | Explain why it worked 3 times | Wink face |
 | Lantern keeper | Light 10 lanterns by practicing | Star-eyes face |

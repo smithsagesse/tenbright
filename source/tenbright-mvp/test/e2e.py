@@ -1,5 +1,5 @@
 """End-to-end walk through the MVP in headless Chrome: parent setup, child, placement, map, lesson, practice, parent report."""
-import sys, pathlib
+import re, sys, pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     assert page.locator('.gchip[data-g="3"]').get_attribute('aria-pressed') == 'true'
     # regions without a Grade 3 skill say so (counted from the engine, so new regions keep this check true)
     empty3 = page.evaluate("() => { const E = window.TBEngine; const has = new Set(E.SKILL_ORDER.filter((id) => parseInt(E.SKILLS[id].ccss, 10) === 3).map((id) => E.SKILLS[id].region)); return [...new Set(E.SKILL_ORDER.map((id) => E.SKILLS[id].region))].filter((r) => !has.has(r)).length; }")
-    assert empty3 >= 2 and page.get_by_text('No Grade 3 skills here').count() == empty3, ('regions with no Grade 3 skills', empty3)
+    assert empty3 >= 2 and page.get_by_text(re.compile(r'Not part of Grade 3 yet|^Find it in Grade')).count() == empty3, ('regions with no Grade 3 skills', empty3)
     assert page.locator('.gchip').count() == 6, 'grade chips 1-5 plus all'
     page.screenshot(path=str(OUT / 'map-grade3.png'))
     page.locator('.gchip[data-g="all"]').click()

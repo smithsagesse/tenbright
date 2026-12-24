@@ -36,7 +36,7 @@
     S.children.forEach((c) => {
       c.sessions = (c.sessions || []).filter((x) => x.end > cutoff);
       Object.values(c.skills).forEach((st) => { st.attempts = st.attempts.filter((a) => !a.at || a.at > cutoff); });
-      // the same for answers given in adventures, Build Lab projects, trial methods, games and the Lantern Line
+      // the same for answers given in adventures, Build Lab projects, trial methods, games and the Number Line
       const keep = (list) => (list || []).filter((x) => !x.at || x.at > cutoff);
       [c.adventures, c.trials, c.projects].forEach((o) => { if (o) Object.keys(o).forEach((k) => { o[k] = keep(o[k]); if (!o[k].length) delete o[k]; }); });
       if (c.games) Object.values(c.games).forEach((g) => { g.plays = keep(g.plays); });

@@ -788,6 +788,19 @@
         "EE",
         "UX"
       ]
+    },
+    {
+      "id": "map-words",
+      "name": "The map's words by place and grade, Pip's idea with a tip, and the Number Line (the owner's 65 script edits)",
+      "since": "2026-12-24",
+      "suites": [
+        "map_words_test.py"
+      ],
+      "score": [
+        "CX",
+        "UX",
+        "EE"
+      ]
     }
   ],
   "retired": []

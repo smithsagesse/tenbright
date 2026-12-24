@@ -4,7 +4,7 @@
     { id: 'first', name: 'First practice', how: 'Finish a practice.', gift: { acc: 'bowtie' }, test: (ch) => ch.sessions.some((x) => x.mode !== 'placement' && x.mode !== 'line') },
     { id: 'persist', name: 'Never give up', how: 'Fix 5 answers after a clue.', gift: { acc: 'scarf' }, test: (ch) => ((ch.stats || {}).fixedAfterClue || 0) >= 5 },
     { id: 'detective', name: 'Detective', how: 'Fix 3 of Pip’s mistakes.', gift: { acc: 'glasses' }, test: (ch) => ((ch.stats || {}).mistakesFixed || 0) >= 3 },
-    { id: 'warmup', name: 'Warm-up finisher', how: 'Finish 3 Lantern Line warm-ups.', gift: { acc: 'flower' }, test: (ch) => ch.sessions.filter((x) => x.mode === 'line').length >= 3 },
+    { id: 'warmup', name: 'Warm-up finisher', how: 'Finish 3 Number Line warm-ups.', gift: { acc: 'flower' }, test: (ch) => ch.sessions.filter((x) => x.mode === 'line').length >= 3 },
     { id: 'lantern1', name: 'First lantern', how: 'Light a lantern by practicing.', gift: { acc: 'crown' }, test: (ch) => practicedLit(ch) >= 1 },
     { id: 'why', name: 'Why explainer', how: 'Explain why it worked 3 times.', gift: { face: 'wink' }, test: (ch) => ((ch.stats || {}).whyRight || 0) >= 3 },
     { id: 'lantern10', name: 'Lantern keeper', how: 'Light 10 lanterns by practicing.', gift: { face: 'stars' }, test: (ch) => practicedLit(ch) >= 10 },

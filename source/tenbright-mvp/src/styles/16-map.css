@@ -122,3 +122,9 @@ html:not(.motion-still) .dest-card { animation: destUp .38s cubic-bezier(.2,.9,.
 @media (prefers-reduced-transparency: reduce) { .dest-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,10,30,.85); } }
 @media (prefers-contrast: more) { .dest-tile { outline: 2px solid #FFFFFF; } .dest-subject { background: #000000; } }
 
+/* the owner's map words (Dec 24, 2026): the card's list, and the note under Pip's idea */
+.dest-list { margin: 0; padding-inline-start: 24px; font-size: 17px; line-height: 1.4; }
+.dest-list li + li { margin-top: 4px; }
+.idea-note { display: flex; align-items: center; gap: 12px; width: min(640px, 100%); margin: 0 auto; padding: 12px 16px; border-radius: 20px; background: rgba(10,16,48,.72); border: 1.5px solid rgba(255,255,255,.28); color: #FFFFFF; font-size: 17px; line-height: 1.35; }
+.idea-note > div { flex: 1; min-width: 0; } .idea-note p { margin: 0; } .idea-note p + p { margin-top: 4px; }
+.idea-note .idea-skill { font-weight: 800; color: #FFD45E; }

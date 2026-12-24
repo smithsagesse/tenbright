@@ -137,7 +137,7 @@ with sync_playwright() as p:
         assert pg.evaluate("() => localStorage.getItem('%s')" % KEY) == s0, 'opening the Journey path changed saved data'
         assert pg.locator('.jp-next').count() == 1 and pg.locator('.jp-stone').count() >= 148
         body = pg.locator('main').inner_text()
-        for bad in ['%', 'lanterns lit', 'points', 'streak', 'score']: assert bad not in body.lower(), bad
+        for bad in ['%', 'lanterns lit', 'lanterns glowing', 'points', 'streak', 'score']: assert bad not in body.lower(), bad
         assert pg.locator('.jp-lab').count() >= 1, 'Shape Lab stone on the path'
         axe(pg, 'journey path ' + scheme)
         nxt = pg.evaluate("() => document.querySelector('.jp-next').dataset.id")

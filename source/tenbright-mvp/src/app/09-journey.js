@@ -25,7 +25,7 @@
       }).join('');
       return `<details class="jp-stage" ${open ? 'open' : ''}><summary><span class="jp-g">Grade ${g}</span></summary><div class="jp-trail">${parts}</div></details>`;
     };
-    const idea = { learn: 'Learn something new', practice: 'Keep practicing', check: 'Relight a lantern', remediate: 'Look closer at a clue', review: 'Mix it up' }[na.kind];
+    const idea = PIP_IDEA[na.kind].name;
     return `<section class="panel jp-next-card"><div class="pip-say"><div class="pip-fig">${pipPose(84, 'point', { react: reactNow() })}</div><div class="bubble"><p class="eyebrow">Your next stop</p><p class="speech"><b>${esc(E.SKILLS[na.skill].name)}</b></p><button class="kbtn big" data-act="pipIdea" data-autofocus>${idea}</button></div></div></section>
       ${grades.map((g, i) => stage(g, i === 0 || fg === 'all' && g === E.gradeOf(na.skill))).join('')}`;
   }

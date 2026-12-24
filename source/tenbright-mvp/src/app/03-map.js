@@ -4,8 +4,8 @@
   // The topics on its discovery card come from the engine (skill names), the adventures or the games, never invented.
   const DEST_CATS = [
     { id: 'math', name: 'Mathematics', sub: 'Numbers, shapes, measuring and time' },
-    { id: 'money', name: 'Money Smarts', sub: 'Save, spend and run a stand.' },
-    { id: 'think', name: 'Thinking and Discovery', sub: 'Solve problems, play and reason' }
+    { id: 'money', name: 'Money Smarts', sub: 'Save, Spend, and Run Your Own Shop!' },
+    { id: 'think', name: 'Thinking and Exploring', sub: 'Think, Play, and Solve Problems!' }
   ];
   const DEST = {
     meadows: { cat: 'math', subject: 'Counting and Place Value', desc: 'Count, build and read numbers!', real: 'Read big numbers on signs, prices and scoreboards.' },
@@ -26,9 +26,8 @@
     games: { cat: 'think', subject: 'Thinking Puzzles and Math in Your Head', desc: 'Play math games and race with Pip and Zuri!', real: 'You look for patterns and work out what is missing.', go: 'games' },
     line: { cat: 'think', subject: 'Number Sense', desc: 'Guess where numbers live on a number line!', real: 'You see about how big a number is.', act: 'lineStart' }
   };
-  const DEST_NAME = { shapelab: 'Shape Lab', adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Lantern Line' };
+  const DEST_NAME = { shapelab: 'Shape Lab', adventures: 'Money Adventures', island: 'Maker Island', lab: 'Build Lab', games: 'Math Games', line: 'Number Line' };
   const destName = (id) => DEST_NAME[id] || (REGIONS.find((r) => r.id === id) || {}).name || id;
-  const destSay = (id) => destName(id) + '. ' + DEST[id].subject + '. ' + DEST[id].desc;
   // the money adventures by what they teach (investing stories show only when a grown-up turns them on)
   const ADV_GROUPS = [
     ['Saving and budgeting', ['piggy', 'kite', 'jar', 'twenty', 'shopping']],
@@ -79,30 +78,35 @@
   const lightFirst = (ch, ids, lit) => { const x = firstLantern(ch, ids, lit); return x ? `<span>Light this lantern first:</span> <span>${esc(E.SKILLS[x].name)}</span>` : 'Light more lanterns to open it.'; };
   const gameNeeds = (g) => E.GAMES[g].levels[0];
   // open, and the line under the title, for any destination
+  // a place with nothing in the chosen grade says where its lessons are (owner's script edit, Dec 24, 2026)
+  function notHere(id, fg) {
+    const gs = E.SKILL_ORDER.filter((x) => regionOf(x) === id).map(E.gradeOf), up = gs.filter((g) => g > fg);
+    return up.length && Math.min(...gs) > fg ? `<span>For Grade ${Math.min(...gs)} and up</span> · <span>Not part of Grade ${fg} yet.</span>` : `<span>Find it in Grade ${Math.max(...gs.filter((g) => g < fg))}.</span>`;
+  }
   function destState(id, ch, fg) {
     if (REGIONS.some((r) => r.id === id)) {
       const { onGrade } = destSkills(id, ch, fg);
-      if (!onGrade.length) return { open: false, none: true, sub: `No Grade ${fg} skills here`, ids: [] };
+      if (!onGrade.length) return { open: false, none: true, sub: notHere(id, fg), ids: [] };
       const open = onGrade.some((x) => ch.skills[x].status !== 'locked');
       const lit = onGrade.filter((x) => LIT.includes(ch.skills[x].status)).length;
       const dim = onGrade.filter((x) => E.dueCheck(ch.skills[x], now())).length;
-      return { open, ids: onGrade, sub: open ? (fg !== 'all' ? `Grade ${fg} · ` : '') + `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : (fg !== 'all' ? `<span>Grade ${fg}</span> · ` : '') + lightFirst(ch, onGrade, false) };
+      return { open, ids: onGrade, sub: open ? `<span>${fg !== 'all' ? `Grade ${fg} · ` : ''}${lit} of ${onGrade.length} lanterns glowing</span>${dim ? ` · <span>${dim} to relight</span>` : ''}` : (fg !== 'all' ? `<span>Grade ${fg}</span> · ` : '') + lightFirst(ch, onGrade, false) };
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : lightFirst(ch, advVisible().filter((a) => E.ADVENTURES[a].needs.length === 1).map((a) => E.ADVENTURES[a].needs[0]), true) }; }
-    if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
+    if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start building!' }; }
     if (id === 'shapelab') { const n = E.SHAPE_ACT_ORDER.filter((x) => E.slOpen(ch.skills, x)).length; return { open: n > 0, sub: n ? `${n} of ${E.SHAPE_ACT_ORDER.length} activities open` : lightFirst(ch, E.SHAPE_ACT_ORDER.map((x) => E.SHAPE_ACTS[x].needs), false) }; }
     if (id === 'lab') { const t = Object.keys(E.PROJECTS), n = t.filter((x) => E.projectOpen(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${t.length} projects open` : lightFirst(ch, t.filter((x) => E.PROJECTS[x].needs.length === 1).map((x) => E.PROJECTS[x].needs[0]), true) }; }
     // the games list is always worth a look: it shows what each game needs
-    if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games open` : lightFirst(ch, [].concat(...g.filter((x) => E.GAMES[x].levels).map(gameNeeds)), true) }; }
-    return { open: true, sub: 'A one-minute warm-up' };
+    if (id === 'games') { const g = Object.keys(E.GAMES), n = g.filter((x) => E.gameLevel(ch.skills, x)).length; return { open: true, sub: n ? `${n} of ${g.length} games unlocked!` : lightFirst(ch, [].concat(...g.filter((x) => E.GAMES[x].levels).map(gameNeeds)), true) }; }
+    return { open: true, sub: 'A quick 1-minute warm-up!' };
   }
   function destTile(id, ch, fg) {
-    const d = DEST[id], st = destState(id, ch, fg), region = REGIONS.some((r) => r.id === id);
+    const d = DEST[id], w = destWords(id, fg), st = destState(id, ch, fg), region = REGIONS.some((r) => r.id === id);
     // one calm meter per place: how much of it is lit (the card lists every skill with its own lantern)
     const litN = region ? st.ids.filter((x) => LIT.includes(ch.skills[x].status)).length : 0;
     const lanterns = region && st.ids.length ? `<span class="dest-meter" aria-hidden="true"><span style="width:${Math.round(100 * litN / st.ids.length)}%"></span></span>` : '';
     return `<button class="dest-tile ${region ? 'region ' : ''}${id} ${st.open ? '' : 'locked'} ${view.dest === id ? 'sel' : ''}" data-act="dest" data-id="${id}" aria-haspopup="dialog">
-      ${destArt(id)}<span class="dest-body"><h3 class="cursive">${destName(id)}</h3><span class="twin" aria-hidden="true">${destName(id)}</span><span class="dest-subject">${d.subject}</span><span class="dest-desc">${d.desc}</span>${lanterns}<span class="sub">${st.sub}</span></span>${d.guide === 'zuri' ? `<span class="dest-guide">${guideFace('zuri')}</span>` : ''}
+      ${destArt(id)}<span class="dest-body"><h3 class="cursive">${destName(id)}</h3><span class="twin" aria-hidden="true">${destName(id)}</span><span class="dest-subject">${w.tag}</span><span class="dest-desc">${w.l[0]}</span>${lanterns}<span class="sub">${st.sub}</span></span>${d.guide === 'zuri' ? `<span class="dest-guide">${guideFace('zuri')}</span>` : ''}
     </button>`;
   }
   const statusIco = (k) => `<span class="lantern-ico ${k === 'lit' ? '' : k === 'locked' ? 'locked' : 'dim'}" aria-hidden="true"></span><span class="sr-only">${k === 'lit' ? 'Lit' : k === 'locked' ? 'Not open yet' : 'Ready to learn'}</span>`;
@@ -122,18 +126,18 @@
     return '<ul class="dest-topics"><li>' + statusIco('open') + '<span>Place numbers on a number line.</span></li><li>' + statusIco('open') + '<span>Find the place for 5 numbers.</span></li></ul>';
   }
   function destCard(id, ch, fg) {
-    const d = DEST[id], st = destState(id, ch, fg), cat = DEST_CATS.find((c) => c.id === d.cat);
+    const d = DEST[id], w = destWords(id, fg), st = destState(id, ch, fg), cat = DEST_CATS.find((c) => c.id === d.cat);
     const go = !st.open ? `<p class="speech">${st.none ? st.sub : st.sub.replace(/^(<span>)?Grade \d+(<\/span>)? · /, '')}</p>`
       : REGIONS.some((r) => r.id === id) ? `<button class="kbtn big dest-go" data-act="region" data-region="${id}" data-autofocus>Start exploring</button>`
       : d.go ? `<button class="kbtn big dest-go" data-act="go" data-to="${d.go}" data-autofocus>Start exploring</button>`
       : `<button class="kbtn big dest-go" data-act="${d.act}" data-autofocus>Start exploring</button>`;
     return `<button class="dest-scrim" data-act="destClose" tabindex="-1" aria-label="Close"></button>
       <section class="dest-card dc-${d.cat}" role="dialog" aria-modal="true" aria-labelledby="dest-title">
-        <div class="dest-card-head">${destArt(id)}<div><span class="dest-cat-chip">${cat.name}</span><h2 id="dest-title" class="cursive">${destName(id)}</h2><span class="twin" aria-hidden="true">${destName(id)}</span><p class="dest-subject">${d.subject}</p></div>${d.guide ? `<span class="dest-guide big">${guideFace(d.guide)}</span>` : ''}</div>
-        <p class="dest-desc">${d.desc}</p>
+        <div class="dest-card-head">${destArt(id)}<div><span class="dest-cat-chip">${cat.name}</span><h2 id="dest-title" class="cursive">${destName(id)}</h2><span class="twin" aria-hidden="true">${destName(id)}</span><p class="dest-subject">${w.tag}</p></div>${d.guide ? `<span class="dest-guide big">${guideFace(d.guide)}</span>` : ''}</div>
+        <p class="dest-desc">${w.l.map((x) => `<span>${x}</span>`).join(' ')}</p>${w.b.length ? `<ul class="dest-list">${w.b.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
         <p class="dest-real"><b>In real life:</b> <span>${d.real}</span></p>
         <h3>What you will learn</h3>
         ${destTopics(id, ch, fg)}
-        <div class="dest-actions">${go}${REGIONS.some((r) => r.id === id) && csGrades(id).length ? `<button class="kbtn" data-act="csOpen" data-region="${id}">Cheat sheet</button>` : ''}<button class="kbtn" data-act="say" data-text="${esc(destSay(id))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
+        <div class="dest-actions">${go}${REGIONS.some((r) => r.id === id) && csGrades(id).length ? `<button class="kbtn" data-act="csOpen" data-region="${id}">Cheat sheet</button>` : ''}<button class="kbtn" data-act="say" data-text="${esc(destSay(id, fg))}">${icoSpeaker} Listen</button><button class="kbtn" data-act="destClose">Close</button></div>
       </section>`;
   }

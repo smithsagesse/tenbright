@@ -48,7 +48,7 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   itself: an <audio> element and a delayed start were silent on some devices (owner heard nothing, Nov 28). **Sound check**
   on the grown-ups page (`soundCheck`): a chime straight to the speakers, Pip's line "This is Pip. Can you hear me?" and a
   report (browser sound, Pip's recordings, the music, both volumes, then what to check outside the app). Nothing stored.
-- **The Tenbright Discovery Universe** (owner, Nov 28, 2026): the map's identity. A starry night sky, the title "Tenbright
+- **The Tenbright Discovery Universe** (words changed Dec 24, 2026, see "The owner's script edits"; owner, Nov 28, 2026): the map's identity. A starry night sky, the title "Tenbright
   Discovery Universe", and three categories, each shown only where real lessons exist: Mathematics, Money Smarts (was Financial Intelligence until Dec 10, 2026)
   and Thinking and Discovery (`DEST_CATS`). Every destination (`DEST`: the 11 regions plus Money Adventures, Math Games and
   the Lantern Line) has its existing name, a subject chip, one child-friendly line, a real-life line, a picture of its subject
@@ -309,6 +309,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
+
+## The owner's script edits (Dec 24, 2026; `docs/content-audit/script-edits-2026-12-24.md`)
+
+- "Apply my script changes": 64 of his 65 edits are in the app (edit 2 put the Word Problem Bridge text on Place Value Peaks, so the Bridge got it). **The map's words live in `src/app/03a-map-words.js`**
+  (`MAP_WORDS[place][all|1..5]` = tag, lines, list): the tile shows the tag and first line, the card all of them, and Pip reads exactly that (`destSay(id, grade)`, recorded). Every line must be true of what
+  that place teaches in that grade. Kept out: racing a clock, speed, "champion / master / smart / star" labels, notes to adults, outcome claims. A place keeps one name at every grade; his other names are tags.
+- **"Lantern Line" is now "Number Line"** and the third category is **"Thinking and Exploring"** (was Thinking and Discovery); older notes in this file still use the old names. Lanterns are "glowing". A grade with
+  no lessons in a place says "For Grade 3 and up · Not part of Grade 1 yet." or "Find it in Grade 3." from the engine (`notHere`). "Light this lantern first: …" stays.
+- **Pip's idea** has a card under the map row (`ideaNote`): the skill, a line or two, "Pip’s tip:" (the skill's own strategy; his make-a-ten words only for AS05) and Listen. PV04's check reads "Check: 238 = 200 + 30 + 8."
+  Test: `test/map_words_test.py`.
 
 ## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
 

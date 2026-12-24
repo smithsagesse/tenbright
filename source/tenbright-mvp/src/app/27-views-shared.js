@@ -71,7 +71,7 @@
       el.textContent = ''; el.appendChild(frag);
     });
   }
-  const VIEW_TITLES = { welcome: 'Tenbright', gate: 'Grown-ups check', consent: 'Parent agreement', addChild: 'Add a child', who: "Who's playing?", intro: 'Meet Pip', rest: 'Adventure rest stop', map: 'Discovery map', learn: 'Lesson with Pip', item: 'Practice question', end: 'Session finished', pin: 'Grown-ups PIN', dashboard: 'Parent page', privacy: 'Privacy notice', terms: 'Terms of use', data: 'Everything stored', line: 'Lantern Line', lineEnd: 'Lantern Line finished', journal: 'My journal' };
+  const VIEW_TITLES = { welcome: 'Tenbright', gate: 'Grown-ups check', consent: 'Parent agreement', addChild: 'Add a child', who: "Who's playing?", intro: 'Meet Pip', rest: 'Adventure rest stop', map: 'Discovery map', learn: 'Lesson with Pip', item: 'Practice question', end: 'Session finished', pin: 'Grown-ups PIN', dashboard: 'Parent page', privacy: 'Privacy notice', terms: 'Terms of use', data: 'Everything stored', line: 'Number Line', lineEnd: 'Number Line finished', journal: 'My journal' };
 
   // ---------- 3D artwork: depth-based parallax ----------
   // Each scene has a depth map (near = light) estimated once at build time. A small WebGL shader shifts near things

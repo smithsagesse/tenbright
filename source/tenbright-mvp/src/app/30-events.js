@@ -26,7 +26,7 @@
         clearTimeout(FX.zviolinT); FX.zviolinT = setTimeout(() => { FX.zviolin = false; if (view.name === 'map') render(); }, TUNE_MS);
         break;
       }
-      case 'dest': view = { name: 'map', dest: b.dataset.id }; render(); speak(destSay(b.dataset.id)); break;
+      case 'dest': view = { name: 'map', dest: b.dataset.id }; render(); speak(destSay(b.dataset.id, focusOf(child()))); break;
       case 'destClose': { const was = view.dest; view = { name: 'map' }; stopSpeaking(); render(); const t = app.querySelector(`[data-act="dest"][data-id="${was}"]`); if (t) t.focus(); break; }
       case 'sample': {
         const L = makeSample();
@@ -73,7 +73,7 @@
       case 'testSound': sfx('correct'); setTimeout(() => sfx('badge'), 450); break;
       case 'look': { ch.look = Object.assign({}, ch.look, { [b.dataset.k]: b.dataset.v }); save(); react('hop'); sfx('poke'); render(); const nb = app.querySelector(`[data-act="look"][data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); if (nb) nb.focus(); break; }
       case 'pipPoke': {
-        const moves = [['capo', 'cheer', 'Watch my capoeira moves!'], ['piano', 'piano', 'Let me play you a song!'], ['hello', 'wave', 'Hi there! I am so glad you are here.']];
+        const moves = [['capo', 'cheer', 'Watch me do capoeira!'], ['piano', 'piano', 'Let me play you a song!'], ['hello', 'wave', PIP_HELLO]];
         FX.pokes = (FX.pokes || 0) + 1;
         const m = moves[(FX.pokes - 1) % moves.length]; // capoeira first, then the piano, then a hello
         FX.poke = m[1]; clearTimeout(FX.pokeT);

@@ -233,7 +233,8 @@
     PV04(it) {
       const n = it.highlight && it.highlight.n, place = placeOf(it.steps[0]), d = (/The (\d) is in/.exec(it.steps[0]) || [])[1];
       if (!n || !place || d === undefined) return null;
-      return { meaning: ['The place of a digit tells how much it is worth.'], say: ['Look at where the ' + d + ' sits in ' + n + '. It is in the ' + place + ' place.', 'So the ' + d + ' is worth ' + count(+d, place) + '. That is ' + it.answer + '.'], check: 'Check: ' + n + ' is ' + placePhrase(n) + '.' };
+      const parts = String(n).split('').map((x, k, a) => +x * 10 ** (a.length - 1 - k)).filter(Boolean);
+      return { meaning: ['The place of a digit tells how much it is worth.'], say: ['Look at where the ' + d + ' sits in ' + n + '. It is in the ' + place + ' place.', 'So the ' + d + ' is worth ' + count(+d, place) + '. That is ' + it.answer + '.'], check: 'Check: ' + (parts.length > 1 ? parts.join(' + ') + ' = ' + n : n + ' is ' + placePhrase(n)) + '.' };
     },
     PV05(it) {
       const n = Number(it.answer), h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10;

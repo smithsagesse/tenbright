@@ -1,4 +1,4 @@
-  // Lantern Line: tap anywhere on the line to place the marker; the slider gives keyboard and screen-reader control
+  // Number Line: tap anywhere on the line to place the marker; the slider gives keyboard and screen-reader control
   app.addEventListener('pointerdown', (e) => {
     const svg = e.target.closest && e.target.closest('svg.line-svg');
     if (!svg || view.name !== 'line' || session.line.checked) return;
@@ -165,7 +165,7 @@
       F("Hi, I'm Pip! I collect light beads. Ten beads make a lantern. Will you help me light the lanterns?");
       F(ADV.intro); F(ADV.back); F(ADV.rest); D('I found 12 lanterns you can already light. ' + ADV.found); D('I found 1 lanterns you can already light. ' + ADV.found);
       F('Who is playing? Choose your player to start your Tenbright adventure!');
-      if (!ZU) { Object.keys(DEST).forEach((id) => F(destSay(id))); F(SOUND_LINE); }
+      if (!ZU) { destSayAll().forEach(F); Object.values(PIP_IDEA).forEach((p) => { F(p.any.join(' ')); F(p.ten.join(' ')); F(p.tip); }); F(SOUND_LINE); }
       // the Number Hacks lessons: the hacks, the reasons, and every line of the sheet's problems and of fresh ones
       if (!ZU) {
         F(HK_TOGETHER); F(HK_WHY); F(HK_DONE); HK_NO.forEach(F); Object.values(HK_REASON).forEach((x) => { F(x); F('Here is why: ' + x); }); D('The basket has 10 apples. How many are left?');
@@ -187,7 +187,7 @@
           const nm = E.makeNames(id, rng, { mul: r % 2 === 1 }); if (nm) { D(nm.prompt); D('Yes! ' + nm.truths.map((e) => e + ' = ' + nm.n).join(', ') + '. Numbers can be split in many ways.'); D('These make ' + nm.n + '. ' + nm.truths.join(', ') + '.'); }
         } });
       }
-      F('Watch my capoeira moves!'); F('Let me play you a song!'); F('Hi there! I am so glad you are here.');
+      F('Watch me do capoeira!'); F('Let me play you a song!'); F(PIP_HELLO);
       F('Got it!'); F('This is how I sound at this pace.'); F("Thanks! Let's keep exploring."); F('That’s how it works! Now it’s your turn.');
       Object.values(PRAISE).forEach((x) => { F(x); F(x + ' You fixed it.'); });
       Object.values(E.MISCONCEPTIONS).forEach((m) => F(m.clue + ' Try again.'));

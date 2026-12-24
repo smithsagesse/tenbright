@@ -17,7 +17,7 @@ GMIA's math app for Grades 1–5 (Tenbright 2.0): 126 skills, from counting to 1
 - Voice answers (parent opt-in, off by default): the child taps Talk and says a number or "next", "back", "again", "help", "check". Uses the browser's on-device speech recognition only (SpeechRecognition with processLocally); if the browser cannot promise on-device recognition, the feature stays off. No audio or transcript is kept.
 - Fix Pip's mistake (erroneous worked examples): about 1 in 5 practice questions, once a skill has been taught, shows Pip's wrong answer built from a real misconception in the engine's library; the child picks what went wrong from three same-topic explanations, then gives the right answer.
 - Why did that work? (self-explanation): once a session, after a first-try correct answer, the child picks the reason the method works from three strategies in the same strand.
-- Lantern Line warm-up: 5 number-line estimation tasks (0–20, 0–100, 0–1,000, 0–10,000, fractions and decimals by grade), tap or slider; scored by percent absolute error and tracked over time.
+- Number Line warm-up: 5 number-line estimation tasks (0–20, 0–100, 0–1,000, 0–10,000, fractions and decimals by grade), tap or slider; scored by percent absolute error and tracked over time.
 - My journal: self-referenced progress for the child (things I can do now, number-sense trend, mistakes found and fixed); the end screen compares the child with their own past, never with others.
 - Interleaving prefers look-alike skills from the same strand when mixing earlier skills into practice.
 - Each child's work stays separate: every child has their own record (unique id; placement, skills, reviews, answers, warm-ups, badges, Pip's look), and only the child chosen on Who's playing is written to. Secret pictures (optional per child, on by default from the second child): the child taps 3 of 9 pictures to open their profile, so a sibling can't play in it by mistake. Works before reading, no lockout (after 3 misses Pip suggests asking a grown-up), stored salted and hashed, and the unlock screen never shows which pictures were tapped. Parents set, change or turn it off per child on the grown-ups page.
@@ -50,7 +50,7 @@ GMIA's math app for Grades 1–5 (Tenbright 2.0): 126 skills, from counting to 1
 - `src/i18n/es.js`, `fr.js`, `ht.js`, `zh.js`, `ar.js` — about 2,220 translated patterns per language.
 - `build.js` — inlines the engine and content into `dist/index.html`.
 - `test/engine.test.js` — verification pipeline: 5,000 generated items per skill, checked for correct answers, constraints, distractors, misconception detection, worked steps; plus BKT, mastery, retention and placement tests.
-- `test/features_test.py` — Fix Pip's mistake, Why did that work, Lantern Line, journal, accessibility of new screens, offline reload.
+- `test/features_test.py` — Fix Pip's mistake, Why did that work, Number Line, journal, accessibility of new screens, offline reload.
 - `test/audio_test.py` — every sentence maps to recorded clips; every clip holds speech; the app plays Pip's clips.
 - `test/e2e.py` — headless-browser walkthrough of the whole flow, including the lesson walkthrough and an automatic check that every number sentence, block count, ten-frame and group shown in the lesson pictures is correct.
 - `test/separation_test.py` — secret pictures (set, mismatch, unlock, misses, grown-up help, change, turn off), answers landing only in the active child's record, hashed storage, unique ids, axe in light and dark, translations in all five languages.

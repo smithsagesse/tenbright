@@ -28,7 +28,7 @@
   const childCount = () => S.children.filter((c) => !c.sample).length;
   const childrenFull = () => childCount() >= MAX_CHILDREN;
   const CHILDREN_FULL = 'This device holds up to 6 children, so their saved progress always fits. To add another child, remove one on the grown-ups page first.';
-  // Lantern Line feedback (content review R1, Dec 23, 2026): which way the true spot is from the child's own guess. No
+  // Number Line feedback (content review R1, Dec 23, 2026): which way the true spot is from the child's own guess. No
   // percentages and no comparison with an earlier warm-up.
   const LINE_SAY = { hit: 'Bullseye! You found the spot.', nearR: 'So close! The spot is just a little to the right.', nearL: 'So close! The spot is just a little to the left.', farR: 'Here is where it lives. The spot is farther to the right.', farL: 'Here is where it lives. The spot is farther to the left.' };
   const lineVerdict = (li, placed) => { const p = Math.round(E.linePAE(li, placed) * 100); return p <= 4 ? LINE_SAY.hit : LINE_SAY[(p <= 10 ? 'near' : 'far') + (li.target > placed ? 'R' : 'L')]; };
@@ -44,7 +44,7 @@
         <div class="hero-copy">
           <div class="hero-pip">${pipSvg(84, 'wave', { react: reactNow() })}</div>
           <h1>Math your child can see, practice and keep.</h1>
-          <p>Grades 1 to 5. Numbers, adding and subtracting, multiplying and dividing, fractions, decimals, money, time, measuring and shapes, taught step by step with Pip and checked again after 7, 30 and 90 days.</p>
+          <p>Grades 1–5. Numbers, addition and subtraction, multiplication and division, fractions, decimals, money, time, measurement, and shapes. All taught step by step with Pip and practiced in interactive lessons. Skills are checked again after 7, 30, and 90 days to track progress and find learning gaps.</p>
         </div>
       </header>
       <main class="paper paper-after-hero">
@@ -248,7 +248,7 @@
       const ch = child();
       const fg = focusOf(ch);
       const na = E.nextActivity(ch.skills, now(), fg);
-      const idea = { learn: 'Learn something new', practice: 'Keep practicing', check: 'Relight a lantern', remediate: 'Look closer at a clue', review: 'Mix it up' }[na.kind];
+      const idea = PIP_IDEA[na.kind].name;
       return `<main class="stage map-universe">
         ${view.dest && DEST[view.dest] ? destCard(view.dest, ch, fg) : ''}${view.music ? musicCard() : ''}
         <div class="map-body" ${view.dest || view.music ? 'inert' : ''}>
@@ -259,6 +259,7 @@
         </div>
         <header class="universe-head"><span class="uh-star" aria-hidden="true"></span><div><h1 class="cursive">Tenbright Discovery Universe</h1><span class="twin" aria-hidden="true">Tenbright Discovery Universe</span><p>Tap a place to see what you will learn.</p></div></header>
         <div class="pip-row"><button class="pip-poke" data-act="pipPoke" aria-label="Say hi to Pip">${pipSvg(96, FX.poke || 'idle', { react: reactNow(), hidden: true })}</button><button class="kbtn big" data-act="pipIdea" ${view.dest ? '' : 'data-autofocus'}>Pip's idea: ${idea}<span class="sr-only">, ${esc(E.SKILLS[na.skill].name)}</span></button><button class="zuri-poke" data-act="zuriPoke" aria-label="Zuri plays the violin" aria-pressed="${!!FX.zviolin}">${zuriChar(88, FX.zviolin ? 'violin' : 'calm')}${FX.zviolin ? '<span class="zuri-cap">Zuri plays the violin.</span>' : ''}</button></div>
+        ${ideaNote(na)}
         <div class="row" style="justify-content:center"><button class="kbtn" data-act="go" data-to="journeypath"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="2.5"></circle><circle cx="12" cy="11" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><path d="M7 16.5 L10 13 M14 9.5 L17 6.5"></path></svg> Tenbright Journey</button>${trialsOn() ? '<button class="kbtn" data-act="go" data-to="trials">Extra ways to solve</button>' : ''}<button class="kbtn" data-act="go" data-to="journal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"></path><path d="M5 17a3 3 0 0 1 3-3h11"></path></svg> My journal</button>${musicBtn()}</div>
         <div class="grade-pick" role="group" aria-label="Grade level">${[['all', 'All levels'], [1, 'Grade 1'], [2, 'Grade 2'], [3, 'Grade 3'], [4, 'Grade 4'], [5, 'Grade 5']].map(([v, l]) => `<button class="gchip" data-act="focus" data-g="${v}" aria-pressed="${fg === v}">${l}${v !== 'all' ? ` <span class="gcount num">${E.gradeProgress(ch.skills).find((x) => x.grade === v).lit}/${E.gradeProgress(ch.skills).find((x) => x.grade === v).total}</span>` : ''}</button>`).join('')}</div>
         ${DEST_CATS.map((c) => { const ids = Object.keys(DEST).filter((id) => DEST[id].cat === c.id && destShown(id)); return ids.length ? `<section class="dest-cat dc-${c.id}" aria-labelledby="dc-${c.id}"><h2 id="dc-${c.id}"><span class="cursive">${c.name}</span><span class="twin" aria-hidden="true">${c.name}</span></h2><p class="dc-sub">${c.sub}</p><div class="map dest-grid">${ids.map((id) => destTile(id, ch, fg)).join('')}</div></section>` : ''; }).join('')}
@@ -383,8 +384,8 @@
       const verdict = pct === null ? '' : lineVerdict(li, placed);
       const step = (li.hi - li.lo) / 100;
       return `<main class="stage">
-        <h1 class="sr-only">Lantern Line warm-up</h1>
-        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Lantern Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('The line goes from ' + li.lo + ' to ' + li.hiLabel + '. Where does ' + li.label + ' go?')}">${icoSpeaker} Listen</button></div></div>
+        <h1 class="sr-only">Number Line warm-up</h1>
+        <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Number Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('The line goes from ' + li.lo + ' to ' + li.hiLabel + '. Where does ' + li.label + ' go?')}">${icoSpeaker} Listen</button></div></div>
         <div class="panel line-panel">
           <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `Where does <span class="num big-target">${fracHtml(esc(li.label))}</span> go? Tap the line.`}</p></div></div>
           <svg class="nl line-svg" viewBox="0 0 ${W} 160" width="${W}" role="img" aria-label="Number line from ${li.lo} to ${li.hiLabel}${placed !== null ? ', marker at ' + (Math.round(placed / step) * step).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''}" data-act="linePlace" data-lo="${li.lo}" data-hi="${li.hi}" data-pad="${pad}" data-w="${W}">${g}</svg>
@@ -752,7 +753,7 @@
       const st = ch.stats || {};
       const lines = (ch.line || []).slice(-20);
       const W = 300, H = 80;
-      const spark = lines.length > 1 ? `<svg viewBox="0 0 ${W} ${H}" width="${W}" class="spark" role="img" aria-label="Lantern Line distance over the last ${lines.length} warm-ups, from ${Math.round(lines[0].pae * 100)}% to ${Math.round(lines[lines.length - 1].pae * 100)}% away"><polyline fill="none" stroke="var(--lantern)" stroke-width="3" points="${lines.map((x, i) => `${(i / (lines.length - 1)) * (W - 10) + 5},${H - 8 - Math.min(1, x.pae / 0.3) * (H - 16)}`).join(' ')}"></polyline></svg>` : '';
+      const spark = lines.length > 1 ? `<svg viewBox="0 0 ${W} ${H}" width="${W}" class="spark" role="img" aria-label="Number Line distance over the last ${lines.length} warm-ups, from ${Math.round(lines[0].pae * 100)}% to ${Math.round(lines[lines.length - 1].pae * 100)}% away"><polyline fill="none" stroke="var(--lantern)" stroke-width="3" points="${lines.map((x, i) => `${(i / (lines.length - 1)) * (W - 10) + 5},${H - 8 - Math.min(1, x.pae / 0.3) * (H - 16)}`).join(' ')}"></polyline></svg>` : '';
       const month = lit.filter((id) => ch.skills[id].masteredAt > t - 30 * E.DAY);
       return `<main class="stage">
         <div class="bleed bleed-journal" aria-hidden="true" data-3d><img src="art/journal.webp" srcset="art/journal-2560.webp 2560w, art/journal-1600.webp 1600w, art/journal.webp 960w" sizes="100vw" width="960" height="119" alt="" decoding="async" data-depth="art/journal-depth.webp" data-pos="50 30" data-amp="0.03 0.02" data-focus="0.5"></div>
@@ -762,7 +763,7 @@
           ${canDoHtml(ch)}${journeyHtml(ch)}
           <div class="grid2">
             <section class="card"><span class="eyebrow">Things I can do now</span>${lit.length ? `<ol class="jlist">${lit.slice(0, 12).map((id) => `<li><b>${esc(E.SKILLS[id].name)}</b><span class="hint-text" data-notr>${new Date(ch.skills[id].masteredAt).toLocaleDateString(I.HTML_LANG[lang()], { month: 'short', day: 'numeric' })}</span></li>`).join('')}</ol>` : '<p>Nothing yet. Your first lantern is waiting!</p>'}${placed ? `<p class="hint-text">Plus ${placed} skill${placed > 1 ? 's' : ''} I already knew when I started.</p>` : ''}</section>
-            <section class="card"><span class="eyebrow">My number line</span>${spark || '<p>Play a Lantern Line warm-up to start your number line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. A lower line means you got closer.</p>` : ''}</section>
+            <section class="card"><span class="eyebrow">My number line</span>${spark || '<p>Play a Number Line warm-up to start your number line.</p>'}${lines.length ? `<p>Last warm-up: <b>${Math.round(lines[lines.length - 1].pae * 100)}%</b> away. A lower line means you got closer.</p>` : ''}</section>
             <section class="card"><span class="eyebrow">Detective work</span><p>Pip's mistakes I found: <b class="num">${st.mistakesSpotted || 0}</b></p><p>Pip's mistakes I fixed: <b class="num">${st.mistakesFixed || 0}</b></p><p>Times I explained why: <b class="num">${st.whyRight || 0}</b></p></section>
           </div>
           <div class="grid2">
@@ -845,7 +846,7 @@
           const ln = ch.line || [], st = ch.stats || {};
           const avg = (arr) => (arr.length ? Math.round(100 * arr.reduce((a, x) => a + x.pae, 0) / arr.length) : null);
           const first = avg(ln.slice(0, 5)), recent = avg(ln.slice(-5));
-          return `<div class="grid2"><section class="card"><span class="eyebrow">Number sense (Lantern Line)</span>${ln.length ? `<p>Recent estimates land <b>${recent}%</b> of the line away from the true spot${ln.length > 5 ? ` (first warm-ups: ${first}%)` : ''}. Lower is better; under 10% is strong for this age.</p>` : '<p>No warm-ups yet. The 1-minute Lantern Line on the map practices how big numbers are.</p>'}</section>
+          return `<div class="grid2"><section class="card"><span class="eyebrow">Number sense (Number Line)</span>${ln.length ? `<p>Recent estimates land <b>${recent}%</b> of the line away from the true spot${ln.length > 5 ? ` (first warm-ups: ${first}%)` : ''}. Lower is better; under 10% is strong for this age.</p>` : '<p>No warm-ups yet. The 1-minute Number Line on the map practices how big numbers are.</p>'}</section>
           <section class="card"><span class="eyebrow">Thinking skills</span><p>Found what went wrong in Pip's work <b>${st.mistakesSpotted || 0}</b> times and fixed it <b>${st.mistakesFixed || 0}</b> times. Chose the right "why" <b>${st.whyRight || 0}</b> times.</p><p class="hint-text">Spotting errors and explaining why a method works build deeper understanding than answers alone.</p></section></div>`;
         })()}
         <section class="card"><span class="eyebrow">Ways to solve</span><p>The strategy library explains every method Tenbright teaches, where it comes from and what the research says.</p>${Object.keys(ch.trials || {}).length ? `<p>Extra ways tried, latest result:</p><ul>${Object.keys(ch.trials).map((id) => { const x = ch.trials[id][ch.trials[id].length - 1]; return `<li>${esc(ST.byId[id].name)}: ${x.right} of ${x.n} on the first try</li>`; }).join('')}</ul>` : ''}<button class="btn" data-act="go" data-to="library">Open the strategy library</button></section>
