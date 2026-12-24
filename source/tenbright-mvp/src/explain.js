@@ -134,7 +134,7 @@
     C102(it) {
       const { a, b } = it, c = a + b, big = Math.max(a, b), small = Math.min(a, b);
       const s0 = a >= b ? 'Put ' + a + ' in your head. Then count on ' + b + ' more, one finger at a time.' : b + ' is bigger, so start at ' + b + '. Then count on ' + a + ' more, one finger at a time.';
-      return { meaning: [a + ' + ' + b + ': start with ' + a + '. Get ' + b + ' more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
+      return { meaning: [a >= b ? a + ' + ' + b + ': start with ' + a + '. Get ' + b + ' more.' : 'Adding means getting more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
     },
     C103(it) {
       const { a, b } = it, c = a - b;

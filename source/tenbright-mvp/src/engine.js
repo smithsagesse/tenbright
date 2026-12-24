@@ -462,6 +462,8 @@
   const coinsFor = (c) => { const out = []; [25, 10, 5, 1].forEach((v) => { while (c >= v) { out.push(v); c -= v; } }); return out; };
   const billsFor = (d) => { const out = []; [20, 10, 5, 1].forEach((v) => { while (d >= v) { out.push(v); d -= v; } }); return out; };
   const blocksOf = (n) => ({ type: 'blocks', h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 });
+  // counting on starts at the bigger number, as every lesson and hack says (test/count_on.test.js)
+  const countOn = (a, b) => 'Start at ' + Math.max(a, b) + ' and count on ' + Math.min(a, b) + '.';
   const num = (skill, prompt, answer, predicted, steps, model, extra) => {
     const p = {};
     Object.keys(predicted || {}).forEach((k) => { if (predicted[k] === null || predicted[k] === undefined) return; const v = normalize(String(predicted[k])); if (v !== String(answer) && !Object.values(p).includes(v)) p[k] = v; });
@@ -650,7 +652,7 @@
     AS01(r) {
       if (r.next() < 0.5) {
         const a = r.int(2, 12), b = r.int(2, 20 - a);
-        return num('AS01', a + ' + ' + b + ' = ?', a + b, { M12: String(a + b - 1) }, ['Start at ' + a + ' and count on ' + b + '.', a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
+        return num('AS01', a + ' + ' + b + ' = ?', a + b, { M12: String(a + b - 1) }, [countOn(a, b), a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
       }
       const a = r.int(8, 20), b = r.int(2, a - 1);
       return num('AS01', a + ' − ' + b + ' = ?', a - b, { M12: String(a - b + 1) }, ['Start at ' + a + ' and count back ' + b + '.', a + ' − ' + b + ' = ' + (a - b)], { type: 'tenframe', a, b: 0 }, { a, b, op: '−' });
@@ -963,7 +965,7 @@
     },
     C102(r) {
       const a = r.int(1, 8), b = r.int(1, 10 - a);
-      return num('C102', a + ' + ' + b + ' = ?', a + b, { M12: a + b - 1 > 0 ? a + b - 1 : null }, ['Start at ' + a + ' and count on ' + b + '.', a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
+      return num('C102', a + ' + ' + b + ' = ?', a + b, { M12: a + b - 1 > 0 ? a + b - 1 : null }, [countOn(a, b), a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
     },
     C103(r) {
       const a = r.int(3, 10), b = r.int(1, a - 1);

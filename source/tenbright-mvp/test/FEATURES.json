@@ -608,6 +608,18 @@
       ]
     },
     {
+      "id": "steps-match",
+      "name": "Counting on starts at the bigger number everywhere, and every lesson picture's number sentence is true and the question's own",
+      "since": "2026-12-24",
+      "suites": [
+        "count_on.test.js",
+        "step_pictures_test.py"
+      ],
+      "score": [
+        "EE"
+      ]
+    },
+    {
       "id": "cheat-sheets",
       "name": "Cheat sheets: a printable hack sheet for each of the 11 subjects by grade (every skill's hack, an engine example, the subject's Number Hacks), from each subject's map card and the grown-ups page",
       "since": "2026-12-11",

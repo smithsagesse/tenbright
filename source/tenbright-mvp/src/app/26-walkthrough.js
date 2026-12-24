@@ -222,9 +222,13 @@
         if (k === 0) return tenFramesStep(m.a, m.b - need, need) + cap(`Move ${need} to fill the frame: ${m.a} + ${need} = 10`);
         return tenFramesStep(10, m.b - need, 0) + cap(`10 + ${m.b - need} = ${m.a + m.b}`);
       }
+      // taking away: the ones counted back are crossed out (this used to be drawn as adding 0)
+      if (item.op === '−') return tenFrames(m.a, 0, k >= 0 ? item.b : 0) + (k < 0 ? '' : cap(last ? `${m.a} − ${item.b} = ${m.a - item.b}` : `Start at ${m.a} and count back ${item.b}.`));
       if (k < 0) return tenFramesStep(m.a, m.b, 0);
-      if (!last) return tenFramesStep(m.a, m.b, 0, true) + cap(`Start at ${m.a}, count on ${m.b}.`);
-      return tenFramesStep(m.a, m.b, 0) + cap(`${m.a} + ${m.b} = ${m.a + m.b}`);
+      // counting on starts at the bigger number, in the picture as in Pip's words (test/count_on.test.js)
+      const big = Math.max(m.a, m.b), small = Math.min(m.a, m.b);
+      if (!last) return tenFramesStep(big, small, 0, true) + cap(`Start at ${big}, count on ${small}.`);
+      return tenFramesStep(big, small, 0) + cap(`${m.a} + ${m.b} = ${m.a + m.b}`);
     }
     if (m.type === 'bar') {
       if (sk === 'WP05') {

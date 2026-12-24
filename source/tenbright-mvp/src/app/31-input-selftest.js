@@ -42,6 +42,7 @@
   /*SELFTEST-START*/
   // render self-test used by the automated browser check (#selftest only)
   if (location.hash === '#selftest') {
+    window.__tbStep = (item, k) => stepVisual(item, k);
     window.__tbRenderAll = () => {
       if (!S.children.length) { const L = makeSample(); S.children.push(L); S.activeChild = L.id; }
       else S.activeChild = S.children[0].id;

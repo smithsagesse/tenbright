@@ -319,6 +319,8 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   print") and the grown-ups card "Cheat sheets" (all 11). Printed like a worksheet: the print window, or one HTML file through
   the `downloads` capability on the family link (`csPrint`). Nothing stored; nothing about the child printed. 16 phrases in 6
   languages. Test: `test/cheatsheet_test.py` (every subject and grade, print layout, file hand-over, es/ar/ko, phone).
+- **Counting on starts at the bigger number** (Dec 24, 2026; `countOn` in engine.js, `test/count_on.test.js`): C102 and AS01 steps said "Start at 8 and count on 11" under a hack that says the opposite. The
+  lesson picture does the same now, and taking away within 20 crosses out the counters (it was drawn as "+ 0"). `test/step_pictures_test.py` reads the number sentence under every step picture.
 - **Tried and reversed (owner, Dec 24, 2026: "Please reverse to the earlier cheat sheet version"):** his Grade 2 text "The Amazing Number Hacks!" was built but never merged; it stays, with its test,
   on branch `claude/cheat-sheet-g2`. All cheat sheets are the engine-made ones above. Do not bring it back unless he asks.
 
@@ -367,7 +369,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 81 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 83 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

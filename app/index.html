@@ -2467,6 +2467,8 @@ textarea { font-size: var(--fs-min); }
   const coinsFor = (c) => { const out = []; [25, 10, 5, 1].forEach((v) => { while (c >= v) { out.push(v); c -= v; } }); return out; };
   const billsFor = (d) => { const out = []; [20, 10, 5, 1].forEach((v) => { while (d >= v) { out.push(v); d -= v; } }); return out; };
   const blocksOf = (n) => ({ type: 'blocks', h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 });
+  // counting on starts at the bigger number, as every lesson and hack says (test/count_on.test.js)
+  const countOn = (a, b) => 'Start at ' + Math.max(a, b) + ' and count on ' + Math.min(a, b) + '.';
   const num = (skill, prompt, answer, predicted, steps, model, extra) => {
     const p = {};
     Object.keys(predicted || {}).forEach((k) => { if (predicted[k] === null || predicted[k] === undefined) return; const v = normalize(String(predicted[k])); if (v !== String(answer) && !Object.values(p).includes(v)) p[k] = v; });
@@ -2655,7 +2657,7 @@ textarea { font-size: var(--fs-min); }
     AS01(r) {
       if (r.next() < 0.5) {
         const a = r.int(2, 12), b = r.int(2, 20 - a);
-        return num('AS01', a + ' + ' + b + ' = ?', a + b, { M12: String(a + b - 1) }, ['Start at ' + a + ' and count on ' + b + '.', a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
+        return num('AS01', a + ' + ' + b + ' = ?', a + b, { M12: String(a + b - 1) }, [countOn(a, b), a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
       }
       const a = r.int(8, 20), b = r.int(2, a - 1);
       return num('AS01', a + ' − ' + b + ' = ?', a - b, { M12: String(a - b + 1) }, ['Start at ' + a + ' and count back ' + b + '.', a + ' − ' + b + ' = ' + (a - b)], { type: 'tenframe', a, b: 0 }, { a, b, op: '−' });
@@ -2968,7 +2970,7 @@ textarea { font-size: var(--fs-min); }
     },
     C102(r) {
       const a = r.int(1, 8), b = r.int(1, 10 - a);
-      return num('C102', a + ' + ' + b + ' = ?', a + b, { M12: a + b - 1 > 0 ? a + b - 1 : null }, ['Start at ' + a + ' and count on ' + b + '.', a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
+      return num('C102', a + ' + ' + b + ' = ?', a + b, { M12: a + b - 1 > 0 ? a + b - 1 : null }, [countOn(a, b), a + ' + ' + b + ' = ' + (a + b)], { type: 'tenframe', a, b }, { a, b, op: '+' });
     },
     C103(r) {
       const a = r.int(3, 10), b = r.int(1, a - 1);
@@ -6513,7 +6515,7 @@ textarea { font-size: var(--fs-min); }
     C102(it) {
       const { a, b } = it, c = a + b, big = Math.max(a, b), small = Math.min(a, b);
       const s0 = a >= b ? 'Put ' + a + ' in your head. Then count on ' + b + ' more, one finger at a time.' : b + ' is bigger, so start at ' + b + '. Then count on ' + a + ' more, one finger at a time.';
-      return { meaning: [a + ' + ' + b + ': start with ' + a + '. Get ' + b + ' more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
+      return { meaning: [a >= b ? a + ' + ' + b + ': start with ' + a + '. Get ' + b + ' more.' : 'Adding means getting more.'], say: [s0, 'The last number you say is the answer. ' + a + ' + ' + b + ' = ' + c], check: 'Check: ' + c + ' − ' + small + ' = ' + big + '.' };
     },
     C103(it) {
       const { a, b } = it, c = a - b;
@@ -11986,9 +11988,13 @@ textarea { font-size: var(--fs-min); }
         if (k === 0) return tenFramesStep(m.a, m.b - need, need) + cap(`Move ${need} to fill the frame: ${m.a} + ${need} = 10`);
         return tenFramesStep(10, m.b - need, 0) + cap(`10 + ${m.b - need} = ${m.a + m.b}`);
       }
+      // taking away: the ones counted back are crossed out (this used to be drawn as adding 0)
+      if (item.op === '−') return tenFrames(m.a, 0, k >= 0 ? item.b : 0) + (k < 0 ? '' : cap(last ? `${m.a} − ${item.b} = ${m.a - item.b}` : `Start at ${m.a} and count back ${item.b}.`));
       if (k < 0) return tenFramesStep(m.a, m.b, 0);
-      if (!last) return tenFramesStep(m.a, m.b, 0, true) + cap(`Start at ${m.a}, count on ${m.b}.`);
-      return tenFramesStep(m.a, m.b, 0) + cap(`${m.a} + ${m.b} = ${m.a + m.b}`);
+      // counting on starts at the bigger number, in the picture as in Pip's words (test/count_on.test.js)
+      const big = Math.max(m.a, m.b), small = Math.min(m.a, m.b);
+      if (!last) return tenFramesStep(big, small, 0, true) + cap(`Start at ${big}, count on ${small}.`);
+      return tenFramesStep(big, small, 0) + cap(`${m.a} + ${m.b} = ${m.a + m.b}`);
     }
     if (m.type === 'bar') {
       if (sk === 'WP05') {
