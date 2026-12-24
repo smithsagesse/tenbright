@@ -56,7 +56,7 @@ with sync_playwright() as p:
         add_child(pg, 'Ana', '2', 'worried')
         assert pg.evaluate('() => window.__tbChild().feel.confidence') == 'worried'
         pg.locator('.kid').first.click()
-        intro = pg.locator('.speech').inner_text()
+        intro = pg.locator('.speech:not(.intro-zuri)').inner_text()
         assert 'Welcome, Math Explorer!' in intro and 'computer' not in intro.lower() and 'team' not in intro.lower(), 'adventure greeting missing, or it mentions a computer or the team (owner, Dec 10, 2026)'
         pg.get_by_text("Let's explore!").click()
         assert pg.evaluate('() => window.__tbSession().item.skill') == 'C107', 'gentle start should open with an easier check'
@@ -78,7 +78,7 @@ with sync_playwright() as p:
                     saved = pg.evaluate('() => JSON.parse(localStorage.getItem("%s")).children[0].walk' % KEY)
                     assert saved and saved.get('items') == items and not saved.get('done'), 'walk not saved for later'
                     pg.locator('.kid').first.click()
-                    assert 'Welcome back, Math Explorer!' in pg.locator('.speech').inner_text(), 'no welcome back'
+                    assert 'Welcome back, Math Explorer!' in pg.locator('.speech:not(.intro-zuri)').inner_text(), 'no welcome back'
                     pg.get_by_text("Let's explore!").click()
                     assert pg.evaluate('() => window.__tbSession().ps.items') == items, 'resume did not keep the place'
                     resumed = True

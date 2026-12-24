@@ -43,11 +43,12 @@ with sync_playwright() as p:
         for v in SCREENS:
             f = BASE / ('%s-%s.png' % (v, size)); img = caps[v]
             if UPDATE or not f.exists():
-                img.quantize(colors=256).save(f, optimize=True); results.append('%s %s: baseline recorded' % (v, size)); continue
-            ref = Image.open(f).convert('RGB')
+                img.save(f, optimize=True); results.append('%s %s: baseline recorded' % (v, size)); continue
+            stored = Image.open(f); ref = stored.convert('RGB')
             if ref.size != img.size: fails.append('%s %s: size %s, baseline %s' % (v, size, img.size, ref.size)); continue
-            # the baseline is stored with 256 colours, so compare against the same reduction of the new picture
-            cur = img.quantize(colors=256).convert('RGB')
+            # an older baseline has 256 colours: compare against the same reduction of the new picture. A full-colour baseline is
+            # compared as it is (reducing colours can reshuffle the palette of a screen that has not changed)
+            cur = img.quantize(colors=256).convert('RGB') if stored.mode == 'P' else img
             diff = ImageChops.difference(ref, cur)
             mask = diff.point(lambda x: 255 if x > TOL else 0).convert('L').point(lambda x: 255 if x else 0)
             share = 1 - mask.histogram()[0] / (img.size[0] * img.size[1])
