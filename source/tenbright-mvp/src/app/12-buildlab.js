@@ -89,7 +89,7 @@
     const race = g === 'race' || g === 'zrace';
     const rounds = race ? E.raceRounds(g, ch.skills, rng) : Array.from({ length: E.GAME_ROUNDS }, () => E.gameRound(g, level, rng));
     if (!rounds.length) return;
-    if (race) rounds.forEach((rd) => { const pw = plainSteps(rd.item); if (pw && pw.length) rd.how = pw.slice(-2).join(' '); });
+    if (race) rounds.forEach((rd) => { const pw = plainSteps(rd.item); if (pw && pw.length) rd.how = joinSteps(pw.slice(-2)); });
     session = { mode: 'game', game: g, level, rounds, i: 0, first: 0, tries: 0, picked: null, slices: [], entry: '', fb: null, start: Date.now() };
     view = { name: 'game' }; react('hello'); sfx('start'); render(); speak(rounds[0].prompt);
   }

@@ -8182,4 +8182,11 @@ TBi18n.add("ar", {
 "Finish {N} Number Line warm-ups.": "أنهِ {N} تمارين إحماء على خط الأعداد.",
 "The {N}-minute Number Line on the map practices how big numbers are.": "خط الأعداد على الخريطة، ومدته {N} دقيقة، يدرّب على معرفة حجم الأعداد.",
 "Play a Number Line warm-up to start your number line.": "العب تمرين إحماء على خط الأعداد لتبدأ خط أعدادك.",
+"kite": "طائرة ورقية",
+"Race": "ابدأ السباق",
+"{P} gets {N} more each week.": "⟨يحصل|تحصل⟩ {P} على {N} أخرى كل أسبوع.",
+"How many {T} after {N} weeks?": "كم عدد {T} بعد {N} أسابيع؟",
+"A toy box has {N} layers of cubes.": "في صندوق ألعاب {N} طبقات من المكعبات.",
+"Each layer has {N} rows of {N} cubes.": "في كل طبقة {N} صفوف، وفي كل صف {N} مكعبات.",
+"How many cubes fill the box?": "كم مكعبًا يملأ الصندوق؟",
 });

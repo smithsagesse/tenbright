@@ -63,7 +63,8 @@ with sync_playwright() as p:
                 assert not re.search(r'undefined|NaN|\[object', t), (sid, f)
         # 5. coins are math objects only: no wallet, balance or currency anywhere a child goes
         for v in ['map', 'games', 'journal']:
-            t = pg.evaluate("(v) => window.__tbView(v)", v).lower()
+            # the owner's own line for Money Mission (script edits, Dec 24, 2026) talks about real shopping, not a currency in the app
+            t = pg.evaluate("(v) => window.__tbView(v)", v).lower().replace('count your coins, shop for fun things, and learn how to give change!', '')
             assert not re.search(r'\bwallet\b|\bbalance\b|\bspend your\b|\bearn coins\b|\bshop for\b', t), v
         ctx.close()
     # 6. Arabic: the clock and coins read inside an RTL page

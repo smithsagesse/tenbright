@@ -243,6 +243,9 @@
 .feedback svg { flex: none; }
 .steps { margin: 0; padding-left: 22px; font-size: 18px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
 .model { background: var(--surface); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; overflow-x: auto; }
+.model > * { margin-inline: auto; } /* a picture sits in the middle of its card; one that is too wide still starts at the left and scrolls */
+.model > div { justify-content: center; }
+.ws-pic .model > * { margin-inline: 0; justify-content: flex-start; }
 .blocks { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; }
 .bgroup { display: flex; gap: 4px; align-items: flex-end; flex-wrap: wrap; max-width: 260px; }
 .hund { width: 52px; height: 52px; border-radius: 4px; background: var(--lantern); background-image: linear-gradient(rgba(0,0,0,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.14) 1px, transparent 1px); background-size: 5.2px 5.2px; }

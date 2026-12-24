@@ -129,7 +129,8 @@ ok(!L2.skills.PV01.activeMis, 'three correct clears it');
         ok(t.kind === 'transfer' && t.format === 'number' && t.story, id + ': story item shape');
         // the story asks the same math: the numbers in it and the answer agree
         const n = (t.prompt.match(/\d+/g) || []).map(Number), c = Number(t.answer);
-        const okMath = (t.op === '+' && n[0] + n[1] === c) || (t.op === '−' && n[0] - n[1] === c) || (t.op === '×' && n[0] * n[1] === c) || (t.op === '÷' && n[0] === n[1] * c);
+        // volume in layers (layers × rows × in a row) and a rule used for 4 weeks (start + 4 × more) have three numbers
+        const okMath = id === 'F515' ? n.length === 3 && n[0] * n[1] * n[2] === c : id === 'F412' ? n.length === 3 && n[2] === 4 && n[0] + n[2] * n[1] === c : (t.op === '+' && n[0] + n[1] === c) || (t.op === '−' && n[0] - n[1] === c) || (t.op === '×' && n[0] * n[1] === c) || (t.op === '÷' && n[0] === n[1] * c);
         ok(okMath, id + ': story math does not match the answer: ' + t.prompt + ' = ' + t.answer);
         ok(!/ 1 (bags|boxes|baskets|rows)\b/.test(t.prompt), id + ': one group in a story: ' + t.prompt);
         ok(E.check(t, t.answer).correct, id + ': story answer checks');

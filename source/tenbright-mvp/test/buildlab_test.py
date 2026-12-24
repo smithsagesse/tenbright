@@ -46,7 +46,7 @@ try:
         tile.click(); pg.wait_for_timeout(120)
         card = pg.locator('.dest-card'); assert card.count() == 1
         txt = card.inner_text()
-        for name in ['Bridge Builder', 'Dream House', 'Lemonade Company', 'Garden Plot', 'Building with Math']: assert name in txt, name
+        for name in ['Bridge Builder', 'Dream House', 'Lemonade Company', 'Garden Plot', 'Build with Math']: assert name in txt, name
         pg.locator('.dest-go').click(); pg.wait_for_timeout(150)
         assert pg.evaluate("() => document.querySelectorAll('[data-act=\"projStart\"]').length") == 0, 'projects open before their skills are lit'
         assert pg.locator('.game-card.locked').count() == 5  # the 4 projects and Pip's Path

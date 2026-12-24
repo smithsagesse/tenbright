@@ -8182,4 +8182,11 @@ TBi18n.add("zh", {
 "Finish {N} Number Line warm-ups.": "完成{N}次數線暖身。",
 "The {N}-minute Number Line on the map practices how big numbers are.": "地圖上{N}分鐘的數線練習數的大小。",
 "Play a Number Line warm-up to start your number line.": "玩一次數線暖身，開始你的數線。",
+"kite": "箏形",
+"Race": "賽跑",
+"{P} gets {N} more each week.": "{P}每週再得到{N}個。",
+"How many {T} after {N} weeks?": "{N}週後有多少{T}？",
+"A toy box has {N} layers of cubes.": "一個玩具箱裡有{N}層方塊。",
+"Each layer has {N} rows of {N} cubes.": "每層有{N}排，每排{N}個方塊。",
+"How many cubes fill the box?": "裝滿箱子要多少個方塊？",
 });

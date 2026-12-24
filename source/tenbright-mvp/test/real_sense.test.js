@@ -1,0 +1,18 @@
+// Questions make sense in real life, and every picture shows the same thing as its words (QC review, Dec 24, 2026).
+const E = require('../src/engine.js'), X = require('../src/explain.js');
+let fails = 0, n = 0;
+const check = (name, ok, d) => { n++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : ': ' + d)); if (!ok) fails++; };
+const run = (id, times, test) => { const r = E.makeRng(20261224), bad = []; let hit = 0; for (let i = 0; i < times; i++) { const it = E.generate(id, r), v = test(it); if (v === undefined) continue; hit++; if (v !== true) bad.push(it.prompt + ' ' + JSON.stringify(it.model) + ' ' + v); } return { bad, hit }; };
+const say = (name, res, min) => check(name + ' (' + res.hit + ' questions)', res.hit >= min && !res.bad.length, res.bad.slice(0, 3).join(' | ') || 'only ' + res.hit);
+say('Sharing 30 among 3 children shows 3 groups of 10, not 10 groups of 3', run('DV01', 6000, (it) => { const m = /^(\d+) \w+ are shared equally by (\d+)/.exec(it.prompt); if (!m || it.model.type !== 'divgroups') return undefined; return it.model.groups === +m[2] && it.model.each === +it.answer || 'groups ' + it.model.groups; }), 300);
+say('Dividing into bags of 3 shows groups of 3', run('DV01', 6000, (it) => { if (it.model.type !== 'divgroups' || /shared equally/.test(it.prompt)) return undefined; return it.model.groups === +it.answer || 'groups ' + it.model.groups; }), 100);
+const EX = X.explain || X.explainItem || (X.default && X.default.explain) || (global.TBExplain && global.TBExplain.explain);
+if (EX) say('The check sentence counts the same groups as the question', run('DV01', 4000, (it) => { const m = /shared equally by (\d+)/.exec(it.prompt); if (!m) return undefined; const e = EX(it); if (!e || !e.check) return undefined; return e.check === 'Check: ' + m[1] + ' groups of ' + it.answer + ' make ' + it.a + '.' || e.check; }), 200);
+say('Grams: only things that really weigh a few grams', run('MS07', 6000, (it) => (/grams/.test(it.prompt) && !/kilograms/.test(it.prompt) && /Each of the/.test(it.prompt) ? !/apple|book|pumpkin/.test(it.prompt) || 'too light' : undefined)), 200);
+say('A crayon or a pencil is never longer than a real one', run('MS01', 8000, (it) => { const m = /(inches|centimeters) long is the (crayon|pencil)/.exec(it.prompt); if (!m) return undefined; const max = { inches: { crayon: 4, pencil: 8 }, centimeters: { crayon: 10, pencil: 19 } }[m[1]][m[2]]; return +it.answer <= max || it.answer; }), 300);
+say('A cup of lemonade costs $5 or less', run('FN01', 4000, (it) => { const m = /lemonade at \$(\d+)/.exec(it.prompt); return m ? +m[1] <= 5 || m[1] : undefined; }), 500);
+// a new story keeps the skill
+const tr = (id, k, test) => { const r = E.makeRng(7), bad = []; let hit = 0; for (let i = 0; i < k; i++) { const it = E.makeTransfer(id, r); if (!it) continue; hit++; const v = test(it); if (v !== true) bad.push(it.prompt + ' => ' + it.answer + ' ' + v); } return { bad, hit }; };
+say('Volume: the new story is a box filled in layers', tr('F515', 1500, (it) => { const m = /has (\d+) layers of cubes\. Each layer has (\d+) rows of (\d+) cubes\./.exec(it.prompt); return !!m && m[1] * m[2] * m[3] === +it.answer && it.model.h === +m[1] && it.model.w === +m[2] && it.model.l === +m[3]; }), 1400);
+say('Patterns: the new story uses the rule week after week', tr('F412', 1500, (it) => { const m = /has (\d+) .* gets (\d+) more each week\. How many .* after 4 weeks\?/.exec(it.prompt); return !!m && +m[1] + 4 * m[2] === +it.answer; }), 1400);
+console.log(fails ? fails + ' failed' : 'All ' + n + ' real-sense checks passed'); process.exit(fails ? 1 : 0);

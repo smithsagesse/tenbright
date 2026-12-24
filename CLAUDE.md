@@ -317,8 +317,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   that place teaches in that grade. Kept out: racing a clock, speed, "champion / master / smart / star" labels, notes to adults, outcome claims. A place keeps one name at every grade; his other names are tags.
 - **"Lantern Line" is now "Number Line"** and the third category is **"Thinking and Exploring"** (was Thinking and Discovery); older notes in this file still use the old names. Lanterns are "glowing". A grade with
   no lessons in a place says "For Grade 3 and up · Not part of Grade 1 yet." or "Find it in Grade 3." from the engine (`notHere`). "Light this lantern first: …" stays.
-- **Pip's idea** has a card under the map row (`ideaNote`): the skill, a line or two, "Pip’s tip:" (the skill's own strategy; his make-a-ten words only for AS05) and Listen. PV04's check reads "Check: 238 = 200 + 30 + 8."
+- **Pip's idea** has a card under the map row (`ideaNote`): the skill, a line or two, "Pip’s tip:" (the skill's own strategy; his make-a-ten words only for AS05) and Listen. PV04's check reads "Check: 200 + 30 + 8 = 238."
   Test: `test/map_words_test.py`.
+
+## QC review (owner, Dec 24, 2026: "another in-depth QC review of the entire App"; `docs/content-audit/qc-review-2026-12-24.md`)
+
+- Rules to keep (`test/real_sense.test.js`, `test/random_taps_test.py`, `test/translation_gaps_test.py`, `build.js`): a sharing question shows one group for each child; real things have real sizes, masses and prices; a "new story" needs
+  the skill itself (volume in layers, a pattern used week after week); a sentence with a number inside it is translated whole, then the number is styled (never cut into pieces); translate a name first, then capitalize it (`capWord`);
+  a translation uses only the slots its English line has (the build fails: "{Q}" and "{N}" had been shown to children); steps are joined with `joinSteps`, never `.join(' ')`.
+- Pictures: a clock's numbers are drawn over the long hand, which reaches the minute marks; on a 15 cm ruler 11, 13 and 15 sit one row lower; 0 and 180 sit above the protractor's base line; a picture sits in the middle of its card.
+- Phones up to 430 px: top-bar buttons are icon over word, 64 px (`19-pause.css`); every `svg.mpic` reads left to right in Arabic; Korean never breaks a line inside a word.
 
 ## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
 

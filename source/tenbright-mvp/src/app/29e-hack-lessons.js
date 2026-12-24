@@ -166,7 +166,7 @@
     if (h.st === 3) return HK_TOGETHER; if (h.st === 4) return h.turn.ask; if (h.st === 5) return HK_WHY;
     return h.M.apples && h.moved < 10 - h.M.apples[0] ? hkApplesSay(h.M) : h.M.ask;
   }
-  const hkHow = (h) => (h.st === 4 && h.turn.S ? h.turn.S.L.join(' ') : h.M.it && h.st === 6 ? (plainSteps(h.M.it) || h.M.it.steps).slice(-2).join(' ') : h.turn.it && h.st === 4 ? h.turn.it.steps.join(' ') : '');
+  const hkHow = (h) => (h.st === 4 && h.turn.S ? h.turn.S.L.join(' ') : h.M.it && h.st === 6 ? joinSteps((plainSteps(h.M.it) || h.M.it.steps).slice(-2)) : h.turn.it && h.st === 4 ? joinSteps(h.turn.it.steps) : '');
   function hkCheck(v) {
     const h = view.hk, q = hkQ(h); if (!q || (h.fb && h.fb.done)) return;
     const right = q.it ? E.check(q.it, String(v)).correct : String(v) === q.ans;

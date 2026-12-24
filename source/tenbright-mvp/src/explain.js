@@ -154,7 +154,7 @@
       const meaning = /shared equally/.test(it.prompt) ? ['Sharing equally means every child gets the same number.', a + ' ÷ ' + b + ' tells how many each child gets.']
         : /in each bag/.test(it.prompt) ? ['Each bag holds ' + b + '.', a + ' ÷ ' + b + ' tells how many bags.']
         : ['Dividing is a friend of multiplying.', a + ' ÷ ' + b + ' asks: ' + b + ' times what makes ' + a + '?'];
-      return { meaning, say: ['Think: ' + b + ' times what makes ' + a + '?' + (/=/.test(st[0]) ? ' ' + b + ' × ? = ' + a + '.' : ''), 'Count by ' + b + ' or use a fact you know. ' + st[1]], check: 'Check: ' + q + ' groups of ' + b + ' make ' + a + '.' };
+      return { meaning, say: ['Think: ' + b + ' times what makes ' + a + '?' + (/=/.test(st[0]) ? ' ' + b + ' × ? = ' + a + '.' : ''), 'Count by ' + b + ' or use a fact you know. ' + st[1]], check: 'Check: ' + (/shared equally/.test(it.prompt) ? b + ' groups of ' + q : q + ' groups of ' + b) + ' make ' + a + '.' };
     },
     C105(it) {
       const { a, b } = it, c = a + b, s = Math.min(a, b);

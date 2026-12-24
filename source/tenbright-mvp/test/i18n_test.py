@@ -46,6 +46,9 @@ def no_overflow(page):
 def answer(page):
     if page.locator('[data-act="mwhy"]').count():
         page.locator('[data-act="mwhy"]').first.click(); return
+    for act in ('tCard', 'nToggle'):  # Teach Pip and Many names: tap a card first, or Check stays off
+        if page.locator('[data-act="%s"]' % act).count():
+            page.locator('[data-act="%s"]' % act).first.click(); page.locator('.checkbtn').click(); return
     if page.locator('.choices button[data-act="choose"]').count():
         page.locator('.choices button[data-act="choose"]').first.click()
     elif page.locator('.pad button[data-d="1"]').count():

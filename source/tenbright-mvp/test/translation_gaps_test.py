@@ -8,8 +8,8 @@ JS = """async (l) => { const I = TBi18n; await I.ensure(l); const lines = new Se
   for (const w of ['pip', 'zuri']) { const c = __tbSpeechCorpus(40, w, true, { dataPer: 300, zuriPer: 120 }); c.fixed.concat(c.dynamic).forEach((x) => lines.add(x)); }
   const walk = (o) => { if (typeof o === 'string') { if (/[a-z] /.test(o)) lines.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
   [TBContent, TBEngine.USE_REAL, TBEngine.WAYS, TBEngine.PIP_DID].forEach(walk);
-  const bad = []; for (const u of lines) { I.misses.clear(); I.t(u, l); if (I.misses.size) bad.push(u); }
-  I.misses.clear(); I.t('Zzyzx wuggle flarp today.', l); return [lines.size, bad, I.misses.size]; }"""
+  const bad = [], left = []; for (const u of lines) { I.misses.clear(); const out = I.t(u, l); if (I.misses.size) bad.push(u); if (/[{}⟨⟩]|undefined|NaN/.test(out)) left.push(u + ' => ' + out); }
+  I.misses.clear(); I.t('Zzyzx wuggle flarp today.', l); return [lines.size, bad, I.misses.size, left]; }"""
 fails = 0
 def check(name, ok, detail=''):
     global fails
@@ -19,8 +19,9 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = b.new_page()
     pg.goto('file://%s/dist/test.html#selftest' % ROOT); pg.wait_for_function('() => !!window.__tbSpeechCorpus')
     for lang in ['es', 'fr', 'ht', 'zh', 'ar', 'ko']:
-        n, bad, catches = pg.evaluate(JS, lang)
+        n, bad, catches, left = pg.evaluate(JS, lang)
         check('%s: %d lines, every one translated' % (lang, n), not bad and n > 50000, bad[:9])
+        check('%s: no leftover marker such as {Q} is ever shown' % lang, not left, left[:5])
         check('%s: an untranslated line would be caught' % lang, catches > 0)
     b.close()
 ht = (ROOT / 'src/i18n/ht.js').read_text(encoding='utf8')

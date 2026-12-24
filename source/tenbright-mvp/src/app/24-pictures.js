@@ -307,7 +307,7 @@
     // the sides first, then the numbers with a light outline, so a side never hides the number it points at
     [m.s, m.e].forEach((d, i) => { const [x, y] = P(d, R + 14); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${i ? '#1F5FBF' : '#B3261E'}" stroke-width="5" stroke-linecap="round"></line>`; });
     const halo = 'stroke="#FFF6D6" stroke-width="3" paint-order="stroke"';
-    for (let d = 0; d <= 180; d += 10) { const [ox, oy] = P(d, R - 29), [ix, iy] = P(d, R - 62); g += svgT(ox.toFixed(1), (oy + 6).toFixed(1), d, 18, halo) + `<text x="${ix.toFixed(1)}" y="${(iy + 5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="#3C4654" ${halo}>${180 - d}</text>`; }
+    for (let d = 0; d <= 180; d += 10) { const up = d % 180 ? 0 : 12, [ox, oy] = P(d, R - 29).map((v, i) => v - i * up), [ix, iy] = P(d, R - 62).map((v, i) => v - i * up); /* 0 and 180 sit above the base line, not on it */ g += svgT(ox.toFixed(1), (oy + 6).toFixed(1), d, 18, halo) + `<text x="${ix.toFixed(1)}" y="${(iy + 5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="700" fill="#3C4654" ${halo}>${180 - d}</text>`; }
     g += `<circle cx="${cx}" cy="${cy}" r="6" fill="${INK}"></circle>`;
     const label = T('A protractor with an outer row and an inner row of numbers.') + dataSep() + (m.s === 0 ? T('One side lies on 0 of the outer row.') : T('One side points at ' + m.s + ' on the outer row.')) + dataSep() + T('The other side points at ' + m.e + ' on the outer row.');
     return `<svg class="mpic prot" viewBox="14 6 432 240" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;

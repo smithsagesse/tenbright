@@ -45,6 +45,17 @@ const release = full.replace(/\/\*SELFTEST-START\*\/[\s\S]*?\/\*SELFTEST-END\*\/
 if (/https?:\/\/(?!www\.w3\.org)/.test(release.replace(/<!--[\s\S]*?-->/g, ''))) {
   const m = release.match(/https?:\/\/(?!www\.w3\.org)[^\s"'<)]+/g); throw new Error('external URL in release build: ' + m.slice(0, 5).join(', '));
 }
+// a translation may only use the slots its English line has: "{Q}" or a second "{N}" with nothing to fill it was shown to children (QC, Dec 24, 2026)
+for (const f of fs.readdirSync(path.join(__dirname, 'src/i18n'))) {
+  const re = /^\s*("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")/gm, src = fs.readFileSync(path.join(__dirname, 'src/i18n', f), 'utf8'); let m;
+  while ((m = re.exec(src))) {
+    const k = JSON.parse(m[1]), v = JSON.parse(m[2]), used = {};
+    for (const s of v.match(/\{[NWPTQC]\d*\}/g) || []) {
+      const ty = s[1], ix = s.slice(2, -1), need = ix ? +ix : (used[ty] = (used[ty] || 0) + 1);
+      if (need > (k.match(new RegExp('\\{' + ty + '\\}', 'g')) || []).length) throw new Error('translation slot with nothing to fill it in ' + f + ': ' + k + ' => ' + v);
+    }
+  }
+}
 // Safari before 16.4 (iPhone 6s/7, iPad Air 2, iPad mini 4 on iOS 15) cannot parse regex lookbehind: one would blank the app
 if (/\(\?<[=!]/.test(release)) throw new Error('regex lookbehind in release build (breaks Safari before 16.4)');
 // the page must stand on its own (standards mode, phone viewport, browser-enforced no-outside-connections policy)

@@ -32,6 +32,8 @@
   // percentages and no comparison with an earlier warm-up.
   const LINE_SAY = { hit: 'Bullseye! You found the spot.', nearR: 'So close! The spot is just a little to the right.', nearL: 'So close! The spot is just a little to the left.', farR: 'Here is where it lives. The spot is farther to the right.', farL: 'Here is where it lives. The spot is farther to the left.' };
   const lineVerdict = (li, placed) => { const p = Math.round(E.linePAE(li, placed) * 100); return p <= 4 ? LINE_SAY.hit : LINE_SAY[(p <= 10 ? 'near' : 'far') + (li.target > placed ? 'R' : 'L')]; };
+  // the whole sentence is translated first, then its number is made big: cut into pieces, "Where does" stayed English in every language
+  const lineAsk = (label) => { const s = T('Where does ' + label + ' go?'); return `<span class="tr">${esc(s).replace(/\d[\d,.]*\d(?:\/\d+)?|\d(?:\/\d+)?/, (n) => `<span class="num big-target">${fracHtml(n)}</span>`)}</span>`; };
   const VIEWS = {
     welcome() {
       return `<header class="hero">
@@ -253,7 +255,7 @@
         ${view.dest && DEST[view.dest] ? destCard(view.dest, ch, fg) : ''}${view.music ? musicCard() : ''}
         <div class="map-body" ${view.dest || view.music ? 'inert' : ''}>
         <div class="topbar">
-          <button class="kbtn" data-act="go" data-to="who">${icoBack} ${esc(ch.nickname)}</button>
+          <button class="kbtn" data-act="go" data-to="who">${icoBack} <span class="nick" dir="auto">${esc(ch.nickname)}</span></button>
           <div class="lanterns-lit"><span class="lantern-ico"></span> <span class="num">${litCount(ch)}</span> of ${E.SKILL_ORDER.length} lanterns lit</div>
           <button class="kbtn icon" data-act="pin" data-target="dashboard" aria-label="Grown-ups: enter PIN">${icoLock}</button>
         </div>
@@ -387,7 +389,7 @@
         <h1 class="sr-only">Number Line warm-up</h1>
         <div class="topbar"><button class="kbtn" data-act="lineExit">${icoBack} Map</button><span style="font-weight:800">Number Line · ${L.i + 1} of ${L.items.length}</span><div class="top-end">${pauseBtn()}<button class="kbtn" data-act="say" data-text="${esc('The line goes from ' + li.lo + ' to ' + li.hiLabel + '. Where does ' + li.label + ' go?')}">${icoSpeaker} Listen</button></div></div>
         <div class="panel line-panel">
-          <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `Where does <span class="num big-target">${fracHtml(esc(li.label))}</span> go? Tap the line.`}</p></div></div>
+          <div class="pip-say"><div class="pip-fig pose-${L.checked && pct <= 10 ? 'cheer' : 'point'}">${pipPose(100, !L.checked ? 'point' : pct <= 10 ? 'cheer' : 'encourage', { react: reactNow() })}</div><div class="bubble"><p>${L.checked ? esc(verdict) : `${lineAsk(li.label)} Tap the line.`}</p></div></div>
           <svg class="nl line-svg" viewBox="0 0 ${W} 160" width="${W}" role="img" aria-label="Number line from ${li.lo} to ${li.hiLabel}${placed !== null ? ', marker at ' + (Math.round(placed / step) * step).toLocaleString('en-US', { maximumFractionDigits: 2 }) : ''}" data-act="linePlace" data-lo="${li.lo}" data-hi="${li.hi}" data-pad="${pad}" data-w="${W}">${g}</svg>
           <label class="sr-only" for="line-range">Your marker</label>
           <input id="line-range" class="line-range" type="range" min="${li.lo}" max="${li.hi}" step="${step}" value="${placed === null ? (li.lo + li.hi) / 2 : placed}" ${L.checked ? 'disabled' : ''}>
@@ -658,7 +660,7 @@
         const f = E.slSolidFacts(v.solid), sv = SHP.svg3d(v.solid, { yaw: v.yaw, pitch: v.pitch, show: { hidden: true, vertices: v.hl === 'vertices' }, highlight: v.hl, color: 'teal' });
         const big = sv.replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(solidSay(v.solid))}" `).replace(' aria-hidden="true"', '');
         const parts = SHP.SHAPES_3D[v.solid].curved ? [['faces', 'Faces']] : [['faces', 'Faces'], ['edges', 'Edges'], ['vertices', 'Corners']];
-        play = `<div class="sl-ex">${big}<div class="sl-ex-side"><p class="sl-facts"><b>${esc(f.name.charAt(0).toUpperCase() + f.name.slice(1))}</b><br><span>${esc(f.say)}</span></p>
+        play = `<div class="sl-ex">${big}<div class="sl-ex-side"><p class="sl-facts"><b class="tr">${esc(capWord(f.name))}</b><br><span>${esc(f.say)}</span></p>
           <div class="sl-turn" role="group" aria-label="Turn the shape">${[['L', '←', 'Turn left'], ['U', '↑', 'Tip up'], ['D', '↓', 'Tip down'], ['R', '→', 'Turn right']].map(([d, a, l]) => `<button class="kbtn pl-arrow" data-act="slTurn" data-d="${d}" aria-label="${esc(l)}"><span aria-hidden="true">${a}</span></button>`).join('')}</div>
           <div class="sl-names" role="group" aria-label="Show">${parts.map(([k, l]) => `<button class="kbtn" data-act="slPart" data-k="${k}" aria-pressed="${v.hl === k}">${l}</button>`).join('')}</div></div></div>
           <div class="sl-solids" role="group" aria-label="Solid shapes">${E.SL_SOLIDS.map((id) => `<button class="sl-card" data-act="slSolid" data-id="${id}" aria-pressed="${v.solid === id}" aria-label="${esc(SHP.SHAPES_3D[id].name)}">${SHP.svg3d(id, { size: 64, show: { hidden: false } }).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"')}</button>`).join('')}</div>

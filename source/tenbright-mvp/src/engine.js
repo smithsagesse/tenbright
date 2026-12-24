@@ -981,7 +981,7 @@
       const b = r.int(2, 10), q = r.int(2, 10), a = b * q, k = r.next(), t = r.pick(THINGS);
       const last = b + ' × ' + q + ' = ' + a + ', so ' + a + ' ÷ ' + b + ' = ' + q, model = { type: 'divgroups', groups: q, each: b, left: 0 }, x = { a, b, op: '÷' };
       if (k < 0.4) return num('DV01', a + ' ÷ ' + b + ' = ?', q, { MN4: a - b, M18: q + 1 }, ['Think: ' + b + ' × ? = ' + a + '.', last], model, x);
-      if (k < 0.6) return num('DV01', a + ' ' + t + ' are shared equally by ' + b + ' children. How many does each child get?', q, { MN4: a - b, M15: a + b }, ['Share ' + a + ' into ' + b + ' equal groups.', last], model, x);
+      if (k < 0.6) return num('DV01', a + ' ' + t + ' are shared equally by ' + b + ' children. How many does each child get?', q, { MN4: a - b, M15: a + b }, ['Share ' + a + ' into ' + b + ' equal groups.', last], { type: 'divgroups', groups: b, each: q, left: 0 }, x); // sharing: one group for each child
       if (k < 0.8) return num('DV01', 'There are ' + a + ' ' + t + '. Put ' + b + ' in each bag. How many bags?', q, { MN4: a - b, M15: a + b }, ['How many groups of ' + b + ' make ' + a + '?', last], model, x);
       return num('DV01', 'If ' + b + ' × ' + q + ' = ' + a + ', then ' + a + ' ÷ ' + b + ' = ?', q, { M18: b }, ['Multiplying and dividing are a family.', last], model, x);
     },
@@ -1407,11 +1407,12 @@
     },
     // ===== Money & Wealth Adventures: the math of money =====
     FN01(r) {
-      const n = r.int(2, 9), p = r.int(2, 9), name = r.pick(NAMES);
+      const n = r.int(2, 9), name = r.pick(NAMES); let p = r.int(2, 9);
       if (r.next() < 0.5) {
         const thing = r.pick(['melon', 'notebook', 'kite', 'ball']);
         return num('FN01', 'A ' + thing + ' costs $' + p + '. How much do ' + n + ' ' + thing + 's cost?', n * p, { M15: n + p }, [n + ' ' + thing + 's at $' + p + ' each is ' + n + ' groups of ' + p + '.', n + ' × ' + p + ' = ' + n * p], { type: 'paper', scene: [{ obj: OBJ[thing], n, tag: '$' + p }] });
       }
+      if (p > 5) p -= 4; // a cup of lemonade costs $2 to $5, as in the profit questions
       return num('FN01', name + ' sells ' + n + ' cups of lemonade at $' + p + ' each. How many dollars come in?', n * p, { M15: n + p }, ['Money that comes in is called revenue.', n + ' × ' + p + ' = ' + n * p], { type: 'paper', scene: [{ obj: 'lemonade', n, tag: '$' + p }] });
     },
     FN02(r) {
@@ -1743,7 +1744,7 @@
         if (r.next() < 0.5) return num('MS07', 'How many liters of water are in the jug?', level, {}, ['Each mark on the jug is 1 liter.', 'The water reaches the mark for ' + level + '. So there are ' + level + ' liters.'], { type: 'jug', max, level });
         return num('MS07', 'Zuri pours ' + add + ' more liters into the jug. How many liters are in it now?', level + add, { M14: level - add > 0 ? level - add : null }, ['The jug has ' + level + ' liters now.', level + ' + ' + add + ' = ' + (level + add)], { type: 'jug', max, level });
       }
-      const kg = r.next() < 0.5, unit = kg ? 'kilograms' : 'grams', thing = r.pick(kg ? ['melons', 'pumpkins', 'bags of rice'] : ['pencils', 'erasers', 'apples']);
+      const kg = r.next() < 0.5, unit = kg ? 'kilograms' : 'grams', thing = r.pick(kg ? ['melons', 'pumpkins', 'bags of rice'] : ['pencils', 'erasers', 'erasers']); // real masses: a few grams each (an apple is about 180)
       if (k < 0.6) { const a = r.int(2, 9), n = r.int(2, 9); return num('MS07', 'Each of the ' + thing + ' has a mass of ' + a + ' ' + unit + '. What is the mass of ' + n + ' of them in ' + unit + '?', a * n, { M14: a + n }, ['There are ' + n + ' equal groups of ' + a + ' ' + unit + '.', n + ' × ' + a + ' = ' + a * n], { type: 'paper' }); }
       const a = kg ? r.int(12, 60) : r.int(120, 600), b = kg ? r.int(5, a - 3) : r.int(50, a - 20);
       if (r.next() < 0.5) return num('MS07', 'One box has a mass of ' + a + ' ' + unit + '. Another box has a mass of ' + b + ' ' + unit + '. What is the total mass in ' + unit + '?', a + b, { M14: a - b }, ['Total means put the masses together.', a + ' + ' + b + ' = ' + (a + b)], { type: 'paper' });
@@ -1763,7 +1764,8 @@
     // ===== Phase 7: measurement and geometry =====
     MS01(r) {
       const cm = r.next() < 0.5, max = cm ? 15 : 12, len = r.int(2, max - 2), start = r.next() < 0.5 ? 0 : r.int(1, max - len), end = start + len;
-      const thing = r.pick(['ribbon', 'pencil', 'crayon']), unit = cm ? 'centimeters' : 'inches';
+      let thing = r.pick(['ribbon', 'pencil', 'crayon']); const unit = cm ? 'centimeters' : 'inches';
+      if ((thing === 'crayon' && len > (cm ? 10 : 4)) || (thing === 'pencil' && len > (cm ? 19 : 8))) thing = 'ribbon'; // a real crayon or pencil is not longer than this
       const steps = start === 0 ? ['It starts at 0 and ends at ' + end + '.', 'So it is ' + len + ' ' + unit + ' long.'] : ['It starts at ' + start + ', not at 0.', 'Count the units from ' + start + ' to ' + end + '.', end + ' − ' + start + ' = ' + len];
       return num('MS01', 'How many ' + unit + ' long is the ' + thing + '?', len, { MM1: start ? end : null }, steps, { type: 'ruler', cm, max, start, end });
     },
@@ -2000,6 +2002,9 @@
       else if (op === '−' && a - b === c) prompt = name + ' had ' + a + ' ' + thing + ' and gave away ' + b + '. How many are left?';
       else if (op === '×' && a * b === c && Math.min(a, b) <= 99 && Math.min(a, b) >= 2) { const g = Math.min(a, b), e = Math.max(a, b); prompt = 'There are ' + g + ' ' + r.pick(['bags', 'boxes', 'baskets', 'rows']) + ' with ' + e + ' ' + thing + ' in each. How many ' + thing + ' in all?'; }
       else if (op === '÷' && a === b * c && b >= 2) { let other = r.pick(NAMES); while (other === name) other = r.pick(NAMES); prompt = name + ' has ' + a + ' ' + thing + '. That is ' + b + ' times as many as ' + other + '. How many does ' + other + ' have?'; }
+      // the story must need the skill itself, not only its last sum: layers for volume, a rule used week after week for patterns (QC, Dec 24, 2026)
+      if (skill === 'F515') { const m = it.model; prompt = 'A toy box has ' + m.h + ' layers of cubes. Each layer has ' + m.w + ' rows of ' + m.l + ' cubes. How many cubes fill the box?'; }
+      else if (skill === 'F412') { if (op !== '+') continue; prompt = name + ' has ' + (a - 3 * b) + ' ' + thing + '. ' + name + ' gets ' + b + ' more each week. How many ' + thing + ' after 4 weeks?'; }
       if (!prompt) continue;
       return Object.assign({}, it, { prompt, kind: 'transfer', story: true, from: it.prompt, model: Object.assign({}, it.model, { obj: OBJ[thing] }) });
     }
@@ -3438,7 +3443,7 @@
     for (let k = 0; out.length < (n || RACE_STOPS) && k < 200; k++) {
       const id = r.pick(pool), it = generate(id, r);
       if (it.format !== 'number' && it.format !== 'choice') continue;
-      out.push({ game, skill: id, item: it, prompt: it.prompt, answer: String(it.answer), how: (it.steps || []).slice(-2).join(' ') });
+      out.push({ game, skill: id, item: it, prompt: it.prompt, answer: String(it.answer), how: (it.steps || []).slice(-2).map((x) => (/[.?!]$/.test(x) ? x : x + '.')).join(' ') });
     }
     return out;
   }

@@ -801,6 +801,20 @@
         "UX",
         "EE"
       ]
+    },
+    {
+      "id": "qc-review",
+      "name": "Real-life sense, pictures that match their words, and random taps in every language (QC review)",
+      "since": "2026-12-24",
+      "suites": [
+        "real_sense.test.js",
+        "random_taps_test.py"
+      ],
+      "score": [
+        "EE",
+        "UX",
+        "TQ"
+      ]
     }
   ],
   "retired": []

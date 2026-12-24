@@ -44,7 +44,7 @@ try:
         # 1. on the map, in Thinking and Discovery; the card opens the island
         pg.evaluate("() => window.__tbView('map')"); pg.wait_for_timeout(150)
         t = pg.locator('[data-act="dest"][data-id="island"]'); assert t.count() == 1 and 'Maker Island' in t.inner_text()
-        t.click(); pg.wait_for_timeout(120); assert 'Building and Inventing' in pg.locator('.dest-card').inner_text()
+        t.click(); pg.wait_for_timeout(120); assert 'Build and Create' in pg.locator('.dest-card').inner_text()
         pg.locator('.dest-go').click(); pg.wait_for_timeout(200)
         assert pg.locator('.it-tile').count() == 100
         # 2. materials: locked ones say which skill opens them; they open with that skill

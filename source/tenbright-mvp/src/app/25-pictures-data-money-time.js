@@ -65,12 +65,13 @@
   }
   function rulerHtml(m) {
     const u = m.max > 12 ? 26 : 30, x0 = 21, W = m.max * u + 42, fs = picFs(W), rib = m.cm ? '#C0392B' : '#1F5FBF';
+    const low = m.max > 12 ? 20 : 0, dn = (i) => (low && i > 10 && i % 2 ? low : 0); // 11, 13 and 15 one row lower: side by side they ran together ("101112")
     let g = `<rect x="${x0 + m.start * u}" y="14" width="${(m.end - m.start) * u}" height="26" rx="6" fill="${rib}"></rect>`;
-    g += `<rect x="${x0 - 12}" y="52" width="${m.max * u + 24}" height="62" rx="6" fill="#FFE9A8" stroke="${INK}" stroke-width="2"></rect>`;
-    for (let i = 0; i <= m.max; i++) { const x = x0 + i * u; g += `<line x1="${x}" y1="52" x2="${x}" y2="76" stroke="${INK}" stroke-width="2.5"></line>` + svgT(x, 102, i, fs); if (i < m.max && !m.cm) g += `<line x1="${x + u / 2}" y1="52" x2="${x + u / 2}" y2="66" stroke="${INK}" stroke-width="1.5"></line>`; }
+    g += `<rect x="${x0 - 17}" y="52" width="${m.max * u + 34}" height="${62 + low}" rx="6" fill="#FFE9A8" stroke="${INK}" stroke-width="2"></rect>`;
+    for (let i = 0; i <= m.max; i++) { const x = x0 + i * u; g += `<line x1="${x}" y1="52" x2="${x}" y2="${76 + dn(i)}" stroke="${INK}" stroke-width="2.5"></line>` + svgT(x, 102 + dn(i), i, fs); if (i < m.max && !m.cm) g += `<line x1="${x + u / 2}" y1="52" x2="${x + u / 2}" y2="66" stroke="${INK}" stroke-width="1.5"></line>`; }
     g += `<line x1="${x0 + m.start * u}" y1="40" x2="${x0 + m.start * u}" y2="52" stroke="${INK}" stroke-width="2" stroke-dasharray="3 3"></line><line x1="${x0 + m.end * u}" y1="40" x2="${x0 + m.end * u}" y2="52" stroke="${INK}" stroke-width="2" stroke-dasharray="3 3"></line>`;
     const label = (m.cm ? 'A ruler in centimeters, from 0 to ' : 'A ruler in inches, from 0 to ') + m.max + '. The object starts at ' + m.start + ' and ends at ' + m.end + '.';
-    return `<svg class="mpic" viewBox="0 0 ${W} 124" role="img" aria-label="${esc(label)}">${g}</svg>`;
+    return `<svg class="mpic" viewBox="0 0 ${W} ${124 + low}" role="img" aria-label="${esc(label)}">${g}</svg>`;
   }
   function lengthsHtml(m) {
     const big = Math.max(m.a, m.b), full = 380, wa = Math.max(40, full * m.a / big), wb = Math.max(40, full * m.b / big), ua = unitAb(m.cm);
@@ -136,10 +137,11 @@
     const R = 100, cx = 110, cy = 110, ang = (deg) => (deg - 90) * Math.PI / 180;
     let g = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFFDF6" stroke="#1E2A3B" stroke-width="6"></circle>`;
     for (let k = 0; k < 60; k++) { const a = ang(k * 6), r1 = k % 5 ? R - 8 : R - 14; g += `<line x1="${cx + r1 * Math.cos(a)}" y1="${cy + r1 * Math.sin(a)}" x2="${cx + (R - 3) * Math.cos(a)}" y2="${cy + (R - 3) * Math.sin(a)}" stroke="#1E2A3B" stroke-width="${k % 5 ? 1.5 : 3}"></line>`; }
-    for (let n = 1; n <= 12; n++) { const a = ang(n * 30); g += `<text x="${cx + (R - 30) * Math.cos(a)}" y="${cy + (R - 30) * Math.sin(a) + 8}" text-anchor="middle" font-size="22" font-weight="800" fill="#1E2A3B">${n}</text>`; }
     const ha = ang(((h % 12) + m / 60) * 30), ma = ang(m * 6);
     g += `<line x1="${cx}" y1="${cy}" x2="${cx + 52 * Math.cos(ha)}" y2="${cy + 52 * Math.sin(ha)}" stroke="#1E2A3B" stroke-width="9" stroke-linecap="round"></line>`;
-    g += `<line x1="${cx}" y1="${cy}" x2="${cx + 80 * Math.cos(ma)}" y2="${cy + 80 * Math.sin(ma)}" stroke="#2E86FF" stroke-width="5" stroke-linecap="round"></line><circle cx="${cx}" cy="${cy}" r="7" fill="#1E2A3B"></circle>`;
+    g += `<line x1="${cx}" y1="${cy}" x2="${cx + 91 * Math.cos(ma)}" y2="${cy + 91 * Math.sin(ma)}" stroke="#2E86FF" stroke-width="5" stroke-linecap="round"></line><circle cx="${cx}" cy="${cy}" r="7" fill="#1E2A3B"></circle>`;
+    // the numbers last, with a light outline, so the long hand never crosses out the number it points at
+    for (let n = 1; n <= 12; n++) { const a = ang(n * 30); g += `<text x="${cx + (R - 30) * Math.cos(a)}" y="${cy + (R - 30) * Math.sin(a) + 8}" text-anchor="middle" font-size="22" font-weight="800" fill="#1E2A3B" stroke="#FFFDF6" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${n}</text>`; }
     const next = h === 12 ? 1 : h + 1, num5 = Math.floor(m / 5), extra = m % 5;
     const shortTxt = m === 0 ? 'Short hand at ' + h + '.' : 'Short hand between ' + h + ' and ' + next + '.';
     const longTxt = extra === 0 ? 'Long hand pointing at ' + (num5 || 12) + '.' : 'Long hand ' + extra + (extra === 1 ? ' mark' : ' marks') + ' past ' + (num5 || 12) + '.';
