@@ -3149,6 +3149,7 @@ TBi18n.add("zh", {"Count to {N}":"數到{N}",
 "Games":"遊戲",
 "Here is how.":"方法是這樣的。",
 "Lay the plank":"放上木板",
+"Light this lantern first:":"先點亮這盞燈籠：",
 "Light more lanterns to open it.":"點亮更多燈籠就能打開。",
 "Look at the bottom number of the order.":"看看訂單的分母。",
 "Math games":"數學遊戲",
@@ -7758,4 +7759,5 @@ TBi18n.add("zh", {
 "Can three numbers make more than one fact?": "三個數可以組成不只一個算式嗎？",
 "What do you get when you put two parts together?": "把兩個部分合起來，會得到什麼？",
 "How much is one digit worth?": "一個數字代表多少？",
+"Start with the hundreds rod.": "先看百位的那一桿。",
 });

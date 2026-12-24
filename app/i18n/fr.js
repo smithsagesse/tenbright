@@ -3149,6 +3149,7 @@ TBi18n.add("fr", {"Count to {N}":"Compter jusqu'à {N}",
 "Games":"Jeux",
 "Here is how.":"Voici comment.",
 "Lay the plank":"Pose la planche",
+"Light this lantern first:":"Allume d'abord cette lanterne :",
 "Light more lanterns to open it.":"Allume plus de lanternes pour l'ouvrir.",
 "Look at the bottom number of the order.":"Regarde le nombre du bas de la commande.",
 "Math games":"Jeux de maths",
@@ -7758,4 +7759,5 @@ TBi18n.add("fr", {
 "Can three numbers make more than one fact?": "Trois nombres peuvent-ils former plus d'un calcul ?",
 "What do you get when you put two parts together?": "Qu'obtiens-tu quand tu réunis deux parties ?",
 "How much is one digit worth?": "Combien vaut un chiffre ?",
+"Start with the hundreds rod.": "Commence par la tige des centaines.",
 });
