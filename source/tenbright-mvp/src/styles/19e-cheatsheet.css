@@ -10,3 +10,34 @@
 .cs-subjects { flex-wrap: wrap; gap: 8px; }
 .cs-row .ws-pic { margin: 4px 0; }
 @media print { .cs-page { font-size: 11pt; } .cs-list { gap: 6px; } .cs-name, .cs-hack, .cs-ex { font-size: 11pt; } }
+/* "The Amazing Number Hacks!", Grade 2 (Dec 24, 2026) */
+.nh p { margin: 4px 0; } .nh h4 { font-size: 15pt; margin: 0 0 2px; line-height: 1.25; } .nh h5 { font-size: 13pt; margin: 0 0 4px; }
+.nh .ws-sec h3 { font-size: 16pt; }
+.nh-cover { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: center; margin: 12px 0; } .nh-cover img { border-radius: 50%; flex: none; }
+.nh-cover .ws-title { font-size: 24pt; margin: 0; } .nh-sub { font-size: 14pt; font-weight: 700; }
+.nh-powers, .nh-advs, .nh-missions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 0; margin-top: 8px; align-items: start; }
+.nh-power, .nh-adv, .nh-mission { border: 1.5px solid #555; border-radius: 10px; padding: 10px 12px; break-inside: avoid; page-break-inside: avoid; min-width: 0; }
+.nh .cs-row p { margin: 4px 0; } .nh-kind { display: inline-block; font-weight: 700; font-size: 11.5pt; border: 1.5px solid #000; border-radius: 999px; padding: 0 10px; }
+.nh .cs-hack { background: #FFF3D6; border-radius: 8px; padding: 6px 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nh-steps { margin: 4px 0; padding-inline-start: 1.3em; display: grid; gap: 2px; } .nh-ans { font-size: 14pt; font-weight: 700; }
+.nh-turn { border-top: 1.5px dashed #555; margin-top: 8px; padding-top: 8px; } .nh-ask { display: flex; gap: 8px; align-items: flex-end; } .nh-blank { flex: 1; min-width: 60px; border-bottom: 1.5px solid #000; height: 1.6em; }
+.nh-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.nh-pick { min-width: 72px; min-height: 64px; padding: 4px 16px; font: 700 20px/1.2 inherit; font-family: inherit; background: #fff; border: 2px solid #555; border-radius: 16px; cursor: pointer; }
+.nh-pick[aria-pressed="true"] { border: 4px solid #0052B5; background: #E6F2FF; }
+.nh-say { font-weight: 700; border-inline-start: 4px solid #7E3A0E; padding-inline-start: 8px; } .nh-say.nh-yes { border-color: #0E8A7E; }
+.nh .kbtn, .cs-key .kbtn { background: #fff; border: 2px solid #555; }
+.nh-card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; border: 2px solid #0E8A7E; border-radius: 10px; padding: 8px 12px; font-size: 14pt; }
+.nh-table { border-collapse: collapse; margin: 4px 0; font-size: 13pt; } .nh-table :is(td, th) { border: 1.5px solid #000; padding: 2px 10px; text-align: center; min-width: 56px; } .nh-table th { font-size: 11.5pt; background: #F2F2F7; }
+.nh-table .nh-to td { border: 0; padding: 0; line-height: 1; } .nh-table .nh-hl { background: #FFF3D6; } .nh-table .nh-tr td { font-size: 12pt; border-style: dashed; }
+.nh-charts { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-start; } .nh-charts > div { break-inside: avoid; } .nh-friends td { padding: 0 10px; }
+.nh-check { list-style: none; padding: 0; margin: 4px 0; } .nh-check li { display: flex; gap: 10px; align-items: center; margin: 6px 0; } .nh-check li::before { content: ''; width: 18px; height: 18px; border: 2px solid #000; border-radius: 4px; flex: none; }
+.nh-keep { break-inside: avoid; page-break-inside: avoid; } .nh-end { text-align: center; border: 2px solid #000; border-radius: 12px; padding: 10px; }
+.nh-pic svg.mpic { width: 100%; max-height: none; } .nh-bond svg.mpic { max-width: 220px !important; }
+.nh-table tr:last-child td { border-bottom: 1.5px solid #000; } .nh .ws-pic, .cs-key .ws-pic { overflow: visible; }
+.nh-power:last-child { grid-column: 1 / -1; }
+@media (max-width: 600px) { .nh-powers, .nh-advs, .nh-missions { grid-template-columns: minmax(0, 1fr); } .nh-cover img { width: 56px; height: 56px; } .nh-cover { gap: 8px; } .nh-cover .ws-title { font-size: 19pt; } }
+@media print { .nh-pick { min-width: 0; min-height: 0; font-size: 13pt; border: 1.5px solid #000 !important; background: #fff !important; padding: 2px 14px; border-radius: 999px; } .nh :is(.nh-say, .nh-clue) { display: none; }
+  /* cards run down two columns, so a tall one leaves no gap beside it */
+  .nh-new { break-before: page; page-break-before: always; }
+  .nh-advs { display: block; columns: 2; column-gap: 12px; } .nh-adv { margin: 0 0 10px; }
+  .nh p { margin: 2px 0; } .nh-cover { margin: 4px 0; } .nh-cover img { width: 64px; height: 64px; } .nh-power { padding: 6px 12px; } .nh-power .nh-pic svg.mpic { max-height: 0.8in; } .nh-powers { gap: 8px; } }

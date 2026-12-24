@@ -17,7 +17,7 @@ sp={w:len(next(p for p in P if p['id']=='Z-spoken-'+w)['items']) for w in ('pip'
 def sub(a,b,rx=False):
     global h
     k=len(re.findall(a,h,re.S)) if rx else h.count(a); assert k==1,(k,a[:80]); h=re.sub(a,lambda m:b,h,flags=re.S) if rx else h.replace(a,b)
-sub('copied from the running app on December 22, 2026. Nothing in the app was changed. No page has been reviewed yet.','copied from the running app on December 24, 2026. It includes the approved review fixes, the shorter sentences, the trapezoid definition and the new Shape families questions. The owner can edit any line right here.')
+sub('copied from the running app on December 22, 2026. Nothing in the app was changed. No page has been reviewed yet.','copied from the running app on December 24, 2026. It includes the approved review fixes, the shorter sentences, the trapezoid definition, the Shape families questions and the lock and hint messages from the quality check. The owner can edit any line right here.')
 sub('Also holds the audit method, what could not be reached, and first findings.','Also holds the method, what could not be reached, and what the checks show.')
 sub(r'<dl class="nums">.*?</dl>','<dl class="nums">'+''.join(f'<div><dt>{a}</dt><dd>{n(b)}</dd></div>' for a,b in [('pages and printed sheets',c['pages']),('lines on those pages, shared buttons included',items),('different wordings',c['unique']),('different spoken lines',c['spoken'])])+'</dl>',True)
 sub('>First findings</button>','>What the checks show</button>'); sub('>Review method</button>','>Method</button>')
@@ -51,7 +51,7 @@ for p in P:
 bad={k:x[1] for k,x in seen.items() if not x[0]}; assert all(q[0] in 'FTW' for x in bad.values() for q in x),bad
 sub('OLDCOPY',' This copy of the script was made just before that fix, so it still shows the old openings.' if any('Every digit sits in a place' in x for x in v['T']) else '')
 sub('SUMS',n(len(seen))); sub('FALSE',n(len(bad)))
-from editor import apply; apply(sub)
+from editor import apply; apply(sub,json.load(open(S+'moved.json')) if os.path.exists(S+'moved.json') else {})
 os.makedirs(S+'site',exist_ok=True); open(S+'site/index.html','w',encoding='utf8',newline='').write(h)
 D=lambda o,f:json.dump(o,open(S+'site/'+f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 D(v['T'],'texts.json'); D(v['pages'],'pages.json')

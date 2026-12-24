@@ -229,6 +229,7 @@
       case 'csOpen': stopSpeaking(); csOpen(b.dataset.region, null, b.dataset.adult === '1'); break;
       case 'csGrade': view.cs.grade = +b.dataset.g; view.cs.note = null; render(); break;
       case 'csPrint': csPrint(); break;
+      case 'csPick': case 'csShow': case 'csCheck': nhAct(act, b.dataset.q, b.dataset.v); break;
       case 'csBack': view = { name: view.cs.adult ? 'dashboard' : 'map' }; render(); break;
       case 'wbApp': { const sk = view.wb.skill; startSession('practice', sk); break; }
       case 'wbBack': view = { name: view.wb.adult ? (view.wb.from === 'workbookLib' ? 'workbookLib' : 'dashboard') : (session && session.result ? 'end' : 'map') }; render(); break;

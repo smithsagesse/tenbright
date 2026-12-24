@@ -608,6 +608,19 @@
       ]
     },
     {
+      "id": "number-hacks",
+      "name": "The Amazing Number Hacks!, Grade 2 (the owner's cheat sheet for the Addition Adventure): 5 superpowers, 14 adventures, friendship chart, checklist and 10 missions with clues, on screen and on paper",
+      "since": "2026-12-24",
+      "suites": [
+        "number_hacks_test.py"
+      ],
+      "score": [
+        "PV",
+        "CX",
+        "EE"
+      ]
+    },
+    {
       "id": "cheat-sheets",
       "name": "Cheat sheets: a printable hack sheet for each of the 11 subjects by grade (every skill's hack, an engine example, the subject's Number Hacks), from each subject's map card and the grown-ups page",
       "since": "2026-12-11",

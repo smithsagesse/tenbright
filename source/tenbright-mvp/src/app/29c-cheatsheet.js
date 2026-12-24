@@ -63,7 +63,7 @@
         ${gs.length > 1 ? `<div class="row wb-levels" role="group" aria-label="Grade">${gb}</div>` : ''}
         <div class="row"><button class="kbtn big" data-act="csPrint">Print or save as PDF</button></div>${note}
       </section>
-      <div class="wb-sheets">${wbZh(cheatSheetHtml(cheatSheetPlan(c.region, c.grade)))}</div>
+      <div class="wb-sheets">${wbZh(nhIs(c.region, c.grade) ? numberHacksHtml() : cheatSheetHtml(cheatSheetPlan(c.region, c.grade)))}</div>
     </main>`;
   };
   // the grown-ups page: every subject's cheat sheet, one tap away
