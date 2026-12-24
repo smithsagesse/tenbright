@@ -257,7 +257,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Page-by-page content audit (owner's directive, Dec 22, 2026; `docs/content-audit/README.md`)
 
-- Stage 1 (extraction) done: 1,368 pages, 84,543 lines; viewer https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo (rebuilt Dec 24, 2026 from the fixed app: 1,368 pages, 83,240 lines; people outside the organization are invited to it). Stage 2 (review, scores, proposed rewrites)
+- Stage 1 (extraction) done: 1,368 pages, 84,543 lines; viewer https://claude.ai/artifact/25eF1HWJ9r3N6EjiQX33yo (rebuilt Dec 24, 2026 from the fixed app: 1,368 pages, 83,240 lines; people outside the organization are invited to it). **Since Dec 24 the owner edits lines right on that page** (Edit, Reviewed, Your changes, Change log); "apply my script changes" means: read its `edits` collection and follow the README. Stage 2 (review, scores, proposed rewrites)
   changes nothing in the app; the owner approves the rewrites before stage 5 (implementation).
 - **Stage 2 done (Dec 22, 2026), waiting for the owner's approval:** 67 findings (12 "fix first") and 146 shorter sentences, every page scored:
   `docs/content-audit/tenbright-content-review-2026-12-22.xlsx`, page https://claude.ai/artifact/EALnBp1sXUtHDsKkVq7Mbe. Worst: 64 worksheets print
