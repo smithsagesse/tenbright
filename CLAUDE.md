@@ -327,6 +327,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
   a translation uses only the slots its English line has (the build fails: "{Q}" and "{N}" had been shown to children); steps are joined with `joinSteps`, never `.join(' ')`.
 - Pictures: a clock's numbers are drawn over the long hand, which reaches the minute marks; on a 15 cm ruler 11, 13 and 15 sit one row lower; 0 and 180 sit above the protractor's base line; a picture sits in the middle of its card.
 - Phones up to 430 px: top-bar buttons are icon over word, 64 px (`19-pause.css`); every `svg.mpic` reads left to right in Arabic; Korean never breaks a line inside a word.
+- Answer buttons (`.choices`) are at least 88 px wide on every screen, also in a card that hugs its content (races, hack lessons). A test that fails now and then is traced to its cause, never just run again.
 
 ## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
 

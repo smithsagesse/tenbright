@@ -50,13 +50,19 @@ MATH = r"""() => { const H = __tbHack, bad = []; let n = 0, eq = 0;
 def math():
     with sync_playwright() as p:
         b, pg, errs = page(p); r = pg.evaluate(MATH); b.close()
-    return [(r[0] == 5600 and r[1] > 5000 and not r[3], 'problems, answers and pictures agree: %d problems, %d number sentences, %d wrong %s' % tuple([r[0], r[1], r[3], r[2]])), (not errs, 'no errors: %s' % errs[:2])]
+    with sync_playwright() as p:
+        b, pg, _ = page(p); q = pg.evaluate(SHORT); b.close()
+    return [(q[0] > 5 and not q[1], 'short number answers keep 64 px (%d questions, %d too small %s)' % tuple(q))] + [(r[0] == 5600 and r[1] > 5000 and not r[3], 'problems, answers and pictures agree: %d problems, %d number sentences, %d wrong %s' % tuple([r[0], r[1], r[3], r[2]])), (not errs, 'no errors: %s' % errs[:2])]
 RIGHT = "() => { const h = __tbHack.hk(); return h.st === 3 ? String(h.B.gap.v) : h.st === 4 ? h.turn.ans : h.st === 5 ? h.why.ans : h.M.ans; }"
 def answer(pg, v):
     if pg.locator('[data-act=hkDigit]').count():
         for d in v: pg.locator('[data-act=hkDigit][data-d="%s"]' % d).click()
         pg.locator('[data-act=hkCheck]').click()
     else: pg.evaluate("(v) => [...document.querySelectorAll('[data-act=hkPick]')].find((b) => b.dataset.v === v).click()", v)
+SHORT = """() => { const bad = []; let n = 0; __tbHack.open('AS17');
+  for (let i = 1; i < 60; i++) { const l = __tbHack.lesson('AS17', i); if (!l.turn.choices.every((c) => c.length < 4)) continue; n++; __tbHack.show(4, 0, { turn: l.turn });
+    for (const b of document.querySelectorAll('[data-act=hkPick]')) { const r = b.getBoundingClientRect(); if (r.width < 64 || r.height < 64) bad.push(b.textContent + ' ' + Math.round(r.width)); } }
+  return [n, bad.length, bad.slice(0, 4)]; }"""
 def play(part):
     out = []
     with sync_playwright() as p:

@@ -35,6 +35,11 @@ BAR = r"""() => { const out = [], R = (e) => e.getBoundingClientRect(), bar = do
     for (const h of bar.querySelectorAll('h1, h2, .eyebrow, .dots, strong')) { const g = document.createRange(); g.selectNodeContents(h); const c = R(g); for (const b of bs) { const r = R(b); if (!b.contains(h) && Math.min(c.right, r.right) - Math.max(c.left, r.left) > 2 && Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top) > 2) out.push('title under the button ' + b.textContent.trim()); } } }
   for (const t of document.querySelectorAll('svg text')) if (/^\d+ \d+\/\d+$/.test(t.textContent)) { if (t.getExtentOfChar(0).x > t.getExtentOfChar(t.textContent.indexOf(' ') + 1).x) out.push('mixed number backwards ' + t.textContent); }
   return out; }"""
+SMALL = r"""() => { const out = {}; let n = 0; const c = __tbChild(); for (const k in c.skills) c.skills[k].status = 'mastered';
+  const chk = (w) => { for (const b of document.querySelectorAll('main .choices button, main .pad button, main .checkbtn')) { const r = b.getBoundingClientRect(); if (!r.width) continue; n++; if (r.width < 63.5 || r.height < 63.5) out[w + ' ' + b.textContent.trim().slice(0, 12)] = Math.round(r.width) + ' x ' + Math.round(r.height); } };
+  for (const id of TBEngine.SKILL_ORDER) { __tbShow(id, 0); chk(id); }
+  for (const g of ['bridge', 'pizza', 'detective', 'friends', 'race', 'zrace']) for (let i = 0; i < 20; i++) { __tbGame(g, i); chk('game ' + g); }
+  return [n, out]; }"""
 def run(a):
     lang, width, grade = a
     errs, out, res = collections.Counter(), set(), {}
@@ -62,6 +67,8 @@ def run(a):
             for js in ["__tbView('map')", "__tbChild().nickname = 'Maximilianawwwww', __tbView('map')", "__tbView('island')", "__tbView('shapelab')", "__tbView('games')", "__tbShow('GE05', 0)", "__tbShow('DA06', 0)", "__tbGame('race', 1)", "__tbLinePlotRace()"]:
                 if 'LinePlot' in js: js = "const s = __tbGame('zrace', 5), it = TBEngine.generate('DA06', TBEngine.makeRng(3)); s.rounds[s.i] = { game: 'zrace', skill: 'DA06', item: it, prompt: it.prompt, answer: String(it.answer), how: '' }; __tbSetLang('%s')" % lang
                 pg.evaluate("async () => { %s; await new Promise((r) => requestAnimationFrame(r)); }" % js); res['bar'] += ['%d px %s: %s' % (w, js[:22], x) for x in pg.evaluate(BAR)]
+        # answer buttons are at least 64 px, whatever the answers are ("<" in a race had shrunk to 36 px)
+        pg.set_viewport_size({'width': width, 'height': 800}); res['small'] = pg.evaluate(SMALL)
         b.close()
     return a, res, dict(errs), sorted(out)
 fails = 0
@@ -77,6 +84,7 @@ with ThreadPoolExecutor(3) as ex:
         check('%s: nothing wider than the window, no cut-off button' % w, not (o.get('WIDE') or o.get('CLIP') or o.get('OFFSCREEN')), {k: o.get(k) for k in ('WIDE', 'CLIP', 'OFFSCREEN')})
         check('%s: no request outside the app' % w, not out, out)
         check('%s: top bar and mixed numbers in order from 320 to 430 px' % w, not r['bar'], r['bar'][:6])
+        check('%s: %d answer buttons are 64 px or more' % (w, r['small'][0]), r['small'][0] > 1500 and not r['small'][1], r['small'])
         if lang != 'en':
             check('%s: no English left on any screen' % w, not r['missn'] and not r['solids'] and 'Where' not in r['line'], (r['miss'], r['solids'], r['line']))
 print('%d failed' % fails if fails else 'All random tap checks passed'); sys.exit(1 if fails else 0)
