@@ -72,7 +72,7 @@
     if (res.correct) {
       session.feedback = { ok: true, text: it.format === 'teach' ? 'You taught Pip! ' + it.way.name + '.' : 'Yes! ' + it.truths.map((e) => e + ' = ' + it.n).join(', ') + '. Numbers can be split in many ways.' };
       if (it.format === 'teach') session.twhy = {};
-      react('capo'); sfx('correct'); setTimeout(() => sfx('berimbau'), 260); FX.burst = '.buddy, .pip-say .pip-fig';
+      react('capo'); sfx('correct'); setTimeout(moveSound, 260); FX.burst = '.buddy, .pip-say .pip-fig';
       speak(session.feedback.text + (it.format === 'teach' ? ' ' + TEACH_WHY : ''));
     } else {
       session.tries++;

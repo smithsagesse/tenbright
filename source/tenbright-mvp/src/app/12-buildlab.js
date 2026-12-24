@@ -107,7 +107,7 @@
     if (right) {
       if (session.tries === 0) session.first++;
       session.fb = { ok: true, text: session.tries === 0 ? 'Right!' : 'Right! You used the clue.' };
-      react('capo'); sfx('correct'); setTimeout(() => sfx('berimbau'), 260);
+      react('capo'); sfx('correct'); setTimeout(moveSound, 260);
     } else {
       session.tries++;
       react('tilt'); sfx('clue');

@@ -7,8 +7,8 @@
   const FX = { react: null, phase0: (typeof performance !== 'undefined' ? performance.now() : 0) };
   // a reaction plays once on the next render, then is spent (re-renders while typing never replay it)
   function react(kind) {
-    // every correct answer gets a capoeira combo; three different ones keep it fresh
-    if (kind === 'capo') { FX.capo = ((FX.capo || Math.floor(Math.random() * 3)) % 3) + 1; kind = 'capo' + FX.capo; }
+    // every correct answer gets a capoeira move: ginga into one of five, all five before any comes back (18a-hero-rig.js)
+    if (kind === 'capo') { FX.act = rigNext('pip'); kind = 'capo-' + FX.act; }
     FX.react = { kind, fresh: true };
   }
   const reactNow = () => (FX.react && FX.react.fresh ? FX.react.kind : '');

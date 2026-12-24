@@ -17,6 +17,8 @@
     if (view.name === 'island') { const I = S.children && S.activeChild && child() ? islandData(child()) : null, id = (I && I.quest && I.quest.id) || (view.isl && view.isl.doneId); if (id && E.ISLAND_QUESTS[id].guide === 'zuri') return 'zuri'; }
     return 'pip';
   }
+  // the sound of the move that is playing: a berimbau for Pip's capoeira, chimes for Zuri's light
+  function moveSound() { sfx(guideId() === 'zuri' ? 'spark' : 'berimbau'); }
   const guideName = () => (guideId() === 'zuri' ? 'Zuri' : 'Pip');
   const ZURI_MOOD = { violin: 'violin', cheer: 'spark', proud: 'spark', dance: 'spark', wave: 'wave', encourage: 'calm', think: 'calm', curious: 'calm', point: 'point', idle: 'calm' };
   const sparkShape = (k) => k === 0 ? '<path d="M50 14 L84 74 L16 74 Z"></path>'

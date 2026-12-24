@@ -142,6 +142,7 @@
     window.__tbPip = (size, mood, opts) => pipChar(size, mood, opts);
     window.__tbFlyby = () => flyby();
     window.__tbFinish = () => finishSession();
+    window.__tbRig = { acts: () => Object.fromEntries(Object.entries(RIG_ACTS).map(([w, a]) => [w, Object.fromEntries(Object.entries(a).map(([k, v]) => [k, { len: v.len, ts: v.ts, keys: v.keys, fx: v.fx || null }]))])), pose: rigPose, spec: RIG, now: () => (RIGS.run ? { who: RIGS.run.who, act: RIGS.run.act, t: RIGS.run.t, len: RIGS.run.A.len, on: RIGS.run.el.classList.contains('rig-on'), slow: RIGS.slow } : null), stat: () => ({ frames: RIGS.frames, ms: RIGS.ms, count: RIGS.count || 0, slow: RIGS.slow }), play: (sel, who, act) => playRig(document.querySelector(sel), who, act), seek: (t) => { RIGS.run.t = t; }, stop: rigStop, react: (k) => { react(k); render(); } };
     window.__tbLife = () => ({ anim: animLevel(), react: FX.react, settings: S.settings });
     window.__tbShowMistake = (id) => {
       if (!S.children.length) { const L = makeSample(); S.children.push(L); S.activeChild = L.id; }

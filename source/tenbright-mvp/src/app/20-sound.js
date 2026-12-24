@@ -34,6 +34,8 @@
     whoosh: 'whoosh', land: 'land',
     // berimbau "doing-ding" for a capoeira combo
     berimbau: [[196, 0, 'triangle', 0.55], [220, 0.16, 'triangle', 0.45], [196, 0.42, 'triangle', 0.5], [293.7, 0.58, 'triangle', 0.4]],
+    // Zuri's light: four soft rising chimes
+    spark: [[1046.5, 0, 'sine', 0.3], [1318.5, 0.1, 'sine', 0.3], [1568, 0.2, 'sine', 0.28], [2093, 0.34, 'sine', 0.22]],
     // Pip's piano tune (C major pentatonic, two short phrases)
     piano: [[523.3, 0], [587.3, 0.22], [659.3, 0.44], [784, 0.66], [659.3, 0.88], [784, 1.1], [880, 1.32], [1046.5, 1.6, 'sine', 0.8], [659.3, 1.6, 'sine', 0.4], [784, 1.6, 'sine', 0.4]]
   };

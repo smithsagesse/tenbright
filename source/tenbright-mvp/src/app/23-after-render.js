@@ -17,7 +17,7 @@
     html.classList.toggle('motion-full', lvl === 'full'); html.classList.toggle('motion-gentle', lvl === 'gentle'); html.classList.toggle('motion-still', lvl === 'still');
     // flights and dives are Full-only: one already in the air stops at once when motion is turned down
     if (lvl !== 'full') {
-      document.querySelectorAll('.pip-flyby, .pip-dive').forEach((el) => el.remove()); html.classList.remove('pip-away');
+      rigStop(); document.querySelectorAll('.pip-flyby, .pip-dive').forEach((el) => el.remove()); html.classList.remove('pip-away');
     }
     if (view.name !== VIS.lastView) {
       FX.nextFly = Date.now() + 5000 + Math.random() * 5000; FX.lastInput = Date.now(); FX.idlePlayed = false;
@@ -25,6 +25,7 @@
       VIS.lastView = view.name;
     }
     fitOneLine();
+    rigAfterRender(reactNow());
     if (FX.react) FX.react.fresh = false;
     if (FX.burst) {
       const host = app.querySelector(FX.burst); FX.burst = null;
@@ -72,6 +73,7 @@
   // it never covers the keypad's buttons for input: pointer events pass straight through).
   function galaxyDive(target) {
     if (!target || animLevel() !== 'full' || document.querySelector('.pip-dive')) return false;
+    rigStop();
     const r = target.getBoundingClientRect(); if (!r.width) return false;
     const small = innerWidth < 600, size = small ? 104 : 140;
     const x = Math.max(8, Math.min(innerWidth - size - 8, r.right - size * 0.78));
@@ -92,7 +94,7 @@
       { transform: 'none' }], { duration: 1050, easing: 'cubic-bezier(.5, 0, .6, 1)', fill: 'both' });
     down.onfinish = () => {
       sfx('land'); el.classList.add('landed');
-      setTimeout(() => { svg.classList.add('r-capo' + (1 + Math.floor(Math.random() * 3))); sfx('berimbau'); }, 180);
+      setTimeout(() => { const act = ['meia', 'queixada', 'esquiva', 'cocorinha'][Math.floor(Math.random() * 4)]; svg.classList.add('r-capo-' + act); playRig(svg, 'pip', act, { dive: true }); sfx('berimbau'); }, 180);
       setTimeout(() => {
         // back up the same path he came down: crouch, then launch fist-first
         const up = hero.animate([

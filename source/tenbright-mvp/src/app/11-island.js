@@ -63,7 +63,7 @@
       v.phase = 'done'; v.doneId = I.quest.id; v.fb = res.correct ? { ok: true, text: v.tries ? 'Right! You used the clue.' : 'Right!' } : { ok: false, final: true, text: 'Here is how. ' + f.how };
       I.quest = null; islandSave(ch, I);
       ch.sessions.push({ start: now() - 60000, end: now(), mode: 'island', items: 1, correct: res.correct && v.tries === 0 ? 1 : 0 }); if (ch.sessions.length > 200) ch.sessions.shift(); save();
-      if (res.correct) { sfx('correct'); setTimeout(() => sfx('berimbau'), 260); react('capo'); celebrate({ small: true, badges: [] }); }
+      if (res.correct) { sfx('correct'); setTimeout(moveSound, 260); react('capo'); celebrate({ small: true, badges: [] }); }
       render(); speak(v.fb.text + ' ' + USE_HEAD + ' ' + Q.real); return;
     }
     v.tries++; v.entry = ''; v.fb = { ok: false, text: 'A clue! Look at your build and count again. Try again.' }; sfx('clue'); react('tilt'); render(); speak(v.fb.text);

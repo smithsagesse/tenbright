@@ -173,7 +173,7 @@
       else E.placementRecord(session.ps, res.correct, { format: it.format, response, answer: it.answer, misconception: res.misconception, op: it.op });
       ch.walk = session.ps; save();
       session.feedback = { ok: true, right: res.correct, text: res.correct ? 'Got it!' : 'Thanks! Let\'s keep exploring.' };
-      if (res.correct) { react('capo'); sfx('correct'); setTimeout(() => sfx('berimbau'), 260); }
+      if (res.correct) { react('capo'); sfx('correct'); setTimeout(moveSound, 260); }
       if (res.correct) session.correct++;
       if (res.misconception) { const st = ch.skills[it.skill]; st.misconceptions[res.misconception] = (st.misconceptions[res.misconception] || 0) + 1; }
       render(); return;
@@ -203,7 +203,7 @@
       }
       if (first && it.format !== 'mistake') waysOffer(it);
       if (!first && it.format !== 'mistake') { ch.stats = ch.stats || {}; ch.stats.fixedAfterClue = (ch.stats.fixedAfterClue || 0) + 1; save(); }
-      react('capo'); sfx('correct'); setTimeout(() => sfx('berimbau'), 260); FX.burst = '.buddy, .pip-say .pip-fig';
+      react('capo'); sfx('correct'); setTimeout(moveSound, 260); FX.burst = '.buddy, .pip-say .pip-fig';
       // about one correct answer in three (never twice within 20 s), Pip dives down from the galaxy instead
       if (it.format !== 'mistake' && animLevel() === 'full' && (FX.forceDive || (Math.random() < 0.34 && Date.now() - (FX.lastDive || 0) > 20000))) FX.dive = true;
       speak(session.feedback.text + (session.ways ? ' ' + waysSay() : ''));
