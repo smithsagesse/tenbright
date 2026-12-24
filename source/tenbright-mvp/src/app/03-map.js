@@ -86,7 +86,7 @@
       const open = onGrade.some((x) => ch.skills[x].status !== 'locked');
       const lit = onGrade.filter((x) => LIT.includes(ch.skills[x].status)).length;
       const dim = onGrade.filter((x) => E.dueCheck(ch.skills[x], now())).length;
-      return { open, ids: onGrade, sub: (fg !== 'all' ? `Grade ${fg} · ` : '') + (open ? `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : lightFirst(ch, onGrade, false)) };
+      return { open, ids: onGrade, sub: open ? (fg !== 'all' ? `Grade ${fg} · ` : '') + `${lit} of ${onGrade.length} lanterns lit${dim ? ` · ${dim} to relight` : ''}` : (fg !== 'all' ? `<span>Grade ${fg}</span> · ` : '') + lightFirst(ch, onGrade, false) };
     }
     if (id === 'adventures') { const n = openAdventures(ch).length, t = advVisible().length; return { open: n > 0, sub: n ? `${n} of ${t} adventures open` : lightFirst(ch, advVisible().filter((a) => E.ADVENTURES[a].needs.length === 1).map((a) => E.ADVENTURES[a].needs[0]), true) }; }
     if (id === 'island') { const I = islandData(ch), n = Object.keys(I.done || {}).length; return { open: true, sub: n ? `${n} of ${E.QUEST_ORDER.length} challenges done` : 'Start your island' }; }
@@ -123,7 +123,7 @@
   }
   function destCard(id, ch, fg) {
     const d = DEST[id], st = destState(id, ch, fg), cat = DEST_CATS.find((c) => c.id === d.cat);
-    const go = !st.open ? `<p class="speech">${st.none ? st.sub : st.sub.replace(/^Grade \d+ · /, '')}</p>`
+    const go = !st.open ? `<p class="speech">${st.none ? st.sub : st.sub.replace(/^(<span>)?Grade \d+(<\/span>)? · /, '')}</p>`
       : REGIONS.some((r) => r.id === id) ? `<button class="kbtn big dest-go" data-act="region" data-region="${id}" data-autofocus>Start exploring</button>`
       : d.go ? `<button class="kbtn big dest-go" data-act="go" data-to="${d.go}" data-autofocus>Start exploring</button>`
       : `<button class="kbtn big dest-go" data-act="${d.act}" data-autofocus>Start exploring</button>`;
