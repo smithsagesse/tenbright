@@ -17,7 +17,7 @@ sp={w:len(next(p for p in P if p['id']=='Z-spoken-'+w)['items']) for w in ('pip'
 def sub(a,b,rx=False):
     global h
     k=len(re.findall(a,h,re.S)) if rx else h.count(a); assert k==1,(k,a[:80]); h=re.sub(a,lambda m:b,h,flags=re.S) if rx else h.replace(a,b)
-sub('copied from the running app on December 22, 2026. Nothing in the app was changed. No page has been reviewed yet.','copied from the running app on December 24, 2026. It includes the approved review fixes, the shorter sentences, the trapezoid definition, the Shape families questions and the lock and hint messages from the quality check. The owner can edit any line right here.')
+sub('copied from the running app on December 22, 2026. Nothing in the app was changed. No page has been reviewed yet.','copied from the running app on December 24, 2026. It includes the approved review fixes, the shorter sentences, the trapezoid definition, the Shape families questions, the lock and hint messages, the new Grade 2 cheat sheet and its 14 hack lessons. The owner can edit any line right here.')
 sub('Also holds the audit method, what could not be reached, and first findings.','Also holds the method, what could not be reached, and what the checks show.')
 sub(r'<dl class="nums">.*?</dl>','<dl class="nums">'+''.join(f'<div><dt>{a}</dt><dd>{n(b)}</dd></div>' for a,b in [('pages and printed sheets',c['pages']),('lines on those pages, shared buttons included',items),('different wordings',c['unique']),('different spoken lines',c['spoken'])])+'</dl>',True)
 sub('>First findings</button>','>What the checks show</button>'); sub('>Review method</button>','>Method</button>')

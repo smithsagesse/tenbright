@@ -15,7 +15,7 @@ def g_of(p):
     n = [int(x) for x in re.findall(r'[1-5]', p.get('grade') or '')]
     return min(n) if n else None
 def rank(p):
-    k = 'LQSMFUTN'.find(p['id'][0]) if p['section'].startswith('B') else 0
+    k = 'LKQSMFUTN'.find(p['id'][0]) if p['section'].startswith('B') else 0
     sk = order.get(p.get('skill'), 999); g = g_of(p) or 9
     return (p['section'], g if p['section'][0] in 'BC' else 0, sk if p['section'][0] in 'BC' else 0, k)
 pages = [p for p in D['pages'] if not p['id'].startswith('Z-')]

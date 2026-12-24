@@ -1,5 +1,7 @@
 # turns the script viewer page into one you can edit: Edit on each line, Reviewed on each page, one list of changes
-H=[('December 24, 2026','Pip’s capoeira and Zuri’s superpower now move like real bodies. Locked places name the lantern to light first, and every hint matches its question.'),
+H=[('December 24, 2026','Your Number Hacks Cheat Sheet for Grade 2 is in, with a seven-step lesson for each of its 14 skills. The earlier short sheet stays, and children choose. Two of your lines were corrected: “Trade 10 tens for 1 hundred. That leaves 30.” and “Putting numbers together finds how many in all.”'),
+('December 24, 2026','Counting on now starts at the bigger number in every lesson and cheat sheet, and taking away within 20 is drawn as taking away.'),
+('December 24, 2026','Pip’s capoeira and Zuri’s superpower now move like real bodies. Locked places name the lantern to light first, and every hint matches its question.'),
 ('December 24, 2026','Four lessons no longer say their opening sentence twice (PV04, PV05, AS03 and WP02). Each opens with a question.'),
 ('December 24, 2026','The trapezoid questions were added to the Shape families lesson. Kreyòl now writes “kap” as one word everywhere.'),
 ('December 23, 2026','Your trapezoid definition is used in every lesson and question.'),
