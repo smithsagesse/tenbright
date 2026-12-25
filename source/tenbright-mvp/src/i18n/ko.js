@@ -8704,4 +8704,8 @@ TBi18n.add("ko", {"Count to {N}":"{N}까지 세기",
 "Length times width makes the area: {N} × {Q} = {Q}.": "길이 곱하기 너비는 넓이예요: {N} × {Q} = {Q}.",
 "{N} parts are more than {N} part, so {N}/{N} > {N}/{N}": "{N}조각은 {N}조각보다 많아요. 그래서 {N}/{N} > {N}/{N}",
 "{N} parts are more than {N} parts, so {N}/{N} > {N}/{N}": "{N}조각은 {N}조각보다 많아요. 그래서 {N}/{N} > {N}/{N}",
+"Two circles of the same size.": "크기가 같은 원 두 개.",
+"A small circle and a big circle.": "작은 원 하나와 큰 원 하나.",
+"A table of two patterns.": "두 규칙을 나타낸 표.",
+"The area is {N}.": "넓이는 {N}이에요.",
 });

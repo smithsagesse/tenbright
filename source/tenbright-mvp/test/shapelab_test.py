@@ -106,7 +106,7 @@ with sync_playwright() as p:
         # lessons have plain words, and Fix Pip's mistake works where a clue exists (GE12: counted only the front)
         for sid in ['GE10', 'GE11', 'GE12', 'GE13', 'GE14']:
             n = pg.evaluate("(id) => { window.__tbLesson(id); return window.__tbSession().frames.length; }", sid); assert n >= 3, (sid, n)
-        # 2. the Shape Lab on the map: closed until GE10 is open, then a card, a hub and seven activities
+        # 2. the Shape Lab on the map: closed until GE10 is open, then a card, a hub and eight activities
         pg.evaluate("() => window.__tbView('map')"); pg.wait_for_timeout(150)
         pg.locator('[data-act="dest"][data-id="shapelab"]').click(); pg.wait_for_timeout(150)
         txt = pg.locator('[role="dialog"]').inner_text(); assert 'Shape Lab' in txt and 'Shape Explorer' in txt, txt
@@ -114,7 +114,7 @@ with sync_playwright() as p:
         pg.keyboard.press('Escape')
         open_all(pg)
         pg.evaluate("() => window.__tbView('shapelab')"); pg.wait_for_timeout(150)
-        assert pg.locator('[data-act="slStart"]').count() == 7
+        assert pg.locator('[data-act="slStart"]').count() == 8
         axe(pg, 'shape lab hub ' + scheme)
         pg.evaluate("() => window.__tbSave()")
         before = pg.evaluate("() => { const c = JSON.parse(localStorage.getItem('%s')).children[0]; return { skills: JSON.stringify(c.skills), keys: Object.keys(c).sort() }; }" % KEY)

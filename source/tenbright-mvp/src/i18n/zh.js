@@ -8719,4 +8719,8 @@ TBi18n.add("zh", {
 "Length times width makes the area: {N} × {Q} = {Q}.": "長乘寬就是面積：{N} × {Q} = {Q}。",
 "{N} parts are more than {N} part, so {N}/{N} > {N}/{N}": "{N}份比{N}份多，所以{N}/{N} > {N}/{N}",
 "{N} parts are more than {N} parts, so {N}/{N} > {N}/{N}": "{N}份比{N}份多，所以{N}/{N} > {N}/{N}",
+"Two circles of the same size.": "兩個一樣大的圓。",
+"A small circle and a big circle.": "一個小圓和一個大圓。",
+"A table of two patterns.": "兩個規律的表格。",
+"The area is {N}.": "面積是{N}。",
 });

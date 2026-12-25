@@ -8719,4 +8719,8 @@ TBi18n.add("es", {
 "Length times width makes the area: {N} × {Q} = {Q}.": "Largo por ancho da el área: {N} × {Q} = {Q}.",
 "{N} parts are more than {N} part, so {N}/{N} > {N}/{N}": "{N} partes son más que {N} parte, así que {N}/{N} > {N}/{N}",
 "{N} parts are more than {N} parts, so {N}/{N} > {N}/{N}": "{N} partes son más que {N} partes, así que {N}/{N} > {N}/{N}",
+"Two circles of the same size.": "Dos círculos del mismo tamaño.",
+"A small circle and a big circle.": "Un círculo pequeño y un círculo grande.",
+"A table of two patterns.": "Una tabla con dos patrones.",
+"The area is {N}.": "El área es {N}.",
 });

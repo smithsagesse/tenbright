@@ -8719,4 +8719,8 @@ TBi18n.add("ht", {
 "Length times width makes the area: {N} × {Q} = {Q}.": "Longè fwa lajè fè sifas la: {N} × {Q} = {Q}.",
 "{N} parts are more than {N} part, so {N}/{N} > {N}/{N}": "{N} pati plis pase {N} pati, kidonk {N}/{N} > {N}/{N}",
 "{N} parts are more than {N} parts, so {N}/{N} > {N}/{N}": "{N} pati plis pase {N} pati, kidonk {N}/{N} > {N}/{N}",
+"Two circles of the same size.": "De sèk menm gwosè.",
+"A small circle and a big circle.": "Yon ti sèk ak yon gwo sèk.",
+"A table of two patterns.": "Yon tablo ak de modèl.",
+"The area is {N}.": "Sifas la se {N}.",
 });

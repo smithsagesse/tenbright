@@ -30,11 +30,11 @@
   // (numbers, operators and drawn fractions) is wrapped in a left-to-right island inside the Arabic sentence.
   const MATH_CH = /[\d\s.,()⬚?+\-−×÷=<>\/%R✓]/;
   function isolateMath(rootEl) {
-    const isAtom = (nd) => nd.nodeType === 1 && (nd.classList.contains('frac') || (nd.classList.contains('num') && !/[\u0600-\u06FF]/.test(nd.textContent)));
+    const isAtom = (nd) => nd.nodeType === 1 && (nd.classList.contains('frac') || nd.classList.contains('nw') || (nd.classList.contains('num') && !/[\u0600-\u06FF]/.test(nd.textContent)));
     const hasOp = (t) => /[+\-−×÷=<>]/.test(t) || /\d\s*\/\s*\d|\?\s*\/|\/\s*\?/.test(t);
     const els = [rootEl].concat(Array.from(rootEl.querySelectorAll('*')));
     els.forEach((el) => {
-      if (el.closest('svg, [data-notr], .lang-pick, .mrun, script, style, textarea') || ['INPUT', 'SELECT', 'OPTION', 'BUTTON'].includes(el.tagName) && !el.querySelector('.frac')) return;
+      if (el.closest('svg, [data-notr], .lang-pick, .mrun, script, style, textarea') || ['INPUT', 'SELECT', 'OPTION'].includes(el.tagName) || el.tagName === 'BUTTON' && !el.querySelector('.frac') && !/\d.*[+\-−×÷=<>]/.test(el.textContent)) return;
       const kids = Array.from(el.childNodes);
       if (!kids.some((k) => k.nodeType === 3 && /\d/.test(k.nodeValue)) && !kids.some(isAtom)) return;
       // split text into math and non-math pieces, then group neighbouring math pieces and fractions
