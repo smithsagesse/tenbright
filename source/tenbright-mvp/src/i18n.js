@@ -402,7 +402,7 @@
     [/^Step (\d+): ([\s\S]+)$/, 'Step {N}: {S}'], [/^Let’s solve one together: ([\s\S]+)$/, 'Let’s solve one together: {S}'], [/^Not quite\. Look again: ([\s\S]+)$/, 'Not quite. Look again: {S}'],
     [/^Here it is: ([\s\S]+)$/, 'Here it is: {S}'], [/^Here is why: ([\s\S]+)$/, 'Here is why: {S}'], [/^A clue! ([\s\S]+)$/, 'A clue! {S}'], [/^Nice thinking! ([\s\S]+)$/, 'Nice thinking! {S}'],
     [/^Yes! ([\s\S]+)$/, 'Yes! {S}'], [/^Not quite\. ([\s\S]+)$/, 'Not quite. {S}'], [/^Write the problem: ([\s\S]+)$/, 'Write the problem: {S}'], [/^Pip's idea: ([\s\S]+)$/, "Pip's idea: {S}"], [/^I heard: ([\s\S]+)$/, 'I heard: {S}'], [/^Story numbers: ([\s\S]+)$/, 'Story numbers: {S}'],
-    [/^The answer is ([\s\S]+)$/, 'The answer is {S}'], [/^Look again: ([\s\S]+)$/, 'Look again: {S}'], [/^Next on the map: ([\s\S]+)$/, 'Next on the map: {S}']
+    [/^The answer is ([\s\S]+)$/, 'The answer is {S}'], [/^Look again: ([\s\S]+)$/, 'Look again: {S}'], [/^Next on the map: ([\s\S]+)$/, 'Next on the map: {S}'], [/^You lit ([\s\S]+)!$/, 'You lit {S}!']
   ];
   // sentence ends, plus the seam between a math line and the words after it ("4 + ? = 10 Work it out.")
   // split after a mark, keeping the mark (group 1) and dropping the spaces: the same cuts lookbehind made

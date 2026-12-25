@@ -68,5 +68,5 @@
     } catch (e) { VOICE.listening = false; render(); }
   }
   const micBtn = (label) => voiceOn() ? `<button class="kbtn mic ${VOICE.listening ? 'on' : ''}" data-act="listen" aria-label="${esc(label)}" aria-pressed="${VOICE.listening}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>${VOICE.listening ? 'Listening…' : 'Talk'}</button>` : '';
-  const heardLine = () => VOICE.heard ? `<p class="heard">I heard: <b>${esc(VOICE.heard)}</b></p>` : '';
+  const heardLine = () => VOICE.heard ? `<p class="heard">I heard: <b data-notr>${esc(VOICE.heard)}</b></p>` : '';
 

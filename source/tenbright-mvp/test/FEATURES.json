@@ -829,6 +829,18 @@
         "PA",
         "UX"
       ]
+    },
+    {
+      "id": "screens-translated",
+      "name": "Every screen in the child's language: no button, bubble or heading is left in English, checked by opening every page",
+      "since": "2026-12-25",
+      "suites": [
+        "screens_translated_test.py"
+      ],
+      "score": [
+        "UX",
+        "PV"
+      ]
     }
   ],
   "retired": []

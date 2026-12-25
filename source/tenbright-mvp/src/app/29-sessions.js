@@ -94,6 +94,8 @@
     else if (session.item.useit) speak(USE_HEAD + ' ' + E.USE_REAL[session.item.skill]);
   }
   const USE_HEAD = 'Where will I use this?';
+  // spoken after an answer: a line that ends in a number sentence ("3 × 2 = 6") gets its full stop, so each sentence is translated
+  const useSay = (t, real) => t + (/[.!?]$/.test(t) ? '' : '.') + ' ' + USE_HEAD + ' ' + real;
   const useCard = (it) => it && it.useit && E.USE_REAL[it.skill] ? `<div class="useit"><p class="useit-h">${icoStar} ${USE_HEAD}</p><p class="useit-p">${esc(E.USE_REAL[it.skill])}</p></div>` : '';
 
   // Pip beside every practice question: curious while the child works, thinking with a hint, cheering or proud on a right

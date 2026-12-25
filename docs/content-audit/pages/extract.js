@@ -7,7 +7,7 @@
   const key = (t) => { try { return I.patternOf(t).key; } catch (e) { return t; } };
   const clean = (s) => String(s || '').replace(/[\u2066-\u2069\u200e\u200f]/g, '').replace(/\s+/g, ' ').trim();
   const page = (id, title, section, o) => { P = PAGES[id] || (PAGES[id] = Object.assign({ id, title, section, items: {}, nodes: {}, states: 0, errs: [] }, o || {})); return P; };
-  const add = (type, text, who, src, answer) => {
+  const add = (type, text, who, src, answer) => { if (window.__gap) return;
     text = clean(text); if (!P || !text || !/[\p{L}\p{N}]/u.test(text)) return;
     if (/^[\d.,/]+$/.test(text) && type !== 'Answer choice') return; // keypad digits and bare numbers in pictures
     const k = type + '|' + key(text); const it = P.items[k];
@@ -37,7 +37,7 @@
   // the app translates text node by text node: keep each one, to match the pages against the app's phrase list
   const nodesOf = (el) => { const w = document.createTreeWalker(el, 4); let n; while ((n = w.nextNode())) { const t = clean(n.textContent); if (/\p{L}{2}/u.test(t) && !(n.parentElement && n.parentElement.closest('.twin'))) P.nodes[key(t)] = t; } el.querySelectorAll('[aria-label],[alt],[title],[placeholder],[data-text]').forEach((x) => ['aria-label', 'alt', 'title', 'placeholder', 'data-text'].forEach((a) => { const t = clean(x.getAttribute(a)); if (/\p{L}{2}/u.test(t)) P.nodes[key(t)] = t; })); };
   const BLOCK = 'div,p,ol,ul,li,table,section,h1,h2,h3,h4,form,fieldset,details,svg';
-  function walk(el) { if (el.nodeType === 1 && P) nodesOf(el); walk1(el); }
+  function walk(el) { if (window.__gap) return; if (el.nodeType === 1 && P) nodesOf(el); walk1(el); }
   function walk1(el) {
     if (el.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(el.tagName) || el.classList.contains('twin')) return;
     const al = el.getAttribute('aria-label'), who = speaker();
@@ -219,6 +219,8 @@
     page('Z-spoken-pip', "Pip's lines not seen on a page above", 'H. Lines not tied to one page', { purpose: 'Spoken lines from the recording list that the page run did not reach.', grade: KIDS, subject: 'All', kind: 'Narration', guide: 'Pip' }); PAGES['Z-spoken-zuri'] = null;
   }
   function corpus(who) { const c = fresh(); const r = window.__tbSpeechCorpus(12, who, false); const o = {}; r.fixed.concat(r.dynamic).forEach((t) => { t = clean(t); const k = key(t); if (!o[k]) o[k] = { t, n: 0 }; o[k].n++; }); return { total: r.fixed.length + r.dynamic.length, lines: o }; }
+  // test/screens_translated_test.py: open every screen in another language and note each phrase the app could not translate
+  window.__xLang = (l) => I.ensure(l).then(() => { const o = I.misses.add; window.__gap = {}; I.misses.add = function (x) { const g = window.__gap[x] = window.__gap[x] || [0, '']; g[0]++; g[1] = g[1] || (P && P.id) || '?'; return o.call(this, x); }; S.settings.lang = l; applyLang(l); return I.getLang(); });
   window.__xRun = (part, ids) => { try { S.settings.narrate = false; } catch (e) {} if (part === 'skills') skillPages(ids); else if (part === 'other') otherPages(); else return JSON.stringify(corpus(part)); return JSON.stringify(Object.values(PAGES).filter(Boolean).map((p) => Object.assign({}, p, { items: Object.values(p.items), nodes: Object.values(p.nodes) }))); };
   window.__xIds = () => E.SKILL_ORDER;
 })();

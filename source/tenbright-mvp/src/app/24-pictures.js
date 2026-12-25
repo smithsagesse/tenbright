@@ -150,7 +150,7 @@
           return `<i class="${tk ? 'take' : on ? 'on' : ''}"></i>`;
         }).join('')}</div>`;
       }
-      return `<div class="fbar" role="img" aria-label="${whole > 1 ? whole + ' bars' : 'A bar'} cut into ${b.d} equal parts each, ${hidden ? 'unknown number' : b.n} shaded"><div class="fwholes">${row}</div><span class="flabel num">${fracHtml(b.lab && !reveal ? b.lab : hidden ? '?/' + b.d : b.take && takeOn ? (reveal ? (b.n - b.take) + '/' + b.d : '?/' + b.d) : b.n + '/' + b.d)}</span></div>`;
+      return `<div class="fbar" role="img" aria-label="${b.d === 1 && !hidden && b.n >= 1 ? (whole > 1 ? whole + ' whole bars' : 'A whole bar') + ', all shaded' : `${whole > 1 ? whole + ' bars' : 'A bar'} cut into ${b.d} equal parts each, ${hidden ? 'unknown number' : b.n} shaded`}"><div class="fwholes">${row}</div><span class="flabel num">${fracHtml(b.lab && !reveal ? b.lab : hidden ? '?/' + b.d : b.take && takeOn ? (reveal ? (b.n - b.take) + '/' + b.d : '?/' + b.d) : b.n + '/' + b.d)}</span></div>`;
     }).join('')}</div>`;
   }
   function fracLineHtml(m, jumps, reveal) {

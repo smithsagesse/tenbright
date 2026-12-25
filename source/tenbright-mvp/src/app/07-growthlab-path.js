@@ -52,7 +52,7 @@
     if (res.correct || v.tries >= 1) {
       v.phase = 'done'; v.fb = res.correct ? { ok: true, text: v.tries ? 'Right! You used the clue.' : 'Right!' } : { ok: false, final: true, text: 'Here is how. ' + v.ask.how };
       if (res.correct) { sfx('correct'); celebrate({ small: true, badges: [] }); }
-      render(); speak(v.fb.text + ' ' + USE_HEAD + ' ' + PATH_REAL); return;
+      render(); speak(useSay(v.fb.text, PATH_REAL)); return;
     }
     v.tries++; v.entry = ''; v.fb = { ok: false, text: 'A clue! Count the squares on each arrow. Try again.' }; sfx('clue'); render(); speak(v.fb.text);
   }

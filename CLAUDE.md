@@ -307,6 +307,8 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - **Kreyòl writes "kap" in one word, never "k ap"** (owner, Dec 24, 2026: "Kiyès kap jwe?", "sa kap vini apre", every line). "fèk ap" is another word and stays. `test/translation_gaps_test.py` checks it.
 - **Translation gaps** (`test/translation_gaps_test.py`): about 121,000 spoken and lesson lines are checked in all six languages; one line without a translation fails the
   gate. If `record_lang.py` reports "skipped as untranslated" above 0, a translation is missing: add it before recording.
+- **Every screen in the child's language** (Dec 25, 2026; `test/screens_translated_test.py`, about a minute): the gate opens every page in Spanish (with `docs/content-audit/pages/extract.js`) and fails if a
+  button, bubble or heading stays in English; all six languages must have the same phrases. 14 phrases added (machine-drafted). A line spoken after a number sentence is joined with `useSay`, never with a bare space.
 - **Fix Pip's mistake froze on PV04** (since v22; fixed Dec 22, 2026 at the owner's request): `makeMistake` now passes the question's
   `highlight` on to the picture. `test/mistake_test.py` plays every skill's mistake question from the reason to the right answer.
 
