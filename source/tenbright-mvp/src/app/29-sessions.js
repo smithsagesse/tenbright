@@ -5,6 +5,7 @@
     if (mode === 'learn') {
       session.demo = E.generate(skill, rng);
       if (session.demo.format === 'build') session.demo = E.generate(skill, rng);
+      for (let k = 0; k < 30 && /^MS1[12]$/.test(skill) && session.demo.model.type === 'paper'; k++) session.demo = E.generate(skill, rng); // the worked example shows a picture
       if (session.demo.model.type === 'soroban') session.demo.model = { type: 'blocks', h: Math.floor(session.demo.target / 100), t: Math.floor(session.demo.target / 10) % 10, o: session.demo.target % 10 };
       view = { name: 'learn' };
       react('hello'); sfx('start');

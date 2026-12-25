@@ -815,6 +815,20 @@
         "UX",
         "TQ"
       ]
+    },
+    {
+      "id": "missing-topics",
+      "name": "13 lessons that close gaps in the Common Core list (fractions, fraction stories, expressions, patterns, measuring, shapes) and Draw a Shape",
+      "since": "2026-12-25",
+      "suites": [
+        "missing_topics.test.js",
+        "missing_topics_test.py"
+      ],
+      "score": [
+        "EE",
+        "PA",
+        "UX"
+      ]
     }
   ],
   "retired": []

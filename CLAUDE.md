@@ -75,7 +75,7 @@ The live private link (updated Dec 6, 2026 at the owner's request: version 43 ke
 https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 - A **deterministic math engine**: all problems, answers and worked steps come from code, never from an LLM.
-  It covers 152 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1, and number bonds and division facts since Dec 11), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
+  It covers 165 skills across Grades 1–5 (including money, time, measurement, geometry and the math of money since Nov 26, data, graphs, unit conversion, line plots with fractions, equal shares, liquid volume and mass, and kinds of angles and lines since Dec 1, and number bonds and division facts since Dec 11), with a misconception library (wrong-answer patterns mapped to "clue" feedback).
 - **Discovery Adventure** (Tenbright 2.0 Phase 2, Nov 26, 2026): the adaptive starting walk, framed for the child as a
   number adventure. It starts near the child's school grade (gently, with an easier check, if the parent said math feels
   hard), checks key skills including one or two story problems, asks each in two kinds of question, and stops at 31 questions (25 until Nov 26, 29 until Dec 1; each raise keeps every core check when a spot check is added).
@@ -329,6 +329,16 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 - Phones up to 430 px: top-bar buttons are icon over word, 64 px (`19-pause.css`); every `svg.mpic` reads left to right in Arabic; Korean never breaks a line inside a word.
 - Answer buttons (`.choices`) are at least 88 px wide on every screen, also in a card that hugs its content (races, hack lessons). A test that fails now and then is traced to its cause, never just run again.
 
+## Missing topics (owner, Dec 25, 2026: "Build missing topics")
+
+- 13 new skills close the gaps found by comparing the app with the 126 Common Core standards: GE15 Halves and fourths, WP06 Stories with three numbers (Grade 1); MS11 Estimate lengths, MS12 Measure with two units
+  (2); FR01 Equal fractions, FR02 Compare fractions with the same top or bottom (3); GE16 Right triangles, MS13 Find a missing side (4); FR03 and FR04 fraction stories, FR05 Multiply to get more or less, EX01 Math sentences from words, PT01 Compare two
+  patterns (5). All are leaves appended last: no older skill needs them, the Discovery Adventure does not ask them, saved progress is unchanged. Totals 24, 45, 38, 31, 27 (165 skills).
+- **Draw a Shape**, the Shape Lab's 8th activity (`SL_DRAW`, `drawFacts`, `drawClue` in engine.js; 5 × 5 dots of 64 px): the child taps a corner at a time; a wrong shape gets a clue about what it is. The drawing is not kept.
+- Clues MF13 (kept the same top number), MM7 (counted the other unit), PT1 (added the gap). MF1 and MF2 can now appear from Grade 3, so worksheet codes made before Dec 25 can print other wrong reasons for F301 and F302.
+- Rules to keep: cups are halves, thirds, fourths, sixths or eighths, never fifths; a group in brackets never breaks over two lines (`.nw`); EX01 is never "worked out" on the paper card; the MS11 and MS12 worked example always
+  has a picture; math in an answer button reads left to right in Arabic (`isolateMath` includes buttons). Arabic writes the names بيب and زوري. Tests: `test/missing_topics.test.js`, `test/missing_topics_test.py`.
+
 ## Cheat sheets (owner, Dec 11, 2026: "a cheat sheet hack for each individual subject ... easily accessible and printable")
 
 - One printable sheet per subject (the 11 places on the map) and grade (`src/app/29c-cheatsheet.js`, `19e-cheatsheet.css`, view
@@ -393,7 +403,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 85 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 90 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);

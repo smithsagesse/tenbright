@@ -94,6 +94,7 @@ with sync_playwright() as p:
                 ok(re.sub(r'\W', '', clue.split('. ')[-1])[:20] in re.sub(r'\W', '', fb), sid, c, clue, fb)
             for sid in IDS:
                 n = pg.evaluate("(id) => window.__tbLesson(id)", sid); ok(n >= 3, sid)
+                if sid in ('MS11', 'MS12'): ok(pg.evaluate("() => window.__tbSession().demo.model.type") != 'paper', 'the worked example shows a picture', sid)
                 for f in range(n):
                     pg.evaluate("(f) => window.__tbFrame(f)", f); t = pg.locator('main').inner_text(); ok(not re.search(r'undefined|NaN|\[object', t) and pg.evaluate(fits), sid, f)
                 for _ in range(4):
@@ -137,6 +138,7 @@ with sync_playwright() as p:
                 clip = ph.evaluate("() => [...document.querySelectorAll('.stage-card, .card')].filter((x) => x.scrollWidth > x.clientWidth + 1).length"); ok(clip == 0, 'clipped', w, sid)
         ph.evaluate("() => { window.__tbChild().skills.GE10.status = 'learning'; }"); play_draw(ph)
         ph.evaluate("() => window.__tbView('shapelab')"); ph.locator('[data-act="slStart"][data-id="draw"]').click(); ok(ph.evaluate(fits), 'draw sideways', w)
+        off = ph.evaluate("() => { const a = document.querySelector('.dr-board').getBoundingClientRect(); return (a.left + a.right) / 2 - innerWidth / 2; }"); ok(abs(off) < 2, 'board off center', w, off)
         small = ph.evaluate("() => [...document.querySelectorAll('.dr-dot, .sl-names .kbtn, [data-act=\"drCheck\"]')].map((x) => x.getBoundingClientRect()).filter((r) => r.width < 63.5 || r.height < 63.5).map((r) => Math.round(r.width) + 'x' + Math.round(r.height))"); ok(not small, w, small[:3])
         ph.close()
     b.close()

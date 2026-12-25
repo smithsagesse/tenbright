@@ -188,7 +188,7 @@
 .trio-o .oi { width: 26px; height: 26px; }
 .trio-ring { display: inline-flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: flex-end; border: 4px solid #0052B5; border-radius: 22px; padding: 12px; }
 .trio-sum { flex-basis: 100%; text-align: center; }
-.dr-board { position: relative; display: grid; grid-template-columns: repeat(5, 64px); grid-auto-rows: 64px; justify-content: center; width: 320px; margin: 0 auto; background: #FFFDF6; border-radius: 18px; }
+.dr-board { position: relative; display: grid; grid-template-columns: repeat(5, 64px); grid-auto-rows: 64px; justify-content: center; width: 320px; margin: 0 calc((100% - 320px) / 2); background: #FFFDF6; border-radius: 18px; }
 .dr-board svg { position: absolute; inset: 0; width: 320px; height: 320px; pointer-events: none; }
 .dr-dot { position: relative; width: 64px; height: 64px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
 .dr-dot span { width: 18px; height: 18px; border-radius: 50%; background: #3C4654; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #FFFFFF; }
