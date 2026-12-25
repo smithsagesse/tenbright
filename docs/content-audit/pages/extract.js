@@ -100,8 +100,8 @@
         for (let r = 0; r < 6; r++) attempt(() => { window.__tbShowKind(id, 'transfer'); if (!session.item) return; render(); cap(); answered(r, id); }); for (let i = 0; i < 80; i++) attempt(() => qInfo(E.makeTransfer(id, rng), 'question maker')); }
       if (attempt(() => E.makeStepFill(id, rng))) { page('M-' + id, 'Missing step: ' + K.name, sec, Object.assign({ purpose: 'Find the number missing from one worked step.', kind: 'Question', dynamic: true }, base));
         for (let r = 0; r < 5; r++) attempt(() => { window.__tbShowKind(id, 'stepfill'); if (!session.item) return; render(); cap(); answered(r, id); }); }
-      if (attempt(() => E.makeMistake(id, rng))) { page('F-' + id, "Fix Pip's mistake: " + K.name, sec, Object.assign({ purpose: 'Find what went wrong in worked steps, then give the right answer.', kind: 'Question', dynamic: true }, base));
-        for (let r = 0; r < 8; r++) attempt(() => { if (!E.makeMistake(id, rng)) return; window.__tbShowMistake(id); if (!session.item) return; cap(); answered(r, id); }); }
+      if (attempt(() => Array.from({ length: 10 }).some(() => E.makeMistake(id, rng)))) { page('F-' + id, "Fix Pip's mistake: " + K.name, sec, Object.assign({ purpose: 'Find what went wrong in worked steps, then give the right answer.', kind: 'Question', dynamic: true }, base));
+        for (let r = 0; r < 8; r++) attempt(() => { try { window.__tbShowMistake(id); } catch (e) { return; } /* no mistake to show this time: the app asks an ordinary question */ if (!session.item) return; cap(); answered(r, id); }); }
       page('U-' + id, 'Where will I use this? ' + K.name, sec, Object.assign({ purpose: 'The last lesson question: the skill set in real life.', kind: 'Question', dynamic: true }, base));
       for (let r = 0; r < 4; r++) attempt(() => { window.__tbUseIt(id); cap(); answered(r, id); }); for (let i = 0; i < 40; i++) attempt(() => qInfo(E.useIt(id, rng), 'question maker'));
       if (E.WAYS_PILOT.includes(id)) {
