@@ -656,6 +656,8 @@
         const outline = SHP.svgCompose(comp, v.kind ? v.placed : 0, {}).replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(T('The outline of ' + (/^[aeiou]/.test(rd.whole) ? 'an ' : 'a ') + rd.whole + '.') + (v.placed ? ' ' + T(v.placed + ' ' + (v.placed === 1 ? SHP.COMPOSE[comp].piece : slPl(comp)) + ' placed.') : ''))}" `).replace(' aria-hidden="true"', '');
         play = `<div class="sl-build">${outline}<div class="sl-pal" role="group" aria-label="Pieces">${rd.palette.map((c) => `<button class="kbtn sl-piece" data-act="slPiece" data-c="${c}" ${v.over ? 'disabled' : ''} aria-label="${esc(SL_PIECE_SAY(c))}">${slPieceSvg(c)}</button>`).join('')}</div>
           ${v.over ? '' : `<button class="kbtn" data-act="slReset" ${v.placed ? '' : 'disabled'}>Start over</button>`}</div>`;
+      } else if (v.act === 'draw') {
+        play = drBoard(v);
       } else if (ex) {
         const f = E.slSolidFacts(v.solid), sv = SHP.svg3d(v.solid, { yaw: v.yaw, pitch: v.pitch, show: { hidden: true, vertices: v.hl === 'vertices' }, highlight: v.hl, color: 'teal' });
         const big = sv.replace('<svg ', `<svg class="mpic sq shp" role="img" data-notr aria-label="${esc(solidSay(v.solid))}" `).replace(' aria-hidden="true"', '');

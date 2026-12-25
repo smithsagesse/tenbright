@@ -8,7 +8,7 @@ const parts = (s) => String(s).split(/(?<=[.!?。！？؟])\s*/).map((x) => x.tr
 // near repeats count too: PV04 said "Every digit sits in a place" and then "Each digit sits in a place"
 const plain = (s) => s.toLowerCase().replace(/\bevery\b/g, 'each').replace(/[^\p{L}\p{N}+−×÷= ]/gu, '').trim();
 const ids = Object.keys(content).filter((id) => content[id] && content[id].hook && Array.isArray(content[id].teach));
-ok(ids.length >= 152, 'only ' + ids.length + ' lessons found');
+ok(ids.length >= 165, 'only ' + ids.length + ' lessons found');
 const twice = (lang, tr) => ids.forEach((id) => {
   const c = content[id], said = [c.hook, ...c.teach].map(tr).flatMap(parts);
   const at = said.findIndex((s, i) => i && plain(s) === plain(said[i - 1]));

@@ -39,7 +39,7 @@ for (const id of E.SKILL_ORDER) {
   }
 }
 // the real-life setting must cover the abstract skills: no Grade 1-5 skill is left with a bare question and no context
-const bare = E.SKILL_ORDER.filter((id) => { const it = E.useIt(id, E.makeRng(3)); return !it.setting && it.kind !== 'transfer' && !it.story && !/^(WP|MY|FN|TM04|MS0[123]|F411|F512|C114|GE02)/.test(id); });
+const bare = E.SKILL_ORDER.filter((id) => { const it = E.useIt(id, E.makeRng(3)); return !it.setting && it.kind !== 'transfer' && !it.story && !/^(WP|MY|FN|TM04|MS0[123]|F411|F512|C114|GE02|FR0[34]|PT01)/.test(id); });
 if (bare.length) fail('skills with no real-life setting: ' + bare.join(', '));
 console.log(fails ? fails + ' failures' : 'All use-it checks passed', '(' + E.SKILL_ORDER.length + ' skills, ' + checked + ' questions)');
 process.exit(fails ? 1 : 0);

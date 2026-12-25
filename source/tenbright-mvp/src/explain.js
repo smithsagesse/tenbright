@@ -1191,6 +1191,25 @@
     }
   });
 
+  // ---------- the missing topics (Dec 25, 2026) ----------
+  // the engine's steps for these skills are already plain words, so each builder adds what the numbers mean and a check
+  const plain = (n, meaning, check) => (it) => (it.steps.length !== n && n ? null : { meaning, say: it.steps.slice(), check: check ? check(it) : null });
+  Object.assign(B, {
+    FR01: plain(2, ['Equal fractions cover the same amount.', 'Smaller parts need a bigger count.'], (it) => (it.format === 'number' && it.eqf ? 'Check: do the two bars line up?' : null)),
+    FR02: plain(2, ['The bottom number tells the size of the parts.', 'The top number tells how many parts.'], (it) => (it.wholes ? null : 'Check: look at how much of each picture is shaded.')),
+    FR03: plain(0, ['To add or subtract, the pieces must be the same size.'], (it) => (it.sum ? 'Check: ' + it.answer + ' ' + inverse(it.op) + ' ' + it.b + ' = ' + it.a + '.' : 'Check: compare each cup with a half.')),
+    FR04: plain(0, ['"Part of a part" and "equal groups" both mean multiply.'], (it) => (it.of ? 'Check: ' + it.b + ' × ' + it.of[1] + ' = ' + it.of[2] + '.' : it.days ? 'Check: count the shaded parts in the bars.' : 'Check: count the parts that are shaded twice.')),
+    FR05: plain(2, ['Times 1 keeps a number the same.', 'So ask: is the fraction more or less than 1?']),
+    EX01: plain(2, ['Parentheses show what to do first.'], (it) => (it.words ? 'Check: read it back. Does it match the words?' : null)),
+    PT01: plain(2, ['Read the two patterns row by row.'], (it) => 'Check: try the next row too.'),
+    GE15: plain(2, ['Equal shares are parts that are all the same size.', '2 equal shares are halves. 4 equal shares are fourths.'], () => 'Check: would each share be fair if you shared it?'),
+    WP06: plain(2, ['This story has three numbers.', 'You can add them in any order.'], () => 'Check: did you use all three numbers?'),
+    MS11: plain(2, ['To estimate is to make a careful guess.', 'Think of something you know that is about that long.'], () => 'Check: does your guess make sense?'),
+    MS12: plain(2, ['You can measure one thing with two units.', 'Short units need a bigger count.'], () => 'Check: longer unit, smaller number.'),
+    GE16: plain(2, ['A right triangle has one right angle.', 'A right angle is a square corner.'], () => 'Check: hold the corner of a paper in each corner.'),
+    MS13: plain(2, ['Area is length times width.', 'We know the area and one side.'], (it) => 'Check: ' + it.side[1] + ' × ' + it.side[0] / it.side[1] + ' = ' + it.side[0] + '.')
+  });
+
   function explain(item) {
     // Fix Pip's mistake questions show Pip's own wrong work, so they keep the engine's steps
     if (!item || !item.steps || item.format === 'mistake') return null;

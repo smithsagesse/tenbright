@@ -153,6 +153,10 @@
       case 'slChoose': slChoose(b.dataset.k); break;
       case 'slPiece': slPiece(b.dataset.c); break;
       case 'slReset': slReset(); break;
+      case 'drDot': drDot(+b.dataset.i); break;
+      case 'drUndo': drUndo(false); break;
+      case 'drClear': drUndo(true); break;
+      case 'drCheck': drCheck(); break;
       case 'slNext': slNext(); break;
       case 'slTurn': slTurn(b.dataset.d); break;
       case 'slSolid': slSolid(b.dataset.id); break;

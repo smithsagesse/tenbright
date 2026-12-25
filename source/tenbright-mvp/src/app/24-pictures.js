@@ -236,7 +236,7 @@
   }
   // a picture box, or nothing when the question has no picture
   const modelBox = (html) => (html.trim() ? `<div class="model">${html}</div>` : '');
-  const NEW_MODELS = new Set(['bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['twopies', 'estimate', 'twounits', 'tri', 'twopat', 'bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
@@ -376,6 +376,55 @@
     if (m.show) g += svgT(vx + 58 * Math.cos(rad(m.rot + m.a / 2)), vy - 58 * Math.sin(rad(m.rot + m.a / 2)) + 6, m.a + '°', 18);
     const label = m.show ? 'An angle of ' + m.a + ' degrees.' : m.a === 90 ? 'An angle with a square corner mark.' : 'An angle with two straight sides.';
     return `<svg class="mpic sq" viewBox="0 0 260 190" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // ---------- the missing topics (Dec 25, 2026) ----------
+  // two round pizzas side by side, each cut into equal parts with some shaded: the same size, or a small one and a big one
+  function twoPiesHtml(m) {
+    const pie = (p, cx, cy) => {
+      let g = '';
+      for (let i = 0; i < p.d; i++) {
+        const at = (a) => { const t = (a * 360 / p.d - 90) * Math.PI / 180; return (cx + p.r * Math.cos(t)).toFixed(1) + ' ' + (cy + p.r * Math.sin(t)).toFixed(1); };
+        g += `<path d="M${cx} ${cy} L${at(i)} A${p.r} ${p.r} 0 0 1 ${at(i + 1)} Z" fill="${i < p.n ? '#F2A33A' : '#FFF3D6'}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"></path>`;
+      }
+      return g;
+    };
+    const say = (p) => T('A circle is cut into ' + p.d + ' equal parts, and ' + p.n + (p.n === 1 ? ' is shaded.' : ' are shaded.'));
+    const label = [T(m.a.r === m.b.r ? 'Two circles of the same size.' : 'A small circle and a big circle.'), say(m.a), say(m.b)].join(dataSep());
+    return `<svg class="mpic" viewBox="0 0 300 150" role="img" data-notr aria-label="${esc(label)}">${pie(m.a, 75, 75)}${pie(m.b, 222, 75)}</svg>`;
+  }
+  // a blue ribbon with its length and a longer red ribbon without one: how many blue ones fit along it?
+  function estimateHtml(m) {
+    const full = 300, u = full / m.m, fs = 20;
+    const g = `<rect x="10" y="10" width="${u}" height="40" rx="8" fill="#1F5FBF"></rect><text x="${10 + u / 2}" y="37" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#FFFFFF">${m.a} ${unitAb(m.cm)}</text><rect x="10" y="66" width="${full}" height="40" rx="8" fill="#B3261E"></rect><text x="${10 + full / 2}" y="93" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#FFFFFF">?</text>`;
+    const label = T('Two ribbons.') + dataSep() + T('The red ribbon is about ' + m.m + ' times as long as the blue ribbon.');
+    return `<svg class="mpic" viewBox="0 0 320 116" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+  }
+  // one thing measured twice: a row of long blocks and a row of cubes under it
+  function twoUnitsHtml(m) {
+    const W = 300, x0 = 10, row = (n, y, h, fill) => Array.from({ length: n }, (_, i) => `<rect x="${(x0 + i * W / n).toFixed(1)}" y="${y}" width="${(W / n).toFixed(1)}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="2.5"></rect>`).join('');
+    const tip = m.thing === 'pencil' ? 22 : 0;
+    let g = `<rect x="${x0}" y="8" width="${W - tip}" height="26" rx="${m.thing === 'ribbon' ? 4 : 10}" fill="${{ pencil: '#F4C542', crayon: '#2D6FD1', ribbon: '#C0392B' }[m.thing]}" stroke="${INK}" stroke-width="2.5"></rect>`;
+    if (tip) g += `<path d="M${x0 + W - tip} 8 l${tip} 13 l-${tip} 13 Z" fill="#F6E1B8" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"></path>`;
+    g += row(m.big, 50, 26, '#CDEBDD') + row(m.small, 92, W / m.small > 26 ? 26 : W / m.small, '#FFE7A8');
+    const label = [T('A ' + m.thing + ' with a row of long blocks and a row of cubes under it.'), T('The long blocks: ' + m.big + '.'), T('The cubes: ' + m.small + '.')].join(dataSep());
+    return `<svg class="mpic" viewBox="0 0 320 126" role="img" data-notr aria-label="${esc(label)}">${g}</svg>`;
+  }
+  // a triangle from one corner of a degrees between sides p and q; a square corner gets its mark
+  function triHtml(m) {
+    const rad = (d) => d * Math.PI / 180, r0 = rad(m.rot), r1 = rad(m.rot + m.a);
+    let P = [[0, 0], [m.p * Math.cos(r0), -m.p * Math.sin(r0)], [m.q * Math.cos(r1), -m.q * Math.sin(r1)]];
+    const mid = (k) => (Math.min(...P.map((v) => v[k])) + Math.max(...P.map((v) => v[k]))) / 2, dx = 120 - mid(0), dy = 105 - mid(1);
+    P = P.map(([x, y]) => [x + dx, y + dy]);
+    let g = `<polygon points="${P.map((v) => v.map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="#D9CCF5" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></polygon>`;
+    if (m.a === 90) { const s = 18, a = [Math.cos(r0), -Math.sin(r0)], b = [Math.cos(r1), -Math.sin(r1)], at = (i, j) => (P[0][0] + s * (i * a[0] + j * b[0])).toFixed(1) + ' ' + (P[0][1] + s * (i * a[1] + j * b[1])).toFixed(1); g += `<path d="M${at(1, 0)} L${at(1, 1)} L${at(0, 1)}" fill="none" stroke="#1F5FBF" stroke-width="3.5"></path>`; }
+    const label = m.a === 90 ? 'A triangle with a square corner mark.' : m.a > 90 ? 'A triangle with one corner wider than a square corner.' : 'A triangle with 3 corners narrower than a square corner.';
+    return `<svg class="mpic sq" viewBox="0 0 240 210" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // two patterns side by side: the first four rows, then the asked row
+  function twoPatHtml(m) {
+    const rows = [0, 1, 2, 3].map((i) => [i * m.x, i * m.y]).concat(m.at ? [[m.at, '?']] : []);
+    const label = [T('A table of two patterns.')].concat(rows.map(([a, b]) => (b === '?' ? T(a + ': not known.') : T(a + ': ' + b + '.')))).join(dataSep());
+    return `<div class="dg-conv" role="img" data-notr aria-label="${esc(label)}"><table aria-hidden="true"><tr><th>${esc(T('Pattern A'))}</th><th>${esc(T('Pattern B'))}</th></tr>${rows.map(([a, b]) => `<tr${b === '?' ? ' class="ask"' : ''}><td class="num">${a}</td><td class="num">${b}</td></tr>`).join('')}</table></div>`;
   }
   // two lines: parallel, perpendicular or neither
   function linesHtml(m) {

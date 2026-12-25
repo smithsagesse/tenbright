@@ -235,6 +235,10 @@
         Object.values(E.SL_SORTS).forEach((S) => S.pool().forEach((id) => { const rd = { solid: !!S.solid }, it = { id, bin: S.bin(id) }; F('A clue! ' + slSortWhy(rd, it)); F('Here is how. ' + slSortWhy(rd, it) + ' It goes in: ' + S.bins[it.bin] + '.'); }));
         for (let k = 0; k < 120; k++) { const m = E.slMissing(rng, 1 + (k % 2)); F('Here is how. ' + m.how); const q = E.slReal(rng); F(q.prompt); F(E.SHAPE_ACTS.real.goal + ' ' + q.prompt); F('Right! ' + q.how); F('Here is how. ' + q.how); }
         Object.keys(E.SL_BUILD).forEach((w) => { const pr = 'Fill the ' + w + '. Use one kind of piece.'; F(pr); F(E.SHAPE_ACTS.builder.goal + ' ' + pr); E.SL_BUILD[w].forEach((c) => F('You filled the ' + w + ' with ' + SHP.COMPOSE[c].n + ' ' + slPl(c) + '!')); });
+        Object.values(E.SL_DRAW).forEach((d) => { F(d.say); F(E.SHAPE_ACTS.draw.goal + ' ' + d.say); });
+        ['A shape needs 3 corners or more. Tap more dots.', 'Two sides cross or touch. Go around the outside of your shape.', 'One corner is on a straight line. A corner has to turn.', 'All 4 corners must be square corners, like the corners of a page.', 'Make one square corner, like the corner of a page.', 'Your shape has a square corner. Slant the sides more.', 'All 4 sides of a square are the same length. Count the spaces.', 'Parallel sides go the same way and never meet. Make 2 sides like that.'].forEach((t) => F('A clue! ' + t));
+        F('Here is how. This is one shape that works.');
+        for (let k = 3; k <= 25; k++) { if (k < 7) F('Yes! Your shape has ' + k + ' sides and ' + k + ' corners.'); [3, 4, 5, 6].forEach((g) => { if (g !== k) F('A clue! Your shape has ' + k + ' sides. This one needs ' + g + '.'); }); }
         E.SL_SOLIDS.forEach((id) => { const f = E.slSolidFacts(id); F(f.name + '. ' + f.say); if (id === 'cube') F(E.SHAPE_ACTS.explorer.goal + ' ' + f.say); });
         for (let k = 1; k <= E.SL_SOLIDS.length; k++) F('You explored ' + k + ' solid shapes.' + ' ' + USE_HEAD + ' ' + SL_REAL.explorer);
       }

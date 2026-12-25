@@ -112,6 +112,10 @@
     SH3: { name: 'Counted only the pieces shown', parent: 'Counts the pieces already in the picture instead of how many fill the whole shape.', clue: 'A clue! Imagine filling the whole outline. How many pieces fit?' },
     MM6: { name: 'Multiplied to a bigger unit', parent: 'Multiplies when changing to a bigger unit, so the number grows instead of shrinking.', clue: 'A clue! A bigger unit needs fewer of them. Divide.' },
     DG3: { name: 'Left out a group', parent: 'Leaves out one group when finding how many in all.', clue: 'A clue! In all means every group. Did you add them all?' },
+    // the missing topics (Dec 25, 2026)
+    MF13: { name: 'Kept the same top number', parent: 'Keeps the top number the same when the parts get smaller, so the amount changes.', clue: 'A clue! The parts got smaller. It takes more of them to cover the same amount.' },
+    MM7: { name: 'Counted the other unit', parent: 'Counts the small units when the question asks for the big ones, or the big ones when it asks for the small ones.', clue: 'A clue! Look at the unit in the question. Count only that one.' },
+    PT1: { name: 'Added the gap instead of multiplying', parent: 'Adds the same gap between two patterns, when one pattern is a number of times as big as the other.', clue: 'A clue! The gap keeps growing. How many times as big is each number in B?' },
     MO1: { name: 'Left to right only', parent: 'Works from left to right and ignores parentheses or the order of operations.', clue: 'A clue! Parentheses first, then times, then plus and minus.' }
   };
 
@@ -307,7 +311,22 @@
     NB01: S('Number bonds to 10', 'river', ['C102'], '1.OA.C.6'),
     NB02: S('Number bonds to 20', 'river', ['NB01', 'C104'], '2.OA.B.2'),
     // Phase 3 (Dec 11, 2026): division facts as a friend of multiplying (3.OA.A.2, 3.OA.B.6, 3.OA.C.7); a new leaf
-    DV01: S('Division facts within 100', 'orchard', ['MU13'], '3.OA.C.7')
+    DV01: S('Division facts within 100', 'orchard', ['MU13'], '3.OA.C.7'),
+    // The missing topics (owner, Dec 25, 2026: "Build missing topics"): the Common Core standards the map did not teach yet.
+    // New leaves appended last: no older skill needs them, so saved progress and the Discovery Adventure do not change.
+    FR01: S('Equal fractions', 'falls', ['F302'], '3.NF.A.3'),
+    FR02: S('Compare fractions with the same top or bottom', 'falls', ['FR01'], '3.NF.A.3'),
+    FR03: S('Fraction stories: add and take away', 'falls', ['F511'], '5.NF.A.2'),
+    FR04: S('Fraction stories: multiply', 'falls', ['F513'], '5.NF.B.6'),
+    FR05: S('Multiply to get more or less', 'falls', ['F513'], '5.NF.B.5'),
+    EX01: S('Math sentences from words', 'village', ['F501'], '5.OA.A.2'),
+    PT01: S('Compare two patterns', 'village', ['F412'], '5.OA.B.3'),
+    GE15: S('Halves and fourths', 'shapes', ['GE10'], '1.G.A.3'),
+    WP06: S('Stories with three numbers', 'bridge', ['C106', 'C114'], '1.OA.A.2'),
+    MS11: S('Estimate lengths', 'workshop', ['MS01'], '2.MD.A.3'),
+    MS12: S('Measure with two units', 'workshop', ['MS01'], '2.MD.A.2'),
+    GE16: S('Right triangles', 'shapes', ['GE07'], '4.G.A.2'),
+    MS13: S('Find a missing side', 'workshop', ['MS04', 'MU13'], '4.MD.A.3')
   };
   const SKILLS = Object.assign({}, SKILLS_G1, SKILLS_CORE, SKILLS_G3F, SKILLS_G4, SKILLS_G5, SKILLS_P7, SKILLS_DA);
   const SKILL_ORDER = Object.keys(SKILLS);
@@ -1816,6 +1835,213 @@
     }
   });
 
+  // ===== The missing topics (Dec 25, 2026) =====
+  // real things with a sensible length; the wrong choices are ten times off or use the wrong unit (Grade 2 estimating)
+  const ESTIMATES = [
+    ['a new crayon', '4 inches', ['4 feet', '40 inches']], ['a new pencil', '19 centimeters', ['19 meters', '2 centimeters']],
+    ['a teaspoon', '6 inches', ['6 feet', '60 inches']], ['a school bus', '40 feet', ['40 inches', '4 feet']],
+    ['a bed', '6 feet', ['6 inches', '60 feet']], ['a car', '15 feet', ['15 inches', '150 feet']],
+    ['a paper clip', '3 centimeters', ['3 meters', '30 centimeters']], ['a baseball bat', '3 feet', ['3 inches', '30 feet']],
+    ['a classroom', '9 meters', ['9 centimeters', '90 meters']], ['your thumb', '4 centimeters', ['4 meters', '40 centimeters']]
+  ];
+  const UNIT_LOOK = { inches: 'An inch is about as long as a bottle cap is wide.', feet: 'A foot is about as long as a big shoe.', centimeters: 'A centimeter is about as wide as a small finger.', meters: 'A meter is about as long as a big step.' };
+  const TRI_FACTS = [
+    ['Can a right triangle have 2 sides of the same length?', 'Yes', 'The 2 sides that make the square corner can be the same length.', { a: 90, p: 110, q: 110, rot: 0 }],
+    ['Can a triangle have 2 right angles?', 'No', 'With 2 square corners, two sides never meet. So it cannot close.', { a: 90, p: 120, q: 70, rot: 0 }],
+    ['Does every right triangle have perpendicular sides?', 'Yes', 'Its square corner is made by 2 perpendicular sides.', { a: 90, p: 70, q: 125, rot: 0 }],
+    ['Do all triangles have a right angle?', 'No', 'Some triangles have no square corner at all.', { a: 60, p: 120, q: 120, rot: 0 }]
+  ];
+  const partsWord = (n) => n + (n === 1 ? ' part' : ' parts');
+  Object.assign(GEN, {
+    FR01(r) {
+      const k0 = r.next(), [d, D] = r.pick([[2, 4], [2, 6], [2, 8], [3, 6], [4, 8]]), k = D / d, n = r.int(1, d - 1), N = n * k;
+      if (k0 < 0.4) return num('FR01', n + '/' + d + ' = ?/' + D, N, { MF13: n, MF1: n + D - d }, ['Cut each part into ' + k + ' equal parts. The bars still cover the same amount.', n + ' × ' + k + ' = ' + N], { type: 'fracbar', bars: [{ n, d }, { n: N, d: D, ask: true }] }, { eqf: [n, d, N, D] });
+      if (k0 < 0.6) return num('FR01', N + '/' + D + ' = ?/' + d, n, { MF1: N - D + d > 0 ? N - D + d : null }, ['Every ' + k + ' small parts make 1 bigger part.', N + ' ÷ ' + k + ' = ' + n], { type: 'fracbar', bars: [{ n: N, d: D }, { n, d, ask: true }] }, { eqf: [N, D, n, d] });
+      if (k0 < 0.8) {
+        const w = r.int(1, 3), e = r.pick(w === 1 ? [2, 3, 4, 6, 8] : w === 2 ? [1, 2, 3, 4] : [1, 2, 4]);
+        if (e === 1) return num('FR01', w + ' = ?/1', w, {}, ['The bottom number is 1, so each part is 1 whole.', w + ' wholes are ' + w + '/1, so the top number is ' + w], { type: 'fracbar', bars: [{ n: w, d: 1, lab: '?/1' }] }, { eqf: [w, 1, w, 1] });
+        return num('FR01', w + ' = ?/' + e, w * e, { MF13: w }, ['Cut each whole into ' + e + ' equal parts.', w + ' × ' + e + ' = ' + w * e], { type: 'fracbar', bars: [{ n: w, d: 1 }, { n: w * e, d: e, ask: true }] }, { eqf: [w, 1, w * e, e] });
+      }
+      const same = r.next() < 0.5, M = same ? N : N > 1 && (N + 1 >= D || r.next() < 0.5) ? N - 1 : N + 1;
+      return textChoice('FR01', 'Are ' + n + '/' + d + ' and ' + M + '/' + D + ' equal?', same ? 'Yes' : 'No', [same ? 'No' : 'Yes'], ['Look at how much of each bar is shaded.', same ? 'They cover the same amount, so they are equal.' : 'One covers more than the other, so they are not equal.'], { type: 'fracbar', bars: [{ n, d }, { n: M, d: D }] }, r, { eqf: [n, d, M, D], same });
+    },
+    FR02(r) {
+      const k = r.next();
+      if (k < 0.4) {
+        const d = r.pick([3, 4, 6, 8]), a = r.int(1, d - 1); let b; do { b = r.int(1, d - 1); } while (b === a);
+        const ans = signOf(a, b);
+        return signItem('FR02', a + '/' + d, b + '/' + d, ans, {}, ['The bottom numbers match, so the parts are the same size.', partsWord(Math.max(a, b)) + (Math.max(a, b) === 1 ? ' is' : ' are') + ' more than ' + partsWord(Math.min(a, b)) + ', so ' + a + '/' + d + ' ' + ans + ' ' + b + '/' + d], { type: 'fracbar', bars: [{ n: a, d }, { n: b, d }] }, { fa: [a, d], fb: [b, d] });
+      }
+      const [lo, hi] = r.pick([[2, 3], [2, 4], [2, 6], [2, 8], [3, 4], [3, 6], [3, 8], [4, 6], [4, 8], [6, 8]]), n = r.int(1, lo - 1), flip = r.next() < 0.5;
+      const why = 'Fewer cuts make bigger parts. So 1/' + lo + ' is bigger than 1/' + hi + '.';
+      if (k < 0.55) return num('FR02', 'What is the bottom number of the bigger fraction: ' + n + '/' + (flip ? hi : lo) + ' or ' + n + '/' + (flip ? lo : hi) + '?', lo, { MF2: hi }, [why, 'Both have ' + partsWord(n) + '. So ' + n + '/' + lo + ' is bigger, and its bottom number is ' + lo], { type: 'fracbar', bars: [{ n, d: flip ? hi : lo }, { n, d: flip ? lo : hi }] }, { fa: [n, lo], fb: [n, hi] });
+      if (k < 0.75) {
+        const x = flip ? hi : lo, y = flip ? lo : hi, ans = flip ? '<' : '>';
+        return signItem('FR02', n + '/' + x, n + '/' + y, ans, { MF2: ans === '<' ? '>' : '<' }, [why, 'Both have ' + partsWord(n) + '. Bigger parts cover more, so ' + n + '/' + x + ' ' + ans + ' ' + n + '/' + y], { type: 'fracbar', bars: [{ n, d: x }, { n, d: y }] }, { fa: [n, x], fb: [n, y] });
+      }
+      if (k < 0.9) {
+        const p = flip ? hi : lo, z = flip ? lo : hi, win = p < z ? 'Pip' : 'Zuri';
+        return textChoice('FR02', 'Two pizzas are the same size. Pip eats ' + n + '/' + p + ' of one. Zuri eats ' + n + '/' + z + ' of the other. Who eats more?', win, [win === 'Pip' ? 'Zuri' : 'Pip'], [why, 'So ' + n + '/' + lo + ' is more than ' + n + '/' + hi + '. ' + win + ' eats more.'], { type: 'twopies', a: { n, d: p, r: 60 }, b: { n, d: z, r: 60 } }, r, { fa: [n, p], fb: [n, z] });
+      }
+      const d = r.pick([2, 3, 4]);
+      return textChoice('FR02', 'Pip eats 1/' + d + ' of a small pizza. Zuri eats 1/' + d + ' of a big pizza. Do they eat the same amount?', 'No', ['Yes'], ['The two pizzas are not the same size.', 'So 1/' + d + ' of the big pizza is more than 1/' + d + ' of the small one.'], { type: 'twopies', a: { n: 1, d, r: 38 }, b: { n: 1, d, r: 66 } }, r, { wholes: true });
+    },
+    FR03(r) {
+      const name = nameOf(r);
+      if (r.next() < 0.2) {
+        const big = r.next() < 0.5, set = big ? ['2/3', '3/4', '3/5', '4/5', '5/6', '5/8', '7/8'] : ['1/3', '1/4', '1/5', '2/5', '1/6', '3/8', '1/8'];
+        const x = r.pick(set); let y; do { y = r.pick(set); } while (y === x);
+        return textChoice('FR03', name + ' mixes ' + x + ' cup of milk and ' + y + ' cup of water. Is that more than 1 cup or less than 1 cup?', big ? 'more than 1 cup' : 'less than 1 cup', [big ? 'less than 1 cup' : 'more than 1 cup'], [big ? 'Both fractions are more than 1/2.' : 'Both fractions are less than 1/2.', big ? '2 halves make 1 whole, so this is more than 1 cup.' : '2 halves make 1 whole, so this is less than 1 cup.'], { type: 'fracbar', bars: [x, y].map((f) => ({ n: +f[0], d: +f.slice(2) })) }, r, { est: [x, y] });
+      }
+      const [b, d] = r.pick([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5], [4, 5], [6, 8], [3, 8], [5, 6], [2, 4], [4, 8], [3, 6]]), L = lcm(b, d), a = r.int(1, b - 1), c = r.int(1, d - 1);
+      if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return GEN.FR03(r);
+      const A = a * L / b, C2 = c * L / d;
+      if (r.next() < 0.5 || A === C2) {
+        const f = a + '/' + b, g = c + '/' + d;
+        const prompt = r.pick([
+          name + ' uses ' + f + ' cup of flour and ' + g + ' cup of oats. How many cups is that in all? ?/' + L,
+          name + ' walks ' + f + ' mile to the park and ' + g + ' mile to the library. How many miles is that in all? ?/' + L,
+          name + ' reads for ' + f + ' hour, then draws for ' + g + ' hour. How many hours is that in all? ?/' + L
+        ]);
+        return num('FR03', prompt, A + C2, { MF7: a + c, M14: Math.abs(A - C2) || null }, ['We put two amounts together, so we add.', 'Use ' + fracName(L, 2) + ': ' + f + ' = ' + A + '/' + L + ' and ' + g + ' = ' + C2 + '/' + L + '.', A + ' + ' + C2 + ' = ' + (A + C2)], { type: 'fracbar', bars: [{ n: a, d: b }, { n: c, d }, { n: A + C2, d: L, ask: true }] }, { a: A, b: C2, op: '+', sum: [a, b, c, d, L], reasons: ['MF7', 'M14', 'MF3', 'MF1'] });
+      }
+      const [p, q, s, t, H, Lo] = A > C2 ? [a, b, c, d, A, C2] : [c, d, a, b, C2, A], f = p + '/' + q, g = s + '/' + t, left = r.next() < 0.5;
+      const prompt = left ? r.pick([
+        name + ' has ' + f + ' yard of ribbon and uses ' + g + ' yard. How many yards are left? ?/' + L,
+        'A jar has ' + f + ' liter of juice. ' + name + ' pours out ' + g + ' liter. How many liters are left? ?/' + L
+      ]) : 'The red path is ' + f + ' mile long. The blue path is ' + g + ' mile long. How many miles longer is the red path? ?/' + L;
+      return num('FR03', prompt, H - Lo, { MF7: p - s > 0 ? p - s : null, M14: H + Lo }, [left ? 'Some is used up, so we subtract.' : 'We compare two lengths, so we subtract.', 'Use ' + fracName(L, 2) + ': ' + f + ' = ' + H + '/' + L + ' and ' + g + ' = ' + Lo + '/' + L + '.', H + ' − ' + Lo + ' = ' + (H - Lo)], { type: 'fracbar', bars: [{ n: p, d: q }, { n: s, d: t }, { n: H - Lo, d: L, ask: true }] }, { a: H, b: Lo, op: '−', sum: [p, q, s, t, L], reasons: ['MF7', 'M14', 'M13', 'MF1'] });
+    },
+    FR04(r) {
+      const name = nameOf(r), k = r.next();
+      if (k < 0.3) {
+        const b = r.pick([2, 3, 4, 5, 6]), a = r.int(1, b - 1), u = r.int(2, 6), whole = b * u;
+        if (gcd(a, b) !== 1) return GEN.FR04(r);
+        return num('FR04', 'There are ' + whole + ' children in a club. ' + a + '/' + b + ' of them play music. How many children play music?', a * u, { MN6: u }, ['Find 1/' + b + ' of ' + whole + ': ' + whole + ' ÷ ' + b + ' = ' + u + '.', a + ' × ' + u + ' = ' + a * u], { type: 'fracbar', bars: [{ n: a, d: b }] }, { a, b: u, op: '×', of: [a, b, whole], reasons: ['MN6', 'M15', 'MF9'] });
+      }
+      if (k < 0.5) {
+        const d = r.pick([2, 3, 4, 5, 8]), n = r.int(1, d - 1), m = r.int(2, 6);
+        if (gcd(n, d) !== 1) return GEN.FR04(r);
+        return num('FR04', name + ' runs ' + n + '/' + d + ' mile each day. How many miles is that in ' + m + ' days? ?/' + d, m * n, { M15: m + n }, [m + ' equal groups of ' + n + '/' + d + ', so we multiply. The bottom number stays ' + d + '.', m + ' × ' + n + ' = ' + m * n], { type: 'fracbar', bars: Array.from({ length: m }, () => ({ n, d })) }, { a: m, b: n, op: '×', days: [m, n, d], reasons: ['M15', 'MF9', 'MF4', 'MN6'] });
+      }
+      const b = r.int(2, 5), d = r.int(2, 6), a = r.int(1, b - 1), c = r.int(1, d - 1);
+      if (gcd(a, b) !== 1 || gcd(c, d) !== 1) return GEN.FR04(r);
+      const area = k < 0.72, tail = ['Multiply the bottoms: ' + b + ' × ' + d + ' = ' + b * d + '.', 'Multiply the tops: ' + a + ' × ' + c + ' = ' + a * c];
+      const prompt = area ? 'A flower bed is ' + a + '/' + b + ' yard wide and ' + c + '/' + d + ' yard long. What is its area in square yards? ?/' + b * d
+        : c + '/' + d + ' of a garden is for vegetables. ' + a + '/' + b + ' of that part is carrots. What part of the garden is carrots? ?/' + b * d;
+      return num('FR04', prompt, a * c, { MF9: a * d }, [area ? 'Area is length times width, so we multiply.' : 'We need a part of a part, so we multiply.'].concat(tail), { type: 'fracarea', a, b, c, d }, { a, b: c, op: '×', prod: [a, b, c, d], reasons: ['MF9', 'M15', 'MF3', 'MF7'] });
+    },
+    FR05(r) {
+      const d = r.pick([2, 3, 4, 5, 6, 8]), rel = r.pick([-1, -1, 1, 1, 0]);
+      const n = rel === 0 ? d : rel < 0 ? r.int(1, d - 1) : r.int(d + 1, 2 * d - 1), f = n + '/' + d;
+      const one = rel === 0 ? f + ' is the same as 1 whole.' : f + (rel < 0 ? ' is less than 1 whole.' : ' is more than 1 whole.');
+      if (r.next() < 0.3) {
+        const h = r.int(2, 6) * 10, ch = ['shorter', 'the same height', 'taller'], ans = ch[rel + 1];
+        return textChoice('FR05', 'A picture is ' + h + ' centimeters tall. Zuri makes a new one that is ' + f + ' times as tall. How does the new one compare?', ans, ch.filter((x) => x !== ans), [one, rel === 0 ? '1 times as tall is the same height.' : rel < 0 ? 'Less than 1 times as tall makes it shorter.' : 'More than 1 times as tall makes it taller.'], { type: 'fracbar', bars: [{ n, d }] }, r, { rel });
+      }
+      if (r.next() < 0.25) { const w = r.int(4, 30); return num('FR05', '?/' + d + ' × ' + w + ' = ' + w + '. What is the missing top number?', d, {}, ['The answer is still ' + w + ', so the fraction must be 1 whole.', '1 whole is ' + d + '/' + d + ', so the top number is ' + d], { type: 'fracbar', bars: [{ n: d, d, lab: '?/' + d }] }, { rel: 0 }); }
+      const w = r.int(4, 30), ch = ['less than ' + w, 'equal to ' + w, 'more than ' + w], ans = ch[rel + 1];
+      return textChoice('FR05', 'Do not work it out. How big is ' + f + ' × ' + w + '?', ans, ch.filter((x) => x !== ans), [one, rel === 0 ? '1 group of ' + w + ' is ' + w + '. So the answer is equal to ' + w + '.' : rel < 0 ? 'That is less than 1 group of ' + w + '. So the answer is less than ' + w + '.' : 'That is more than 1 group of ' + w + '. So the answer is more than ' + w + '.'], { type: 'fracbar', bars: [{ n, d }] }, r, { rel });
+    },
+    EX01(r) {
+      const k = r.next(), a = r.int(3, 12), b = r.int(2, 9), c = r.int(2, 9);
+      if (k < 0.2) {
+        if (a === b) return GEN.EX01(r);
+        return num('EX01', 'Do not work it out. How many times as big as ' + a + ' + ' + b + ' is ' + c + ' × (' + a + ' + ' + b + ')?', c, {}, ['The parentheses make ' + a + ' + ' + b + ' one group.', 'There are ' + c + ' of these groups. So it is ' + c + ' times as big.'], { type: 'paper' }, { times: c });
+      }
+      const say = 'Which one shows this? ', val = (e) => { const m = e.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-'); return evalExpr(m); };
+      let words, right, wrong, steps;
+      if (k < 0.4) { words = 'Add ' + a + ' and ' + b + '. Then multiply by ' + c + '.'; right = '(' + a + ' + ' + b + ') × ' + c; wrong = [a + ' + ' + b + ' × ' + c, a + ' × ' + b + ' + ' + c]; steps = ['Adding comes first, so put parentheses around ' + a + ' + ' + b + '.', 'Then write times ' + c + ': ' + right]; }
+      else if (k < 0.6) { if (a <= b) return GEN.EX01(r); words = 'Take ' + b + ' away from ' + a + '. Then multiply by ' + c + '.'; right = '(' + a + ' − ' + b + ') × ' + c; wrong = ['(' + a + ' + ' + b + ') × ' + c, a + ' × ' + c + ' − ' + b]; steps = ['Taking away comes first, so put parentheses around ' + a + ' − ' + b + '.', 'Then write times ' + c + ': ' + right]; }
+      else if (k < 0.8) { words = 'Multiply ' + a + ' by ' + b + '. Then add ' + c + '.'; right = a + ' × ' + b + ' + ' + c; wrong = [a + ' × (' + b + ' + ' + c + ')', a + ' + ' + b + ' × ' + c]; steps = ['Multiplying already comes before adding. No parentheses are needed.', 'Write the steps in order: ' + right]; }
+      else { const t = a + b; if (t % c) return GEN.EX01(r); words = 'Add ' + a + ' and ' + b + '. Then divide by ' + c + '.'; right = '(' + a + ' + ' + b + ') ÷ ' + c; wrong = [a + ' + ' + b + ' ÷ ' + c, '(' + a + ' + ' + b + ') × ' + c]; steps = ['Adding comes first, so put parentheses around ' + a + ' + ' + b + '.', 'Then write divided by ' + c + ': ' + right]; }
+      const V = val(right); // a wrong choice must not have the same value as the right one
+      if (wrong.some((w) => Math.abs(val(w) - V) < 1e-9) || Math.abs(val(wrong[0]) - val(wrong[1])) < 1e-9) return GEN.EX01(r);
+      return textChoice('EX01', say + words, right, wrong, steps, { type: 'paper' }, r, { words, value: V });
+    },
+    PT01(r) {
+      const x = r.int(2, 6), k = r.int(2, 5), y = x * k, intro = 'Both patterns start at 0. Pattern A adds ' + x + '. Pattern B adds ' + y + '. ';
+      const first = 'When A is ' + x + ', B is ' + y + '. ' + y + ' ÷ ' + x + ' = ' + k + '.';
+      if (r.next() < 0.35) return num('PT01', intro + 'How many times as big is each number in B?', k, { M14: y - x }, ['Look at the same row in both patterns. When A is ' + x + ', B is ' + y + '.', y + ' ÷ ' + x + ' = ' + k], { type: 'twopat', x, y }, { pat: [x, y] });
+      const at = x * r.int(4, 9);
+      return num('PT01', intro + 'When A is ' + at + ', what is B?', at * k, { PT1: at + y - x }, [first, 'B is always ' + k + ' times as big. ' + at + ' × ' + k + ' = ' + at * k], { type: 'twopat', x, y, at }, { pat: [x, y] });
+    },
+    GE15(r) {
+      const shape = r.pick(['circle', 'rectangle']), n = r.pick([2, 4]), k = r.next(), name = SHARE_NAMES[n];
+      if (k < 0.3) {
+        const equal = r.next() < 0.5;
+        return textChoice('GE15', 'Is this ' + shape + ' cut into equal shares?', equal ? 'Yes' : 'No', [equal ? 'No' : 'Yes'], equal ? ['Look at each part. They are all the same size.', 'So they are equal shares.'] : ['Look at each part. Some parts are bigger than others.', 'So they are not equal shares.'], { type: 'shares', shape, n, equal }, r);
+      }
+      if (k < 0.55) return textChoice('GE15', 'The ' + shape + ' is cut into equal shares. What are the shares called?', name, [n === 2 ? 'fourths' : 'halves'], ['Count the equal shares: there are ' + n + '.', n + ' equal shares are called ' + name + '.'], { type: 'shares', shape, n, equal: true }, r);
+      if (k < 0.7) return num('GE15', 'How many ' + (n === 4 && r.next() < 0.5 ? 'quarters' : name) + ' make the whole ' + shape + '?', n, {}, ['Count the equal shares: ' + Array.from({ length: n }, (_, i) => i + 1).join(', ') + '.', n + ' ' + name + ' make 1 whole.'], { type: 'shares', shape, n, equal: true });
+      if (k < 0.8) return textChoice('GE15', 'What is another name for one fourth?', 'a quarter', ['a half'], ['Fourths are 4 equal shares.', 'Fourths are called quarters too.'], { type: 'shares', shape, n: 4, equal: true }, r);
+      const bigger = r.next() < 0.5;
+      return textChoice('GE15', 'These pizzas are the same size. Which piece is ' + (bigger ? 'bigger' : 'smaller') + '?', bigger ? 'a half' : 'a fourth', [bigger ? 'a fourth' : 'a half'], ['Cutting into more shares makes each share smaller.', 'A half is bigger than a fourth.'], { type: 'twopies', a: { n: 1, d: 2, r: 60 }, b: { n: 1, d: 4, r: 60 } }, r);
+    },
+    WP06(r) {
+      let L;
+      if (r.next() < 0.6) { const x = r.int(2, 8), z = r.int(2, 9); L = shuf(r, [x, 10 - x, z]); } else { do { L = [r.int(2, 8), r.int(2, 8), r.int(2, 8)]; } while (L[0] + L[1] + L[2] > 20 || L[0] + L[1] === 10 || L[1] + L[2] === 10 || L[0] + L[2] === 10); }
+      const [a, b, c] = L, T = a + b + c, t = thingOf(r), k = r.next();
+      let prompt;
+      if (k < 0.35) { const c3 = r.pick(['beads', 'marbles', 'stickers', 'cards']); prompt = 'A box has ' + a + ' red ' + c3 + ', ' + b + ' blue ' + c3 + ' and ' + c + ' green ' + c3 + '. How many in all?'; return finish(OBJ[c3]); }
+      if (k < 0.7) { const N3 = shuf(r, NAMES).slice(0, 3); prompt = N3[0] + ' has ' + a + ' ' + t + '. ' + N3[1] + ' has ' + b + '. ' + N3[2] + ' has ' + c + '. How many ' + t + ' do they have in all?'; return finish(OBJ[t]); }
+      const who = nameOf(r); prompt = who + ' has ' + a + ' ' + t + '. ' + who + ' finds ' + b + ' more. Then ' + who + ' finds ' + c + ' more. How many ' + t + ' now?'; return finish(OBJ[t]);
+      function finish(obj) {
+        const pair = a + b === 10 ? [a, b, c] : b + c === 10 ? [b, c, a] : a + c === 10 ? [a, c, b] : null, [p, q, z] = pair || [a, b, c];
+        return num('WP06', prompt, T, { DG3: a + b }, [(pair ? 'Find two numbers that make 10: ' : 'Add the first two numbers: ') + p + ' + ' + q + ' = ' + (p + q) + '.', (p + q) + ' + ' + z + ' = ' + T], { type: 'addlist', xs: L, obj }, { list: L, op: '+', reasons: ['DG3', 'M12', 'M14'] });
+      }
+    },
+    MS11(r) {
+      const k = r.next();
+      if (k < 0.45) {
+        const [thing, right, wrong] = r.pick(ESTIMATES), unit = right.split(' ')[1];
+        return textChoice('MS11', 'About how long is ' + thing + '?', right, wrong, [UNIT_LOOK[unit], 'So ' + thing + ' is about ' + right + ' long.'], { type: 'paper' }, r, { est: true });
+      }
+      if (k < 0.6) {
+        const big = r.next() < 0.5, thing = r.pick(big ? ['a playground', 'a street', 'a school bus'] : ['a crayon', 'an eraser', 'a leaf']), ans = big ? 'meters' : 'centimeters';
+        return textChoice('MS11', 'Which unit would you use to measure ' + thing + '?', ans, [big ? 'centimeters' : 'meters'], [UNIT_LOOK[ans], big ? 'For a long thing, use a big unit.' : 'For a short thing, use a small unit.'], { type: 'paper' }, r);
+      }
+      const cm = r.next() < 0.5, unit = cm ? 'centimeters' : 'inches', a = r.int(3, 9), m = r.int(2, 4), b = a * m;
+      if (k < 0.78) return num('MS11', 'About how many blue ribbons fit along the red ribbon?', m, {}, ['Picture blue ribbons end to end along the red one.', 'About ' + m + ' of them reach the end.'], { type: 'estimate', a, m, cm });
+      return textChoice('MS11', 'The blue ribbon is ' + a + ' ' + unit + ' long. About how long is the red ribbon?', b + ' ' + unit, [a + 1 + ' ' + unit, a * (m + 3) + ' ' + unit], ['Think how many blue ribbons fit along the red one: about ' + m + '.', Array(m).fill(a).join(' + ') + ' = ' + b + ', so it is about ' + b + ' ' + unit + '.'], { type: 'estimate', a, m, cm }, r, { est: true });
+    },
+    MS12(r) {
+      const k = r.next();
+      if (k < 0.45) {
+        const big = r.int(2, 5), t = r.int(2, big > 4 ? 2 : big > 3 ? 3 : 4), small = big * t, askBig = r.next() < 0.5, thing = r.pick(['ribbon', 'pencil', 'crayon']);
+        return num('MS12', 'How many ' + (askBig ? 'long blocks' : 'cubes') + ' long is the ' + thing + '?', askBig ? big : small, { MM7: askBig ? small : big }, [askBig ? 'Look at the row of long blocks.' : 'Look at the row of cubes.', askBig ? 'Count them from end to end. There are ' + big + '.' : 'Count them from end to end. There are ' + small + '.'], { type: 'twounits', big, small, thing });
+      }
+      const [B, s] = r.pick([['feet', 'inches'], ['meters', 'centimeters']]), thing = r.pick(['a table', 'a rug', 'a door', 'a bench']);
+      if (k < 0.8) {
+        const more = r.next() < 0.5;
+        return textChoice('MS12', 'Zuri measures ' + thing + ' in ' + B + '. Then she measures it in ' + s + '. Which number is ' + (more ? 'bigger' : 'smaller') + '?', 'the number of ' + (more ? s : B), ['the number of ' + (more ? B : s), 'they are the same'], [s === 'inches' ? 'An inch is shorter than a foot.' : 'A centimeter is shorter than a meter.', 'It takes more short units to cover the same length.'], { type: 'paper' }, r);
+      }
+      return textChoice('MS12', 'Zuri measures ' + thing + ' in ' + B + '. Then she measures it in ' + s + '. Did the length change?', 'No', ['Yes'], ['It is the same thing, so it has the same length.', 'Only the unit and the number change.'], { type: 'paper' }, r);
+    },
+    GE16(r) {
+      if (r.next() < 0.3) { const [q, a, why, tri] = r.pick(TRI_FACTS); return textChoice('GE16', q, a, [a === 'Yes' ? 'No' : 'Yes'], ['A right triangle has a square corner, a right angle.', why], Object.assign({ type: 'tri' }, tri), r); }
+      if (r.next() < 0.15) return num('GE16', 'How many right angles does a right triangle have?', 1, {}, ['Look for the square corner.', 'A right triangle has just 1 right angle.'], { type: 'tri', a: 90, p: 120, q: 80, rot: r.int(0, 23) * 15 });
+      const right = r.next() < 0.5, acute = r.next() < 0.5;
+      const [a, p, q] = r.pick(right ? [[90, 110, 110], [90, 125, 70], [90, 75, 130]] : acute ? [[60, 120, 120], [50, 130, 130], [70, 115, 120]] : [[115, 100, 100], [125, 110, 90], [135, 90, 105]]);
+      return textChoice('GE16', 'Is this a right triangle?', right ? 'Yes' : 'No', [right ? 'No' : 'Yes'], ['Look for a square corner.', right ? 'It has a square corner, so it is a right triangle.' : acute ? 'Every corner is smaller than a square corner. So it is not a right triangle.' : 'One corner is bigger than a square corner. So it is not a right triangle.'], { type: 'tri', a, p, q, rot: r.int(0, 23) * 15 }, r);
+    },
+    MS13(r) {
+      const cm = r.next() < 0.5, unit = cm ? 'centimeters' : 'inches', w = r.int(3, 12), h = r.int(2, Math.min(9, w - 1));
+      const A = w * h, P = 2 * (w + h), model = { type: 'rect', w, h, cm, show: 'area', unknownH: true, area: A };
+      const lead = 'A rectangle has an area of ' + A + ' square ' + unit + '. It is ' + w + ' ' + unit + ' long. ';
+      if (r.next() < 0.7) return num('MS13', lead + 'How wide is it?', h, { MN4: A - w }, ['Length times width makes the area: ' + w + ' × ? = ' + A + '.', 'Divide to find the width: ' + A + ' ÷ ' + w + ' = ' + h], model, { side: [A, w], reasons: ['MN4', 'M18', 'MM3', 'MN6'] });
+      return num('MS13', lead + 'What is its perimeter in ' + unit + '?', P, { MN6: h, MM2: w + h }, ['Find the width first: ' + A + ' ÷ ' + w + ' = ' + h + '.', 'Add all 4 sides: ' + w + ' + ' + h + ' + ' + w + ' + ' + h + ' = ' + P], model, { side: [A, w], reasons: ['MN6', 'MM2', 'MM3'] });
+    }
+  });
+  // the value of a short expression with + - * / and parentheses (numbers only)
+  function evalExpr(e) {
+    const t = e.match(/\d+|[-+*/()]/g); let i = 0;
+    const atom = () => { if (t[i] === '(') { i++; const v = sum(); i++; return v; } return Number(t[i++]); };
+    const prod = () => { let v = atom(); while (t[i] === '*' || t[i] === '/') { const o = t[i++], w = atom(); v = o === '*' ? v * w : v / w; } return v; };
+    const sum = () => { let v = prod(); while (t[i] === '+' || t[i] === '-') { const o = t[i++], w = prod(); v = o === '+' ? v + w : v - w; } return v; };
+    return sum();
+  }
+
   function generate(skill, rng) {
     if (!GEN[skill]) throw new Error('Unknown skill ' + skill);
     const item = GEN[skill](rng);
@@ -1916,6 +2142,9 @@
     MX2: 'Pip found only two of the four parts.',
     MR1: 'Pip left a remainder big enough for one more group.',
     MO1: 'Pip worked left to right. He forgot the order rules.',
+    MF13: 'Pip kept the same top number. The parts got smaller, so he needs more.',
+    MM7: 'Pip counted the other unit.',
+    PT1: 'Pip added the gap. He did not find how many times as big.',
     DG1: 'Pip read the number for the wrong group.',
     DG2: 'Pip counted the pictures instead of using the key.',
     DG3: 'Pip left out one group.',
@@ -1938,15 +2167,17 @@
     ['M07', 'M08', 'M09', 'M11', 'MN1', 'M1T'],
     ['M15', 'M16', 'M18', 'MN3', 'MN4', 'MN5', 'MX1', 'MX2', 'MR1', 'MO1'],
     ['MF1', 'MF2', 'MF3', 'MF4', 'MF6', 'MF7', 'MF8', 'MF9', 'MF10', 'MF11', 'MF12'],
-    ['MD1', 'MD2', 'MD3', 'MD4', 'MD5', 'MD6', 'MD7']
+    ['MD1', 'MD2', 'MD3', 'MD4', 'MD5', 'MD6', 'MD7'],
+    // the missing topics (Dec 25, 2026): lists of their own, so the older lists draw the same reasons as before
+    ['MF13', 'MF1', 'MF11', 'MF12'], ['MM7', 'MM1', 'M12'], ['PT1', 'M15', 'MN1', 'M12']
   ];
   // the first grade in which a child can make each mistake (content review G1, Dec 23, 2026): the wrong reasons in "Fix Pip's
   // mistake" never need math from a later grade. test/content_fixes.test.js checks it against the questions.
   const MIS_GRADE = { M07: 1, M09: 1, M12: 1, M13: 1, M14: 1, M1T: 1, MP1: 1, ME1: 1, DG1: 1, DG3: 1, SH1: 1, SH3: 1,
-    M01: 2, M02: 2, M04: 2, M05: 2, M06: 2, M08: 2, MC1: 2, MN1: 2, MY1: 2, MM1: 2, DG6: 2, SH2: 2,
-    M11: 3, M15: 3, M16: 3, M18: 3, MN3: 3, MN4: 3, MN5: 3, MN6: 3, MF11: 3, MF12: 3, MT4: 3, MM2: 3, MM3: 3, MW1: 3, MW2: 3, MW3: 3, DG2: 3,
-    MX1: 4, MX2: 4, MR1: 4, MF1: 4, MF2: 4, MF3: 4, MF4: 4, MF6: 4, MD1: 4, MD2: 4, MD4: 4, MY2: 4, MG1: 4, MG3: 4, MG4: 4, MW5: 4, MM4: 4, MM5: 4,
-    MO1: 5, MD3: 5, MD5: 5, MD6: 5, MD7: 5, MF7: 5, MF8: 5, MF9: 5, MF10: 5, MG2: 5, MW4: 5, MW6: 5, MW7: 5, DG7: 5, MM6: 5 };
+    M01: 2, M02: 2, M04: 2, M05: 2, M06: 2, M08: 2, MC1: 2, MN1: 2, MY1: 2, MM1: 2, MM7: 2, DG6: 2, SH2: 2,
+    M11: 3, M15: 3, M16: 3, M18: 3, MN3: 3, MN4: 3, MN5: 3, MN6: 3, MF11: 3, MF12: 3, MF13: 3, MF1: 3, MF2: 3, MT4: 3, MM2: 3, MM3: 3, MW1: 3, MW2: 3, MW3: 3, DG2: 3,
+    MX1: 4, MX2: 4, MR1: 4, MF3: 4, MF4: 4, MF6: 4, MD1: 4, MD2: 4, MD4: 4, MY2: 4, MG1: 4, MG3: 4, MG4: 4, MW5: 4, MM4: 4, MM5: 4,
+    MO1: 5, PT1: 5, MD3: 5, MD5: 5, MD6: 5, MD7: 5, MF7: 5, MF8: 5, MF9: 5, MF10: 5, MG2: 5, MW4: 5, MW6: 5, MW7: 5, DG7: 5, MM6: 5 };
   // reasons from the same topics that fit the grade; when a topic has too few, the ones every grade knows
   function reasonPool(mis, grade) {
     const fits = (k) => k !== mis && PIP_DID[k] && MIS_GRADE[k] <= grade;
@@ -1969,7 +2200,7 @@
       const mis = res.misconception;
       const shown = /= \?$/.test(base.prompt) ? base.prompt.replace(/= \?$/, '= ' + wrong) : base.prompt + (/[.?!]$/.test(base.prompt) ? '' : '.') + ' Pip wrote ' + wrong + '.';
       // wrong reasons come from the same topic, so the child has to think about this problem
-      const family = MIS_FAMILIES.find((f) => f.includes(mis)) || Object.keys(PIP_DID);
+      const family = base.reasons || MIS_FAMILIES.find((f) => f.includes(mis)) || Object.keys(PIP_DID);
       const pool = family.filter((k) => k !== mis && PIP_DID[k]);
       const others = [];
       while (others.length < 2 && others.length < pool.length) { const k = r.pick(pool); if (!others.includes(k)) others.push(k); }
@@ -1987,7 +2218,7 @@
   // ---------- Tenbright 2.0 Phase 4: new kinds of evidence ----------
   // Same math, new story: the item's own numbers told as a short story. The steps, the answer and the clues stay the
   // engine's, so every number still comes from the engine. Story sentences reuse the word-problem wording.
-  const NO_TRANSFER = /^(WP|C114$|F411$|C108$)/;
+  const NO_TRANSFER = /^(WP|C114$|F411$|C108$|FR0[34]$|PT01$)/;
   function makeTransfer(skill, r) {
     if (NO_TRANSFER.test(skill)) return null;
     for (let tries = 0; tries < 30; tries++) {
@@ -2188,7 +2419,20 @@
     MS09: 'Line things up to see which is longer.',
     MS08: 'You can measure with clips or blocks.',
     GE09: 'Builders and designers measure angles for ramps, roofs and kites.',
-    MS10: 'Cooks, tailors and builders change units both ways to plan and cut.'
+    MS10: 'Cooks, tailors and builders change units both ways to plan and cut.',
+    FR01: 'Two of the 1/4 cups hold the same as one 1/2 cup.',
+    FR02: 'You compare fractions to see which slice is bigger.',
+    FR03: 'Cooks add and take away parts of a cup.',
+    FR04: 'You multiply fractions to make half of a recipe.',
+    FR05: 'You can tell if a copy is bigger before you make it.',
+    EX01: 'Math sentences tell a calculator what to do first.',
+    PT01: 'You can compare two savings plans that grow by different amounts.',
+    GE15: 'You can cut a sandwich into halves or quarters.',
+    WP06: 'You can add three kinds of fruit in a bowl.',
+    MS11: 'A good guess tells you if a box will fit on a shelf.',
+    MS12: 'Your height is one length. It can be written in feet or inches.',
+    GE16: 'Ramps and roof supports are often right triangles.',
+    MS13: 'You can find how long a rug is from its area and width.'
   };
   const nums = (s) => String(s).match(/\d[\d,]*(?:\.\d+)?/g) || [];
   const bottom = (s) => { const m = String(s).match(/\/(\d+)/); return m ? m[1] : null; };
@@ -2272,7 +2516,16 @@
     MS09: () => 'Zuri picks ribbons for a present.',
     MS08: () => 'Zuri has no ruler, so she uses paper clips.',
     GE09: () => 'Zuri measures the angle of a kite she is building.',
-    MS10: () => 'Zuri plans supplies for a class project.'
+    MS10: () => 'Zuri plans supplies for a class project.',
+    FR01: () => 'Pip folds paper strips into equal parts.',
+    FR02: (it) => it.signs ? 'Pip and Zuri share two paper strips of the same size.' : null,
+    FR05: () => 'Zuri plans a poster for the class.',
+    EX01: () => 'Pip tells a calculator what to do.',
+    GE15: () => 'Zuri shares food at school.',
+    MS11: () => 'Zuri guesses first, before she measures.',
+    MS12: () => 'Zuri measures things for the classroom.',
+    GE16: () => 'Zuri checks the pieces for a kite.',
+    MS13: () => 'Zuri plans a rug for the reading corner.'
   };
   function useIt(skill, r) {
     if (!GEN[skill]) return null;
@@ -2615,7 +2868,8 @@
     missing: { name: 'Missing Shape', needs: 'GE10', goal: 'Find the shape that is missing from the pattern.' },
     real: { name: 'Real-World Geometry', needs: 'GE11', goal: 'Find the shapes hiding in everyday things.' },
     builder: { name: 'Shape Builder', needs: 'GE14', goal: 'Fill an outline with pattern-block pieces.' },
-    explorer: { name: 'Shape Explorer', needs: 'GE11', goal: 'Turn solid shapes and count their faces, edges and corners.' }
+    explorer: { name: 'Shape Explorer', needs: 'GE11', goal: 'Turn solid shapes and count their faces, edges and corners.' },
+    draw: { name: 'Draw a Shape', needs: 'GE10', goal: 'Tap dots to draw a shape.' }
   };
   const SHAPE_ACT_ORDER = Object.keys(SHAPE_ACTS);
   const SL_ROUNDS = 5;
@@ -2710,11 +2964,56 @@
     return sa.length === sb.length && sa.every((v, i) => Math.abs(v - sb[i]) < 1);
   }
   function slRounds(act, r, level) {
-    const make = { detective: () => slDetective(r), sort: () => slSort(r), match: () => slMatch(r), missing: () => slMissing(r, level), real: () => slReal(r), builder: () => slBuilder(r) }[act];
+    const make = { detective: () => slDetective(r), sort: () => slSort(r), match: () => slMatch(r), missing: () => slMissing(r, level), real: () => slReal(r), builder: () => slBuilder(r), draw: () => slDraw(r, level) }[act];
     if (!make) return [];
     const out = []; let guard = 0;
-    while (out.length < (act === 'builder' ? 3 : SL_ROUNDS) && guard++ < 200) { const x = make(); if (x && !out.some((y) => JSON.stringify(y) === JSON.stringify(x))) out.push(x); }
+    while (out.length < (act === 'builder' ? 3 : act === 'draw' ? 4 : SL_ROUNDS) && guard++ < 200) { const x = make(); if (x && !out.some((y) => JSON.stringify(y) === JSON.stringify(x))) out.push(x); }
     return out;
+  }
+  // Draw a Shape (Dec 25, 2026; 1.G.A.1, 2.G.A.1): the child taps dots on a 5 by 5 board, one for each corner, and the engine
+  // measures what was drawn: sides, square corners, equal sides and parallel sides. Any shape that fits the words is right.
+  // ex is one shape that works, for "here is how". lv: the lowest school grade that meets the task.
+  const SL_DRAW = {
+    triangle: { lv: 1, say: 'Draw a triangle.', n: 3, ex: [[0, 4], [2, 0], [4, 4]] },
+    four: { lv: 1, say: 'Draw a shape with 4 sides.', n: 4, ex: [[0, 3], [1, 0], [4, 1], [3, 4]] },
+    square: { lv: 1, say: 'Draw a square.', n: 4, right: 4, equal: 4, ex: [[1, 1], [3, 1], [3, 3], [1, 3]] },
+    rectangle: { lv: 1, say: 'Draw a rectangle.', n: 4, right: 4, ex: [[0, 1], [4, 1], [4, 3], [0, 3]] },
+    five: { lv: 2, say: 'Draw a pentagon. It has 5 sides.', n: 5, ex: [[2, 0], [4, 2], [3, 4], [1, 4], [0, 2]] },
+    six: { lv: 2, say: 'Draw a hexagon. It has 6 sides.', n: 6, ex: [[1, 0], [3, 0], [4, 2], [3, 4], [1, 4], [0, 2]] },
+    corner: { lv: 2, say: 'Draw a triangle with a square corner.', n: 3, right: 1, ex: [[0, 0], [0, 4], [3, 4]] },
+    nocorner: { lv: 3, say: 'Draw a shape with 4 sides and no square corners.', n: 4, right: 0, ex: [[1, 0], [4, 0], [3, 3], [0, 3]] },
+    parallel: { lv: 3, say: 'Draw a shape with 4 sides. Make 2 of the sides parallel.', n: 4, par: 1, ex: [[1, 1], [3, 1], [4, 4], [0, 4]] }
+  };
+  // what a drawn shape is: sides, square corners, the most sides of one length, pairs of parallel sides, and what is wrong
+  function drawFacts(P) {
+    const n = P.length, v = P.map((p, i) => [P[(i + 1) % n][0] - p[0], P[(i + 1) % n][1] - p[1]]), cross = (a, b) => a[0] * b[1] - a[1] * b[0], dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+    const side = (a, b, c) => Math.sign(cross([b[0] - a[0], b[1] - a[1]], [c[0] - a[0], c[1] - a[1]]));
+    const on = (a, b, c) => side(a, b, c) === 0 && Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1]);
+    const meet = (a, b, c, d) => (side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)) || on(a, b, c) || on(a, b, d) || on(c, d, a) || on(c, d, b);
+    const flat = n >= 3 && v.some((x, i) => cross(x, v[(i + 1) % n]) === 0);
+    let crossed = false;
+    for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) if (!(i === 0 && j === n - 1) && meet(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) crossed = true;
+    const len = v.map((x) => dot(x, x)), equal = n ? Math.max(...len.map((l) => len.filter((x) => x === l).length)) : 0;
+    const par = n === 4 ? [0, 1].filter((i) => cross(v[i], v[i + 2]) === 0).length : 0;
+    return { n, flat, crossed, right: v.filter((x, i) => dot(x, v[(i + 1) % n]) === 0).length, equal, par };
+  }
+  // a drawing against its task: null when it fits, else a clue about the first thing to change
+  function drawClue(goal, P) {
+    const G = SL_DRAW[goal], f = drawFacts(P);
+    if (f.n < 3) return 'A shape needs 3 corners or more. Tap more dots.';
+    if (f.crossed) return 'Two sides cross or touch. Go around the outside of your shape.';
+    if (f.flat) return 'One corner is on a straight line. A corner has to turn.';
+    if (f.n !== G.n) return 'Your shape has ' + f.n + ' sides. This one needs ' + G.n + '.';
+    if (G.right === 4 && f.right < 4) return 'All 4 corners must be square corners, like the corners of a page.';
+    if (G.right === 1 && !f.right) return 'Make one square corner, like the corner of a page.';
+    if (G.right === 0 && f.right) return 'Your shape has a square corner. Slant the sides more.';
+    if (G.equal && f.equal < G.equal) return 'All 4 sides of a square are the same length. Count the spaces.';
+    if (G.par && f.par < G.par) return 'Parallel sides go the same way and never meet. Make 2 sides like that.';
+    return null;
+  }
+  function slDraw(r, level) {
+    const goal = r.pick(Object.keys(SL_DRAW).filter((k) => SL_DRAW[k].lv <= (level || 1)));
+    return { act: 'draw', skill: 'GE10', goal, prompt: SL_DRAW[goal].say };
   }
   // Shape Explorer: every solid with its facts, read from the catalog
   const SL_SOLIDS = ['cube', 'cuboid', 'triprism', 'squarepyramid', 'tripyramid', 'hexprism', 'pentpyramid', 'octahedron', 'sphere', 'cylinder', 'cone', 'hemisphere'];
@@ -3870,7 +4169,7 @@
 
   GAMES.race.levels = [SKILL_ORDER.filter((id) => !isZuriSkill(id))];
   GAMES.zrace.levels = [SKILL_ORDER.filter(isZuriSkill)];
-  const api = { MIS_GRADE, SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
+  const api = { evalExpr, SL_DRAW, drawFacts, drawClue, MIS_GRADE, SHAPE_ACTS, SHAPE_ACT_ORDER, SL_ROUNDS, SL_CLUES, SL_SORTS, SL_BUILD, SL_MISFIT, SL_SOLIDS, slOpen, slRounds, slDetective, slSort, slMatch, slMissing, slReal, slBuilder, slWhy, slSolidFacts, samePiece, PATH_SIZE, PATH_MAX_N, PATH_KINDS, pathPuzzle, pathRun, pathCheck, makeRng, digits, MISCONCEPTIONS, SKILLS, SKILL_ORDER, generate, check, bktUpdate, BKT, masteryMet, recordAttempt, recordCheckItem, dueCheck, nextActivity, newLearner, refreshUnlocks, PLACEMENT_ANCHORS, PLACEMENT_MAX_ITEMS, STRAND_ANCHORS, strandAnchors, placementPlan, newPlacement, placementRecord, applyPlacement, STORY_ANCHORS, READING_PROBE, isSlip, placementNext, placementProbeRecord, placementRestDue, placementRested, placementStage, discoverySummary, UNDERSTANDING, understanding, recordWhy, migrateLearner, GAMES, GAME_ROUNDS, gameLevel, gameRound, RACE_STOPS, raceRounds, ADVENTURES, adventureOpen, adventure, adventureExplainer, PROJECTS, project, projectOpen, GROWTH_STARTS, GROWTH_TENTHS, GROWTH_MODES, growthSim, growthQuiz, LOAN_AMOUNTS, LOAN_TENTHS, LOAN_PAYS, loanPay, loanSim, loanQuiz, ISLAND_W, ISLAND_H, ISLAND_MAX_H, ISLAND_MATS, ISLAND_QUESTS, QUEST_ORDER, FLOOR_SIZES, rectWays, matOpen, questOpen, islandNew, islandEncode, islandDecode, islandPlace, islandRemove, islandQuest, questGoal, islandCheck, islandFollow, MAKER_BADGES, makeTransfer, makeStepFill, useIt, USE_REAL, canOffer, evidence, evidenceMissing, EXPLAIN_KINDS, explainPick, explainShown, explainOutcome, explainBest, stepResult, ancestors, numberName, DAY, CHECK_DAYS, GRADE_LEVELS, SCHOOL_GRADES, gradeOf, defaultFocus, gradeProgress, makeMistake, PIP_DID, lineItem, linePAE, WAYS, WAYS_PILOT, SKILL_WAY, ways, sentenceTrue, makeTeach, teachCheck, makeNames, namesCheck, WB_LEVELS, worksheetPlan, workbookLevel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.TBEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

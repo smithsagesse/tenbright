@@ -179,6 +179,12 @@
 .sl-build { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .sl-pal { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .kbtn.sl-piece { width: 88px; min-width: 88px; height: 88px; padding: 0; justify-content: center; }
+.dr-board { position: relative; display: grid; grid-template-columns: repeat(5, 64px); grid-auto-rows: 64px; justify-content: center; width: 320px; margin: 0 auto; background: #FFFDF6; border-radius: 18px; }
+.dr-board svg { position: absolute; inset: 0; width: 320px; height: 320px; pointer-events: none; }
+.dr-dot { position: relative; width: 64px; height: 64px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.dr-dot span { width: 18px; height: 18px; border-radius: 50%; background: #3C4654; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: #FFFFFF; }
+.dr-dot.on span { width: 32px; height: 32px; background: #0052B5; }
+.dr-dot:disabled { cursor: default; }
 .sl-ex { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; width: 100%; }
 .sl-ex-side { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 340px; }
 .sl-facts { font-size: 20px; text-align: center; margin: 0; }

@@ -4,12 +4,12 @@
   // play in ch.games['sl-…'] (at, first, rounds), which the 13-month clean-up already covers.
   const SL_HI = 'Welcome to the Shape Lab! Pick an activity. Look at the sides, the corners and the faces.';
   const SL_PIC = (id, o) => SHP.svg2d(id, Object.assign({ size: 96 }, o || {})).replace(' aria-hidden="true"', ' aria-hidden="true" focusable="false"');
-  const SL_REAL = { detective: 'Detectives and scientists look closely for clues like these.', sort: 'Shops, libraries and recycling centers sort things into groups.', match: 'Builders and artists use shape names every day.', missing: 'Tiles, fabrics and beadwork use repeating patterns.', real: 'Clocks, doors, cans and boxes are made in these shapes.', builder: 'Small tiles fit together to make a big floor.', explorer: 'Box makers and toy designers count faces, edges and corners.' };
+  const SL_REAL = { detective: 'Detectives and scientists look closely for clues like these.', sort: 'Shops, libraries and recycling centers sort things into groups.', match: 'Builders and artists use shape names every day.', missing: 'Tiles, fabrics and beadwork use repeating patterns.', real: 'Clocks, doors, cans and boxes are made in these shapes.', builder: 'Small tiles fit together to make a big floor.', explorer: 'Box makers and toy designers count faces, edges and corners.', draw: 'Builders and artists draw a shape before they make it.' };
   const slAct = () => view.sa;
   function openShapeLab() { view = { name: 'shapelab' }; react('hello'); render(); speak(SL_HI); }
   function slStart(act) {
     const ch = child(); if (!E.slOpen(ch.skills, act)) return;
-    const level = ch.grade && ch.grade >= 2 ? 2 : 1;
+    const level = Math.min(3, Math.max(1, Number(ch.grade) || 1));
     if (act === 'explorer') { view = { name: 'shapeact', sa: { act, solid: 'cube', yaw: 30, pitch: 20, hl: 'faces', seen: ['cube'], fb: null } }; render(); speak(E.SHAPE_ACTS.explorer.goal + ' ' + E.slSolidFacts('cube').say); return; }
     view = { name: 'shapeact', sa: { act, rounds: E.slRounds(act, rng, level), i: 0, first: 0, tries: 0, sel: [], pick: null, done: [], kind: null, placed: 0, fb: null, over: false } };
     render(); speak(E.SHAPE_ACTS[act].goal + ' ' + slPrompt());
@@ -82,6 +82,29 @@
   }
   const slPl = (c) => { const C = SHP.COMPOSE[c]; return (C.piece === C.whole ? 'small ' : '') + SHP.SHAPES_2D[C.piece].plural; };
   function slReset() { const v = slAct(); if (v.over) return; v.kind = null; v.placed = 0; v.fb = null; render(); }
+  // Draw a Shape: tap a dot for each corner; tapping the first dot again (or Check) closes the shape
+  const DR_N = 5, drPts = (v) => v.sel.map((i) => [i % DR_N, Math.floor(i / DR_N)]);
+  function drDot(i) {
+    const v = slAct(); if (v.over) return;
+    if (v.sel.length >= 3 && v.sel[0] === i) return drCheck();
+    if (v.sel.includes(i)) return;
+    v.sel = v.sel.concat([i]); v.fb = null; sfx('tap'); render();
+  }
+  function drUndo(all) { const v = slAct(); if (v.over) return; v.sel = all ? [] : v.sel.slice(0, -1); v.fb = null; render(); }
+  function drCheck() {
+    const v = slAct(), rd = v.rounds[v.i]; if (v.over || !v.sel.length) return;
+    const clue = E.drawClue(rd.goal, drPts(v));
+    if (!clue) return slRight('Yes! Your shape has ' + v.sel.length + ' sides and ' + v.sel.length + ' corners.');
+    if (v.tries >= 2) { v.sel = E.SL_DRAW[rd.goal].ex.map(([x, y]) => y * DR_N + x); return slShow('This is one shape that works.'); }
+    slClue(clue);
+  }
+  function drBoard(v) {
+    const P = drPts(v).map(([x, y]) => [x + .5, y + .5]), pts = P.map((p) => p.join(',')).join(' ');
+    const line = v.over ? `<polygon points="${pts}" fill="#CFE6FF" stroke="${INK}" stroke-width=".09" stroke-linejoin="round"></polygon>` : `<polyline points="${pts}" fill="none" stroke="#1F5FBF" stroke-width=".09" stroke-linecap="round" stroke-linejoin="round"></polyline>`;
+    const dots = Array.from({ length: DR_N * DR_N }, (_, i) => { const k = v.sel.indexOf(i), say = T('Row ' + (Math.floor(i / DR_N) + 1) + ', dot ' + (i % DR_N + 1) + '.') + (k < 0 ? '' : ' ' + T('Corner ' + (k + 1) + '.')); return `<button class="dr-dot${k < 0 ? '' : ' on'}${k === 0 ? ' first' : ''}" data-notr data-act="drDot" data-i="${i}" aria-pressed="${k >= 0}" ${v.over ? 'disabled' : ''} aria-label="${esc(say)}"><span aria-hidden="true">${k < 0 ? '' : k + 1}</span></button>`; }).join('');
+    return `<div class="dr-board" dir="ltr" role="group" aria-label="Dot board"><svg viewBox="0 0 ${DR_N} ${DR_N}" aria-hidden="true" focusable="false">${P.length ? line : ''}</svg>${dots}</div>`
+      + (v.over ? '' : `<p class="hint-text">Tap a dot for each corner. Then tap Check.</p><div class="sl-names"><button class="kbtn" data-act="drUndo" ${v.sel.length ? '' : 'disabled'}>Take back</button><button class="kbtn" data-act="drClear" ${v.sel.length ? '' : 'disabled'}>Start over</button></div><button class="checkbtn" data-act="drCheck" ${v.sel.length ? '' : 'disabled'}>Check</button>`);
+  }
   // Shape Explorer: turn the solid, pick what to show
   function slTurn(d) { const v = slAct(); if (d === 'L') v.yaw -= 30; if (d === 'R') v.yaw += 30; if (d === 'U') v.pitch = Math.min(60, v.pitch + 20); if (d === 'D') v.pitch = Math.max(-40, v.pitch - 20); v.yaw = (v.yaw + 360) % 360; sfx('tap'); render(); }
   function slSolid(id) { const v = slAct(); v.solid = id; v.yaw = 30; v.pitch = 20; if (!v.seen.includes(id)) v.seen.push(id); render(); speak(E.slSolidFacts(id).name + '. ' + E.slSolidFacts(id).say); }

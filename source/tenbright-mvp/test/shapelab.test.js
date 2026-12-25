@@ -9,7 +9,7 @@ const angles = (P) => P.map((b, i) => { const a = P[(i - 1 + P.length) % P.lengt
 
 // activities and what opens them
 E.SHAPE_ACT_ORDER.forEach((a) => ok(E.SKILLS[E.SHAPE_ACTS[a].needs], a + ' needs a real skill'));
-ok(E.SHAPE_ACT_ORDER.length === 7, 'seven activities');
+ok(E.SHAPE_ACT_ORDER.length === 8, 'eight activities');
 const learner = E.newLearner();
 ok(E.SHAPE_ACT_ORDER.every((a) => E.slOpen(learner.skills, a) === (learner.skills[E.SHAPE_ACTS[a].needs].status !== 'locked')), 'open follows the needed skill');
 

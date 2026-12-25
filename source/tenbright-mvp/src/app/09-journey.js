@@ -37,7 +37,8 @@
     missing: () => `<span class="sl-th">${SL_PIC('circle', { color: 'blue', size: 40 })}${SL_PIC('square', { color: 'yellow', size: 40 })}<b>?</b></span>`,
     real: () => `<span class="sl-th">${SHP.svgObject('can', { size: 56 })}${SHP.svgObject('clock', { size: 56 })}</span>`,
     builder: () => `<span class="sl-th">${SHP.svgCompose('hexRhombuses', 2, { size: 64 })}</span>`,
-    explorer: () => `<span class="sl-th">${SHP.svg3d('cube', { size: 60, show: { vertices: true } })}${SHP.svg3d('cone', { size: 60 })}</span>`
+    explorer: () => `<span class="sl-th">${SHP.svg3d('cube', { size: 60, show: { vertices: true } })}${SHP.svg3d('cone', { size: 60 })}</span>`,
+    draw: () => '<span class="sl-th"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><polygon points="12,52 32,12 52,52" fill="#CFE6FF" stroke="#1E2A3B" stroke-width="4" stroke-linejoin="round"></polygon><g fill="#0052B5"><circle cx="12" cy="52" r="7"></circle><circle cx="32" cy="12" r="7"></circle><circle cx="52" cy="52" r="7"></circle></g></svg></span>'
   };
   const PATH_REAL = 'Robots, games and delivery drones follow steps like these.';
   function pathGrid(v) {
