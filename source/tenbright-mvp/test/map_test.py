@@ -38,6 +38,15 @@ with sync_playwright() as p:
         assert 'Tenbright Discovery Universe' in txt
         # owner, Dec 25, 2026: only the title in the header, no small print copy and no instruction line under it
         assert pg.locator('.universe-head').inner_text().strip() == 'Tenbright Discovery Universe' and pg.locator('.universe-head .twin').count() == 0
+        # and the title sits in the middle of the page, on phones, tablets and computers, in Arabic too
+        size = pg.viewport_size
+        for lang in ['ar', 'en']:
+            pg.evaluate("(l) => window.__tbSetLang(l)", lang)
+            for w in [360, 768, 820, 1280]:
+                pg.set_viewport_size({'width': w, 'height': 800})
+                off = pg.evaluate("() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.universe-head h1')); const b = r.getBoundingClientRect(); return (b.left + b.right) / 2 - document.documentElement.clientWidth / 2; }")
+                assert abs(off) < 3 and pg.evaluate('() => document.documentElement.scrollWidth <= innerWidth + 1'), ('map title off center', lang, w, off)
+        pg.set_viewport_size(size)
         assert [h.inner_text() for h in pg.locator('.dest-cat > h2 .cursive').all()] == ['Mathematics', 'Money Smarts', 'Thinking and Exploring']
         for word in ['Percent', 'Bond', 'Banking', 'Science', 'Technology', 'Stock market']:
             assert word not in txt, word + ' is not taught yet'

@@ -7,7 +7,11 @@
   radial-gradient(60% 30% at 15% 0%, rgba(124,92,255,.28), transparent 70%), radial-gradient(50% 30% at 100% 40%, rgba(47,140,255,.2), transparent 70%),
   radial-gradient(140% 70% at 50% -8%, #2A3A73 0%, #1A2450 42%, #10173A 78%, #0C1230 100%); background-attachment: scroll; }
 .map-body { display: flex; flex-direction: column; gap: 18px; }
-.universe-head { display: flex; align-items: center; gap: 14px; padding: 4px 2px; }
+.universe-head { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 4px 2px; text-align: center; }
+/* the title itself sits in the middle of the page (owner, Dec 25, 2026): the star hangs beside it, or above it on a phone */
+.universe-head > div { position: relative; }
+@media (min-width: 721px) { .universe-head .uh-star { margin-inline-start: -66px; } }
+@media (max-width: 720px) { .universe-head { flex-direction: column; gap: 6px; } .universe-head h1 { text-wrap: balance; } }
 .universe-head h1 { margin: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.08; letter-spacing: -.022em; font-weight: 800; color: #FFFFFF; }
 .uh-star { flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFF6C9 0 18%, #FFD45E 40%, #F4A425 70%, rgba(244,164,37,0) 72%); box-shadow: 0 0 22px rgba(255,201,60,.7); }
 .dest-cat { display: flex; flex-direction: column; gap: 10px; }
