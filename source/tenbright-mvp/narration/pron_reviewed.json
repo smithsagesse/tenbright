@@ -115,6 +115,11 @@
   "note": "math word or compound not in CMUdict; heard as fˈɔːɹɾisˈɪks",
   "heard": "fˈɔːɹɾisˈɪks"
  },
+ "four-sided": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as fˈɔːɹsˈaɪdᵻd",
+  "heard": "fˈɔːɹsˈaɪdᵻd"
+ },
  "fourteenths": {
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as fˈɔːɹtiːnθs",
@@ -272,6 +277,11 @@
   "note": "math word or compound not in CMUdict; heard as wˈʌndᵻɡɹˈiː",
   "heard": "wˈʌndᵻɡɹˈiː"
  },
+ "outside": {
+  "verdict": "ok",
+  "note": "both stresses are standard American English",
+  "heard": "aʊtsˈaɪd"
+ },
  "overlaps": {
   "verdict": "ok",
   "note": "verb, oh-ver-LAPS, correct",
@@ -351,6 +361,11 @@
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as sˈɛvəntitˈuː",
   "heard": "sˈɛvəntitˈuː"
+ },
+ "shape-tastic": {
+  "verdict": "lexicon",
+  "note": "corrected in src/speech.js LEXICON",
+  "heard": "ʃˈeɪptˈæstɪk"
  },
  "sixty-four": {
   "verdict": "ok",
@@ -456,6 +471,11 @@
   "verdict": "ok",
   "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɪks",
   "heard": "θˈɜːɾisˈɪks"
+ },
+ "thirty-sixes": {
+  "verdict": "ok",
+  "note": "math word or compound not in CMUdict; heard as θˈɜːɾisˈɪksᵻz",
+  "heard": "θˈɜːɾisˈɪksᵻz"
  },
  "thirty-sixths": {
   "verdict": "ok",

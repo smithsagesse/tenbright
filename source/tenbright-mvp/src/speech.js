@@ -202,6 +202,7 @@
     { word: 'Vedas', match: '\\bVedas\\b', ipa: 'vˈeɪdəz', say: 'Vaydas', why: 'VAY-duz.' },
     { word: 'Bharati', match: '\\bBharati\\b', ipa: 'bˈɑːɹəti', say: 'Bahruhtee', why: 'BAH-ruh-tee.' },
     { word: 'Tirtha', match: '\\bTirtha\\b', ipa: 'tˈɪɹtə', say: 'Teertuh', why: 'TEER-tuh.' },
+    { word: 'shape-tastic', match: '\\bshape-tastic\\b', ipa: 'ʃˈeɪptˈæstɪk', say: 'shape tastick', why: 'shape-TASS-tick (like "fantastic"); the model said "shape-taste-ic".' },
     { word: 'capoeira', match: '\\bcapoeira\\b', ipa: 'kˌæpuːˈeɪɹə', say: 'kapoo-ayra', why: 'kap-oo-AY-ruh (Brazilian Portuguese capoeira).' },
     { word: 'berimbau', match: '\\bberimbau\\b', ipa: 'bˌɛɹɪmbˈaʊ', say: 'berrim-bow', why: 'beh-rim-BOW (stress on the last syllable).' },
   ];
