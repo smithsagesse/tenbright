@@ -9,7 +9,6 @@
 .map-body { display: flex; flex-direction: column; gap: 18px; }
 .universe-head { display: flex; align-items: center; gap: 14px; padding: 4px 2px; }
 .universe-head h1 { margin: 0; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.08; letter-spacing: -.022em; font-weight: 800; color: #FFFFFF; }
-.universe-head p { margin: 4px 0 0; font-size: 17px; color: var(--text-on-sky); }
 .uh-star { flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFF6C9 0 18%, #FFD45E 40%, #F4A425 70%, rgba(244,164,37,0) 72%); box-shadow: 0 0 22px rgba(255,201,60,.7); }
 .dest-cat { display: flex; flex-direction: column; gap: 10px; }
 .dest-cat > h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.012em; color: #FFFFFF; display: flex; align-items: center; gap: 10px; }
@@ -67,7 +66,6 @@ html.sky-on body { background-color: #141C46; }
 html[lang^="zh"] .cursive, html[lang^="ar"] .cursive, html[lang^="ko"] .cursive { font-family: inherit; -webkit-text-stroke: 0; font-weight: 800; }
 html[lang^="zh"] .twin, html[lang^="ar"] .twin, html[lang^="ko"] .twin { display: none; }
 .universe-head h1.cursive { font-size: clamp(30px, 5vw, 46px); line-height: 1.25; }
-.universe-head .twin { margin-top: 2px; color: var(--text-on-sky); }
 .dest-cat > h2 { align-items: baseline; flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
 .dest-cat > h2::before { align-self: center; }
 .dest-cat > h2 .cursive { font-size: 32px; line-height: 1.25; }

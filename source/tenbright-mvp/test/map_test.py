@@ -36,6 +36,8 @@ with sync_playwright() as p:
         # 1. the universe: a title, three categories and nothing the app does not teach
         txt = pg.locator('main').inner_text()
         assert 'Tenbright Discovery Universe' in txt
+        # owner, Dec 25, 2026: only the title in the header, no small print copy and no instruction line under it
+        assert pg.locator('.universe-head').inner_text().strip() == 'Tenbright Discovery Universe' and pg.locator('.universe-head .twin').count() == 0
         assert [h.inner_text() for h in pg.locator('.dest-cat > h2 .cursive').all()] == ['Mathematics', 'Money Smarts', 'Thinking and Exploring']
         for word in ['Percent', 'Bond', 'Banking', 'Science', 'Technology', 'Stock market']:
             assert word not in txt, word + ' is not taught yet'
@@ -95,7 +97,7 @@ with sync_playwright() as p:
         pg.locator('.gchip[data-g="2"]').click()
         pg.locator('[data-act="dest"][data-id="workshop"]').click()
         got = [li.locator('.dt-name').inner_text() for li in pg.locator('.dest-card .dest-topics li').all()]
-        assert got == ['Measure with a ruler', 'Compare lengths', 'Picture and bar graphs', 'Line plots'], got
+        assert got == ['Measure with a ruler', 'Compare lengths', 'Picture and bar graphs', 'Line plots', 'Estimate lengths', 'Measure with two units'], got
         pg.keyboard.press('Escape')
         # 8. reduced motion: the card does not slide
         pg.locator('[data-act="dest"][data-id="clock"]').click()

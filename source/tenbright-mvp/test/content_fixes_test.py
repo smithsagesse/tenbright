@@ -87,7 +87,7 @@ with sync_playwright() as p:
     for goes in range(2):
         pg.evaluate("() => { const x = document.createElement('button'); x.dataset.act = 'lineStart'; document.querySelector('#app main').appendChild(x); x.click(); }")
         for i in range(5):
-            r = pg.evaluate("""(f) => { const L = window.__tbSession().line, li = L.items[L.i]; L.placed = f === 0 ? li.target : Math.max(li.lo, Math.min(li.hi, li.target + (li.hi - li.lo) * f)); const right = li.target > L.placed; const b = document.querySelector('[data-act="lineCheck"]'); b.disabled = false; b.click(); const t = document.querySelector('.bubble').innerText; document.querySelector('[data-act="lineNext"]').click(); return [t, right]; }""", [0, .07, -.07, .3, -.3][i])
+            r = pg.evaluate("""(f) => { const L = window.__tbSession().line, li = L.items[L.i], span = li.hi - li.lo; if (li.target + span * f > li.hi || li.target + span * f < li.lo) f = -f; /* near an end of the line, miss toward the other side */ L.placed = li.target + span * f; const right = li.target > L.placed; const b = document.querySelector('[data-act="lineCheck"]'); b.disabled = false; b.click(); const t = document.querySelector('.bubble').innerText; document.querySelector('[data-act="lineNext"]').click(); return [t, right]; }""", [0, .07, -.07, .3, -.3][i])
             seen.append(r[0]); ok(i == 0 or ('to the right' if r[1] else 'to the left') in r[0], 'R1: %s' % r[0])
         end = pg.locator('main').inner_text(); seen.append(end)
         ok('You found 5 spots on the line.' in end, 'R1: the warm-up ends with what the child did')

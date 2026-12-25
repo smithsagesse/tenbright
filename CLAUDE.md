@@ -896,6 +896,7 @@ data already kept; 3 add **data and graphs**, the largest Common Core gap (no 1.
   **Tenbright Journey path** (view `journeypath`, button on the map): every skill as a stone by grade and place, the next
   stop from `E.nextActivity`, Shape Lab as a stone; built from saved data only (opening it changes nothing stored), no
   counts or scores. The map stays the home screen (owner, Dec 2, 2026): the path complements it.
+- **Map header** (owner, Dec 25, 2026): only the cursive title. Its small print copy and "Tap a place to see what you will learn." are removed (the tiles, headings and cards keep their print twins).
 - **Map refresh (owner, Dec 2, 2026).** The map stays the home screen; the Journey path complements it. **Cursive** only
   for the map's place names (tile `h3`, discovery card title), the three category headings and the "Tenbright Discovery
   Universe" title (class `.cursive`, font "Tenbright Script" = Playwrite US Modern 400, OFL 1.1, embedded by build.js from
