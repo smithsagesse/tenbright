@@ -179,6 +179,15 @@
 .sl-build { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .sl-pal { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .kbtn.sl-piece { width: 88px; min-width: 88px; height: 88px; padding: 0; justify-content: center; }
+.nw { white-space: nowrap; }
+.trio { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: flex-end; }
+.trio-g { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+.trio-g b, .trio-sum { font-size: 22px; }
+.trio-o { display: grid; grid-template-columns: repeat(3, 26px); gap: 4px; align-items: center; justify-content: center; }
+.trio-o i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #1E2A3B; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.trio-o .oi { width: 26px; height: 26px; }
+.trio-ring { display: inline-flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: flex-end; border: 4px solid #0052B5; border-radius: 22px; padding: 12px; }
+.trio-sum { flex-basis: 100%; text-align: center; }
 .dr-board { position: relative; display: grid; grid-template-columns: repeat(5, 64px); grid-auto-rows: 64px; justify-content: center; width: 320px; margin: 0 auto; background: #FFFDF6; border-radius: 18px; }
 .dr-board svg { position: absolute; inset: 0; width: 320px; height: 320px; pointer-events: none; }
 .dr-dot { position: relative; width: 64px; height: 64px; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }

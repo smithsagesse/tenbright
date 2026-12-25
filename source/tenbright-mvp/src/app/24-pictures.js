@@ -46,7 +46,7 @@
   }
   // one group: the story's own things in a rounded box when they fit (12 or fewer), otherwise the usual dots
   const grpHtml = (m) => (m.obj && m.s <= 12 ? `<div class="grp og" style="--c:${Math.ceil(Math.sqrt(m.s))}">${objImg(m.obj, 'gi').repeat(m.s)}</div>` : `<div class="grp">${'<i></i>'.repeat(m.s)}</div>`);
-  const objHero = (m) => (m && m.obj && m.type !== 'groups' ? `<div class="obj-hero" aria-hidden="true">${objImg(m.obj, 'oi big')}</div>` : '') + (m && m.scene ? sceneHtml(m.scene) : '');
+  const objHero = (m) => (m && m.obj && m.type !== 'groups' && m.type !== 'trio' ? `<div class="obj-hero" aria-hidden="true">${objImg(m.obj, 'oi big')}</div>` : '') + (m && m.scene ? sceneHtml(m.scene) : '');
   function modelHtml(item, hint) { return objHero(item.model) + modelHtmlCore(item, hint); }
   function modelHtmlCore(item, hint) {
     const m = item.model;
@@ -136,7 +136,9 @@
   // Fractions in text are drawn stacked: "3/4" becomes a small top-over-bottom fraction.
   const fracHtml = (html) => String(html).replace(/(^|[^\d.\/])(\d+|\?)\/(\d+|\?)(?![\d\/])/g, (m0, pre, a, b) => `${pre}<span class="frac" aria-label="${a === '?' ? 'what' : a} over ${b === '?' ? 'what' : b}"><span>${a}</span><span>${b}</span></span>`);
   // text from lessons and the math engine is translated as whole sentences before it is drawn
-  const escM = (s) => (lang() === 'en' ? fracHtml(esc(s)) : `<span class="tr">${fracHtml(esc(T(s)))}</span>`);
+  // a group in parentheses stays on one line
+  const keepGroup = (h) => h.replace(/\(\d[\d +−×÷]*\)/g, '<span class="nw">$&</span>');
+  const escM = (s) => (lang() === 'en' ? keepGroup(fracHtml(esc(s))) : `<span class="tr">${keepGroup(fracHtml(esc(T(s))))}</span>`);
   function fracBarsHtml(bars, reveal, takeOn) {
     return `<div class="fbars">${bars.map((b) => {
       const hidden = b.ask && !reveal;
@@ -212,13 +214,14 @@
   const NSENT = /(?:\(\s*)?(?:\$?\d[\d,]*(?:\.\d+)?(?:\/\d+)?|\?)(?:\s*\))?(?:\s*[+−×÷=]\s*(?:\(\s*)?(?:\$?\d[\d,]*(?:\.\d+)?(?:\/\d+)?|\?(?:\/\d+)?)(?:\s*\))?)+/;
   const hasMath = (t) => { const m = NSENT.exec(String(t)); return !!m && /[+−×÷=]/.test(m[0]); };
   function paperProblem(item) {
+    if (item.skill === 'EX01' || /Do not work it out\./.test(item.prompt)) return ''; // the question asks for thinking, not a sum to copy
     if (item.signs) return `${item.a}  ⬚  ${item.b}`;
     const p = String(item.prompt), m = hasMath(p) && NSENT.exec(p);
     if (!m) return '';
     const words = p.replace(/\d+|[+−×÷=?().,\/]/g, ' ').trim().split(/\s+/).filter((w) => w.length > 2).length;
     return words > 6 ? m[0].trim() : p; // a long question: only its number sentence
   }
-  const isStory = (item) => !/^(GE|MS10|TM)/.test(item.skill) && !(item.model && WB_PIC.has(item.model.type)) && /[.!?]\s+\S/.test(item.prompt) && (item.prompt.match(/\d+/g) || []).length > 1;
+  const isStory = (item) => !/^(GE|MS10|TM|EX)/.test(item.skill) && !(item.model && WB_PIC.has(item.model.type)) && /[.!?]\s+\S/.test(item.prompt) && (item.prompt.match(/\d+/g) || []).length > 1;
   const paperKind = (item) => (paperProblem(item) ? 'math' : isStory(item) ? 'story' : '');
   function paperCard(item) {
     const kind = onPaper ? '' : paperKind(item);
@@ -236,7 +239,7 @@
   }
   // a picture box, or nothing when the question has no picture
   const modelBox = (html) => (html.trim() ? `<div class="model">${html}</div>` : '');
-  const NEW_MODELS = new Set(['twopies', 'estimate', 'twounits', 'tri', 'twopat', 'bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
+  const NEW_MODELS = new Set(['trio', 'twopies', 'estimate', 'twounits', 'tri', 'twopat', 'bond', 'flat', 'solid', 'thing', 'compose', 'protractor', 'ribbons', 'clips', 'quad', 'sym', 'shares', 'jug', 'angle1', 'lines', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'priceline', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'coins', 'clock', 'clock2', 'pairsum', 'compare2', 'fracbar', 'fracline', 'pvbig', 'pvbig2', 'area', 'divgroups', 'timesbar', 'decgrid', 'decgrid2', 'pvdec', 'pvdec2', 'deccol', 'paper', 'fracarea', 'volume']);
   // the picture in the practice screen (k = -1: nothing solved yet)
   // ---------- Phase 7: measuring and shapes ----------
   // pictures use the app's ink colors; each description gives what the picture shows, in words (the grid says where
@@ -418,7 +421,15 @@
     let g = `<polygon points="${P.map((v) => v.map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="#D9CCF5" stroke="${INK}" stroke-width="5" stroke-linejoin="round"></polygon>`;
     if (m.a === 90) { const s = 18, a = [Math.cos(r0), -Math.sin(r0)], b = [Math.cos(r1), -Math.sin(r1)], at = (i, j) => (P[0][0] + s * (i * a[0] + j * b[0])).toFixed(1) + ' ' + (P[0][1] + s * (i * a[1] + j * b[1])).toFixed(1); g += `<path d="M${at(1, 0)} L${at(1, 1)} L${at(0, 1)}" fill="none" stroke="#1F5FBF" stroke-width="3.5"></path>`; }
     const label = m.a === 90 ? 'A triangle with a square corner mark.' : m.a > 90 ? 'A triangle with one corner wider than a square corner.' : 'A triangle with 3 corners narrower than a square corner.';
-    return `<svg class="mpic sq" viewBox="0 0 240 210" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+    return `<svg class="mpic sq" viewBox="0 ${(Math.min(...P.map((v) => v[1])) - 12).toFixed(0)} 240 ${(Math.max(...P.map((v) => v[1])) - Math.min(...P.map((v) => v[1])) + 24).toFixed(0)}" role="img" data-notr aria-label="${esc(T(label))}">${g}</svg>`;
+  }
+  // three groups to add: the story's own things (or dots in the story's colors); from step 1 the two numbers added first share a ring
+  function trioHtml(m, k) {
+    const cols = ['#C62F3E', '#1F5FBF', '#2E8B57'];
+    const grp = (i) => `<span class="trio-g"><span class="trio-o">${(m.colors ? `<i style="background:${cols[i]}"></i>` : objImg(m.obj, 'oi')).repeat(m.xs[i])}</span><b class="num">${m.xs[i]}</b></span>`;
+    const [p, q] = m.first, z = 3 - p - q;
+    const body = k < 0 ? [0, 1, 2].map(grp).join('') : `<span class="trio-ring">${grp(p)}${grp(q)}<b class="num trio-sum">${m.xs[p] + m.xs[q]}</b></span>${grp(z)}`;
+    return `<div class="trio" role="img" data-notr aria-label="${esc(T('Three groups: ' + m.xs[0] + ', ' + m.xs[1] + ' and ' + m.xs[2] + '.'))}">${body}</div>`;
   }
   // two patterns side by side: the first four rows, then the asked row
   function twoPatHtml(m) {

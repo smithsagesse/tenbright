@@ -18,7 +18,7 @@
   };
   // pictures that carry the facts of a question (a clock, coins, a graph...) are printed; pictures that only support the
   // working (ten-frames, columns, bar models) become a "draw it" task instead
-  const WB_PIC = new Set(['twopies', 'estimate', 'twounits', 'tri', 'twopat', 'coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose', 'fracline']);
+  const WB_PIC = new Set(['trio', 'twopies', 'estimate', 'twounits', 'tri', 'twopat', 'coins', 'clock', 'clock2', 'ruler', 'lengths', 'rect', 'shape', 'angle', 'grid', 'priceline', 'tally', 'bargraph', 'picto', 'convtable', 'lineplot', 'shares', 'jug', 'lines', 'angle1', 'quad', 'sym', 'ribbons', 'clips', 'protractor', 'thing', 'flat', 'solid', 'compose', 'fracline']);
   // these pictures repeat what the question already says in numbers, so they print only when the question itself has fewer
   // than two numbers (the facts are in the picture: "What fraction is shaded?", "What number do the blocks show?")
   const WB_PIC_IF_NEEDED = new Set(['fracbar', 'fracarea', 'numberline', 'decgrid', 'decgrid2', 'area', 'array', 'groups', 'divgroups', 'blocks', 'paper', 'volume']);

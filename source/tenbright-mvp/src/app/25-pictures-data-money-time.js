@@ -150,6 +150,7 @@
   function newModel(item, hint, k) {
     const m = item.model, steps = item.steps || [], last = k >= steps.length - 1;
     switch (m.type) {
+      case 'trio': return trioHtml(m, k);
       case 'twopies': return twoPiesHtml(m);
       case 'estimate': return estimateHtml(m);
       case 'twounits': return twoUnitsHtml(m);

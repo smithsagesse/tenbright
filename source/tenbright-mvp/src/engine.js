@@ -1889,7 +1889,7 @@
     FR03(r) {
       const name = nameOf(r);
       if (r.next() < 0.2) {
-        const big = r.next() < 0.5, set = big ? ['2/3', '3/4', '3/5', '4/5', '5/6', '5/8', '7/8'] : ['1/3', '1/4', '1/5', '2/5', '1/6', '3/8', '1/8'];
+        const big = r.next() < 0.5, set = big ? ['2/3', '3/4', '5/6', '5/8', '7/8'] : ['1/3', '1/4', '1/6', '3/8', '1/8'];
         const x = r.pick(set); let y; do { y = r.pick(set); } while (y === x);
         return textChoice('FR03', name + ' mixes ' + x + ' cup of milk and ' + y + ' cup of water. Is that more than 1 cup or less than 1 cup?', big ? 'more than 1 cup' : 'less than 1 cup', [big ? 'less than 1 cup' : 'more than 1 cup'], [big ? 'Both fractions are more than 1/2.' : 'Both fractions are less than 1/2.', big ? '2 halves make 1 whole, so this is more than 1 cup.' : '2 halves make 1 whole, so this is less than 1 cup.'], { type: 'fracbar', bars: [x, y].map((f) => ({ n: +f[0], d: +f.slice(2) })) }, r, { est: [x, y] });
       }
@@ -1898,11 +1898,11 @@
       const A = a * L / b, C2 = c * L / d;
       if (r.next() < 0.5 || A === C2) {
         const f = a + '/' + b, g = c + '/' + d;
-        const prompt = r.pick([
-          name + ' uses ' + f + ' cup of flour and ' + g + ' cup of oats. How many cups is that in all? ?/' + L,
+        // measuring cups come in halves, thirds, fourths, sixths and eighths, never fifths
+        const prompt = r.pick((b === 5 || d === 5 ? [] : [name + ' uses ' + f + ' cup of flour and ' + g + ' cup of oats. How many cups is that in all? ?/' + L]).concat([
           name + ' walks ' + f + ' mile to the park and ' + g + ' mile to the library. How many miles is that in all? ?/' + L,
           name + ' reads for ' + f + ' hour, then draws for ' + g + ' hour. How many hours is that in all? ?/' + L
-        ]);
+        ]));
         return num('FR03', prompt, A + C2, { MF7: a + c, M14: Math.abs(A - C2) || null }, ['We put two amounts together, so we add.', 'Use ' + fracName(L, 2) + ': ' + f + ' = ' + A + '/' + L + ' and ' + g + ' = ' + C2 + '/' + L + '.', A + ' + ' + C2 + ' = ' + (A + C2)], { type: 'fracbar', bars: [{ n: a, d: b }, { n: c, d }, { n: A + C2, d: L, ask: true }] }, { a: A, b: C2, op: '+', sum: [a, b, c, d, L], reasons: ['MF7', 'M14', 'MF3', 'MF1'] });
       }
       const [p, q, s, t, H, Lo] = A > C2 ? [a, b, c, d, A, C2] : [c, d, a, b, C2, A], f = p + '/' + q, g = s + '/' + t, left = r.next() < 0.5;
@@ -1929,7 +1929,7 @@
       const area = k < 0.72, tail = ['Multiply the bottoms: ' + b + ' × ' + d + ' = ' + b * d + '.', 'Multiply the tops: ' + a + ' × ' + c + ' = ' + a * c];
       const prompt = area ? 'A flower bed is ' + a + '/' + b + ' yard wide and ' + c + '/' + d + ' yard long. What is its area in square yards? ?/' + b * d
         : c + '/' + d + ' of a garden is for vegetables. ' + a + '/' + b + ' of that part is carrots. What part of the garden is carrots? ?/' + b * d;
-      return num('FR04', prompt, a * c, { MF9: a * d }, [area ? 'Area is length times width, so we multiply.' : 'We need a part of a part, so we multiply.'].concat(tail), { type: 'fracarea', a, b, c, d }, { a, b: c, op: '×', prod: [a, b, c, d], reasons: ['MF9', 'M15', 'MF3', 'MF7'] });
+      return num('FR04', prompt, a * c, { MF9: a * d }, [area ? 'Area is length times width, so we multiply.' : 'We need a part of a part, so we multiply.'].concat(tail), area ? { type: 'fracarea', a, b, c, d } : { type: 'fracarea', a: c, b: d, c: a, d: b }, { a, b: c, op: '×', prod: [a, b, c, d], reasons: ['MF9', 'M15', 'MF3', 'MF7'] });
     },
     FR05(r) {
       const d = r.pick([2, 3, 4, 5, 6, 8]), rel = r.pick([-1, -1, 1, 1, 0]);
@@ -1939,7 +1939,7 @@
         const h = r.int(2, 6) * 10, ch = ['shorter', 'the same height', 'taller'], ans = ch[rel + 1];
         return textChoice('FR05', 'A picture is ' + h + ' centimeters tall. Zuri makes a new one that is ' + f + ' times as tall. How does the new one compare?', ans, ch.filter((x) => x !== ans), [one, rel === 0 ? '1 times as tall is the same height.' : rel < 0 ? 'Less than 1 times as tall makes it shorter.' : 'More than 1 times as tall makes it taller.'], { type: 'fracbar', bars: [{ n, d }] }, r, { rel });
       }
-      if (r.next() < 0.25) { const w = r.int(4, 30); return num('FR05', '?/' + d + ' × ' + w + ' = ' + w + '. What is the missing top number?', d, {}, ['The answer is still ' + w + ', so the fraction must be 1 whole.', '1 whole is ' + d + '/' + d + ', so the top number is ' + d], { type: 'fracbar', bars: [{ n: d, d, lab: '?/' + d }] }, { rel: 0 }); }
+      if (r.next() < 0.25) { const w = r.int(4, 30); return num('FR05', '?/' + d + ' × ' + w + ' = ' + w + '. What is the missing top number?', d, {}, ['The number stayed the same. So the fraction must be 1 whole.', '1 whole is ' + d + '/' + d + ', so the top number is ' + d], { type: 'fracbar', bars: [{ n: d, d, lab: '?/' + d }] }, { rel: 0 }); }
       const w = r.int(4, 30), ch = ['less than ' + w, 'equal to ' + w, 'more than ' + w], ans = ch[rel + 1];
       return textChoice('FR05', 'Do not work it out. How big is ' + f + ' × ' + w + '?', ans, ch.filter((x) => x !== ans), [one, rel === 0 ? '1 group of ' + w + ' is ' + w + '. So the answer is equal to ' + w + '.' : rel < 0 ? 'That is less than 1 group of ' + w + '. So the answer is less than ' + w + '.' : 'That is more than 1 group of ' + w + '. So the answer is more than ' + w + '.'], { type: 'fracbar', bars: [{ n, d }] }, r, { rel });
     },
@@ -1947,7 +1947,7 @@
       const k = r.next(), a = r.int(3, 12), b = r.int(2, 9), c = r.int(2, 9);
       if (k < 0.2) {
         if (a === b) return GEN.EX01(r);
-        return num('EX01', 'Do not work it out. How many times as big as ' + a + ' + ' + b + ' is ' + c + ' × (' + a + ' + ' + b + ')?', c, {}, ['The parentheses make ' + a + ' + ' + b + ' one group.', 'There are ' + c + ' of these groups. So it is ' + c + ' times as big.'], { type: 'paper' }, { times: c });
+        return num('EX01', 'Look at ' + c + ' × (' + a + ' + ' + b + '). Do not work it out. How many times as big as ' + a + ' + ' + b + ' is it?', c, {}, ['The parentheses make ' + a + ' + ' + b + ' one group.', 'There are ' + c + ' of these groups. So it is ' + c + ' times as big.'], { type: 'paper' }, { times: c });
       }
       const say = 'Which one shows this? ', val = (e) => { const m = e.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-'); return evalExpr(m); };
       let words, right, wrong, steps;
@@ -1983,12 +1983,12 @@
       if (r.next() < 0.6) { const x = r.int(2, 8), z = r.int(2, 9); L = shuf(r, [x, 10 - x, z]); } else { do { L = [r.int(2, 8), r.int(2, 8), r.int(2, 8)]; } while (L[0] + L[1] + L[2] > 20 || L[0] + L[1] === 10 || L[1] + L[2] === 10 || L[0] + L[2] === 10); }
       const [a, b, c] = L, T = a + b + c, t = thingOf(r), k = r.next();
       let prompt;
-      if (k < 0.35) { const c3 = r.pick(['beads', 'marbles', 'stickers', 'cards']); prompt = 'A box has ' + a + ' red ' + c3 + ', ' + b + ' blue ' + c3 + ' and ' + c + ' green ' + c3 + '. How many in all?'; return finish(OBJ[c3]); }
+      if (k < 0.35) { const c3 = r.pick(['beads', 'marbles', 'stickers', 'cards']); prompt = 'A box has ' + a + ' red ' + c3 + ', ' + b + ' blue ' + c3 + ' and ' + c + ' green ' + c3 + '. How many in all?'; return finish(OBJ[c3], true); }
       if (k < 0.7) { const N3 = shuf(r, NAMES).slice(0, 3); prompt = N3[0] + ' has ' + a + ' ' + t + '. ' + N3[1] + ' has ' + b + '. ' + N3[2] + ' has ' + c + '. How many ' + t + ' do they have in all?'; return finish(OBJ[t]); }
       const who = nameOf(r); prompt = who + ' has ' + a + ' ' + t + '. ' + who + ' finds ' + b + ' more. Then ' + who + ' finds ' + c + ' more. How many ' + t + ' now?'; return finish(OBJ[t]);
-      function finish(obj) {
+      function finish(obj, colors) {
         const pair = a + b === 10 ? [a, b, c] : b + c === 10 ? [b, c, a] : a + c === 10 ? [a, c, b] : null, [p, q, z] = pair || [a, b, c];
-        return num('WP06', prompt, T, { DG3: a + b }, [(pair ? 'Find two numbers that make 10: ' : 'Add the first two numbers: ') + p + ' + ' + q + ' = ' + (p + q) + '.', (p + q) + ' + ' + z + ' = ' + T], { type: 'addlist', xs: L, obj }, { list: L, op: '+', reasons: ['DG3', 'M12', 'M14'] });
+        return num('WP06', prompt, T, { DG3: a + b }, [(pair ? 'Find two numbers that make 10: ' : 'Add the first two numbers: ') + p + ' + ' + q + ' = ' + (p + q) + '.', (p + q) + ' + ' + z + ' = ' + T], { type: 'trio', xs: L, first: pair ? (a + b === 10 ? [0, 1] : b + c === 10 ? [1, 2] : [0, 2]) : [0, 1], obj, colors: !!colors }, { list: L, op: '+', reasons: ['DG3', 'M12', 'M14'] });
       }
     },
     MS11(r) {
