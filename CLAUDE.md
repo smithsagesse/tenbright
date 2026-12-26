@@ -59,8 +59,6 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   button, which runs what tapping the region used to. Pip reads the card (`destSay`, recorded). Not shown because the app has
   no lessons for them yet: percentages, bonds, banking, earning income, science and technology. Region names became subject
   names on Nov 28, 2026 (see Brand architecture).
-- **No child or superhero per language** (owner, Dec 26, 2026: "Remove all recent images created based on the request as to not create confusions going forward"): the six language children and their six superheroes,
-  added and removed the same day, are gone from the app, the art sources and the tools. The cover and Who is playing? look the same in every language. Do not bring them back unless the owner asks again.
 - **Brand architecture:** GMIA is the company. Tenbright is the product. The world is the Tenbright Discovery Universe (until
   Nov 28, 2026 "Number Kingdom"). **Place names are subject names since Nov 28, 2026 (owner's decision):** Place Value Peaks
   (was Bead Meadows), Addition Adventure (Ferry River), Multiplication Mountain (Orchard of Rows), Fraction Forest (Fraction

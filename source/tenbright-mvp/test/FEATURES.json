@@ -843,12 +843,5 @@
       ]
     }
   ],
-  "retired": [
-    {
-      "id": "language-children",
-      "name": "A child and a superhero for each language on the first screen and Who is playing? (removed the day it was built)",
-      "date": "2026-12-26",
-      "owner": "Remove all recent images created based on the request as to not create confusions going forward."
-    }
-  ]
+  "retired": []
 }
