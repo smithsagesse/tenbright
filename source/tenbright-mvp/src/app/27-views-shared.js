@@ -1,4 +1,17 @@
   // ---------- views ----------
+  // the child of each language (owner, Dec 26, 2026): Xiao Ming, Min-jun, Omar, Louis, Hugo and Sabine, added to the first
+  // screen and to Who is playing? The cover and the Who is playing? scene stay as they are in every language, and English
+  // shows no child. Cut from the owner's sheet by tools/art/language_children.py; decorative, so hidden from readers.
+  // One picture for each language, by name: choosing the language shows that child and no other.
+  const LANG_CHILD = {
+    zh: { name: 'Xiao Ming', pic: 'art/child-zh.webp' }, // Traditional Chinese
+    ko: { name: 'Min-jun', pic: 'art/child-ko.webp' },   // Korean
+    ar: { name: 'Omar', pic: 'art/child-ar.webp' },      // Arabic
+    fr: { name: 'Louis', pic: 'art/child-fr.webp' },     // French
+    es: { name: 'Hugo', pic: 'art/child-es.webp' },      // Spanish
+    ht: { name: 'Sabine', pic: 'art/child-ht.webp' },    // Haitian Creole
+  };
+  const childPic = (cls) => { const c = LANG_CHILD[lang()]; return c ? `<img class="${cls}" src="${c.pic}" width="760" height="760" alt="" decoding="async">` : ''; };
   // everything on screen not already translated (buttons, labels, parent pages) is translated in place
   function translateScreen(rootEl) {
     try { I.setNicknames(S.children.map((c) => c.nickname)); } catch (e) {}

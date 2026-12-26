@@ -59,6 +59,11 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   button, which runs what tapping the region used to. Pip reads the card (`destSay`, recorded). Not shown because the app has
   no lessons for them yet: percentages, bonds, banking, earning income, science and technology. Region names became subject
   names on Nov 28, 2026 (see Brand architecture).
+- **The child of each language** (owner, Dec 26, 2026; `LANG_CHILD` in 27-views-shared.js): Xiao Ming (zh), Min-jun (ko), Omar (ar), Louis (fr), Hugo (es) and
+  Sabine (ht), one picture paired with each language, shown when that language is chosen: on the first screen under the two cards, and on Who is playing? beside the players (above
+  them on phones). English shows none. **"Please make sure not to change the cover picture"**: the cover (`welcome*.webp`) and the Who is playing? scene stay the same files in every language and
+  the children never cover them; `test/language_children_test.py` locks their checksums. Cut from the owner's sheet (`art-source/language-children.webp`) by `tools/art/language_children.py`; made in another chat, so the
+  art-rights decision applies. Native-speaker and cultural review of the pictures is pending (the owner's Visual Asset Audit asks for it before families see them).
 - **Brand architecture:** GMIA is the company. Tenbright is the product. The world is the Tenbright Discovery Universe (until
   Nov 28, 2026 "Number Kingdom"). **Place names are subject names since Nov 28, 2026 (owner's decision):** Place Value Peaks
   (was Bead Meadows), Addition Adventure (Ferry River), Multiplication Mountain (Orchard of Rows), Fraction Forest (Fraction
@@ -405,7 +410,7 @@ https://claude.ai/artifact/DzUkbiyZdo9DFxotvogjHT
 
 ## Quality assurance program (owner's QA directive, Dec 2, 2026; report: https://claude.ai/artifact/SQ7zzTvvoVDpRrLGDZtd3f)
 
-- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 91 suites,
+- `TENBRIGHT_QUALITY_STANDARDS.md` is permanent: read it before building a feature; `bash tools/qa/run_all.sh` (all 92 suites,
   logs in `.qa-logs/`) must report 0 failed before a merge. Defects use IDs `TB-QA-###` and severities P0 to P3.
 - Fixed in the program: the unused intake answer `startHint` is no longer collected and is deleted on load (TB-QA-002); the
   privacy notice names the school grade (TB-QA-003; whether that needs a notice version bump is for the owner and attorney);
