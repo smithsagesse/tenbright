@@ -1320,16 +1320,20 @@ html:not(.motion-still) .z-wave .zs { animation: zBurst .7s cubic-bezier(.2,.8,.
 .w2-guide .zuri .zs { display: none; }
 /* phones: the guides stand beside the question and the line under it gets the full width */
 @media (max-width: 699px) { .w2-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; } .w2-banner > div { display: contents; } .w2-banner p { grid-column: 1 / -1; grid-row: 2; } }
-
-/* The child of each language (owner, Dec 26, 2026; tools/art/language_children.py). The picture is shown whole and never
-   mirrored. It is added to the page: the cover and the Who is playing? scene stay as they are, uncovered by it. On Who is
-   playing? it sits inside the panel, beside the players on wide screens and between the banner and the players on phones. */
-.child-pic { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; }
-.welcome-child { max-width: 480px; margin: 0 auto; box-shadow: 0 12px 40px rgba(10,16,40,.2); }
-.w2-child { max-width: min(340px, max(200px, 30vh)); margin: 0 auto; border: 4px solid #F7C948; box-shadow: 0 12px 28px rgba(8,16,60,.45); }
+/* The child of each language and, beside them, their superhero (owner, Dec 26, 2026; tools/art/language_children.py and
+   tools/art/heroes3d/). Both pictures are the same size, shown whole and never mirrored. They are added to the page: the cover
+   and the Who is playing? scene stay as they are, uncovered by them. On Who is playing? they sit inside the panel, beside the
+   players on wide screens and between the banner and the players on phones. */
+.kid-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 0 auto; }
+.child-pic, .kid-hero { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; }
+.kid-hero { background: linear-gradient(180deg, #6DB9F0 0%, #D6EEFF 100%); }
+.welcome-child { max-width: 720px; }
+.welcome-child img { box-shadow: 0 12px 32px rgba(10,16,40,.2); }
+.w2-child { max-width: min(680px, max(412px, 60vh)); }
+.w2-child img { border: 4px solid #F7C948; box-shadow: 0 12px 28px rgba(8,16,60,.45); }
 .w2-duo { width: 100%; display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 700px) {
-  .w2-duo { display: grid; grid-template-columns: min(340px, max(240px, 36vh), 42%) minmax(0, 1fr); align-items: center; }
+  .w2-duo { display: grid; grid-template-columns: min(620px, max(412px, 72vh), 57%) minmax(0, 1fr); align-items: center; }
   .w2-duo .w2-child { max-width: 100%; }
   .w2-duo .w2-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .w2-duo .w2-cards .w2-card { width: 100%; }
@@ -12780,14 +12784,15 @@ textarea { font-size: var(--fs-min); }
   // shows no child. Cut from the owner's sheet by tools/art/language_children.py; decorative, so hidden from readers.
   // One picture for each language, by name: choosing the language shows that child and no other.
   const LANG_CHILD = {
-    zh: { name: 'Xiao Ming', pic: 'art/child-zh.webp' }, // Traditional Chinese
-    ko: { name: 'Min-jun', pic: 'art/child-ko.webp' },   // Korean
-    ar: { name: 'Omar', pic: 'art/child-ar.webp' },      // Arabic
-    fr: { name: 'Louis', pic: 'art/child-fr.webp' },     // French
-    es: { name: 'Hugo', pic: 'art/child-es.webp' },      // Spanish
-    ht: { name: 'Sabine', pic: 'art/child-ht.webp' },    // Haitian Creole
+    zh: { name: 'Xiao Ming', pic: 'art/child-zh.webp', hero: 'art/hero-zh.webp' }, // Traditional Chinese
+    ko: { name: 'Min-jun', pic: 'art/child-ko.webp', hero: 'art/hero-ko.webp' },   // Korean
+    ar: { name: 'Omar', pic: 'art/child-ar.webp', hero: 'art/hero-ar.webp' },      // Arabic
+    fr: { name: 'Louis', pic: 'art/child-fr.webp', hero: 'art/hero-fr.webp' },     // French
+    es: { name: 'Hugo', pic: 'art/child-es.webp', hero: 'art/hero-es.webp' },      // Spanish
+    ht: { name: 'Sabine', pic: 'art/child-ht.webp', hero: 'art/hero-ht.webp' },    // Haitian Creole
   };
-  const childPic = (cls) => { const c = LANG_CHILD[lang()]; return c ? `<img class="${cls}" src="${c.pic}" width="760" height="760" alt="" decoding="async">` : ''; };
+  // the child and, beside them, the superhero they become (owner, Dec 26, 2026: "Place the heroes beside the children")
+  const childPic = (cls) => { const c = LANG_CHILD[lang()]; return c ? `<div class="kid-pair ${cls}"><img class="child-pic" src="${c.pic}" width="760" height="760" alt="" decoding="async"><img class="kid-hero" src="${c.hero}" width="760" height="760" alt="" decoding="async"></div>` : ''; };
   // everything on screen not already translated (buttons, labels, parent pages) is translated in place
   function translateScreen(rootEl) {
     try { I.setNicknames(S.children.map((c) => c.nickname)); } catch (e) {}
@@ -13035,7 +13040,7 @@ textarea { font-size: var(--fs-min); }
           <div class="card"><span class="eyebrow">For grown-ups first</span><p>You set things up and give consent. Your child never sees a form, a price or an ad.</p><button class="btn primary" data-act="gate" data-next="consent">Set up as a parent</button></div>
           <div class="card"><span class="eyebrow">Just looking?</span><p>Open a sample learner with a week of made-up progress, including a common subtraction mix-up.</p><button class="btn" data-act="gate" data-next="sample">Try the sample learner</button></div>
         </div>
-        ${childPic('child-pic welcome-child')}
+        ${childPic('welcome-child')}
         <p class="note">This preview keeps everything on this device, in this browser. Nothing is sent to a server, shared, or used to train AI. Clearing your browser data erases it.</p>
         ${footerLinks()}
       </main>`;
@@ -13198,7 +13203,7 @@ textarea { font-size: var(--fs-min); }
         <div class="w2-panel">
           <header class="w2-banner"><span class="w2-guide" aria-hidden="true">${pipSvg(92, 'wave', { hidden: true })}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-guide" aria-hidden="true">${zuriChar(76, 'calm')}</span></header>
           ${whoLangOpen ? `<div class="w2-langs lang-pick" id="w2-langs" role="group" aria-label="${esc(T('Language'))}" data-notr>${Object.entries(I.LANGS).map(([k, v]) => `<button class="kbtn ${lang() === k ? 'primary' : ''}" data-act="lang" data-l="${k}" lang="${I.HTML_LANG[k]}" aria-pressed="${lang() === k}">${v}</button>`).join('')}</div>` : ''}
-          ${lang() === 'en' ? '' : '<div class="w2-duo">'}${childPic('child-pic w2-child')}
+          ${lang() === 'en' ? '' : '<div class="w2-duo">'}${childPic('w2-child')}
           ${S.children.length ? `<div class="w2-cards">${S.children.map(card).join('')}</div>` : '<p class="w2-empty">No players yet. A grown-up can add one.</p>'}${lang() === 'en' ? '' : '</div>'}
           <div class="w2-actions">
             ${sel ? `<button class="w2-start" data-act="pick" data-id="${sel.id}" aria-label="${esc('Start Playing as ' + sel.nickname)}">${icoPlay}<span>Start Playing</span></button>` : ''}
