@@ -64,6 +64,10 @@ Full history: `docs/DECISIONS_AND_HISTORY.md`. Planning documents: `docs/`.
   them on phones). English shows none. **"Please make sure not to change the cover picture"**: the cover (`welcome*.webp`) and the Who is playing? scene stay the same files in every language and
   the children never cover them; `test/language_children_test.py` locks their checksums. Cut from the owner's sheet (`art-source/language-children.webp`) by `tools/art/language_children.py`; made in another chat, so the
   art-rights decision applies. Native-speaker and cultural review of the pictures is pending (the owner's Visual Asset Audit asks for it before families see them).
+- **Their superheroes** (owner, Dec 26, 2026: "create a super hero to match each character", "different super heroes outfits", "look 3D like the cover page", "Place the heroes beside the
+  children"): `art/hero-<lang>.webp`, the `hero` of each `LANG_CHILD` row, always beside the child and the same size (`.kid-pair`): Xiao Ming a rod of ten, Min-jun a 3 × 4 shield, Omar an
+  eight-point star, Louis halves, Hugo a number line, Sabine a plant that counts to 5; all wear the "T" belt. Modelled and rendered by code in Blender (`tools/art/heroes3d/`, full size in
+  `art-source/heroes/`), no image generator. The hero names on the preview sheet are drafts and are not in the app. Cultural review is pending.
 - **Brand architecture:** GMIA is the company. Tenbright is the product. The world is the Tenbright Discovery Universe (until
   Nov 28, 2026 "Number Kingdom"). **Place names are subject names since Nov 28, 2026 (owner's decision):** Place Value Peaks
   (was Bead Meadows), Addition Adventure (Ferry River), Multiplication Mountain (Orchard of Rows), Fraction Forest (Fraction

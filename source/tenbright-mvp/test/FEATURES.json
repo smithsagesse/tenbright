@@ -844,7 +844,7 @@
     },
     {
       "id": "language-children",
-      "name": "The child of each language on the first screen and Who is playing?; the cover and the scene never change",
+      "name": "The child of each language and their superhero side by side on the first screen and Who is playing?; the cover and the scene never change",
       "since": "2026-12-26",
       "suites": [
         "language_children_test.py"

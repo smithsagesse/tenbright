@@ -54,7 +54,7 @@
           <div class="card"><span class="eyebrow">For grown-ups first</span><p>You set things up and give consent. Your child never sees a form, a price or an ad.</p><button class="btn primary" data-act="gate" data-next="consent">Set up as a parent</button></div>
           <div class="card"><span class="eyebrow">Just looking?</span><p>Open a sample learner with a week of made-up progress, including a common subtraction mix-up.</p><button class="btn" data-act="gate" data-next="sample">Try the sample learner</button></div>
         </div>
-        ${childPic('child-pic welcome-child')}
+        ${childPic('welcome-child')}
         <p class="note">This preview keeps everything on this device, in this browser. Nothing is sent to a server, shared, or used to train AI. Clearing your browser data erases it.</p>
         ${footerLinks()}
       </main>`;
@@ -217,7 +217,7 @@
         <div class="w2-panel">
           <header class="w2-banner"><span class="w2-guide" aria-hidden="true">${pipSvg(92, 'wave', { hidden: true })}</span><div><h1>Who is playing?</h1><p>Choose your player to start your Tenbright adventure!</p></div><span class="w2-guide" aria-hidden="true">${zuriChar(76, 'calm')}</span></header>
           ${whoLangOpen ? `<div class="w2-langs lang-pick" id="w2-langs" role="group" aria-label="${esc(T('Language'))}" data-notr>${Object.entries(I.LANGS).map(([k, v]) => `<button class="kbtn ${lang() === k ? 'primary' : ''}" data-act="lang" data-l="${k}" lang="${I.HTML_LANG[k]}" aria-pressed="${lang() === k}">${v}</button>`).join('')}</div>` : ''}
-          ${lang() === 'en' ? '' : '<div class="w2-duo">'}${childPic('child-pic w2-child')}
+          ${lang() === 'en' ? '' : '<div class="w2-duo">'}${childPic('w2-child')}
           ${S.children.length ? `<div class="w2-cards">${S.children.map(card).join('')}</div>` : '<p class="w2-empty">No players yet. A grown-up can add one.</p>'}${lang() === 'en' ? '' : '</div>'}
           <div class="w2-actions">
             ${sel ? `<button class="w2-start" data-act="pick" data-id="${sel.id}" aria-label="${esc('Start Playing as ' + sel.nickname)}">${icoPlay}<span>Start Playing</span></button>` : ''}

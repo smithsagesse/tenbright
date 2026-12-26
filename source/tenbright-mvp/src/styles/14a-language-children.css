@@ -1,13 +1,17 @@
-
-/* The child of each language (owner, Dec 26, 2026; tools/art/language_children.py). The picture is shown whole and never
-   mirrored. It is added to the page: the cover and the Who is playing? scene stay as they are, uncovered by it. On Who is
-   playing? it sits inside the panel, beside the players on wide screens and between the banner and the players on phones. */
-.child-pic { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; }
-.welcome-child { max-width: 480px; margin: 0 auto; box-shadow: 0 12px 40px rgba(10,16,40,.2); }
-.w2-child { max-width: min(340px, max(200px, 30vh)); margin: 0 auto; border: 4px solid #F7C948; box-shadow: 0 12px 28px rgba(8,16,60,.45); }
+/* The child of each language and, beside them, their superhero (owner, Dec 26, 2026; tools/art/language_children.py and
+   tools/art/heroes3d/). Both pictures are the same size, shown whole and never mirrored. They are added to the page: the cover
+   and the Who is playing? scene stay as they are, uncovered by them. On Who is playing? they sit inside the panel, beside the
+   players on wide screens and between the banner and the players on phones. */
+.kid-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 0 auto; }
+.child-pic, .kid-hero { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; }
+.kid-hero { background: linear-gradient(180deg, #6DB9F0 0%, #D6EEFF 100%); }
+.welcome-child { max-width: 720px; }
+.welcome-child img { box-shadow: 0 12px 32px rgba(10,16,40,.2); }
+.w2-child { max-width: min(680px, max(412px, 60vh)); }
+.w2-child img { border: 4px solid #F7C948; box-shadow: 0 12px 28px rgba(8,16,60,.45); }
 .w2-duo { width: 100%; display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 700px) {
-  .w2-duo { display: grid; grid-template-columns: min(340px, max(240px, 36vh), 42%) minmax(0, 1fr); align-items: center; }
+  .w2-duo { display: grid; grid-template-columns: min(620px, max(412px, 72vh), 57%) minmax(0, 1fr); align-items: center; }
   .w2-duo .w2-child { max-width: 100%; }
   .w2-duo .w2-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .w2-duo .w2-cards .w2-card { width: 100%; }

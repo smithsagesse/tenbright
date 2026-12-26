@@ -4,14 +4,15 @@
   // shows no child. Cut from the owner's sheet by tools/art/language_children.py; decorative, so hidden from readers.
   // One picture for each language, by name: choosing the language shows that child and no other.
   const LANG_CHILD = {
-    zh: { name: 'Xiao Ming', pic: 'art/child-zh.webp' }, // Traditional Chinese
-    ko: { name: 'Min-jun', pic: 'art/child-ko.webp' },   // Korean
-    ar: { name: 'Omar', pic: 'art/child-ar.webp' },      // Arabic
-    fr: { name: 'Louis', pic: 'art/child-fr.webp' },     // French
-    es: { name: 'Hugo', pic: 'art/child-es.webp' },      // Spanish
-    ht: { name: 'Sabine', pic: 'art/child-ht.webp' },    // Haitian Creole
+    zh: { name: 'Xiao Ming', pic: 'art/child-zh.webp', hero: 'art/hero-zh.webp' }, // Traditional Chinese
+    ko: { name: 'Min-jun', pic: 'art/child-ko.webp', hero: 'art/hero-ko.webp' },   // Korean
+    ar: { name: 'Omar', pic: 'art/child-ar.webp', hero: 'art/hero-ar.webp' },      // Arabic
+    fr: { name: 'Louis', pic: 'art/child-fr.webp', hero: 'art/hero-fr.webp' },     // French
+    es: { name: 'Hugo', pic: 'art/child-es.webp', hero: 'art/hero-es.webp' },      // Spanish
+    ht: { name: 'Sabine', pic: 'art/child-ht.webp', hero: 'art/hero-ht.webp' },    // Haitian Creole
   };
-  const childPic = (cls) => { const c = LANG_CHILD[lang()]; return c ? `<img class="${cls}" src="${c.pic}" width="760" height="760" alt="" decoding="async">` : ''; };
+  // the child and, beside them, the superhero they become (owner, Dec 26, 2026: "Place the heroes beside the children")
+  const childPic = (cls) => { const c = LANG_CHILD[lang()]; return c ? `<div class="kid-pair ${cls}"><img class="child-pic" src="${c.pic}" width="760" height="760" alt="" decoding="async"><img class="kid-hero" src="${c.hero}" width="760" height="760" alt="" decoding="async"></div>` : ''; };
   // everything on screen not already translated (buttons, labels, parent pages) is translated in place
   function translateScreen(rootEl) {
     try { I.setNicknames(S.children.map((c) => c.nickname)); } catch (e) {}
